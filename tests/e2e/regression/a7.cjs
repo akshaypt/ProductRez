@@ -5,7 +5,7 @@ const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,colorS
 await p.goto(B+'/');await p.waitForTimeout(1000)
 await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.fill('input[type=email]','qa@test.dev');await p.getByRole('button',{name:/Continue/}).first().click();await p.waitForTimeout(1500)
 if(await p.getByRole('button',{name:/^Start$/}).count())await p.getByRole('button',{name:/^Start$/}).click()
-for(const [r,t] of [['/score','Resume Score'],['/writer','Resume Writer'],['/jobs','Fresh Jobs'],['/learn','Learn'],['/pricing','Plans'],['/account','Account']]){await p.goto(B+r);await p.waitForTimeout(900);ok((await p.title())===t+' | ProductRez','title for '+r+': '+(await p.title()))}
+for(const [r,t] of [['/score','Resume Score'],['/writer','Resume Writer'],['/jobs','Early Access Jobs'],['/learn','Learn'],['/pricing','Plans'],['/account','Account']]){await p.goto(B+r);await p.waitForTimeout(900);ok((await p.title())===t+' | ProductRez','title for '+r+': '+(await p.title()))}
 await p.goto(B+'/account');await p.waitForTimeout(900)
 const small=await p.evaluate(()=>[...document.querySelectorAll('main a,main button')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<38).map(e=>(e.innerText||'').trim().slice(0,20)+'('+Math.round(e.getBoundingClientRect().height)+')'))
 ok(small.length===0,'account tap targets all >=38px on phone '+JSON.stringify(small))

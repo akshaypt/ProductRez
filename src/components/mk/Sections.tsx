@@ -303,7 +303,7 @@ const FAQ: Record<string, [string, string][]> = {
   ],
   Jobs: [
     ['Where do the jobs come from?', 'Public LinkedIn job listings for product roles in the US and India, collected once each morning. Anything older than two days is dropped. You apply on LinkedIn.'],
-    ['Why only the last two days?', 'Recently posted roles get the most attention from recruiters. Showing only early access listings keeps your effort where it counts.'],
+    ['Why only the last two days?', 'Recently posted roles get the most attention from recruiters. Showing only recent listings keeps your effort where it counts.'],
   ],
 }
 export function Faq() {
