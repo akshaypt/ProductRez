@@ -49,7 +49,6 @@
   "functions": {
     "api/compile.mjs": {
       "maxDuration": 30,
-      "memory": 1024,
       "includeFiles": "tectonic-runtime/**"
     }
   }

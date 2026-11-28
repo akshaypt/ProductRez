@@ -1,5 +1,12 @@
 # latex-compiler
 
+> **Current setup: Vercel, free.** `api/compile.mjs` runs Tectonic (a single static TeX program) inside a Vercel function.
+> `scripts/fetch-tectonic.mjs` runs during the Vercel build: it downloads Tectonic and compiles a sample resume in every
+> template, so every TeX file they need is cached and shipped inside the function (about 83 MB). At runtime it compiles
+> offline in about a second. Set `COMPILER_KEY` in the Vercel project and `LATEX_COMPILER_URL` (`https://<site>/api`) plus
+> `LATEX_COMPILER_KEY` as Supabase secrets. The rest of this file describes the full pdfTeX container, an alternative if
+> Tectonic is ever not enough (for example if templates need a package it does not carry).
+
 A small service that turns one LaTeX document into a PDF with a real pdfTeX, the way Overleaf's compile service does.
 The Resume Writer is a form; the LaTeX stays hidden. When a person clicks **Download PDF**, the app builds the LaTeX from
 their form and sends it here once, so the PDF is typeset by TeX (clean text layer, embedded fonts, one column: ATS-safe).
