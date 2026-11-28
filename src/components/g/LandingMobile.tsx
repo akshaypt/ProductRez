@@ -58,6 +58,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
         <ReportView v="m" a={analysis} signedIn={!!L.user} onSignIn={() => { saveHandoffFromAnalysis(); setAuthOpen(true) }} onBack={() => L.go('/')} go={L.go} />
       ) : (
         <>
+          <main id="main">
           <section className="m-hero" id="top">
             <div className="g-eyebrow"><span className="g-dot" /> Made Exclusively for Product Managers</div>
             <h1>Stop Getting Ghosted.<br /><span>Know What Hiring Managers Actually See.</span></h1>
@@ -200,6 +201,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
               <p style={{ fontSize: 12, color: 'var(--muted)' }}>We only deliver your rewritten resume if we can get a better score than your original.</p>
             </div>
           </section>
+          </main>
 
           <footer className="m-footer">
             <div className="mf-links"><a href="mailto:hello@productrez.com">Contact</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>

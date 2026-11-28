@@ -76,6 +76,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
         <ReportView v="d" a={analysis} signedIn={!!L.user} onSignIn={() => { saveHandoffFromAnalysis(); setAuthOpen(true) }} onBack={() => L.go('/')} go={L.go} />
       ) : (
       <>
+      <main id="main">
       <section className="g-hero" id="drop">
         <div className="container hero-grid">
           <div>
@@ -279,6 +280,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
           </div>
         </div>
       </section>
+      </main>
 
       <footer>
         <div className="container footer-inner">

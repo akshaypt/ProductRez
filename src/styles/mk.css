@@ -224,7 +224,7 @@
 
 /* footer */
 .rz-foot { padding: 4rem clamp(1.25rem, 4.5vw, 3.75rem) 3rem; display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 2rem; font-size: 0.95rem; } @media (max-width: 860px) { .rz-foot { grid-template-columns: 1fr 1fr; } }
-.rz-foot a { display: block; color: #b0b0b0; text-decoration: none; padding: 0.25rem 0; transition: color 0.2s, transform 0.3s var(--ease); } .rz-foot a:hover { color: #fff; transform: translateX(3px); } .rz-foot h5 { margin: 0 0 0.8rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9a9a; font-weight: 500; }
+.rz-foot a { display: block; color: #b0b0b0; text-decoration: none; padding: 0.5rem 0; transition: color 0.2s, transform 0.3s var(--ease); } .rz-foot a:hover { color: #fff; transform: translateX(3px); } .rz-foot h5 { margin: 0 0 0.8rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #9a9a9a; font-weight: 500; }
 .rz-legal { border-top: 1px solid #1c1c1c; padding: 1.4rem clamp(1.25rem, 4.5vw, 3.75rem); font-size: 0.85rem; color: #9a9a9a; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (max-width: 760px) { .band-split { grid-template-columns: 1fr !important; } .band { position: relative; height: auto; min-height: 0; transform: none !important; filter: none !important; border-radius: 0 !important; } .band-vis > div { max-height: none; } }

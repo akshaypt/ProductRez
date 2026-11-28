@@ -12,7 +12,7 @@ export function Methodology() {
     ['Job match (optional)', '10%', 'Keyword overlap with a job description you paste in. When used, the other weights scale by 0.9.'],
   ]
   return (
-    <LegalPage>
+    <LegalPage title="How scoring works">
       <span className="eyebrow">Transparency</span>
       <h1>How scoring works</h1>
       <p style={{ fontSize: '1.08rem' }}>We’d rather you understand the score than trust it blindly. This is exactly what ProductRez measures, and what it can’t.</p>
@@ -44,7 +44,7 @@ export function Methodology() {
 
 export function Privacy() {
   return (
-    <LegalPage>
+    <LegalPage title="Privacy Policy">
       <span className="eyebrow">Trust</span>
       <h1>Privacy</h1>
       <p className="faint">Plain-language summary · Last updated {LEGAL_UPDATED}</p>
@@ -79,7 +79,7 @@ export function Privacy() {
 
 export function Terms() {
   return (
-    <LegalPage>
+    <LegalPage title="Terms of Service">
       <span className="eyebrow">Trust</span>
       <h1>Terms of use</h1>
       <p className="faint">Plain-language summary · Last updated {LEGAL_UPDATED}</p>

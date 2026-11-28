@@ -28,7 +28,7 @@ export function StartScreen({ stage, profileName, onCreate, onCancel }: { stage:
         <div className="start-from" role="radiogroup" aria-label="Start with">
           <span className="start-lbl">Start with</span>
           <div className="seg">
-            {options.map((o) => <button key={o.id} role="radio" aria-checked={kind === o.id} aria-pressed={kind === o.id} title={o.hint} onClick={() => setKind(o.id)}>{o.label}</button>)}
+            {options.map((o) => <button key={o.id} role="radio" aria-checked={kind === o.id} title={o.hint} onClick={() => setKind(o.id)}>{o.label}</button>)}
           </div>
         </div>
         <button className="btn lg" onClick={() => onCreate(tpl, kind)} data-testid="create-resume"><Icon name="plus" size={18} /> Create resume</button>
