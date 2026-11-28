@@ -19,7 +19,7 @@
       --emerald-soft: #ecfdf5;
       --amber: #d97706;
       --amber-soft: #fffbeb;
-      --rose: #e11d48;
+      --rose: #be123c;
       --rose-soft: #fff1f2;
       --dark-bg: #111115;
       --dark-surface: #18181f;
@@ -747,7 +747,7 @@
       font-size: 13px;
       font-weight: 800;
     }
-.gd .ticket-match { color: #059669; }
+.gd .ticket-match { color: #047857; }
 .gd footer {
       padding: 32px 0; border-top: 1px solid var(--border);
       font-size: 13px; color: var(--muted);

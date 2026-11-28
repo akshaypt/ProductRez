@@ -16,7 +16,7 @@
       --emerald-soft: #ecfdf5;
       --amber: #d97706;
       --amber-soft: #fffbeb;
-      --rose: #e11d48;
+      --rose: #be123c;
       --rose-soft: #fff1f2;
       --dark-bg: #111115;
       --dark-border: #27272f;
@@ -253,7 +253,7 @@
 .gm .mt-foot {
       display: flex; justify-content: space-between; align-items: center;
       padding-top: 10px; border-top: 1.5px dashed #e4e4e7;
-      font-size: 12.5px; font-weight: 800; color: #059669;
+      font-size: 12.5px; font-weight: 800; color: #047857;
     }
 .gm .timeline { display: grid; gap: 12px; position: relative; padding-left: 18px; }
 .gm .timeline::before {
