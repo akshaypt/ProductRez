@@ -204,10 +204,8 @@ function Band({ cls, children }: { cls: string; children: React.ReactNode }) {
 export function Bands() {
   const nav = useNavigate()
   const [c, setC] = useState<'all' | 'US' | 'IN'>('all')
-  const [saved, setSaved] = useState<Set<string>>(new Set())
   const [done, setDone] = useState([true, true, true, false, false, false])
   const data = useRef(sampleResume()).current
-  const toggle = (id: string) => setSaved((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
   return (
     <div className="bands">
       <Band cls="b1">
@@ -219,9 +217,9 @@ export function Bands() {
           <div className="band-vis"><div>
             <div className="aw-bar" style={{ padding: '14px 16px 0' }}>
               <div className="seg" role="group" aria-label="Country">{([['all', 'All'], ['IN', 'India'], ['US', 'United States']] as const).map(([v, l]) => <button key={v} aria-pressed={c === v} onClick={() => setC(v)}>{l}</button>)}</div>
-              <span className="tag soft">Posted in the last 2 days</span><span style={{ flex: 1 }} /><span className="tag on">Pipeline · {saved.size}</span>
+              <span className="tag soft">Posted in the last 2 days</span>
             </div>
-            <div style={{ padding: '0 16px 0' }}><div className="aw-card" style={{ padding: 0, overflow: 'hidden', borderBottom: 0, borderRadius: '14px 14px 0 0' }}><JobsList country={c} saved={saved} onSave={toggle} limit={6} /></div></div>
+            <div style={{ padding: '0 16px 0' }}><div className="aw-card" style={{ padding: 0, overflow: 'hidden', borderBottom: 0, borderRadius: '14px 14px 0 0' }}><JobsList country={c} limit={6} /></div></div>
           </div></div>
         </div>
       </Band>
@@ -353,7 +351,7 @@ export function CtaBand({ onStart }: { onStart: () => void }) {
             </div>
           </div>
           <div className="phones" aria-hidden="true">
-            <div className="phone b"><div className="scr"><div style={{ fontWeight: 600, marginBottom: 10, color: 'var(--text)' }}>Early Access Jobs</div><JobsList country="all" saved={new Set()} onSave={() => {}} limit={4} /></div></div>
+            <div className="phone b"><div className="scr"><div style={{ fontWeight: 600, marginBottom: 10, color: 'var(--text)' }}>Early Access Jobs</div><JobsList country="all" limit={4} /></div></div>
             <div className="phone a"><div className="scr"><div style={{ fontWeight: 600, marginBottom: 6, color: 'var(--text)' }}>Resume score</div><SemiGauge value={report.overall} size={220} /><div style={{ marginTop: 10 }}><Tickets report={report} max={2} /></div></div></div>
           </div>
         </div>

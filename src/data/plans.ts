@@ -22,7 +22,6 @@ export const PAID_FEATURES = [
   'Early Access PM jobs from company job boards, ranked by how well they match your resume',
   'Curated videos, articles, books & learning paths',
   'Bullet coach with AI rewrites that never invent metrics',
-  'Job pipeline tracker: saved → applied → offer',
 ]
 
 export const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`

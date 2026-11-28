@@ -61,7 +61,7 @@ export const JOBS = [
   ['Senior Product Manager, Payments', 'Rupee Rail', 'Mumbai, India', 'IN', 'Yesterday'],
 ] as const
 
-export function JobsList({ country, saved, onSave, limit = 5 }: { country: 'all' | 'US' | 'IN'; saved: Set<string>; onSave: (id: string) => void; limit?: number }) {
+export function JobsList({ country, saved, onSave, limit = 5 }: { country: 'all' | 'US' | 'IN'; saved?: Set<string>; onSave?: (id: string) => void; limit?: number }) {
   const rows = JOBS.filter((j) => country === 'all' || j[3] === country).slice(0, limit)
   return (
     <div key={country}>
@@ -70,7 +70,7 @@ export function JobsList({ country, saved, onSave, limit = 5 }: { country: 'all'
           <div className="aw-tile">{j[1][0]}</div>
           <div><div className="t">{j[0]}</div><small>{j[1]} · {j[2]}</small></div>
           <span className={`chip ${j[4] === 'Today' ? 'good' : ''}`}>{j[4]}</span>
-          <button className={`tag ${saved.has(j[0] + j[1]) ? 'on' : ''}`} data-aw={i === 0 ? 'save0' : undefined} onClick={() => onSave(j[0] + j[1])} style={{ cursor: 'pointer' }}>{saved.has(j[0] + j[1]) ? 'Saved' : 'Save'}</button>
+          {onSave && <button className={`tag ${saved?.has(j[0] + j[1]) ? 'on' : ''}`} data-aw={i === 0 ? 'save0' : undefined} onClick={() => onSave(j[0] + j[1])} style={{ cursor: 'pointer' }}>{saved?.has(j[0] + j[1]) ? 'Saved' : 'Save'}</button>}
         </div>
       ))}
     </div>

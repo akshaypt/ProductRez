@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { skillLabel } from '@ats'
 import { TRACKS } from '../lib/g/data'
 import { useApp } from '../state/app'
-import { ApiError, type Job, type JobStatus, type SavedJob } from '../lib/types'
+import { ApiError, type Job } from '../lib/types'
 import { Icon } from '../components/Icon'
 import { AuthPrompt, LockCard } from '../components/Paywall'
 import { nextDrop, postedLabel } from '../lib/util'
@@ -12,13 +12,6 @@ const TONES = ['#ffd6c9', '#d4c8ff', '#c9f0dd', '#ffe9a8', '#cfe0ff', '#ffd1e8']
 const tone = (s: string) => TONES[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % TONES.length]
 const LEVELS = { apm: 'APM / Entry', pm: 'PM', senior: 'Senior', lead: 'Lead / Group+' } as const
 const MODES = { remote: 'Remote', hybrid: 'Hybrid', onsite: 'On-site' } as const
-const STATUS: { id: JobStatus; label: string }[] = [
-  { id: 'saved', label: 'Saved' },
-  { id: 'applied', label: 'Applied' },
-  { id: 'interviewing', label: 'Interviewing' },
-  { id: 'offer', label: 'Offer' },
-]
-
 const NEW_MS = 72 * 3600 * 1000
 const isNew = (j: Job) => Date.now() - new Date(j.postedAt ?? j.postedOn).getTime() < NEW_MS
 const money = (j: Job) => (j.salary ? (j.salary.currency === 'INR' ? `₹${j.salary.min}–${j.salary.max}L` : `$${j.salary.min}–${j.salary.max}k`) : null)
@@ -39,7 +32,7 @@ function MatchLine({ job }: { job: Job }) {
   )
 }
 
-function JobCard({ job, saved, onSave, onUnsave, idx = 0 }: { idx?: number; job: Job; saved?: SavedJob; onSave: () => void; onUnsave: () => void }) {
+function JobCard({ job, idx = 0 }: { idx?: number; job: Job }) {
   return (
     <article className="job" style={{ ['--i' as string]: Math.min(idx, 12) }}>
       <div className="logo-tile" style={{ background: tone(job.company) }} aria-hidden="true">{job.company[0]}</div>
@@ -57,9 +50,6 @@ function JobCard({ job, saved, onSave, onUnsave, idx = 0 }: { idx?: number; job:
         <MatchLine job={job} />
       </div>
       <div className="acts">
-        <button className={`btn sm ${saved ? '' : 'ghost'}`} onClick={saved ? onUnsave : onSave} aria-pressed={!!saved}>
-          <Icon name="bookmark" size={14} /> {saved ? 'Saved' : 'Save'}
-        </button>
         <a className="btn sm dark" href={job.url} target="_blank" rel="noopener noreferrer">
           Apply <Icon name="external" size={14} />
         </a>
@@ -74,15 +64,17 @@ export default function Jobs() {
   const [loading, setLoading] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [counts, setCounts] = useState<{ US: number; IN: number; total: number } | null>(null)
-  const [saved, setSaved] = useState<SavedJob[]>([])
-  const [country, setCountry] = useState<'all' | 'US' | 'IN' | 'REMOTE'>('all')
+  // The feed is scoped to the person's market, read from the currency their resume set. A role open to anyone appears in both.
+  const home: 'all' | 'US' | 'IN' = prefs.currency === 'INR' ? 'IN' : prefs.currency === 'USD' ? 'US' : 'all'
+  const [country, setCountry] = useState<'all' | 'US' | 'IN'>(home)
+  const [countryTouched, setCountryTouched] = useState(false)
+  useEffect(() => { if (!countryTouched) setCountry(home) }, [home, countryTouched])
   const [track, setTrack] = useState<string>('all')
   const [sort, setSort] = useState<'match' | 'new'>('match')
   const [peek, setPeek] = useState<Job[]>([])
   const [level, setLevel] = useState<string>('all')
   const [mode, setMode] = useState<string>('all')
   const [q, setQ] = useState('')
-  const [view, setView] = useState<'feed' | 'pipeline'>('feed')
   const [drop, setDrop] = useState(nextDrop())
 
   const loadJobs = () => {
@@ -97,7 +89,6 @@ export default function Jobs() {
         if (!(e instanceof ApiError)) toast('Could not load jobs', 'err')
       })
       .finally(() => setLoading(false))
-    api.listSavedJobs().then(setSaved).catch(() => {})
   }
 
   useEffect(() => {
@@ -111,12 +102,13 @@ export default function Jobs() {
   useEffect(() => {
     if (!api || !user || ent.active) return
     api.peekMatches().then(setPeek).catch(() => {})
-  }, [api, user, ent.active])
+  }, [api, user?.id, ent.active])
   useEffect(() => {
     loadJobs()
-  }, [api, user, ent.active])
+  }, [api, user?.id, ent.active])
 
   const clearFilters = () => {
+    setCountryTouched(true)
     setCountry('all')
     setLevel('all')
     setTrack('all')
@@ -124,33 +116,16 @@ export default function Jobs() {
     setQ('')
   }
 
-  const savedMap = useMemo(() => new Map(saved.map((s) => [s.job.id, s])), [saved])
   const hasMatch = (jobs ?? []).some((j) => j.match)
   const shown = useMemo(() => {
-    const list = (jobs ?? []).filter((j) => (country === 'all' || (country === 'REMOTE' ? j.market === 'remote_global' : j.country === country)) && (level === 'all' || j.level === level) && (mode === 'all' || j.workMode === mode) && (track === 'all' || j.track === track) && (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q.toLowerCase())))
+    const list = (jobs ?? []).filter((j) => (country === 'all' || j.market === 'remote_global' || j.country === country) && (level === 'all' || j.level === level) && (mode === 'all' || j.workMode === mode) && (track === 'all' || j.track === track) && (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q.toLowerCase())))
     const by = sort === 'match' && hasMatch ? (x: Job, y: Job) => (y.match?.score ?? -1) - (x.match?.score ?? -1) : (x: Job, y: Job) => new Date(y.postedAt ?? y.postedOn).getTime() - new Date(x.postedAt ?? x.postedOn).getTime()
     return [...list].sort(by)
   }, [jobs, country, level, mode, track, q, sort, hasMatch])
+  const open = (j: Job) => j.market === 'remote_global'
+  const inCount = (jobs ?? []).filter((j) => j.country === 'IN' || open(j)).length
+  const usCount = (jobs ?? []).filter((j) => j.country === 'US' || open(j)).length
   const fresh = (jobs ?? []).filter(isNew).length
-
-  const save = async (job: Job, status: JobStatus = 'saved') => {
-    try {
-      await api!.saveJob(job, status)
-      setSaved((s) => [{ job, status, updatedAt: new Date().toISOString() }, ...s.filter((x) => x.job.id !== job.id)])
-      toast(status === 'saved' ? 'Saved to pipeline' : `Marked as ${status}`)
-    } catch {
-      toast('Could not update pipeline', 'err')
-    }
-  }
-  const unsave = async (id: string) => {
-    try {
-      await api!.removeSavedJob(id)
-      setSaved((s) => s.filter((x) => x.job.id !== id))
-      toast('Removed from pipeline')
-    } catch {
-      toast('Could not remove job', 'err')
-    }
-  }
 
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
 
@@ -201,7 +176,7 @@ export default function Jobs() {
               ))}
             </div>
           )}
-          <LockCard title="Unlock your matched jobs" body="See every early access PM role from company job boards across the US, India and remote, ranked by how well it matches your resume, with apply links and a pipeline to track applications." />
+          <LockCard title="Unlock your matched jobs" body="See every early access PM role from company job boards across the US, India and remote, ranked by how well it matches your resume, with apply links." />
         </div>
       </div>
     )
@@ -219,16 +194,14 @@ export default function Jobs() {
           <Link className="btn sm" to="/score">Score my resume</Link>
         </div>
       )}
-      <div className="seg" style={{ marginBottom: 14 }} role="group" aria-label="View">
-        <button aria-pressed={view === 'feed'} onClick={() => setView('feed')}>Feed ({shown.length})</button>
-        <button aria-pressed={view === 'pipeline'} onClick={() => setView('pipeline')}>My pipeline ({saved.length})</button>
-      </div>
-      {view === 'feed' ? (
+      {(
         <>
           <div className="filters">
-            <div className="seg" role="group" aria-label="Country">
-              {([['all', 'All'], ['IN', 'India'], ['US', 'United States'], ['REMOTE', 'Remote']] as const).map(([v, l]) => <button key={v} aria-pressed={country === v} onClick={() => setCountry(v)}>{l}</button>)}
-            </div>
+            <select className="select" style={{ width: 'auto' }} value={country} onChange={(e) => { setCountryTouched(true); setCountry(e.target.value as 'all' | 'US' | 'IN') }} aria-label="Location">
+              <option value="IN">India ({inCount})</option>
+              <option value="US">United States ({usCount})</option>
+              <option value="all">Both markets ({(jobs ?? []).length})</option>
+            </select>
             <select className="select" style={{ width: 'auto' }} value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Level">
               <option value="all">Any level</option>
               {Object.entries(LEVELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -249,7 +222,7 @@ export default function Jobs() {
             </select>
             <input className="input" style={{ flex: 1, minWidth: 180 }} placeholder="Search title, company, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search jobs" />
           </div>
-          {loading || (!jobs && !loadError) ? (
+          {!jobs && !loadError ? (
             <div className="skeleton" style={{ height: 260 }} />
           ) : loadError ? (
             <div className="card stack" style={{ textAlign: 'center', justifyItems: 'center', padding: '2rem 1.2rem' }}>
@@ -270,27 +243,8 @@ export default function Jobs() {
                 <button className="btn sm ghost" onClick={clearFilters}>Clear filters</button>
               </div>
             )
-          ) : <div className="rows">{shown.map((j, i) => <JobCard key={j.id} idx={i} job={j} saved={savedMap.get(j.id)} onSave={() => save(j)} onUnsave={() => unsave(j.id)} />)}</div>}
+          ) : <div className="rows">{shown.map((j, i) => <JobCard key={j.id} idx={i} job={j} />)}</div>}
         </>
-      ) : (
-        <div className="pipeline-board">
-          {STATUS.map((st) => (
-            <div className="col" key={st.id}>
-              <h4><span>{st.label}</span><span>{saved.filter((s) => s.status === st.id).length}</span></h4>
-              {saved.filter((s) => s.status === st.id).length === 0 && <p className="faint" style={{ fontSize: '0.85rem', padding: '0.4rem 0.2rem' }}>{st.id === 'saved' ? 'Save roles from the feed to track them here.' : 'Move a job here from its status menu.'}</p>}
-              {saved.filter((s) => s.status === st.id).map((s) => (
-                <div className="mini-job" key={s.job.id}>
-                  <b>{s.job.title}</b>
-                  <span className="muted">{s.job.company}</span>
-                  <select className="select" style={{ minHeight: 34, padding: '2px 6px' }} value={s.status} onChange={(e) => save(s.job, e.target.value as JobStatus)} aria-label={`Status for ${s.job.title}`}>
-                    {[...STATUS, { id: 'rejected', label: 'Rejected' }].map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-                  </select>
-                  <div className="row"><a className="link-btn" href={s.job.url} target="_blank" rel="noopener noreferrer">Open</a><button className="link-btn" onClick={() => unsave(s.job.id)}>Remove</button></div>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
       )}
     </div>
   )

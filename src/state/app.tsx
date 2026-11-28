@@ -92,7 +92,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setUser(u)
       await loadEnt(a, u)
       setReady(true)
+      let current = u?.id ?? null
       off = a.onAuthChange(async (nu) => {
+        // Supabase repeats the sign-in event when the tab regains focus or the token refreshes. Same person: change nothing,
+        // otherwise every page that depends on the user reloads (the Jobs feed flashed its loading state on each tab switch).
+        if ((nu?.id ?? null) === current) return
+        current = nu?.id ?? null
         if (nu) applyHandoff(a)
         setUser(nu)
         await loadEnt(a, nu)

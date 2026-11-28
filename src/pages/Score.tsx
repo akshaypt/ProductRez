@@ -222,9 +222,6 @@ export default function Score() {
           )}
           <button className="btn lg up-go" onClick={run} disabled={!loaded || phase !== 'idle'}>Review my resume</button>
           <p className="up-hint">{loaded ? 'Takes about 10 seconds' : 'Add your resume to start'}</p>
-          <ul className="up-facts">
-            {['Read in your browser', 'The file itself is never saved', 'Scoring is always free'].map((f) => <li key={f}><Icon name="check" size={15} strokeWidth={2.5} />{f}</li>)}
-          </ul>
           <p className="up-legal">Reviewing your resume means you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>. No real ATS publishes a 0–100 number, so treat the score as a diagnostic, not a guarantee.</p>
         </div>
         <UploadSample saved={saved} />

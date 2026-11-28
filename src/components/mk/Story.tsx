@@ -12,7 +12,7 @@ import { Headline, LabelRow } from './primitives'
 const ITEMS = [
   { k: 'Score', n: '01', body: <><b>A review that reads like a hiring manager.</b> Every issue is a ticket with the exact bullets behind it, so you know what to fix first.</>, cta: 'How scoring works', to: '/methodology' },
   { k: 'Write', n: '02', body: <><b>Resumes that parse.</b> Six single-column templates exported as clean LaTeX, with a coach that never invents numbers.</>, cta: 'See templates', to: '#templates' },
-  { k: 'Apply', n: '03', body: <><b>Only roles from the last two days.</b> Refreshed every morning for the US and India, with a pipeline to track every application.</>, cta: 'Browse jobs', to: '/jobs' },
+  { k: 'Apply', n: '03', body: <><b>Only roles from the last two days.</b> Refreshed every morning for the US and India, with a direct apply link on every role.</>, cta: 'Browse jobs', to: '/jobs' },
   { k: 'Learn', n: '04', body: <><b>The best material, in order.</b> Guided paths through hand-picked videos, books and tools, with progress you can see.</>, cta: 'Explore the library', to: '/learn' },
 ]
 
@@ -69,20 +69,13 @@ function WriteCard() {
 }
 
 function ApplyCard() {
-  const [saved, setSaved] = useState<Set<string>>(new Set())
-  useEffect(() => {
-    if (reducedMotion()) return
-    const t = setTimeout(() => setSaved(new Set([JOBS_FIRST])), 1600)
-    return () => clearTimeout(t)
-  }, [])
   return (
     <div style={{ padding: 22 }}>
-      <div className="aw-bar"><span className="tag on">All</span><span className="tag">India</span><span className="tag">United States</span><span className="tag soft">Posted in the last 2 days</span><span style={{ flex: 1 }} /><span className="tag">Pipeline · {saved.size}</span></div>
-      <div className="aw-card" style={{ padding: 0, overflow: 'hidden' }}><JobsList country="all" limit={6} saved={saved} onSave={(id) => setSaved((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })} /></div>
+      <div className="aw-bar"><span className="tag on">All</span><span className="tag">India</span><span className="tag">United States</span><span className="tag soft">Posted in the last 2 days</span></div>
+      <div className="aw-card" style={{ padding: 0, overflow: 'hidden' }}><JobsList country="all" limit={6} /></div>
     </div>
   )
 }
-const JOBS_FIRST = 'Senior Product Manager, PaymentsLumen Pay'
 
 function LearnCard() {
   const [done, setDone] = useState([true, true, false, false, false, false])
