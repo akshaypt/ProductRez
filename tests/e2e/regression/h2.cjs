@@ -1,5 +1,5 @@
 const {chromium}=require('playwright')
-const PDF='/root/.claude/uploads/bc76b783-19f0-5191-a846-daea681793a0/3cb5f1c6-Akshay_Pramod_Teli_Resume.pdf'
+const PDF=require('path').join(__dirname,'fixtures','Akshay_Pramod_Teli_Resume.txt')
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++}
 ;(async()=>{const b=await chromium.launch()
 for(const [w,h,n,mob] of [[1280,800,'desk',false],[390,844,'mob',true]]){

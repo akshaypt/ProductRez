@@ -1,6 +1,6 @@
 const { chromium } = require('playwright')
 const S = require('path').join(__dirname, 'fixtures') + '/'
-const REAL = require('path').join(__dirname, 'fixtures', 'ak.txt')
+const REAL = require('path').join(__dirname, 'fixtures', 'Akshay_Pramod_Teli_Resume.txt')
 let fails = 0
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++ }
 const pills = async (p) => (await p.locator('.madlibs').innerText()).replace(/\s+/g, ' ')

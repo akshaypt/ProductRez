@@ -1,5 +1,5 @@
 const {chromium}=require('playwright')
-const S='/tmp/claude-0/-home-user-ProductRez/bc76b783-19f0-5191-a846-daea681793a0/scratchpad/'
+const S=require('path').join(__dirname,'fixtures')+'/'
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++}
 ;(async()=>{const b=await chromium.launch()
 for(const [w,h,n,mob] of [[390,844,'m',true],[360,740,'s',true],[820,1000,'t',false],[1440,900,'d',false]]){

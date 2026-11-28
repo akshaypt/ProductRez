@@ -1,5 +1,5 @@
 const {chromium}=require('playwright')
-const PDF='/root/.claude/uploads/bc76b783-19f0-5191-a846-daea681793a0/3cb5f1c6-Akshay_Pramod_Teli_Resume.pdf'
+const PDF=require('path').join(__dirname,'fixtures','Akshay_Pramod_Teli_Resume.txt')
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++}
 ;(async()=>{const b=await chromium.launch()
 for(const [w,h,n,mob] of [[1440,900,'d',false],[390,844,'m',true]]){
@@ -11,7 +11,7 @@ ok(await p.locator('h1:has-text("Stop Getting Ghosted")').count()===1,n+': landi
 await p.getByRole('button',{name:/Review My Resume/}).click();await p.waitForTimeout(400)
 ok(await p.locator('.g-toast.g-show').count()===1,n+': review without a file shows the toast')
 await p.setInputFiles('input[type=file]',PDF);await p.waitForTimeout(2500);await shot('2-loaded')
-ok((await p.locator('.drop-stage').innerText()).includes('Teli_Resume.pdf loaded'),n+': file loads for real')
+ok((await p.locator('.drop-stage').innerText()).includes('Teli_Resume.txt loaded'),n+': file loads for real')
 const pills=await p.locator('.pick-btn:not(.empty)').count();ok(pills===4,n+': pills pre-filled from the resume ('+pills+')')
 console.log(n,'pills:',await p.locator('.madlibs').innerText().then(t=>t.replace(/\s+/g,' ')))
 await p.getByRole('button',{name:/Review My Resume/}).click();await p.waitForTimeout(1200);await shot('3-scan')

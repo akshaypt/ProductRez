@@ -1,0 +1,17 @@
+Livecheck Person
+livecheck.person@example.com | +1 (415) 555-0199 | San Francisco, CA 94105
+
+EXPERIENCE
+Senior Product Manager, Acme Cloud  2021 - Present
+- Launched a self-serve onboarding flow that lifted activation from 31% to 47% across 12,000 accounts.
+- Led a team of 8 engineers and 2 designers to ship usage-based billing, adding 18% expansion revenue.
+- Defined the roadmap and OKRs with the VP of Product and presented quarterly results to executives.
+Product Manager, Brightly  2018 - 2021
+- Owned the search roadmap; cut time-to-result by 40% through ranking experiments and A/B tests.
+- Partnered with data science to ship a recommendations model that grew weekly retention by 9%.
+
+EDUCATION
+B.S. Computer Science, State University  2014 - 2018
+
+SKILLS
+SQL, Product analytics, Roadmapping, Experimentation, Stakeholder management, Figma, Jira
