@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM Resume Score - upload screen redesign</title>
+<style>
+:root{--bg:#000;--surface:#0e0e0e;--surface-2:#151515;--surface-3:#1e1e1e;--border:#232323;--border-strong:#363636;--text:#fff;--text-2:#cfcfcf;--text-3:#a8a8a8;--green:#3ddc97;--amber:#ffb84d;--red:#ff7a7a;--warm:#f08a3c;--warm-ink:#1a0e03;--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,56px) 16px 56px}
+.eyebrow{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+h1{font-weight:500;letter-spacing:-.04em;line-height:1.04;font-size:clamp(2.1rem,4.6vw,3.5rem);margin:12px 0 14px;max-width:19ch}
+.sub{color:var(--text-2);font-size:1.06rem;max-width:46ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(28px,4vw,64px);align-items:start}
+.head-sub{margin-bottom:clamp(22px,3vw,34px)}
+@media(max-width:940px){.grid{grid-template-columns:1fr}}
+/* replace notice */
+.keep{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--text-3);border-bottom:1px solid var(--border);padding:0 0 12px;margin-bottom:16px}
+.keep b{color:var(--text-2);font-weight:500;overflow-wrap:anywhere}
+.keep button{all:unset;cursor:pointer;color:var(--text);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.keep button:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:4px}
+/* drop target */
+.drop>div{min-width:0}
+.drop{position:relative;display:grid;grid-template-columns:132px 1fr;gap:clamp(18px,3vw,32px);align-items:center;padding:clamp(20px,3vw,32px);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover{border-color:#5a5a5a}
+.drop:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.drop.over{border-color:var(--warm);background:#16100a}
+.page-ill{width:132px;aspect-ratio:8.5/11;background:var(--surface-3);border-radius:8px;padding:14px 12px;display:grid;align-content:start;gap:7px;box-shadow:0 14px 30px -12px #000;transform:rotate(-2.5deg);transition:transform .2s}
+.drop:hover .page-ill,.drop.over .page-ill{transform:rotate(0) translateY(-3px)}
+.page-ill i{display:block;height:5px;border-radius:3px;background:#3a3a3a}
+.page-ill i.h{width:54%;height:7px;background:#5b5b5b;margin-bottom:5px}
+.page-ill i.s{width:36%;background:#4a4a4a;margin-top:6px}
+.drop h2{overflow-wrap:anywhere;margin:0 0 6px;font-weight:500;letter-spacing:-.03em;font-size:clamp(1.4rem,2.6vw,1.8rem);line-height:1.15}
+.drop p{margin:0;color:var(--text-3);font-size:14px}
+.pick{all:unset;box-sizing:border-box;margin-top:16px;display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--border-strong);font-weight:500;cursor:pointer}
+.pick:hover{border-color:#6a6a6a}.pick:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.file-row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.file-row .ok{color:var(--green);font-size:13px;font-weight:500}
+/* pickers */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:20px}
+.field label{display:block;font-size:12.5px;color:var(--text-3);margin-bottom:6px}
+.field .sel{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;font-size:14.5px}
+.field .sel span:last-child{color:var(--text-3);font-size:12px}
+.why{margin-top:12px;font-size:13.5px;color:var(--text-3)}
+.why u{color:var(--text-2);text-underline-offset:3px;cursor:pointer}
+/* cta */
+.cta{margin-top:20px}
+.go{all:unset;box-sizing:border-box;width:100%;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;background:var(--warm);color:var(--warm-ink);cursor:pointer}
+.go:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.go[aria-disabled=true]{background:var(--surface-3);color:#7a7a7a;cursor:not-allowed}
+.hint{margin:10px 2px 0;font-size:13px;color:var(--text-3);text-align:center}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--border);color:var(--text-2);font-size:13.5px}
+.facts span{display:inline-flex;gap:8px;align-items:center}
+.facts svg{flex:none;color:var(--green)}
+.legal{margin:14px 0 0;font-size:12.5px;color:var(--text-3);max-width:62ch}
+.legal a{color:var(--text-2);text-underline-offset:3px}
+/* sample report */
+.sample{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;position:relative}
+.sample-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tag{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);border:1px solid var(--border-strong);border-radius:999px;padding:3px 10px}
+.score{display:flex;gap:18px;align-items:center}
+.ring{--p:82;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--surface-3) 0);display:grid;place-items:center;flex:none}
+.ring div{width:74px;height:74px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:1.9rem;font-weight:500;letter-spacing:-.03em;line-height:1}
+.score small{display:block;color:var(--text-3);font-size:13.5px;line-height:1.4}
+.score strong{display:block;font-weight:500;font-size:1.05rem;margin-bottom:2px}
+.dims{display:grid;gap:11px;margin:20px 0 4px}
+.dim{display:grid;grid-template-columns:92px 1fr 28px;align-items:center;gap:12px;font-size:13.5px;color:var(--text-2)}
+.bar{height:6px;background:var(--surface-3);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:#bdbdbd}
+.dim b{font-weight:500;text-align:right;color:var(--text)}
+.sec{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.sec h3{margin:0 0 10px;font-size:12.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3)}
+.pay{position:relative;height:30px}
+.pay:before{content:'';position:absolute;left:0;right:0;top:13px;height:4px;border-radius:3px;background:var(--surface-3)}
+.pay .band{position:absolute;top:10px;height:10px;border-radius:5px;left:16%;width:58%;background:#4a4a4a}
+.pay .you{position:absolute;top:5px;left:49%;width:2px;height:20px;background:var(--warm);border-radius:2px}
+.pay-l{display:flex;justify-content:space-between;color:var(--text-3);font-size:12.5px;margin-top:2px}
+.fixes{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:13.5px;color:var(--text-2)}
+.fixes li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.fixes li span{color:var(--text-3);font-variant-numeric:tabular-nums}
+.sample-foot{margin:16px 0 0;font-size:12.5px;color:var(--text-3)}
+/* mockup chrome (not part of the design) */
+.states{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.states a{color:var(--text-2);font-size:13px;border:1px solid var(--border-strong);border-radius:999px;padding:5px 12px;text-decoration:none}
+.states a[aria-current=true]{background:var(--text);color:#000}
+body.shot .states{display:none}
+.hide{display:none!important}
+@media(max-width:560px){
+ .drop{grid-template-columns:1fr;text-align:left}
+ .page-ill{width:84px;transform:rotate(-2.5deg);padding:9px 8px;gap:5px}
+ .page-ill i{height:4px}.page-ill i.h{height:5px}
+ .dim{grid-template-columns:84px 1fr 26px}
+ .sample{padding:18px}
+ .pick{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+ <nav class="states" aria-label="Mockup states">
+  <a href="?state=empty">Empty</a><a href="?state=over">Drag over</a><a href="?state=chosen">File chosen</a><a href="?state=replace">Replacing a saved resume</a>
+ </nav>
+
+ <div class="grid">
+  <section aria-label="Upload">
+   <div class="eyebrow">PM Resume Score &middot; free</div>
+   <h1>See your resume the way a hiring manager does</h1>
+   <p class="sub head-sub">Scored on impact, ownership, product craft, clarity and ATS safety. The file is read in your browser and never uploaded.</p>
+
+   <div class="keep hide" id="keep"><span>Your account keeps one resume check. A new upload replaces <b>Akshay_Pramod_Teli_Resume.pdf</b>.</span><button>Cancel</button></div>
+
+   <div class="drop" id="drop" role="button" tabindex="0" aria-label="Upload your resume">
+    <div class="page-ill" aria-hidden="true"><i class="h"></i><i></i><i></i><i style="width:78%"></i><i class="s"></i><i></i><i style="width:88%"></i><i style="width:62%"></i><i class="s"></i><i></i><i style="width:80%"></i></div>
+    <div>
+     <h2 id="title">Drop your resume here</h2>
+     <p id="meta">PDF or DOCX, up to 5 MB</p>
+     <span class="pick" id="pick">Choose a file</span>
+    </div>
+   </div>
+
+   <div id="chosen" class="hide">
+    <div class="picks">
+     <div class="field"><label>Target level</label><div class="sel"><span>Senior PM</span><span>auto</span></div></div>
+     <div class="field"><label>PM focus</label><div class="sel"><span>Generalist</span><span>auto</span></div></div>
+     <div class="field"><label>Company type</label><div class="sel"><span>Scale-ups</span><span>auto</span></div></div>
+     <div class="field"><label>Currency for pay</label><div class="sel"><span>INR (&#8377;)</span><span>from resume</span></div></div>
+    </div>
+    <p class="why">Pre-filled from your resume, change any of them. <u>Why these picks?</u></p>
+   </div>
+
+   <div class="cta">
+    <div class="go" id="go" role="button" tabindex="0" aria-disabled="true">Review my resume</div>
+    <p class="hint" id="hint">Add your resume to start</p>
+   </div>
+
+   <div class="facts">
+    <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Read in your browser</span>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>The file itself is never saved</span>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Scoring is always free</span>
+   </div>
+   <p class="legal">By reviewing your resume you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>. We save the parsed resume and score to your account. No real ATS publishes a 0&ndash;100 number, so treat the score as a diagnostic, not a guarantee.</p>
+  </section>
+
+  <aside class="sample" aria-label="Sample report">
+   <div class="sample-top"><strong style="font-weight:500">What you get back</strong><span class="tag">Sample</span></div>
+   <div class="score">
+    <div class="ring" style="--p:82"><div>82</div></div>
+    <div><strong>Strong, with two blockers</strong><small>An overall score, then exactly which bullets to change and why.</small></div>
+   </div>
+   <div class="dims">
+    <div class="dim"><span>Impact</span><div class="bar"><i style="width:74%"></i></div><b>74</b></div>
+    <div class="dim"><span>Ownership</span><div class="bar"><i style="width:88%"></i></div><b>88</b></div>
+    <div class="dim"><span>Product craft</span><div class="bar"><i style="width:81%"></i></div><b>81</b></div>
+    <div class="dim"><span>Clarity</span><div class="bar"><i style="width:90%"></i></div><b>90</b></div>
+    <div class="dim"><span>ATS safety</span><div class="bar"><i style="width:96%"></i></div><b>96</b></div>
+   </div>
+   <div class="sec"><h3>Pay for your level</h3>
+    <div class="pay"><div class="band"></div><div class="you"></div></div>
+    <div class="pay-l"><span>Lower</span><span>Typical range for your level</span><span>Higher</span></div>
+   </div>
+   <div class="sec"><h3>Top fixes</h3>
+    <ul class="fixes">
+     <li><span>1</span>Payments launch bullet has no result. Add the outcome.</li>
+     <li><span>2</span>Summary does not say your PM focus.</li>
+     <li><span>3</span>Two roles list more than five bullets.</li>
+    </ul>
+   </div>
+   <p class="sample-foot">Sample numbers, for illustration.</p>
+  </aside>
+ </div>
+</div>
+<script>
+const q=new URLSearchParams(location.search),s=q.get('state')||'empty';
+if(q.has('shot'))document.body.classList.add('shot');
+document.querySelectorAll('.states a').forEach(a=>{if(a.getAttribute('href')==='?state='+s)a.setAttribute('aria-current','true')});
+const $=id=>document.getElementById(id);
+if(s==='over'){$('drop').classList.add('over');$('title').textContent='Drop to read it';$('meta').textContent='Release anywhere in this box'}
+if(s==='replace')$('keep').classList.remove('hide');
+if(s==='chosen'){
+ $('title').innerHTML='Akshay_Pramod_Teli_Resume.pdf';$('meta').innerHTML='<span class="file-row"><span class="ok">Read</span><span>212 KB &middot; 2 pages</span></span>';$('pick').textContent='Choose a different file';
+ $('chosen').classList.remove('hide');$('go').removeAttribute('aria-disabled');$('hint').textContent='Takes about 10 seconds';
+}
+</script>
+</body>
+</html>
