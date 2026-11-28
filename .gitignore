@@ -10,3 +10,5 @@ tests/out
 .vercel
 tests/e2e/regression/fixtures/*.png
 tests/e2e/regression/out/
+# Screenshots the browser tests write into the project root
+/*.png
