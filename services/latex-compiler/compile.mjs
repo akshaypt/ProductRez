@@ -5,7 +5,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-export const LIMITS = { sourceBytes: 120_000, pdfBytes: 5_000_000, seconds: 12, passes: 2 }
+export const LIMITS = { sourceBytes: 120_000, pdfBytes: 5_000_000, seconds: 12, passes: 2, onlineSeconds: 25 }
 
 // Things a resume never needs and that can read or write files, run programs or hang the compiler.
 const DENIED = [
