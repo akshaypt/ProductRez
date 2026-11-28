@@ -110,7 +110,7 @@ function JobsPane({ cursor, stop, root }: PaneProps) {
     <div className="aw-pane">
       <div className="aw-bar">
         <div className="seg" role="group" aria-label="Country">{([['all', 'All'], ['IN', 'India'], ['US', 'United States']] as const).map(([v, l]) => <button key={v} data-aw={v === 'all' ? undefined : `c${v}`} aria-pressed={c === v} onClick={() => setC(v)}>{l}</button>)}</div>
-        <span className="tag soft">Posted in the last 2 days</span><span className="tag">Any level</span><span className="tag">Any work mode</span>
+        <span className="tag soft">Updated twice a day</span><span className="tag">Any level</span><span className="tag">Any work mode</span>
               </div>
       <div className="aw-card" style={{ padding: 0, overflow: 'hidden' }}><JobsList country={c} /></div>
     </div>

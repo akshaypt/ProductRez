@@ -18,7 +18,7 @@ import { JobsList, PathList, Tickets, useDemoReport } from './parts'
 const MENU: { to: string; icon: IconName; t: string; d: string }[] = [
   { to: '/score', icon: 'score', t: 'Resume Score', d: 'Free review of your resume' },
   { to: '/writer', icon: 'pen', t: 'Resume Writer', d: 'ATS-safe LaTeX templates' },
-  { to: '/jobs', icon: 'briefcase', t: 'Early Access Jobs', d: 'Posted in the last 2 days' },
+  { to: '/jobs', icon: 'briefcase', t: 'Early Access Jobs', d: 'Updated twice a day' },
   { to: '/learn', icon: 'book', t: 'Learn', d: 'Guided paths and resources' },
 ]
 const RES: { to: string; icon: IconName; t: string; d: string }[] = [
@@ -211,13 +211,13 @@ export function Bands() {
       <Band cls="b1">
         <div className="rz-frame">
           <div className="band-head">
-            <Headline parts={[{ t: 'Find roles from the last two days' }, { t: 'and apply first', mute: true }]} />
-            <div><p className="lead">New product roles land every morning at 7:00 AM IST for the US and India. Anything older than 48 hours is dropped, so you are never wading through stale listings.</p><button className="btn" style={{ marginTop: '1.6rem' }} onClick={() => nav('/jobs')}>Browse jobs</button></div>
+            <Headline parts={[{ t: 'Find new roles from company career pages' }, { t: 'and apply early', mute: true }]} />
+            <div><p className="lead">New product roles are collected from company career pages twice a day, at 7:00 AM and 7:00 PM IST, for the US and India. Roles older than two weeks are removed automatically, so the list stays current.</p><button className="btn" style={{ marginTop: '1.6rem' }} onClick={() => nav('/jobs')}>Browse jobs</button></div>
           </div>
           <div className="band-vis"><div>
             <div className="aw-bar" style={{ padding: '14px 16px 0' }}>
               <div className="seg" role="group" aria-label="Country">{([['all', 'All'], ['IN', 'India'], ['US', 'United States']] as const).map(([v, l]) => <button key={v} aria-pressed={c === v} onClick={() => setC(v)}>{l}</button>)}</div>
-              <span className="tag soft">Posted in the last 2 days</span>
+              <span className="tag soft">Updated twice a day</span>
             </div>
             <div style={{ padding: '0 16px 0' }}><div className="aw-card" style={{ padding: 0, overflow: 'hidden', borderBottom: 0, borderRadius: '14px 14px 0 0' }}><JobsList country={c} limit={6} /></div></div>
           </div></div>
@@ -259,7 +259,7 @@ export function Pricing() {
   const nav = useNavigate()
   const go = () => nav('/pricing')
   const [life, six, one] = [PLANS[2], PLANS[1], PLANS[0]]
-  const paid = ['PM Resume Writer, 6 LaTeX templates', 'Unlimited resume scores + JD match', 'Early Access PM jobs, last 2 days', 'Learning paths and library']
+  const paid = ['PM Resume Writer, 6 LaTeX templates', 'Unlimited resume scores + JD match', 'Early Access PM jobs, updated twice a day', 'Learning paths and library']
   return (
     <section className="rz-sec" id="pricing">
       <div className="rz-frame">
@@ -301,7 +301,7 @@ const FAQ: Record<string, [string, string][]> = {
   ],
   Jobs: [
     ['Where do the jobs come from?', 'Public LinkedIn job listings for product roles in the US and India, collected once each morning. Anything older than two days is dropped. You apply on LinkedIn.'],
-    ['Why only the last two days?', 'Recently posted roles get the most attention from recruiters. Showing only recent listings keeps your effort where it counts.'],
+    ['Why only recent roles?', 'Recently posted roles get the most attention from recruiters. We collect new roles twice a day and remove anything older than two weeks, so your effort goes where it counts.'],
   ],
 }
 export function Faq() {

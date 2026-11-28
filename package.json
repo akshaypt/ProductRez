@@ -11,7 +11,7 @@
     "test": "vitest run",
     "resources:check": "node scripts/check-resources.ts",
     "seed:gen": "node scripts/gen-seed.ts",
-    "e2e": "node tests/e2e/journey.cjs",
+    "e2e": "node tests/e2e/regression/run.cjs",
     "e2e:responsive": "node tests/e2e/responsive.cjs"
   },
   "dependencies": {

@@ -18,7 +18,7 @@ npm install
 npm run dev          # demo mode: sign-in is a stub, "Buy" unlocks instantly, jobs are labelled samples
 npm test             # scoring engine, LaTeX templates (compiled with pdflatex if installed), job parser
 npm run build && npx vite preview --port 4173 &
-npm run e2e          # full browser journey (needs `npm i -D playwright`)
+npm run e2e          # browser regression pack: 14 suites against a built app (see tests/e2e/regression/ANTIGRAVITY.md)
 ```
 
 Demo mode is selected **at build time**: when `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` are set, the demo adapter and all bundled sample/paid data are removed from the client bundle (verified: the paid library never ships to the browser).

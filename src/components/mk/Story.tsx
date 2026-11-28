@@ -12,7 +12,7 @@ import { Headline, LabelRow } from './primitives'
 const ITEMS = [
   { k: 'Score', n: '01', body: <><b>A review that reads like a hiring manager.</b> Every issue is a ticket with the exact bullets behind it, so you know what to fix first.</>, cta: 'How scoring works', to: '/methodology' },
   { k: 'Write', n: '02', body: <><b>Resumes that parse.</b> Six single-column templates exported as clean LaTeX, with a coach that never invents numbers.</>, cta: 'See templates', to: '#templates' },
-  { k: 'Apply', n: '03', body: <><b>Only roles from the last two days.</b> Refreshed every morning for the US and India, with a direct apply link on every role.</>, cta: 'Browse jobs', to: '/jobs' },
+  { k: 'Apply', n: '03', body: <><b>New roles from company career pages.</b> Updated twice a day for the US and India, with a direct apply link on every role.</>, cta: 'Browse jobs', to: '/jobs' },
   { k: 'Learn', n: '04', body: <><b>The best material, in order.</b> Guided paths through hand-picked videos, books and tools, with progress you can see.</>, cta: 'Explore the library', to: '/learn' },
 ]
 
@@ -71,7 +71,7 @@ function WriteCard() {
 function ApplyCard() {
   return (
     <div style={{ padding: 22 }}>
-      <div className="aw-bar"><span className="tag on">All</span><span className="tag">India</span><span className="tag">United States</span><span className="tag soft">Posted in the last 2 days</span></div>
+      <div className="aw-bar"><span className="tag on">All</span><span className="tag">India</span><span className="tag">United States</span><span className="tag soft">Updated twice a day</span></div>
       <div className="aw-card" style={{ padding: 0, overflow: 'hidden' }}><JobsList country="all" limit={6} /></div>
     </div>
   )

@@ -1,6 +1,6 @@
 import { scoreResume, checkResume, type ScoreInput, type ScoreReport } from '@scoring'
 import { buildLatex } from '@latex'
-import { ApiError, type Api, type AppUser, type Entitlement, type Job, type JobStatus, type LatestScan, type PlanId, type Progress, type SavedJob, type StoredResume, type UserPay } from '../types'
+import { ApiError, type Api, type AppUser, type Entitlement, type Job, type LatestScan, type PlanId, type Progress, type StoredResume, type UserPay } from '../types'
 import { demoJobs } from './demoJobs'
 import { profileFromReport, scoreMatch, type ResumeProfile } from '@ats'
 import { localRewrite } from '../rewrite'
@@ -11,7 +11,6 @@ const K = {
   ent: 'pr.demo.ent',
   score: 'pr.demo.score',
   resumes: 'pr.demo.resumes',
-  saved: 'pr.demo.saved',
   progress: 'pr.demo.progress',
 }
 /** Scores jobs against the saved resume with the same function the database uses, best match first. */
@@ -133,18 +132,6 @@ export function createLocalApi(): Api {
     async peekMatches() {
       const ranked = rank(demoJobs()).filter((j) => j.match).slice(0, 3)
       return ranked.map((j) => ({ ...j, url: '', locked: true }))
-    },
-    async listSavedJobs() {
-      requirePaid()
-      return read<SavedJob[]>(K.saved, [])
-    },
-    async saveJob(job: Job, status: JobStatus) {
-      requirePaid()
-      const all = read<SavedJob[]>(K.saved, []).filter((s) => s.job.id !== job.id)
-      write(K.saved, [{ job, status, updatedAt: new Date().toISOString() }, ...all])
-    },
-    async removeSavedJob(id) {
-      write(K.saved, read<SavedJob[]>(K.saved, []).filter((s) => s.job.id !== id))
     },
     async listResources() {
       requirePaid()

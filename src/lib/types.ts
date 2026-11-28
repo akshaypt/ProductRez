@@ -11,7 +11,6 @@ export interface Entitlement {
   plan: PlanId | 'none'
   expiresAt: string | null
 }
-export type JobStatus = 'saved' | 'applied' | 'interviewing' | 'offer' | 'rejected'
 export interface Job {
   id: string
   title: string
@@ -33,11 +32,6 @@ export interface Job {
   match?: { score: number; matched: string[]; missing: string[] } | null
   /** True when a free account is previewing a match: no apply link. */
   locked?: boolean
-}
-export interface SavedJob {
-  job: Job
-  status: JobStatus
-  updatedAt: string
 }
 export type ResourceKind = 'video' | 'article' | 'newsletter' | 'podcast' | 'book' | 'course' | 'tool' | 'template'
 export interface Resource {
@@ -140,9 +134,6 @@ export interface Api {
   listJobs(): Promise<Job[]>
   /** The top matches a free account may preview (no links). Empty when there is nothing to match yet. */
   peekMatches(): Promise<Job[]>
-  listSavedJobs(): Promise<SavedJob[]>
-  saveJob(job: Job, status: JobStatus): Promise<void>
-  removeSavedJob(jobId: string): Promise<void>
   listResources(): Promise<{ resources: Resource[]; paths: LearningPath[] }>
   getProgress(): Promise<Progress>
   setProgress(resourceId: string, patch: { done?: boolean; bookmarked?: boolean }): Promise<void>

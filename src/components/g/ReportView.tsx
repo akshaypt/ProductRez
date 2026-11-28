@@ -142,7 +142,7 @@ function Unlocked({ v, a, go }: { v: V; a: Analysis; go: (p: string) => void }) 
         <p style={{ fontSize: 11.5, color: 'var(--muted)', marginTop: 8 }}>Salary never changes your 0–100 resume score. What you enter is saved to your account, and only you can see it.</p>
       </Card>
 
-      <Card v={v} title="Early Access PM Jobs (≤72h)" badge={<span className="g-tag t-ok">Signed in</span>}>
+      <Card v={v} title="Early Access PM Jobs" badge={<span className="g-tag t-ok">Signed in</span>}>
         <p style={{ fontSize: 13, color: 'var(--ink-2)', marginBottom: 12 }}>Early access PM roles matched to your profile are inside the app.</p>
         <button type="button" className={v === 'd' ? 'g-btn btn-primary' : 'btn-main'} onClick={() => go('/jobs')}>See early access jobs <Ico n="arrow" sm /></button>
       </Card>
@@ -159,7 +159,7 @@ export function ReportView({ v, a, signedIn, onSignIn, onBack, go }: { v: V; a: 
     { t: 'Line-by-Line Bullet X-Ray', b: <span className="g-tag t-warn">{r.bullets.filter(isWeakBullet).length} to fix</span>, p: `Detailed audit of all ${r.bullets.length} bullets, missing quality guardrails, repeated verbs, and modern PM skill proof.` },
     { t: 'Market Standing & Career Story', b: <span className={'g-tag ' + tone(r.marketStanding.percentile)}>{r.marketStanding.percentile}th percentile</span>, p: `Where you rank across PM tracks plus career strengths & risks. ${r.careerAnalysis.positives.length} strengths and ${r.careerAnalysis.negatives.length} risks found.` },
     { t: 'Salary & Expectation Check', b: <span className="g-tag t-acc">Interactive</span>, p: `Your market pay band (${fmt(r.compensation.currency, r.compensation.marketBand.min)}–${fmt(r.compensation.currency, r.compensation.marketBand.max)}) and an instant check on whether your expected salary is calibrated.` },
-    { t: 'Early Access PM Jobs (≤72h)', b: <span className="g-tag t-ok">Matched to you</span>, p: 'Early access PM roles from company career boards, ranked against your skills, track and pay band.' },
+    { t: 'Early Access PM Jobs', b: <span className="g-tag t-ok">Matched to you</span>, p: 'Early access PM roles from company career boards, ranked against your skills, track and pay band.' },
   ]
   const dimsEl = dims.map((d) => (
     <div className="mini-dim" key={d.id}><div className="mini-dim-top"><span>{d.label}</span><strong>{d.score}</strong></div><div className="bar-track"><div className="bar-fill" style={{ width: `${d.score}%` }} /></div></div>

@@ -170,7 +170,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
           </section>
 
           <section className="jobs-band" id="jobs">
-            <div className="jobs-head"><h2>Early Access PM Jobs. Gone in 72h.</h2><p>Swipe to explore roles matched to your resume. Sample listings shown.</p></div>
+            <div className="jobs-head"><h2>Early Access PM Jobs.</h2><p>Swipe to explore roles matched to your resume. Sample listings shown.</p></div>
             <div className="ticket-carousel">
               {SAMPLE_JOBS.map((j) => (
                 <a key={j.role} href="/jobs" className="m-ticket" onClick={(e) => { e.preventDefault(); openAuthFromNav() }}>

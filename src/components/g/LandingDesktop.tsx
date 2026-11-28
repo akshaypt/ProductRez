@@ -229,7 +229,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
       <section className="jobs-band" id="jobs">
         <div className="container">
           <div className="jobs-top">
-            <div><h2>Early Access PM Jobs. Gone in 72h.</h2><p>Matched to your resume and pay band. No stale listings.</p></div>
+            <div><h2>Early Access PM Jobs.</h2><p>Roles from company career pages, matched to your resume and pay band. Updated twice a day, and old listings are removed automatically.</p></div>
             <button type="button" className="jobs-cta" onClick={openAuthFromNav} style={{ border: 'none', cursor: 'pointer' }}>Unlock Your Matches <Ico n="arrow" sm /></button>
           </div>
           <div className="ticket-grid">

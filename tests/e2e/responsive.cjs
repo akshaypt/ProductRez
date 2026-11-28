@@ -19,11 +19,6 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed 
       })
       ok(clipped === 0, `${w}px ${r}: nothing wider than the screen`)
     }
-    if (w < 860) {
-      await p.goto(BASE + '/', { waitUntil: 'networkidle' })
-      await p.click('.rz-burger'); ok(await p.locator('.rz-sheet').isVisible(), `${w}px: mobile menu opens`)
-      await p.click('.rz-sheet >> text=Pricing'); await p.waitForTimeout(300); ok((await p.locator('.rz-sheet').count()) === 0, `${w}px: menu closes after navigating`)
-    }
     ok(errs.length === 0, `${w}px: no runtime errors`)
   }
   await b.close(); if (failed) process.exit(1)

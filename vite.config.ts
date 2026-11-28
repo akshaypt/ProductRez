@@ -55,6 +55,7 @@ export default defineConfig(({ mode }) => {
     },
   },
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  test: { include: ['tests/**/*.test.ts'] },
+  // Several tests run a real pdfLaTeX or Tectonic compile, which can take a few seconds on a busy machine.
+  test: { include: ['tests/**/*.test.ts'], testTimeout: 30000 },
 }
 })

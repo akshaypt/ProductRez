@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { ResumeData, ScoreInput, ScoreReport } from '@scoring'
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../env'
-import { ApiError, type Api, type AppUser, type BuildOpts, type Entitlement, type Job, type JobStatus, type LatestScan, type PlanId, type Progress, type SavedJob, type StoredResume } from '../types'
+import { ApiError, type Api, type AppUser, type BuildOpts, type Entitlement, type Job, type LatestScan, type PlanId, type Progress, type StoredResume } from '../types'
 
 declare global {
   interface Window {
@@ -169,17 +169,6 @@ export function createSupabaseApi(): Api {
     },
     async peekMatches() {
       return ((await matched(3)) ?? []).filter((j) => j.locked && j.match)
-    },
-    async listSavedJobs(): Promise<SavedJob[]> {
-      const { data } = await sb.from('saved_jobs').select('job,status,updated_at').order('updated_at', { ascending: false })
-      return (data ?? []).map((r) => ({ job: r.job as Job, status: r.status as JobStatus, updatedAt: r.updated_at }))
-    },
-    async saveJob(job, status) {
-      const user_id = await uid()
-      await sb.from('saved_jobs').upsert({ user_id, job_id: job.id, job, status, updated_at: new Date().toISOString() })
-    },
-    async removeSavedJob(jobId) {
-      await sb.from('saved_jobs').delete().eq('job_id', jobId)
     },
     async listResources() {
       const [r, p] = await Promise.all([sb.from('resources').select('*').order('position'), sb.from('learning_paths').select('*').order('position')])
