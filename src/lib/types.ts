@@ -65,6 +65,25 @@ export interface BuildOpts {
   fontSize: 10 | 11
   accent: string
   boldMetrics: boolean
+  /** The LaTeX the person has edited by hand. When set, it replaces the source generated from the form. */
+  latex?: string
+}
+export interface CompileError {
+  line: number | null
+  message: string
+  context?: string
+}
+export interface CompileResult {
+  ok: boolean
+  /** PDF bytes, when ok. */
+  pdf?: Uint8Array
+  pages?: number | null
+  errors: CompileError[]
+  warnings: string[]
+  ms?: number
+  /** No compiler is configured (or reachable). The caller falls back to the in-page preview. */
+  unavailable?: boolean
+  busy?: boolean
 }
 export interface StoredResume {
   id: string
@@ -133,6 +152,8 @@ export interface Api {
   saveResume(r: StoredResume): Promise<void>
   deleteResume(id: string): Promise<void>
   exportLatex(data: ResumeData, template: string, options: BuildOpts): Promise<string>
+  /** Compiles LaTeX to a real PDF on the compiler service. `unavailable` means no compiler is set up here. */
+  compileLatex(source: string): Promise<CompileResult>
   rewriteBullet(bullet: string, role: string, level: string): Promise<string[]>
   startCheckout(plan: PlanId): Promise<void>
 }

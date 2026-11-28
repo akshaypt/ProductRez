@@ -170,6 +170,20 @@ export function createLocalApi(): Api {
     async deleteResume(id) {
       write(K.resumes, read<StoredResume[]>(K.resumes, []).filter((x) => x.id !== id))
     },
+    async compileLatex(source) {
+      requirePaid()
+      // Demo mode has no server. For local development only, point VITE_LATEX_DEV_URL at services/latex-compiler.
+      const url = import.meta.env.VITE_LATEX_DEV_URL as string | undefined
+      if (!url) return { ok: false, errors: [], warnings: [], unavailable: true }
+      try {
+        const r = await fetch(`${url.replace(/\/$/, '')}/compile`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-compiler-key': (import.meta.env.VITE_LATEX_DEV_KEY as string) ?? '' }, body: JSON.stringify({ source }) })
+        const out = await r.json()
+        const bytes = out.pdf ? Uint8Array.from(atob(out.pdf), (c: string) => c.charCodeAt(0)) : undefined
+        return { ok: !!out.ok && !!bytes, pdf: bytes, pages: out.pages ?? null, errors: out.errors ?? [], warnings: out.warnings ?? [], ms: out.ms, busy: out.busy }
+      } catch {
+        return { ok: false, errors: [], warnings: [], unavailable: true }
+      }
+    },
     async exportLatex(data, template, options) {
       requirePaid()
       return buildLatex(data, template, options)

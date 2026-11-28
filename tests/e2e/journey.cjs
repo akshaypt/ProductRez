@@ -52,19 +52,16 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed 
   await p.waitForURL('**/writer', { timeout: 8000 })
   await p.click('text=Load sample')
   await p.waitForSelector('[data-testid=resume-paper]')
-  await p.click('[data-testid=export-btn]')
-  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-testid=dl-tex]')])
-  const tex = fs.readFileSync(await dl.path(), 'utf8')
-  ok(tex.includes('\\documentclass') && tex.includes('\\pdfgentounicode=1'), 'exports ATS-safe LaTeX')
+  // Download is always a PDF: one button, no menu of other formats.
+  ok(/Download PDF/.test(await p.locator('[data-testid=export-btn]').innerText()), 'the Writer offers a single Download PDF button')
+  ok((await p.getByText(/Download \.tex|Open in Overleaf|Copy LaTeX|Download \.txt/).count()) === 0, 'no other download formats are offered')
 
-  // jobs: only fresh listings, saved to pipeline
+  // jobs: only fresh listings, no saving
   await p.goto(BASE + '/jobs')
   await p.waitForSelector('.job')
   const stale = await p.locator('.job .chip').filter({ hasText: /^\s*\d{4}-\d{2}-\d{2}\s*$/ }).count()
   ok(stale === 0, 'no job older than yesterday is shown')
-  await p.click('.job >> nth=0 >> text=Save')
-  await p.click('text=/My pipeline/')
-  ok((await p.locator('.mini-job').count()) === 1, 'job saved to pipeline')
+  ok((await p.getByRole('button', { name: /^Save$/ }).count()) === 0, 'there is no Save or pipeline on the jobs page')
 
   // learn
   await p.goto(BASE + '/learn')

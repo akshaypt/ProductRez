@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useSearchParams } from 'react-router-dom'
-import { buildPlainText, TEMPLATES, templateById } from '@latex'
+import { buildLatex, buildPlainText, TEMPLATES, templateById } from '@latex'
 import { scoreResume, type ResumeData } from '@scoring'
 import { reviewBullet as reviewBulletV2 } from '@ats'
 import { useApp } from '../state/app'
@@ -13,6 +13,22 @@ import { SemiGauge } from '../components/SemiGauge'
 import { AuthPrompt, LockCard } from '../components/Paywall'
 import { download, guessPaper, slug, store, uid } from '../lib/util'
 import { emptyResume, placeholderCount, sampleResume, withIds } from '../lib/resume'
+import { useLatexCompile } from '../lib/useLatexCompile'
+import { PdfView } from '../components/PdfView'
+import '../styles/writer-latex.css'
+
+const LatexEditor = lazy(() => import('../components/LatexEditor'))
+
+/** Plain-language versions of the messages TeX prints most often. */
+function plainError(m: string): string {
+  if (/Undefined control sequence/i.test(m)) return 'Unknown command. Check the spelling, or that the package that defines it is loaded.'
+  if (/Missing \$ inserted/i.test(m)) return 'A symbol like _ ^ or % needs a backslash in front of it, for example \\_ or \\%.'
+  if (/Runaway argument|File ended while scanning/i.test(m)) return 'A { or } is missing somewhere above this line.'
+  if (/Extra }|Too many }/i.test(m)) return 'There is one } too many.'
+  if (/Environment .* undefined/i.test(m)) return 'Unknown environment name.'
+  if (/\\begin\{.*\} on input line .* ended by/i.test(m)) return 'A \\begin and its \\end do not match.'
+  return m
+}
 
 const FLAGS: Record<string, string> = { 'no-metric': 'claims a result, add the number', 'no-baseline-delta': 'add a starting point', 'missing-guardrail': 'add a guardrail', 'activity-only': 'activity, not outcome', 'no-verb': 'start with a verb', 'weak-verb': 'weak opener', 'too-long': 'too long', 'too-short': 'too short', 'first-person': 'drop I/we', passive: 'passive', buzzword: 'buzzword' }
 const METRIC_CHIPS = ['[X%] lift', 'from [A] to [B]', 'for [N] users', 'in [N] weeks', 'saving $[X]']
@@ -177,7 +193,8 @@ export default function Writer() {
   const [xray, setXray] = useState(false)
   const [mobileView, setMobileView] = useState(false)
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
-  const [menu, setMenu] = useState(false)
+  const [mode, setMode] = useState<'form' | 'latex'>(() => (store.get<string>('pr.writer.mode', 'form') === 'latex' ? 'latex' : 'form'))
+  const [jump, setJump] = useState<{ line: number; n: number } | null>(null)
   const [printing, setPrinting] = useState(false)
   const [tab, setTab] = useState<Tab>('experience')
   const [tplOpen, setTplOpen] = useState(false)
@@ -247,6 +264,16 @@ export default function Writer() {
     }
   }, [cur, jd, level])
 
+  // The LaTeX behind the form (or the person's own edits of it), compiled to a real PDF by the compiler service.
+  const generated = useMemo(() => {
+    if (!cur) return ''
+    try { return buildLatex(cur.data, cur.template, { paper: cur.options.paper, fontSize: cur.options.fontSize, accent: cur.options.accent, boldMetrics: cur.options.boldMetrics }) } catch { return '' }
+  }, [cur])
+  const source = cur?.options.latex ?? generated
+  const compiled = useLatexCompile(api, source, !!cur && !!user && ent.active)
+  const effectiveMode: 'form' | 'latex' = compiled.unavailable ? 'form' : mode
+  const setModeSaved = (m: 'form' | 'latex') => { setMode(m); store.set('pr.writer.mode', m) }
+
   if (!ready || !loaded) return <div className="page"><div className="skeleton" style={{ height: 420 }} /></div>
   if (!user) return <div className="page"><AuthPrompt title="Sign in to build your resume" body="The Writer turns your experience into a recruiter-ready, ATS-safe LaTeX resume." onSignIn={() => openAuth('Sign in to open the Resume Writer.')} /></div>
   if (!ent.active) {
@@ -298,61 +325,69 @@ export default function Writer() {
   }
   const fname = slug(cur.data.basics.name || cur.title)
 
-  const exportTex = async (mode: 'download' | 'copy' | 'overleaf') => {
-    if (!api || !guard()) return
-    setMenu(false)
-    try {
-      const tex = await api.exportLatex(cur.data, cur.template, cur.options)
-      if (mode === 'download') {
-        download(`${fname}-resume.tex`, tex, 'application/x-tex')
-        toast('LaTeX downloaded. Compile with pdfLaTeX (Overleaf works great).')
-      } else if (mode === 'copy') {
-        await navigator.clipboard.writeText(tex)
-        toast('LaTeX copied')
-      } else {
-        const f = document.createElement('form')
-        f.method = 'POST'
-        f.action = 'https://www.overleaf.com/docs'
-        f.target = '_blank'
-        for (const [k, v] of Object.entries({ encoded_snip: encodeURIComponent(tex), snip_name: `${fname}-resume.tex`, engine: 'pdflatex' })) {
-          const i = document.createElement('input')
-          i.type = 'hidden'
-          i.name = k
-          i.value = v
-          f.appendChild(i)
-        }
-        document.body.appendChild(f)
-        f.submit()
-        f.remove()
-      }
-    } catch (e) {
-      toast(e instanceof ApiError && e.code === 'paywall' ? 'Your plan has expired. Renew to export.' : 'Export failed. Try again.', 'err')
-    }
-  }
   const printPdf = () => {
     if (!guard()) return
-    setMenu(false)
     setPrinting(true)
     const done = () => { setPrinting(false); window.removeEventListener('afterprint', done) }
     window.addEventListener('afterprint', done)
     setTimeout(() => window.print(), 350)
   }
+  // Download is always a PDF. With the compiler it is the real compiled file; without one, the browser's Save as PDF.
+  const downloadPdf = () => {
+    if (!guard()) return
+    if (compiled.unavailable || compiled.status === 'idle') return printPdf()
+    if (compiled.status === 'compiling') return toast('Still compiling. Try again in a second.')
+    if (compiled.status === 'error' || !compiled.good?.pdf) return toast('Fix the LaTeX errors first, then download.', 'err')
+    const url = URL.createObjectURL(new Blob([new Uint8Array(compiled.good.pdf)], { type: 'application/pdf' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${fname}-resume.pdf`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 2000)
+    toast('PDF downloaded')
+  }
 
   const activeIdx = TABS.findIndex((t) => t.id === tab)
-  const exportMenu = (
-    <div style={{ position: 'relative' }}>
-      <button className="btn" onClick={() => setMenu((m) => !m)} aria-expanded={menu} data-testid="export-btn"><Icon name="download" size={17} /> Download <Icon name="chevd" size={14} /></button>
-      {menu && (
-        <div className="card pop" role="menu">
-          <button onClick={() => exportTex('download')} role="menuitem" data-testid="dl-tex"><b>Download .tex (best for ATS)</b><span>Compile with pdfLaTeX for a clean text layer</span></button>
-          <button onClick={() => exportTex('overleaf')} role="menuitem"><b>Open in Overleaf</b><span>Compile to PDF in one click</span></button>
-          <button onClick={printPdf} role="menuitem"><b>Print / Save as PDF</b><span>Quick PDF from the preview</span></button>
-          <button onClick={() => exportTex('copy')} role="menuitem"><b>Copy LaTeX</b></button>
-          <button onClick={() => { navigator.clipboard.writeText(buildPlainText(cur.data)); setMenu(false); toast('Plain text copied. Paste it into ATS portals.') }} role="menuitem"><b>Copy plain text</b><span>For “paste your resume” forms</span></button>
-          <button onClick={() => { download(`${fname}-resume.txt`, buildPlainText(cur.data)); setMenu(false) }} role="menuitem"><b>Download .txt</b></button>
-        </div>
+  const exportMenu = <button className="btn" onClick={downloadPdf} data-testid="export-btn"><Icon name="download" size={17} /> Download PDF</button>
+
+  const setLatex = (v: string) => patch((r) => ({ ...r, options: { ...r.options, latex: v } }))
+  const useFormVersion = () => patch((r) => { const o = { ...r.options }; delete o.latex; return { ...r, options: o } })
+  const edited = cur.options.latex != null
+
+  const showPdf = !xray && !compiled.unavailable && !!compiled.good?.pdf
+  const pg = showPdf ? (compiled.good?.pages ?? 1) : pages
+  const errs = compiled.last?.errors ?? []
+  const compileBar = compiled.unavailable ? null : (
+    <div className="compile-bar">
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <span className={`chip ${compiled.status === 'error' ? 'bad' : compiled.status === 'ok' ? 'good' : ''}`} role="status" aria-live="polite" data-testid="compile-status">
+          {compiled.status === 'compiling' ? 'Compiling…' : compiled.status === 'ok' ? `${compiled.good?.pages ?? 1} page${(compiled.good?.pages ?? 1) > 1 ? 's' : ''} · compiled${compiled.last?.ms ? ` in ${(compiled.last.ms / 1000).toFixed(1)}s` : ''}` : compiled.status === 'error' ? `${errs.length} error${errs.length === 1 ? '' : 's'}` : 'Ready'}
+        </span>
+        <button className="btn sm ghost" onClick={() => void compiled.recompile()} disabled={compiled.status === 'compiling'}>Recompile</button>
+      </div>
+      {errs.length > 0 && (
+        <ul className="compile-errors" data-testid="compile-errors">
+          {errs.map((e, i) => (
+            <li key={i}>
+              <button onClick={() => e.line && setJump({ line: e.line, n: Date.now() })} disabled={!e.line || effectiveMode !== 'latex'}>
+                <b>{e.line ? `Line ${e.line}` : 'Error'}</b> {plainError(e.message)}{e.context ? <code>{e.context}</code> : null}
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
+  )
+  const preview = (style?: React.CSSProperties) => showPdf
+    ? <div className="paper-wrap pdf-wrap" style={style}><PdfView bytes={compiled.good!.pdf!} /></div>
+    : <div className="paper-wrap" style={style}><ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} xray={xray} onPages={(n, f) => { setPages(n); setFill(f) }} /></div>
+  const pageChip = (title?: string) => (
+    <span className={`chip fillchip ${pg > 1 ? 'bad' : 'good'}`} title={title}>
+      {!showPdf && <span className="fill"><i style={{ width: `${Math.round(fill * 100)}%` }} /></span>}
+      {pg > 1 ? `${pg} pages · trim to 1` : showPdf ? '1 page' : `1 page · ${Math.round(fill * 100)}% full`}
+    </span>
   )
 
   const sectionBody = () => {
@@ -464,6 +499,12 @@ export default function Writer() {
         <button className="btn sm ghost" aria-label="Duplicate resume" onClick={() => { const r = { ...structuredClone(cur), id: uid(), title: `${cur.title} (copy)` }; setList((l) => [r, ...l]); setCur(r) }}><Icon name="copy" size={14} /> <span className="bl">Duplicate</span></button>
         <button className="btn sm ghost" onClick={() => { if (!window.confirm('Delete this resume?')) return; api?.deleteResume(cur.id); const rest = list.filter((x) => x.id !== cur.id); setList(rest); setCur(rest[0] ?? null) }} aria-label="Delete resume"><Icon name="trash" size={14} /></button>
         <span style={{ flex: 1 }} />
+        {!compiled.unavailable && (
+          <div className="seg" role="group" aria-label="Edit as" data-testid="mode-switch">
+            <button aria-pressed={effectiveMode === 'form'} onClick={() => setModeSaved('form')}>Form</button>
+            <button aria-pressed={effectiveMode === 'latex'} onClick={() => setModeSaved('latex')}>LaTeX</button>
+          </div>
+        )}
         {saveState !== 'idle' && (
           <span className={`save-ind ${saveState}`} role="status" aria-live="polite">
             {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? '✓ Saved' : 'Not saved: check your connection. Your draft is kept on this device.'}
@@ -473,24 +514,44 @@ export default function Writer() {
         {exportMenu}
       </div>
 
-      <div className="wtabs" role="tablist" aria-label="Resume sections">
+      {effectiveMode === 'form' && edited && (
+        <div className="callout" style={{ marginBottom: 12 }}>
+          <span>This resume uses LaTeX you edited by hand, so the form no longer changes the PDF.</span>
+          <button className="link-btn" onClick={useFormVersion}>Use the form version</button>
+        </div>
+      )}
+      {effectiveMode === 'form' && <div className="wtabs" role="tablist" aria-label="Resume sections">
         <div className="wtabs-in" style={{ ['--ix' as string]: Math.max(activeIdx, 0) }}>
           <i className="wtab-ind" style={{ opacity: tab === 'finish' ? 0 : 1 }} />
           {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className="wtab" onClick={() => setTab(t.id)}>{t.label}</button>)}
         </div>
         <button role="tab" aria-selected={tab === 'finish'} className={`btn ${tab === 'finish' ? '' : 'ghost'} wfinish`} onClick={() => setTab('finish')}>Finish up &amp; preview <Icon name="arrow" size={15} /></button>
-      </div>
+      </div>}
 
-      {tab !== 'finish' ? (
+      {tab !== 'finish' || effectiveMode === 'latex' ? (
         <div className={`writer ${mobileView ? 'show-preview' : ''}`}>
-          <div className="edit-col" key={tab} style={{ animation: 'tabIn .45s var(--ease) both' }}>{sectionBody()}</div>
+          <div className="edit-col" key={effectiveMode === 'latex' ? 'latex' : tab} style={{ animation: 'tabIn .45s var(--ease) both' }}>
+            {effectiveMode === 'latex' ? (
+              <div className="latex-panel">
+                <div className="latex-head">
+                  <b>LaTeX</b><span className="faint">The PDF updates when you pause typing.</span>
+                  <span style={{ flex: 1 }} />
+                  {edited && <button className="btn sm ghost" onClick={useFormVersion}>Use the form version</button>}
+                </div>
+                <Suspense fallback={<div className="skeleton" style={{ height: 420 }} />}>
+                  <LatexEditor value={source} onChange={setLatex} errors={errs} jumpTo={jump} />
+                </Suspense>
+              </div>
+            ) : sectionBody()}
+          </div>
           <div className="preview-col">
             <div className="row" style={{ marginBottom: 8, justifyContent: 'space-between' }}>
-              <span className={`chip fillchip ${pages > 1 ? 'bad' : 'good'}`} title="How full the last page is"><span className="fill"><i style={{ width: `${Math.round(fill * 100)}%` }} /></span>{pages > 1 ? `${pages} pages · trim to 1` : `1 page · ${Math.round(fill * 100)}% full`}</span>
-              <span className="row" style={{ gap: 6 }}><button className={`chip btnish ${xray ? 'on' : ''}`} onClick={() => setXray((x) => !x)} aria-pressed={xray}><Icon name="scan" size={12} /> X-ray</button><button className="chip btnish" onClick={() => setTplOpen(true)}><Icon name="layout" size={12} /> {meta.name}</button></span>
+              {showPdf ? <span /> : pageChip('How full the last page is')}
+              <span className="row" style={{ gap: 6 }}>{effectiveMode === 'form' && <button className="chip btnish" onClick={() => setTplOpen(true)}><Icon name="layout" size={12} /> {meta.name}</button>}{effectiveMode === 'form' && <button className={`chip btnish ${xray ? 'on' : ''}`} onClick={() => setXray((x) => !x)} aria-pressed={xray}><Icon name="scan" size={12} /> X-ray</button>}</span>
             </div>
+            {compileBar}
             {xray && <p className="xr-legend"><i className="lg0" /> activity only <i className="lg1" /> needs a number <i className="lg3" /> strong</p>}
-            <div className="paper-wrap"><ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} xray={xray} onPages={(n, f) => { setPages(n); setFill(f) }} /></div>
+            {preview()}
           </div>
         </div>
       ) : (
@@ -504,10 +565,11 @@ export default function Writer() {
               <label className="row" style={{ gap: 8, fontSize: '0.84rem', color: 'var(--text-2)' }}><button type="button" className={`tog2 ${cur.options.boldMetrics ? 'on' : ''}`} aria-pressed={cur.options.boldMetrics} onClick={() => setOpt({ boldMetrics: !cur.options.boldMetrics })} aria-label="Bold metrics" />Bold metrics</label>
               <span style={{ flex: 1 }} />
               <button className={`tag ${xray ? 'on' : ''}`} onClick={() => setXray((x) => !x)} aria-pressed={xray}><Icon name="scan" size={13} /> X-ray</button>
-              <span className={`chip fillchip ${pages > 1 ? 'bad' : 'good'}`}><span className="fill"><i style={{ width: `${Math.round(fill * 100)}%` }} /></span>{pages > 1 ? `${pages} pages` : `${Math.round(fill * 100)}% full`}</span>
+              {!showPdf && pageChip()}
             </div>
             {xray && <p className="xr-legend"><i className="lg0" /> activity only <i className="lg1" /> needs a number <i className="lg3" /> strong</p>}
-            <div className="paper-wrap" style={{ marginTop: 10 }}><ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} xray={xray} onPages={(n, f) => { setPages(n); setFill(f) }} /></div>
+            {compileBar}
+            {preview({ marginTop: 10 })}
           </div>
           <div className="fside">
             <div className="wcard" style={{ textAlign: 'center' }}>
@@ -535,7 +597,7 @@ export default function Writer() {
         </div>
       )}
 
-      {tab !== 'finish' && (
+      {(tab !== 'finish' || effectiveMode === 'latex') && (
         <button className="btn lg" style={{ position: 'fixed', right: 16, bottom: 'calc(5.2rem + var(--safe-b))', zIndex: 25 }} id="mobile-toggle" aria-label={mobileView ? 'Back to editing' : 'Preview resume'} onClick={() => setMobileView((v) => !v)}>
           <Icon name={mobileView ? 'edit' : 'eye'} size={18} /> <span className="bl-fab">{mobileView ? 'Edit' : 'Preview'}</span>
         </button>

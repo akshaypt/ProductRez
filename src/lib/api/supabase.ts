@@ -212,6 +212,22 @@ export function createSupabaseApi(): Api {
     async deleteResume(id) {
       await sb.from('resumes').delete().eq('id', id)
     },
+    async compileLatex(source) {
+      const { data, error } = await sb.functions.invoke('compile-latex', { body: { source } })
+      let out = data as { ok?: boolean; pdf?: string; pages?: number | null; errors?: { line: number | null; message: string; context?: string }[]; warnings?: string[]; ms?: number; busy?: boolean } | null
+      if (error) {
+        let payload: (typeof out & { error?: string }) | null = null
+        try { payload = await (error as { context?: Response }).context?.json() } catch { /* ignore */ }
+        const code = payload?.error
+        if (code === 'not_configured') return { ok: false, errors: [], warnings: [], unavailable: true }
+        if (code === 'paywall') throw new ApiError('paywall')
+        if (code === 'unauthenticated') throw new ApiError('unauthenticated')
+        out = payload
+        if (!out?.errors) return { ok: false, errors: [{ line: null, message: 'The compiler is not reachable right now. Try again in a moment.' }], warnings: [], unavailable: true }
+      }
+      const bytes = out?.pdf ? Uint8Array.from(atob(out.pdf), (c) => c.charCodeAt(0)) : undefined
+      return { ok: !!out?.ok && !!bytes, pdf: bytes, pages: out?.pages ?? null, errors: out?.errors ?? [], warnings: out?.warnings ?? [], ms: out?.ms, busy: out?.busy }
+    },
     async exportLatex(data, template, options) {
       const res = await invoke<{ tex: string }>('export-resume', { data, template, options })
       return res.tex
