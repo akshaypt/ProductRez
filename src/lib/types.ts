@@ -65,8 +65,6 @@ export interface BuildOpts {
   fontSize: 10 | 11
   accent: string
   boldMetrics: boolean
-  /** The LaTeX the person has edited by hand. When set, it replaces the source generated from the form. */
-  latex?: string
 }
 export interface CompileError {
   line: number | null

@@ -1,7 +1,10 @@
 # latex-compiler
 
-A small service that turns one LaTeX document into a PDF with a real pdfTeX, the way Overleaf's compile service does,
-for the Resume Writer. The app never calls it directly: the `compile-latex` edge function checks sign-in and Pro first.
+A small service that turns one LaTeX document into a PDF with a real pdfTeX, the way Overleaf's compile service does.
+The Resume Writer is a form; the LaTeX stays hidden. When a person clicks **Download PDF**, the app builds the LaTeX from
+their form and sends it here once, so the PDF is typeset by TeX (clean text layer, embedded fonts, one column: ATS-safe).
+There is no live compiling while they edit. The app never calls this service directly: the `compile-latex` edge function
+checks sign-in and Pro first.
 
 ```
 Browser ──> compile-latex (Supabase edge function: sign-in, Pro, size, throttle) ──> this service ──> pdflatex
@@ -13,9 +16,10 @@ Browser ──> compile-latex (Supabase edge function: sign-in, Pro, size, throt
 - Needs the header `x-compiler-key`. If `COMPILER_KEY` is not set the server refuses every request.
 - One file only. No shell escape; file access is limited to the working folder; commands that read or write files,
   run programs or script TeX are rejected before compiling. 12 second limit, 120 KB source, 5 MB PDF, 3 compiles at once.
-- Errors come back with the line number, so the editor can underline and jump to it.
+- Errors come back with the line number (kept for debugging; people never edit the LaTeX).
 
-Measured on TeX Live 2023: a one-page resume compiles in about 0.3 to 1 second.
+Measured on TeX Live 2023: a one-page resume compiles in about 0.3 to 1 second. Cloud Run's free allowance (2 million
+requests, 180,000 vCPU-seconds and 360,000 GiB-seconds a month at the time of writing) covers well over 100,000 downloads.
 
 ## Run it locally
 
@@ -45,8 +49,8 @@ Then give the edge function the address and the key:
 supabase secrets set LATEX_COMPILER_URL=https://latex-compiler-xxxx.a.run.app LATEX_COMPILER_KEY=<the same string> --project-ref wsoahtpfjuihyyjorqwu
 ```
 
-Until both secrets exist the Writer behaves as before: the form with the built-in preview, and Download PDF uses the
-browser's Save as PDF.
+Until both secrets exist, or whenever the service is slow or down (25 second limit), Download PDF falls back to the
+browser's Save as PDF, so the person is never stuck.
 
 ## Known limits
 
