@@ -18,7 +18,7 @@ import { JobsList, PathList, Tickets, useDemoReport } from './parts'
 const MENU: { to: string; icon: IconName; t: string; d: string }[] = [
   { to: '/score', icon: 'score', t: 'Resume Score', d: 'Free review of your resume' },
   { to: '/writer', icon: 'pen', t: 'Resume Writer', d: 'ATS-safe LaTeX templates' },
-  { to: '/jobs', icon: 'briefcase', t: 'Fresh Jobs', d: 'Posted in the last 2 days' },
+  { to: '/jobs', icon: 'briefcase', t: 'Early Access Jobs', d: 'Posted in the last 2 days' },
   { to: '/learn', icon: 'book', t: 'Learn', d: 'Guided paths and resources' },
 ]
 const RES: { to: string; icon: IconName; t: string; d: string }[] = [
@@ -261,7 +261,7 @@ export function Pricing() {
   const nav = useNavigate()
   const go = () => nav('/pricing')
   const [life, six, one] = [PLANS[2], PLANS[1], PLANS[0]]
-  const paid = ['PM Resume Writer, 6 LaTeX templates', 'Unlimited resume scores + JD match', 'Fresh PM jobs, last 2 days', 'Learning paths and library']
+  const paid = ['PM Resume Writer, 6 LaTeX templates', 'Unlimited resume scores + JD match', 'Early Access PM jobs, last 2 days', 'Learning paths and library']
   return (
     <section className="rz-sec" id="pricing">
       <div className="rz-frame">
@@ -303,7 +303,7 @@ const FAQ: Record<string, [string, string][]> = {
   ],
   Jobs: [
     ['Where do the jobs come from?', 'Public LinkedIn job listings for product roles in the US and India, collected once each morning. Anything older than two days is dropped. You apply on LinkedIn.'],
-    ['Why only the last two days?', 'Recently posted roles get the most attention from recruiters. Showing only fresh listings keeps your effort where it counts.'],
+    ['Why only the last two days?', 'Recently posted roles get the most attention from recruiters. Showing only early access listings keeps your effort where it counts.'],
   ],
 }
 export function Faq() {
@@ -353,7 +353,7 @@ export function CtaBand({ onStart }: { onStart: () => void }) {
             </div>
           </div>
           <div className="phones" aria-hidden="true">
-            <div className="phone b"><div className="scr"><div style={{ fontWeight: 600, marginBottom: 10, color: 'var(--text)' }}>Fresh jobs</div><JobsList country="all" saved={new Set()} onSave={() => {}} limit={4} /></div></div>
+            <div className="phone b"><div className="scr"><div style={{ fontWeight: 600, marginBottom: 10, color: 'var(--text)' }}>Early Access Jobs</div><JobsList country="all" saved={new Set()} onSave={() => {}} limit={4} /></div></div>
             <div className="phone a"><div className="scr"><div style={{ fontWeight: 600, marginBottom: 6, color: 'var(--text)' }}>Resume score</div><SemiGauge value={report.overall} size={220} /><div style={{ marginTop: 10 }}><Tickets report={report} max={2} /></div></div></div>
           </div>
         </div>
@@ -368,7 +368,7 @@ export function RzFooter() {
       <div className="rz-frame">
         <div className="rz-foot">
           <div><Logo /><p style={{ marginTop: 14, color: '#a0a0a0', maxWidth: '22em', fontSize: '0.92rem' }}>The career workspace for product managers and aspiring PMs in the US and India.</p></div>
-          <div><h5>Product</h5><Link to="/score">Resume Score</Link><Link to="/writer">Resume Writer</Link><Link to="/jobs">Fresh Jobs</Link><Link to="/learn">Learn</Link></div>
+          <div><h5>Product</h5><Link to="/score">Resume Score</Link><Link to="/writer">Resume Writer</Link><Link to="/jobs">Early Access Jobs</Link><Link to="/learn">Learn</Link></div>
           <div><h5>Resources</h5><Link to="/methodology">How scoring works</Link><a href="/#templates">Templates</a><a href="/#pricing">Pricing</a></div>
           <div><h5>Legal</h5><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
           <div><h5>Account</h5><Link to="/account">Account</Link><Link to="/pricing">Plans</Link></div>

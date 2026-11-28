@@ -71,6 +71,8 @@ function JobCard({ job, saved, onSave, onUnsave, idx = 0 }: { idx?: number; job:
 export default function Jobs() {
   const { user, ent, api, openAuth, prefs, toast, ready } = useApp()
   const [jobs, setJobs] = useState<Job[] | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [counts, setCounts] = useState<{ US: number; IN: number; total: number } | null>(null)
   const [saved, setSaved] = useState<SavedJob[]>([])
   const [country, setCountry] = useState<'all' | 'US' | 'IN' | 'REMOTE'>('all')
@@ -82,6 +84,21 @@ export default function Jobs() {
   const [q, setQ] = useState('')
   const [view, setView] = useState<'feed' | 'pipeline'>('feed')
   const [drop, setDrop] = useState(nextDrop())
+
+  const loadJobs = () => {
+    if (!api || !user || !ent.active) return
+    setLoading(true)
+    setLoadError(null)
+    api
+      .listJobs()
+      .then((list) => setJobs(list))
+      .catch((e) => {
+        setLoadError(e instanceof ApiError ? e.message : 'Could not load jobs. Please try again.')
+        if (!(e instanceof ApiError)) toast('Could not load jobs', 'err')
+      })
+      .finally(() => setLoading(false))
+    api.listSavedJobs().then(setSaved).catch(() => {})
+  }
 
   useEffect(() => {
     const t = setInterval(() => setDrop(nextDrop()), 30000)
@@ -96,10 +113,16 @@ export default function Jobs() {
     api.peekMatches().then(setPeek).catch(() => {})
   }, [api, user, ent.active])
   useEffect(() => {
-    if (!api || !user || !ent.active) return
-    api.listJobs().then(setJobs).catch((e) => e instanceof ApiError || toast('Could not load jobs', 'err'))
-    api.listSavedJobs().then(setSaved).catch(() => {})
-  }, [api, user, ent.active, toast])
+    loadJobs()
+  }, [api, user, ent.active])
+
+  const clearFilters = () => {
+    setCountry('all')
+    setLevel('all')
+    setTrack('all')
+    setMode('all')
+    setQ('')
+  }
 
   const savedMap = useMemo(() => new Map(saved.map((s) => [s.job.id, s])), [saved])
   const hasMatch = (jobs ?? []).some((j) => j.match)
@@ -111,12 +134,22 @@ export default function Jobs() {
   const fresh = (jobs ?? []).filter(isNew).length
 
   const save = async (job: Job, status: JobStatus = 'saved') => {
-    await api!.saveJob(job, status)
-    setSaved((s) => [{ job, status, updatedAt: new Date().toISOString() }, ...s.filter((x) => x.job.id !== job.id)])
+    try {
+      await api!.saveJob(job, status)
+      setSaved((s) => [{ job, status, updatedAt: new Date().toISOString() }, ...s.filter((x) => x.job.id !== job.id)])
+      toast(status === 'saved' ? 'Saved to pipeline' : `Marked as ${status}`)
+    } catch {
+      toast('Could not update pipeline', 'err')
+    }
   }
   const unsave = async (id: string) => {
-    await api!.removeSavedJob(id)
-    setSaved((s) => s.filter((x) => x.job.id !== id))
+    try {
+      await api!.removeSavedJob(id)
+      setSaved((s) => s.filter((x) => x.job.id !== id))
+      toast('Removed from pipeline')
+    } catch {
+      toast('Could not remove job', 'err')
+    }
   }
 
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
@@ -125,13 +158,13 @@ export default function Jobs() {
     <div className="page-head">
       <div>
         <span className="chip accent"><Icon name="zap" size={12} /> Straight from company job boards</span>
-        <h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)', marginTop: 10 }}>Fresh PM jobs</h1>
+        <h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)', marginTop: 10 }}>Early Access Jobs</h1>
         <p>Product roles from companies' own career pages, collected twice a day and ranked by how well they match your resume. Anything older than two weeks is removed, so the list stays current.</p>
       </div>
     </div>
   )
 
-  if (!user) return <div className="page">{header}<AuthPrompt title="Sign in to see this morning’s jobs" body="Sign in, score your resume, and we rank every role by how well it fits you." onSignIn={() => openAuth('Sign in to see fresh PM jobs.')} /></div>
+  if (!user) return <div className="page">{header}<AuthPrompt title="Sign in to see Early Access Jobs" body="Sign in, score your resume, and we rank every role by how well it fits you." onSignIn={() => openAuth('Sign in to see Early Access Jobs.')} /></div>
   if (!ent.active)
     return (
       <div className="page">
@@ -168,7 +201,7 @@ export default function Jobs() {
               ))}
             </div>
           )}
-          <LockCard title="Unlock your matched jobs" body="See every fresh PM role from company job boards across the US, India and remote, ranked by how well it matches your resume, with apply links and a pipeline to track applications." />
+          <LockCard title="Unlock your matched jobs" body="See every early access PM role from company job boards across the US, India and remote, ranked by how well it matches your resume, with apply links and a pipeline to track applications." />
         </div>
       </div>
     )
@@ -216,15 +249,27 @@ export default function Jobs() {
             </select>
             <input className="input" style={{ flex: 1, minWidth: 180 }} placeholder="Search title, company, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search jobs" />
           </div>
-          {!jobs ? <div className="skeleton" style={{ height: 260 }} /> : shown.length === 0 ? (
-            jobs.length === 0 ? (
+          {loading || (!jobs && !loadError) ? (
+            <div className="skeleton" style={{ height: 260 }} />
+          ) : loadError ? (
+            <div className="card stack" style={{ textAlign: 'center', justifyItems: 'center', padding: '2rem 1.2rem' }}>
+              <p className="muted">{loadError}</p>
+              <button className="btn sm" onClick={loadJobs}>Try again</button>
+            </div>
+          ) : shown.length === 0 ? (
+            jobs!.length === 0 ? (
               <div className="card stack" style={{ textAlign: 'center', justifyItems: 'center', padding: '2.2rem 1.2rem' }}>
                 <Icon name="clock" size={28} />
                 <h3>The first batch is on its way</h3>
                 <p className="muted" style={{ maxWidth: '34em' }}>New PM roles are collected from company job boards twice a day for the US, India and remote. Anything older than two weeks is removed automatically.</p>
                 <p className="faint" style={{ fontSize: '0.9rem' }}>Meanwhile, tighten your resume in the Writer or pick a path in Learn.</p>
               </div>
-            ) : <div className="card soft">No jobs match these filters. Try clearing a filter or the search box.</div>
+            ) : (
+              <div className="card soft row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+                <span>No jobs match these filters. Try clearing a filter or the search box.</span>
+                <button className="btn sm ghost" onClick={clearFilters}>Clear filters</button>
+              </div>
+            )
           ) : <div className="rows">{shown.map((j, i) => <JobCard key={j.id} idx={i} job={j} saved={savedMap.get(j.id)} onSave={() => save(j)} onUnsave={() => unsave(j.id)} />)}</div>}
         </>
       ) : (

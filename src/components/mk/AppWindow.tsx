@@ -10,7 +10,7 @@ import { CursorEl, DEMO, JOBS, JobsList, PathList, Tickets, bulletImpact, impact
 const TABS: { id: string; label: string; icon: IconName; dur: number }[] = [
   { id: 'score', label: 'Resume Score', icon: 'score', dur: 9500 },
   { id: 'write', label: 'Resume Writer', icon: 'pen', dur: 8000 },
-  { id: 'jobs', label: 'Fresh Jobs', icon: 'briefcase', dur: 7000 },
+  { id: 'jobs', label: 'Early Access Jobs', icon: 'briefcase', dur: 7000 },
   { id: 'learn', label: 'Learn', icon: 'book', dur: 6500 },
 ]
 

@@ -28,7 +28,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     const list: Cmd[] = [
       { id: 'score', group: 'Go to', label: 'Resume Score', icon: 'score', run: go('/score'), hint: 'free' },
       { id: 'writer', group: 'Go to', label: 'Resume Writer', icon: 'pen', run: go('/writer') },
-      { id: 'jobs', group: 'Go to', label: 'Fresh Jobs', icon: 'briefcase', run: go('/jobs') },
+      { id: 'jobs', group: 'Go to', label: 'Early Access Jobs', icon: 'briefcase', run: go('/jobs') },
       { id: 'learn', group: 'Go to', label: 'Learn', icon: 'book', run: go('/learn') },
       { id: 'pricing', group: 'Go to', label: 'Plans & pricing', icon: 'zap', run: go('/pricing') },
       { id: 'method', group: 'Go to', label: 'How scoring works', icon: 'info', run: go('/methodology') },
