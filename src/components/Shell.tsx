@@ -14,7 +14,7 @@ const TITLES: Record<string, string> = { '/pricing': 'Plans', '/account': 'Accou
 const NAV: { to: string; label: string; icon: IconName; paid: boolean }[] = [
   { to: '/score', label: 'Resume Score', icon: 'score', paid: false },
   { to: '/writer', label: 'Resume Writer', icon: 'pen', paid: true },
-  { to: '/jobs', label: 'Fresh Jobs', icon: 'briefcase', paid: true },
+  { to: '/jobs', label: 'Early Access Jobs', icon: 'briefcase', paid: true },
   { to: '/learn', label: 'Learn', icon: 'book', paid: true },
 ]
 
@@ -100,7 +100,7 @@ export function Shell() {
         {[...NAV, { to: '/account', label: 'Account', icon: 'user' as IconName, paid: false }].map((n) => (
           <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive ? 'active' : '')}>
             <Icon name={n.icon} size={22} />
-            {n.label.replace('Resume ', '').replace('Fresh ', '')}
+            {n.label.replace('Resume ', '').replace('Early Access ', '')}
           </NavLink>
         ))}
       </nav>
