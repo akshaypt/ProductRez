@@ -11,6 +11,8 @@ export function AuthModal() {
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
   const [step, setStep] = useState<'email' | 'code'>('email')
+  const [wait, setWait] = useState(0)
+  useEffect(() => { if (wait <= 0) return; const id = setTimeout(() => setWait((w) => w - 1), 1000); return () => clearTimeout(id) }, [wait])
   const [busy, setBusy] = useState(false)
   const first = useRef<HTMLInputElement>(null)
   const trap = useFocusTrap<HTMLDivElement>(authOpen)
@@ -51,6 +53,7 @@ export function AuthModal() {
         closeAuth()
       } else {
         await api.sendCode(email)
+        setWait(30)
         setStep('code')
       }
     } catch (err) {
@@ -104,18 +107,27 @@ export function AuthModal() {
               {demo && <p className="faint" style={{ fontSize: '0.85rem' }}>Demo mode: no email is sent and everything stays in this browser.</p>}
             </form>
           ) : (
-            <form className="stack" onSubmit={submitCode}>
+            <div className="stack">
               <p className="muted" style={{ fontSize: '0.95rem' }}>
-                Open the email and <b>click the sign-in link</b>. This window closes by itself once you’re in. If the email shows a code instead, type it here.
+                Open the email and <b>click the sign-in link</b> on this device. This window closes by itself once you’re in.
               </p>
-              <input ref={first} className="input otp" inputMode="numeric" autoComplete="one-time-code" maxLength={8} placeholder="••••••" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} aria-label="One-time code" />
-              <button className="btn lg block" disabled={busy || code.length < 6}>
-                {busy ? 'Verifying…' : 'Verify code'}
+              <button type="button" className="btn lg block" style={{ opacity: busy || wait > 0 ? 0.5 : 1, cursor: busy || wait > 0 ? 'not-allowed' : 'pointer' }} disabled={busy || wait > 0} onClick={async () => {
+                setBusy(true)
+                try { await api.sendCode(email); setWait(30); toast('Sent again. Check your inbox and spam.') } catch (err) { toast((err as Error).message || 'Could not send the email', 'err') } finally { setBusy(false) }
+              }}>
+                {busy ? 'Sending…' : wait > 0 ? `Send again in ${wait}s` : 'Send the link again'}
               </button>
+              <details>
+                <summary className="muted" style={{ cursor: 'pointer', fontSize: '0.9rem' }}>Email shows a code instead?</summary>
+                <form className="stack" onSubmit={submitCode} style={{ marginTop: 10 }}>
+                  <input className="input otp" inputMode="numeric" autoComplete="one-time-code" maxLength={8} placeholder="••••••" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} aria-label="One-time code" />
+                  <button className="btn block" disabled={busy || code.length < 6}>{busy ? 'Verifying…' : 'Verify code'}</button>
+                </form>
+              </details>
               <button type="button" className="link-btn" onClick={() => setStep('email')}>
                 Use a different email
               </button>
-            </form>
+            </div>
           )}
         </div>
       </div>
