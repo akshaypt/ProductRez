@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useApp } from '../state/app'
 import type { LatestScan } from '../lib/types'
 import { Icon } from '../components/Icon'
@@ -9,7 +9,6 @@ import { store } from '../lib/util'
 import { COMPANIES, CURRENCIES, LEVELS, TRACKS } from '../lib/g/data'
 import { collectSubmission } from '../lib/g/collect'
 import { SCAN_MS, scanPlan, useScanTimeline, type ScanStage } from '../lib/g/scan'
-import { ConsentNote } from '../components/ConsentNote'
 import { WhyPicks } from '../components/WhyPicks'
 import { UploadSample } from '../components/score/UploadSample'
 import { AiLog } from '../components/g/AiLog'
@@ -155,9 +154,18 @@ export default function Score() {
         <div className="up-grid">
         <div className="stack up-main">
           <header className="up-head">
-            <span className="up-eyebrow">{ent.active ? 'PM Resume Score · Pro' : 'PM Resume Score · free'}</span>
-            <h1>See your resume the way a hiring manager does</h1>
-            <p>Scored on impact, ownership, product craft, clarity and ATS safety. The file is read in your browser and never uploaded.</p>
+            <span className="up-eyebrow">PM Resume Score</span>
+            {saved ? (
+              <>
+                <h1>Upload a new resume</h1>
+                <p>Scored again on impact, ownership, product craft, clarity and ATS safety. The file is read in your browser and never uploaded.</p>
+              </>
+            ) : (
+              <>
+                <h1>See your resume the way a hiring manager does</h1>
+                <p>Scored on impact, ownership, product craft, clarity and ATS safety. The file is read in your browser and never uploaded.</p>
+              </>
+            )}
           </header>
           {saved && (
             <div className="up-keep">
@@ -217,10 +225,9 @@ export default function Score() {
           <ul className="up-facts">
             {['Read in your browser', 'The file itself is never saved', 'Scoring is always free'].map((f) => <li key={f}><Icon name="check" size={15} strokeWidth={2.5} />{f}</li>)}
           </ul>
-          <ConsentNote />
-          <p className="up-legal">No real ATS publishes a 0–100 number, so treat the score as a diagnostic, not a guarantee.</p>
+          <p className="up-legal">Reviewing your resume means you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>. No real ATS publishes a 0–100 number, so treat the score as a diagnostic, not a guarantee.</p>
         </div>
-        <UploadSample />
+        <UploadSample saved={saved} />
         </div>
       ) : saved ? (
         <ScoreDashboard report={saved.report} scan={saved} api={api} signedIn={!!user} onFix={goWriter} fixLabel={ent.active ? 'Fix in the Writer' : 'Unlock the Writer'} onUpload={() => { setUploading(true); setErr('') }} />

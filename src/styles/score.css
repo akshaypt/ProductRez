@@ -277,3 +277,7 @@
   .up-pick { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .up-page { transition: none; } }
+
+.up-go:disabled { background: var(--surface-3); border-color: var(--border-strong); color: var(--text-3); opacity: 1; cursor: not-allowed; }
+.up-legal a { color: var(--text-2); text-underline-offset: 3px; }
+.up-score strong { overflow-wrap: anywhere; }
