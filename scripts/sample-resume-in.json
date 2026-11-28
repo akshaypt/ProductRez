@@ -1,0 +1,86 @@
+{
+  "basics": {
+    "name": "Ananya Rao",
+    "headline": "Senior Product Manager · Payments & Lending",
+    "email": "ananya.rao@example.com",
+    "phone": "+91 98765 43210",
+    "location": "Bengaluru, India",
+    "linkedin": "linkedin.com/in/ananyarao",
+    "website": ""
+  },
+  "summary": "Product manager with 7+ years in fintech, taking UPI payments and merchant lending products from 0 to scale. Strong in experimentation, risk and compliance-aware design, and working with engineering, credit and operations teams.",
+  "experience": [
+    {
+      "id": "edfb0222-f4ae-4b0e-88d9-6f5495e54fdf",
+      "company": "PayNest",
+      "title": "Senior Product Manager",
+      "location": "Bengaluru",
+      "start": "Jun 2021",
+      "end": "Present",
+      "bullets": [
+        "Raised UPI autopay success from 91% to 97.5% across 4M monthly mandates by redesigning retry and fallback flows",
+        "Launched a merchant lending product that disbursed Rs.120 Cr in its first year with NPAs held under 1.8%",
+        "Cut KYC drop-off from 34% to 12% by moving onboarding to Aadhaar eKYC with DigiLocker"
+      ]
+    },
+    {
+      "id": "13ab12ec-77da-4b79-a31f-8ee0106daf93",
+      "company": "Kirana Stack",
+      "title": "Product Manager",
+      "location": "Pune",
+      "start": "Mar 2018",
+      "end": "May 2021",
+      "bullets": [
+        "Built GST invoicing for 60,000 retailers, lifting weekly active merchants by 42% in two quarters",
+        "Reduced support tickets 28% with a WhatsApp assistant for order and payment queries"
+      ]
+    },
+    {
+      "id": "2d35120f-4bee-47d0-9719-0a55c2792739",
+      "company": "Brightpath Digital",
+      "title": "Associate Product Manager",
+      "location": "Hyderabad",
+      "start": "Jul 2016",
+      "end": "Feb 2018",
+      "bullets": [
+        "Shipped the first UPI checkout, reaching 22% of app payments within three months",
+        "Ran weekly merchant interviews that reshaped the onboarding roadmap"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "79a07880-d47e-436a-ba24-05ef0f762de4",
+      "name": "UPI Pulse",
+      "tag": "Side project",
+      "link": "upipulse.example.com",
+      "bullets": [
+        "Built a public dashboard of payment success rates by bank, used by 800+ PMs and engineers"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "8482bf3f-c0d1-4d46-b561-a219d7b85ade",
+      "school": "BITS Pilani",
+      "degree": "B.E. Computer Science",
+      "location": "Pilani, Rajasthan",
+      "start": "2012",
+      "end": "2016",
+      "details": ""
+    }
+  ],
+  "skills": [
+    {
+      "id": "034590ed-18aa-46d0-beb0-f6ef100ad213",
+      "label": "Product",
+      "items": "Roadmapping, Experimentation, Lending, Payments, Risk and compliance"
+    },
+    {
+      "id": "9feb5c78-383b-473d-b188-138d5ca8df75",
+      "label": "Tools",
+      "items": "SQL, Mixpanel, Metabase, Jira, Figma"
+    }
+  ],
+  "extras": []
+}

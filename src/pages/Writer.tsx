@@ -13,15 +13,23 @@ import { SemiGauge } from '../components/SemiGauge'
 import { AuthPrompt, LockCard } from '../components/Paywall'
 import { guessPaper, slug, store, uid } from '../lib/util'
 import { emptyResume, placeholderCount, sampleResume, withIds } from '../lib/resume'
+import { useLatexCompile } from '../lib/useLatexCompile'
+import { autoTitle, displayTitle } from '../lib/resumeTitle'
+import { PdfView } from '../components/PdfView'
+import { StartScreen, type StartKind } from '../components/writer/StartScreen'
+import { FileMenu } from '../components/writer/FileMenu'
+import { recommendedFor } from '../components/writer/TemplateGallery'
+import '../styles/writer-start.css'
 
 const FLAGS: Record<string, string> = { 'no-metric': 'claims a result, add the number', 'no-baseline-delta': 'add a starting point', 'missing-guardrail': 'add a guardrail', 'activity-only': 'activity, not outcome', 'no-verb': 'start with a verb', 'weak-verb': 'weak opener', 'too-long': 'too long', 'too-short': 'too short', 'first-person': 'drop I/we', passive: 'passive', buzzword: 'buzzword' }
 const METRIC_CHIPS = ['[X%] lift', 'from [A] to [B]', 'for [N] users', 'in [N] weeks', 'saving $[X]']
 
-const newResume = (data: ResumeData, title = 'My PM resume'): StoredResume => ({
+/** A new resume. The title stays empty, so it reads "Your Name – Resume" until the person types their own. */
+const newResume = (data: ResumeData, template = 'ledger'): StoredResume => ({
   id: uid(),
-  title,
-  template: 'ledger',
-  options: { paper: guessPaper(), fontSize: 11, accent: templateById('ledger').accentDefault, boldMetrics: false },
+  title: '',
+  template,
+  options: { paper: guessPaper(), fontSize: templateById(template).fontSize, accent: templateById(template).accentDefault, boldMetrics: false },
   data,
   updatedAt: new Date().toISOString(),
 })
@@ -127,7 +135,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'contact', label: 'Contact' }, { id: 'summary', label: 'Summary' }, { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' }, { id: 'education', label: 'Education' }, { id: 'skills', label: 'Skills' },
 ]
-const STYLE_OF: Record<string, string> = { ledger: 'Classic', ink: 'Classic', northstar: 'Classic', roadmap: 'Modern', launchpad: 'Modern', sprint: 'Compact' }
+const STYLE_OF: Record<string, string> = { ledger: 'Classic', ink: 'Classic', northstar: 'Classic', signature: 'Classic', roadmap: 'Modern', launchpad: 'Modern', sprint: 'Compact' }
 
 function TemplateModal({ open, onClose, data, current, onPick, stage }: { open: boolean; onClose: () => void; data: ResumeData; current: string; onPick: (id: string) => void; stage: string }) {
   const [filter, setFilter] = useState('All templates')
@@ -139,7 +147,7 @@ function TemplateModal({ open, onClose, data, current, onPick, stage }: { open: 
   }, [open, onClose])
   const trap = useFocusTrap<HTMLDivElement>(open)
   if (!open) return null
-  const recommended = stage === 'apm' ? ['launchpad', 'ledger'] : stage === 'senior' ? ['northstar', 'sprint', 'ledger'] : ['roadmap', 'ledger']
+  const recommended = recommendedFor(stage)
   const shown = TEMPLATES.filter((t) => filter === 'All templates' || (filter === 'Recommended' ? recommended.includes(t.id) : STYLE_OF[t.id] === filter))
   const groups = ['All templates', 'Recommended', 'Classic', 'Modern', 'Compact']
   return (
@@ -155,7 +163,7 @@ function TemplateModal({ open, onClose, data, current, onPick, stage }: { open: 
           <div className="tmodal-grid" key={filter}>
             {shown.map((t, i) => (
               <div key={t.id} className={`tm-card ${current === t.id ? 'on' : ''}`} style={{ ['--i' as string]: i }}>
-                <div className="tm-doc"><ResumePreview data={data} template={t.id} accent={t.accentDefault} paper="letter" fontSize={t.fontSize} showBreaks={false} /></div>
+                <div className="tm-doc"><img src={`/templates/${t.id}.png`} alt={`${t.name} template`} loading="lazy" draggable={false} style={{ width: '100%', display: 'block' }} /></div>
                 <div className="tm-meta"><div><b>{t.name}</b><span>{t.bestFor}</span></div><button className={`btn sm ${current === t.id ? 'ghost' : ''}`} onClick={() => { onPick(t.id); onClose() }}>{current === t.id ? 'Selected' : 'Use'}</button></div>
               </div>
             ))}
@@ -181,6 +189,9 @@ export default function Writer() {
   const [printing, setPrinting] = useState(false)
   const [tab, setTab] = useState<Tab>('experience')
   const [tplOpen, setTplOpen] = useState(false)
+  const [starting, setStarting] = useState(false)
+  const [titleDraft, setTitleDraft] = useState<string | null>(null)
+  const titleRef = useRef<HTMLInputElement>(null)
   const [jd, setJd] = useState('')
   const [savedScan, setSavedScan] = useState<LatestScan | null>(null)
   const saveTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -195,7 +206,7 @@ export default function Writer() {
     api.listResumes().then((rs) => {
       const imported = params.get('import') ? store.get<ResumeData | null>('pr.writer.import', null) : null
       if (imported) {
-        const r = newResume(withIds(imported), 'Imported from score')
+        const r = newResume(withIds(imported), recommendedFor(prefs.stage === 'senior' ? 'senior' : prefs.stage === 'aspiring' ? 'apm' : 'pm')[0])
         store.set('pr.writer.import', null)
         setList([r, ...rs])
         setCur(r)
@@ -247,19 +258,25 @@ export default function Writer() {
     }
   }, [cur, jd, level])
 
+  // The real PDF is the preview, so what is on screen is exactly what gets downloaded. It updates a moment after the person stops editing.
+  const generated = useMemo(() => {
+    if (!cur) return ''
+    try { return buildLatex(cur.data, cur.template, { paper: cur.options.paper, fontSize: cur.options.fontSize, accent: cur.options.accent, boldMetrics: cur.options.boldMetrics }) } catch { return '' }
+  }, [cur])
+  const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting, 1400, cur?.id ?? null)
+
   if (!ready || !loaded) return <div className="page"><div className="skeleton" style={{ height: 420 }} /></div>
   if (!user) return <div className="page"><AuthPrompt title="Sign in to build your resume" body="The Writer turns your experience into a recruiter-ready, ATS-safe LaTeX resume." onSignIn={() => openAuth('Sign in to open the Resume Writer.')} /></div>
   if (!ent.active) {
-    const s = sampleResume()
     return (
       <div className="page">
-        <div className="page-head"><div><h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)' }}>PM Resume Writer</h1><p>Six ATS-safe templates, a bullet coach and one-click LaTeX export.</p></div></div>
+        <div className="page-head"><div><h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)' }}>PM Resume Writer</h1><p>{TEMPLATES.length} ATS-safe templates, a bullet coach and a one-click PDF download.</p></div></div>
         <div className="stack">
-          <LockCard title="The Writer is part of ProductRez Pro" body="Build your resume once, then tailor it to every job. Export clean LaTeX that parses perfectly in applicant tracking systems." compact />
+          <LockCard title="The Writer is part of ProductRez Pro" body="Build your resume once, then tailor it to every job. Download a clean PDF that parses perfectly in applicant tracking systems." compact />
           <div className="row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap', overflowX: 'auto', paddingBottom: 12 }}>
             {TEMPLATES.map((t) => (
               <div key={t.id} style={{ flex: 'none', width: 190 }}>
-                <div className="tpl-thumb"><ResumePreview data={s} template={t.id} accent={t.accentDefault} paper="letter" fontSize={t.fontSize} width={190} showBreaks={false} /></div>
+                <div className="tpl-thumb"><img src={`/templates/${t.id}.png`} alt={`${t.name} template`} loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 6 }} /></div>
                 <b style={{ display: 'block', marginTop: 6 }}>{t.name}</b>
                 <span className="faint" style={{ fontSize: '0.8rem' }}>{t.bestFor}</span>
               </div>
@@ -270,23 +287,21 @@ export default function Writer() {
     )
   }
 
-  if (!cur) {
-    return (
-      <div className="page">
-        <div className="page-head"><div><h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)' }}>PM Resume Writer</h1><p>Start fresh, or import the resume you just scored.</p></div></div>
-        <div className="grid2">
-          <div className="card stack"><h3>Start from a blank page</h3><p className="muted">We’ll scaffold the sections PM recruiters expect.</p><button className="btn" onClick={() => setCur(newResume(emptyResume()))}><Icon name="plus" size={18} /> New resume</button></div>
-          {savedScan && (
-            <div className="card stack" style={{ borderColor: 'var(--accent-line)' }}>
-              <h3>Start from your saved resume</h3>
-              <p className="muted" style={{ overflowWrap: 'anywhere' }}>{savedScan.fileName} · scored {savedScan.report.overall}/100. We turn what we parsed into an editable resume.</p>
-              <button className="btn" onClick={() => { const r = newResume(withIds(savedScan.report.parsed as unknown as ResumeData), 'My resume'); setList((l) => [r, ...l]); setCur(r); toast('Loaded your saved resume. Review each section, parsing isn’t perfect.') }}>Use my saved resume</button>
-            </div>
-          )}
-          <div className="card stack"><h3>See it with a sample</h3><p className="muted">Load a realistic Senior PM resume to explore templates.</p><button className="btn ghost" onClick={() => setCur(newResume(sampleResume(), 'Sample PM resume'))}><Icon name="eye" size={18} /> Load sample</button></div>
-        </div>
-      </div>
-    )
+  const stage = level
+  const parsedProfile = savedScan ? (savedScan.report.parsed as unknown as ResumeData) : null
+  const create = (template: string, kind: StartKind) => {
+    const market = prefs.currency === 'INR' ? 'in' : 'us'
+    const data0 = kind === 'profile' && parsedProfile ? withIds(parsedProfile) : kind === 'sample' ? sampleResume(market) : emptyResume()
+    const r = newResume(data0, template)
+    setList((l) => [r, ...l])
+    setCur(r)
+    setStarting(false)
+    setTitleDraft(null)
+    setTab(kind === 'blank' ? 'contact' : 'experience')
+    if (kind === 'profile') toast('Loaded your saved resume. Review each section, parsing isn’t perfect.')
+  }
+  if (!cur || starting) {
+    return <StartScreen stage={stage} profileName={parsedProfile ? (parsedProfile.basics?.name?.trim() || savedScan?.fileName || 'my saved resume') : null} onCreate={create} onCancel={cur ? () => setStarting(false) : undefined} />
   }
 
   const meta = templateById(cur.template)
@@ -296,7 +311,7 @@ export default function Writer() {
     if (ph > 0 && !window.confirm(`${ph} [placeholder] ${ph > 1 ? 'blanks are' : 'blank is'} still in your resume. Export anyway?`)) return false
     return true
   }
-  const fname = slug(cur.data.basics.name || cur.title)
+  const fname = slug(cur.data.basics.name || displayTitle(cur))
 
   const printPdf = () => {
     setPrinting(true)
@@ -333,10 +348,29 @@ export default function Writer() {
 
   const activeIdx = TABS.findIndex((t) => t.id === tab)
   const exportMenu = (
-    <button className="btn" onClick={() => void downloadPdf()} disabled={pdfBusy} aria-busy={pdfBusy} data-testid="export-btn">
-      <Icon name="download" size={17} /> {pdfBusy ? 'Preparing your PDF…' : 'Download PDF'}
+    <button className="btn btn-dl" onClick={() => void downloadPdf()} disabled={pdfBusy} aria-busy={pdfBusy} data-testid="export-btn">
+      {pdfBusy ? <><span className="spin" aria-hidden="true" /> Preparing…</> : <><Icon name="download" size={17} /> Download PDF</>}
     </button>
   )
+
+  // Preview: the real compiled PDF. The built-in HTML preview is used only for the X-ray overlay, or until the first PDF arrives.
+  const showPdf = !xray && !!compiled.good?.pdf && !compiled.unavailable
+  const pg = showPdf ? (compiled.good?.pages ?? 1) : pages
+  const updating = !compiled.unavailable && (compiled.status === 'compiling' || (compiled.status === 'idle' && !!generated))
+  // Until this resume's own PDF is ready, show a quiet placeholder rather than an approximation that then jumps.
+  const waiting = !xray && !compiled.unavailable && !compiled.good
+  const preview = (style?: React.CSSProperties) => showPdf
+    ? <div className="paper-wrap pdf-wrap" style={style} data-testid="pdf-preview"><PdfView bytes={compiled.good!.pdf!} label={`${displayTitle(cur)} preview`} /></div>
+    : waiting
+    ? <div className="paper-wrap pdf-wrap" style={style} aria-busy="true"><div className="pdf-wait"><span className="spin" aria-hidden="true" />Preparing your preview…</div></div>
+    : <div className="paper-wrap" style={style}><ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} xray={xray} onPages={(n, f) => { setPages(n); setFill(f) }} /></div>
+  const pageChip = (title?: string) => (
+    <span className={`chip fillchip ${pg > 1 ? 'bad' : 'good'}`} title={title}>
+      {!showPdf && <span className="fill"><i style={{ width: `${Math.round(fill * 100)}%` }} /></span>}
+      {pg > 1 ? `${pg} pages · trim to 1` : showPdf ? '1 page' : `1 page · ${Math.round(fill * 100)}% full`}
+    </span>
+  )
+  const updatingChip = updating ? <span className="chip" role="status" aria-live="polite">Updating…</span> : compiled.status === 'error' ? <span className="chip bad">Preview could not update</span> : null
 
   const sectionBody = () => {
     switch (tab) {
@@ -437,23 +471,42 @@ export default function Writer() {
   return (
     <div className="page" style={{ maxWidth: 1440 }}>
       <div className="writer-bar">
-        <input className="input" style={{ maxWidth: 250, borderRadius: 999 }} value={cur.title} onChange={(e) => patch((r) => ({ ...r, title: e.target.value }))} aria-label="Resume name" />
-        {list.length > 1 && (
-          <select className="select" style={{ maxWidth: 200, borderRadius: 999 }} value={cur.id} onChange={(e) => setCur(list.find((x) => x.id === e.target.value) ?? cur)} aria-label="Switch resume">
-            {list.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}
-          </select>
-        )}
-        <button className="btn sm ghost" aria-label="New resume" onClick={() => { const r = newResume(emptyResume(), 'New resume'); setList((l) => [r, ...l]); setCur(r) }}><Icon name="plus" size={14} /> <span className="bl">New</span></button>
-        <button className="btn sm ghost" aria-label="Duplicate resume" onClick={() => { const r = { ...structuredClone(cur), id: uid(), title: `${cur.title} (copy)` }; setList((l) => [r, ...l]); setCur(r) }}><Icon name="copy" size={14} /> <span className="bl">Duplicate</span></button>
-        <button className="btn sm ghost" onClick={() => { if (!window.confirm('Delete this resume?')) return; api?.deleteResume(cur.id); const rest = list.filter((x) => x.id !== cur.id); setList(rest); setCur(rest[0] ?? null) }} aria-label="Delete resume"><Icon name="trash" size={14} /></button>
-        <span style={{ flex: 1 }} />
-        {saveState !== 'idle' && (
-          <span className={`save-ind ${saveState}`} role="status" aria-live="polite">
-            {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? '✓ Saved' : 'Not saved: check your connection. Your draft is kept on this device.'}
-          </span>
-        )}
-        {live && <div className="live-score" title="Live PM-resume score of your current draft"><b>{live.overall}</b><span className="mono faint">live score</span></div>}
-        {exportMenu}
+        <input
+          ref={titleRef}
+          className="doc-title"
+          value={titleDraft ?? displayTitle(cur)}
+          placeholder="Untitled resume"
+          aria-label="Resume name"
+          spellCheck={false}
+          onFocus={(e) => { setTitleDraft(displayTitle(cur)); e.currentTarget.select() }}
+          onChange={(e) => setTitleDraft(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { setTitleDraft(null); e.currentTarget.blur() } }}
+          onBlur={() => {
+            if (titleDraft === null) return
+            const v = titleDraft.trim()
+            // Leaving the automatic name alone keeps it automatic, so it follows the person's name.
+            patch((r) => ({ ...r, title: !v || v === autoTitle(r.data) ? '' : v }))
+            setTitleDraft(null)
+          }}
+        />
+        <FileMenu
+          list={list.some((r) => r.id === cur.id) ? list : [cur, ...list]}
+          cur={cur}
+          onNew={() => setStarting(true)}
+          onCopy={() => { const r = { ...structuredClone(cur), id: uid(), title: `${displayTitle(cur)} (copy)`, updatedAt: new Date().toISOString() }; setList((l) => [r, ...l]); setCur(r); toast('Made a copy') }}
+          onRename={() => titleRef.current?.focus()}
+          onOpen={(id) => { const r = list.find((x) => x.id === id); if (r) setCur(r) }}
+          onDelete={() => { if (!window.confirm(`Delete “${displayTitle(cur)}”? This cannot be undone.`)) return; api?.deleteResume(cur.id); const rest = list.filter((x) => x.id !== cur.id); setList(rest); setCur(rest[0] ?? null) }}
+        />
+        <div className="bar-right">
+          {saveState !== 'idle' && (
+            <span className={`save-ind ${saveState}`} role="status" aria-live="polite">
+              {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? '✓ Saved' : 'Not saved: check your connection. Your draft is kept on this device.'}
+            </span>
+          )}
+          {live && <div className="live-score" title="Live PM-resume score of your current draft"><b>{live.overall}</b><span className="mono faint">live score</span></div>}
+          {exportMenu}
+        </div>
       </div>
 
       <div className="wtabs" role="tablist" aria-label="Resume sections">
@@ -461,7 +514,7 @@ export default function Writer() {
           <i className="wtab-ind" style={{ opacity: tab === 'finish' ? 0 : 1 }} />
           {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className="wtab" onClick={() => setTab(t.id)}>{t.label}</button>)}
         </div>
-        <button role="tab" aria-selected={tab === 'finish'} className={`btn ${tab === 'finish' ? '' : 'ghost'} wfinish`} onClick={() => setTab('finish')}>Finish up &amp; preview <Icon name="arrow" size={15} /></button>
+        <button role="tab" aria-selected={tab === 'finish'} className={`btn ${tab === 'finish' ? '' : 'ghost'} wfinish`} onClick={() => setTab('finish')}>Preview <Icon name="arrow" size={15} /></button>
       </div>
 
       {tab !== 'finish' ? (
@@ -469,11 +522,11 @@ export default function Writer() {
           <div className="edit-col" key={tab} style={{ animation: 'tabIn .45s var(--ease) both' }}>{sectionBody()}</div>
           <div className="preview-col">
             <div className="row" style={{ marginBottom: 8, justifyContent: 'space-between' }}>
-              <span className={`chip fillchip ${pages > 1 ? 'bad' : 'good'}`} title="How full the last page is"><span className="fill"><i style={{ width: `${Math.round(fill * 100)}%` }} /></span>{pages > 1 ? `${pages} pages · trim to 1` : `1 page · ${Math.round(fill * 100)}% full`}</span>
+              <span className="row" style={{ gap: 6 }}>{pageChip('How full the last page is')}{updatingChip}</span>
               <span className="row" style={{ gap: 6 }}><button className={`chip btnish ${xray ? 'on' : ''}`} onClick={() => setXray((x) => !x)} aria-pressed={xray}><Icon name="scan" size={12} /> X-ray</button><button className="chip btnish" onClick={() => setTplOpen(true)}><Icon name="layout" size={12} /> {meta.name}</button></span>
             </div>
             {xray && <p className="xr-legend"><i className="lg0" /> activity only <i className="lg1" /> needs a number <i className="lg3" /> strong</p>}
-            <div className="paper-wrap"><ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} xray={xray} onPages={(n, f) => { setPages(n); setFill(f) }} /></div>
+            {preview()}
           </div>
         </div>
       ) : (
@@ -487,10 +540,10 @@ export default function Writer() {
               <label className="row" style={{ gap: 8, fontSize: '0.84rem', color: 'var(--text-2)' }}><button type="button" className={`tog2 ${cur.options.boldMetrics ? 'on' : ''}`} aria-pressed={cur.options.boldMetrics} onClick={() => setOpt({ boldMetrics: !cur.options.boldMetrics })} aria-label="Bold metrics" />Bold metrics</label>
               <span style={{ flex: 1 }} />
               <button className={`tag ${xray ? 'on' : ''}`} onClick={() => setXray((x) => !x)} aria-pressed={xray}><Icon name="scan" size={13} /> X-ray</button>
-              <span className={`chip fillchip ${pages > 1 ? 'bad' : 'good'}`}><span className="fill"><i style={{ width: `${Math.round(fill * 100)}%` }} /></span>{pages > 1 ? `${pages} pages` : `${Math.round(fill * 100)}% full`}</span>
+              {pageChip()}{updatingChip}
             </div>
             {xray && <p className="xr-legend"><i className="lg0" /> activity only <i className="lg1" /> needs a number <i className="lg3" /> strong</p>}
-            <div className="paper-wrap" style={{ marginTop: 10 }}><ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} xray={xray} onPages={(n, f) => { setPages(n); setFill(f) }} /></div>
+            {preview({ marginTop: 10 })}
           </div>
           <div className="fside">
             <div className="wcard" style={{ textAlign: 'center' }}>

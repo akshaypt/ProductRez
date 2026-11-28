@@ -32,7 +32,7 @@ export const TEMPLATES: TemplateMeta[] = [
   {
     id: 'ledger',
     name: 'Ledger',
-    tagline: 'The classic that recruiters actually like',
+    tagline: 'A book serif with a centred masthead',
     bestFor: 'Everyone · safest pick for big tech & enterprise',
     accentDefault: '111111',
     accentChoices: ['111111', '1F3A5F', '7A1F2B'],
@@ -45,7 +45,7 @@ export const TEMPLATES: TemplateMeta[] = [
   {
     id: 'roadmap',
     name: 'Roadmap',
-    tagline: 'Modern sans with a confident accent line',
+    tagline: 'Clean sans with a confident accent name',
     bestFor: 'PMs at startups & scale-ups',
     accentDefault: 'E8590C',
     accentChoices: ['E8590C', '1C7ED6', '2F9E44', '6741D9'],
@@ -58,7 +58,7 @@ export const TEMPLATES: TemplateMeta[] = [
   {
     id: 'sprint',
     name: 'Sprint',
-    tagline: 'Dense, one-page, nothing wasted',
+    tagline: 'Dense and tidy, built to fit one page',
     bestFor: '8+ years of experience that must fit one page',
     accentDefault: '1F3A5F',
     accentChoices: ['1F3A5F', '111111', '0B7285'],
@@ -72,7 +72,7 @@ export const TEMPLATES: TemplateMeta[] = [
   {
     id: 'northstar',
     name: 'Northstar',
-    tagline: 'Elegant serif with a centred masthead',
+    tagline: 'Refined serif with a double rule',
     bestFor: 'Senior PMs, Group PMs and Directors',
     accentDefault: '7A1F2B',
     accentChoices: ['7A1F2B', '1F3A5F', '111111'],
@@ -85,7 +85,7 @@ export const TEMPLATES: TemplateMeta[] = [
   {
     id: 'launchpad',
     name: 'Launchpad',
-    tagline: 'Education & projects first, built to prove potential',
+    tagline: 'Solid section bars, education and projects first',
     bestFor: 'APMs, new grads and career switchers',
     accentDefault: '0B7285',
     accentChoices: ['0B7285', 'E8590C', '5F3DC4', '2B8A3E'],
@@ -96,9 +96,22 @@ export const TEMPLATES: TemplateMeta[] = [
     fontSize: 10,
   },
   {
+    id: 'signature',
+    name: 'Signature',
+    tagline: 'Green title, gold rules, Charter text and dash bullets',
+    bestFor: 'A distinctive, hand-tuned look that still parses cleanly',
+    accentDefault: '0E6E55',
+    accentChoices: ['0E6E55', '1F3A5F', '7A1F2B'],
+    order: DEFAULT_ORDER,
+    previewFont: 'Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif',
+    headingStyle: 'rule',
+    align: 'center',
+    fontSize: 11,
+  },
+  {
     id: 'ink',
     name: 'Ink',
-    tagline: 'Understated Times-style, zero decoration',
+    tagline: 'Plain Times, no decoration, plenty of air',
     bestFor: 'Conservative companies, finance & consulting-heavy PM roles',
     accentDefault: '111111',
     accentChoices: ['111111'],
@@ -114,104 +127,159 @@ export const templateById = (id: string) => TEMPLATES.find((t) => t.id === id) ?
 
 const nonEmpty = (s: string | undefined) => !!s && s.trim().length > 0
 
-function geometry(id: string, o: BuildOptions) {
-  const paper = o.paper === 'a4' ? 'a4paper' : 'letterpaper'
-  const margins: Record<string, string> = {
-    ledger: 'top=0.55in,bottom=0.5in,left=0.65in,right=0.65in',
-    roadmap: 'top=0.55in,bottom=0.5in,left=0.7in,right=0.7in',
-    sprint: 'top=0.4in,bottom=0.4in,left=0.5in,right=0.5in',
-    northstar: 'top=0.6in,bottom=0.55in,left=0.75in,right=0.75in',
-    launchpad: 'top=0.5in,bottom=0.5in,left=0.65in,right=0.65in',
-    ink: 'top=0.6in,bottom=0.55in,left=0.8in,right=0.8in',
-  }
-  return `\\usepackage[${paper},${margins[id]}]{geometry}`
+/** Everything that makes one template look like itself. The body generator only calls the macros defined here. */
+interface Design {
+  fonts: string
+  margins: string
+  /** Line spacing factor and body size in points (the size option 10/11 still picks the base class size). */
+  spacing: number
+  list: string
+  /** Space between two roles in a section. */
+  gap: string
+  macros: string
 }
 
-const FONTS: Record<string, string> = {
-  ledger: '\\usepackage{lmodern}',
-  roadmap: '\\usepackage[scale=0.96]{tgheros}\n\\renewcommand{\\familydefault}{\\sfdefault}',
-  sprint: '\\usepackage[scale=0.95]{tgheros}\n\\renewcommand{\\familydefault}{\\sfdefault}',
-  northstar: '\\usepackage{tgpagella}',
-  launchpad: '\\usepackage{lmodern}\n\\renewcommand{\\familydefault}{\\sfdefault}',
-  ink: '\\usepackage{tgtermes}',
-}
+const LIST = (left: string, item: string, top: string, label = '\\textbullet') => `\\setlist[itemize]{leftmargin=${left},itemsep=${item},topsep=${top},parsep=0pt,partopsep=0pt,label={${label}}}`
 
-/** Per-template macro definitions. The body generator only calls these macros. */
 /** A function, not a constant: tagged templates (String.raw) count as side effects and would otherwise be bundled into the browser. */
-const macros = (): Record<string, string> => ({
-  ledger: String.raw`
-\newcommand{\rzname}[1]{{\centering{\Huge\scshape\bfseries #1}\par}\vspace{3pt}}
-\newcommand{\rzheadline}[1]{{\centering{\large #1}\par}\vspace{1pt}}
-\newcommand{\rzcontact}[1]{{\centering{\small #1}\par}}
-\newcommand{\rzsection}[1]{\vspace{8pt}\noindent{\large\scshape\bfseries #1}\par\vspace{-5pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}}
-\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill #2\par\noindent\textit{#3}\hfill\textit{#4}\par\vspace{1pt}}
-\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill #2\par\vspace{1pt}}
-\newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par\vspace{1pt}}
+const designs = (): Record<string, Design> => ({
+  // Classic: a book serif, centred masthead, thin rules. The safe pick.
+  ledger: {
+    fonts: '\\usepackage{XCharter}',
+    margins: 'top=0.6in,bottom=0.6in,left=0.8in,right=0.8in',
+    spacing: 1.06,
+    list: LIST('1.25em', '2.4pt', '3pt'),
+    gap: '\\vspace{7pt}',
+    macros: String.raw`
+\newcommand{\rzname}[1]{{\centering{\fontsize{26}{30}\selectfont\bfseries #1}\par}\vspace{4pt}}
+\newcommand{\rzheadline}[1]{{\centering{\large\color{black!70} #1}\par}\vspace{3pt}}
+\newcommand{\rzcontact}[1]{{\centering{\small\color{black!70} #1}\par}\vspace{1pt}}
+\newcommand{\rzsection}[1]{\vspace{13pt}\noindent{\large\scshape #1}\par\vspace{-7pt}\noindent{\color{accent}\rule{\linewidth}{0.5pt}}\par\vspace{5pt}}
+\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill{\small #2}\par\noindent\textit{#3}\hfill{\small\textit{#4}}\par\vspace{2.5pt}}
+\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill{\small #2}\par\vspace{2.5pt}}
+\newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par\vspace{2pt}}
 `,
-  roadmap: String.raw`
-\newcommand{\rzname}[1]{{\fontsize{26}{28}\selectfont\bfseries\color{accent} #1}\par\vspace{2pt}}
-\newcommand{\rzheadline}[1]{{\large\color{black!70} #1}\par\vspace{2pt}}
-\newcommand{\rzcontact}[1]{{\small\color{black!80} #1}\par}
-\newcommand{\rzsection}[1]{\vspace{9pt}\noindent{\bfseries\color{accent}\MakeUppercase{#1}}\par\vspace{-4pt}\noindent{\color{accent}\rule{\linewidth}{1pt}}\par\vspace{3pt}}
-\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill {\small #2}\par\noindent{\color{black!75}#3}\hfill{\small\color{black!75}#4}\par\vspace{1pt}}
-\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill {\small #2}\par\vspace{1pt}}
-\newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par\vspace{1pt}}
+  },
+  // Modern: clean sans, big accent name, generous air.
+  roadmap: {
+    fonts: '\\usepackage[scale=0.97]{tgheros}\n\\renewcommand{\\familydefault}{\\sfdefault}',
+    margins: 'top=0.65in,bottom=0.6in,left=0.8in,right=0.8in',
+    spacing: 1.1,
+    list: LIST('1.2em', '2.2pt', '3pt'),
+    gap: '\\vspace{7pt}',
+    macros: String.raw`
+\newcommand{\rzname}[1]{{\fontsize{30}{32}\selectfont\bfseries\color{accent} #1}\par\vspace{3pt}}
+\newcommand{\rzheadline}[1]{{\large\color{black!65} #1}\par\vspace{4pt}}
+\newcommand{\rzcontact}[1]{{\small\color{black!75} #1}\par\vspace{2pt}}
+\newcommand{\rzsection}[1]{\vspace{13pt}\noindent{\bfseries\color{accent}\MakeUppercase{#1}}\par\vspace{-6pt}\noindent{\color{accent}\rule{\linewidth}{1.1pt}}\par\vspace{5pt}}
+\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill{\small\color{black!75} #2}\par\noindent{\color{black!75}#3}\hfill{\small\color{black!75}#4}\par\vspace{2.5pt}}
+\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill{\small\color{black!75} #2}\par\vspace{2.5pt}}
+\newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par\vspace{2pt}}
 `,
-  sprint: String.raw`
-\newcommand{\rzname}[1]{{\LARGE\bfseries #1}\par\vspace{1pt}}
+  },
+  // Compact: built to fit eight or more years on one page.
+  sprint: {
+    fonts: '\\usepackage[scale=0.95]{tgheros}\n\\renewcommand{\\familydefault}{\\sfdefault}',
+    margins: 'top=0.45in,bottom=0.4in,left=0.55in,right=0.55in',
+    spacing: 1.0,
+    list: LIST('1.05em', '0.6pt', '1.5pt'),
+    gap: '\\vspace{3pt}',
+    macros: String.raw`
+\newcommand{\rzname}[1]{{\fontsize{21}{23}\selectfont\bfseries #1}\par\vspace{1pt}}
 \newcommand{\rzheadline}[1]{{\normalsize\color{accent}\bfseries #1}\par\vspace{1pt}}
-\newcommand{\rzcontact}[1]{{\footnotesize #1}\par}
-\newcommand{\rzsection}[1]{\vspace{5pt}\noindent{\small\bfseries\color{accent}\MakeUppercase{#1}}\par\vspace{-3pt}\noindent{\color{accent}\rule{\linewidth}{0.5pt}}\par\vspace{2pt}}
-\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill {\small #2}\par\noindent{\small\textit{#3}}\hfill{\small\textit{#4}}\par}
-\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill {\small #2}\par}
+\newcommand{\rzcontact}[1]{{\footnotesize\color{black!80} #1}\par\vspace{1pt}}
+\newcommand{\rzsection}[1]{\vspace{6pt}\noindent{\small\bfseries\color{accent}\MakeUppercase{#1}}\par\vspace{-3.5pt}\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par\vspace{2.5pt}}
+\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill{\small #2}\par\noindent{\small\textit{#3}}\hfill{\small\textit{#4}}\par}
+\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill{\small #2}\par}
 \newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par}
 `,
-  northstar: String.raw`
-\newcommand{\rzname}[1]{\begin{center}{\fontsize{24}{26}\selectfont\scshape #1}\end{center}\vspace{-14pt}}
-\newcommand{\rzheadline}[1]{\begin{center}{\itshape #1}\end{center}\vspace{-12pt}}
-\newcommand{\rzcontact}[1]{\begin{center}{\small #1}\end{center}\vspace{-6pt}\noindent{\color{accent}\rule{\linewidth}{0.8pt}}\par}
-\newcommand{\rzsection}[1]{\vspace{8pt}\begin{center}{\large\scshape\bfseries\color{accent} #1}\end{center}\vspace{-14pt}\noindent\rule{\linewidth}{0.3pt}\par\vspace{3pt}}
-\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill #2\par\noindent\textit{#3}\hfill\textit{#4}\par\vspace{1pt}}
-\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill #2\par\vspace{1pt}}
-\newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par\vspace{1pt}}
+  },
+  // Executive: a refined text serif with a centred masthead and a double rule.
+  northstar: {
+    fonts: '\\usepackage{cochineal}',
+    margins: 'top=0.6in,bottom=0.55in,left=0.8in,right=0.8in',
+    spacing: 1.04,
+    list: LIST('1.3em', '2.2pt', '3pt'),
+    gap: '\\vspace{6pt}',
+    macros: String.raw`
+\newcommand{\rzname}[1]{{\centering{\fontsize{27}{30}\selectfont\scshape\color{accent} #1}\par}\vspace{3pt}}
+\newcommand{\rzheadline}[1]{{\centering{\large\itshape\color{black!75} #1}\par}\vspace{3pt}}
+\newcommand{\rzcontact}[1]{{\centering{\small #1}\par}\vspace{-1pt}\noindent{\color{accent}\rule{\linewidth}{1.2pt}}\par\vspace{-5pt}\noindent{\color{accent}\rule{\linewidth}{0.4pt}}\par}
+\newcommand{\rzsection}[1]{\vspace{14pt}\noindent{\large\scshape\bfseries\color{accent} #1}\par\vspace{-6.5pt}\noindent{\color{accent!55}\rule{\linewidth}{0.4pt}}\par\vspace{5pt}}
+\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill{\small #2}\par\noindent\textit{#3}\hfill{\small\textit{#4}}\par\vspace{2.5pt}}
+\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill{\small #2}\par\vspace{2.5pt}}
+\newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par\vspace{2pt}}
 `,
-  launchpad: String.raw`
-\newcommand{\rzname}[1]{{\fontsize{25}{27}\selectfont\bfseries #1}\par\vspace{1pt}}
-\newcommand{\rzheadline}[1]{{\large\color{accent}\bfseries #1}\par\vspace{2pt}}
-\newcommand{\rzcontact}[1]{{\small #1}\par}
-\newcommand{\rzsection}[1]{\vspace{8pt}\noindent\colorbox{accent}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\bfseries\MakeUppercase{#1}}}\par\vspace{3pt}}
-\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill #2\par\noindent{\color{accent}\textbf{#3}}\hfill{\small #4}\par\vspace{1pt}}
-\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill #2\par\vspace{1pt}}
-\newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par\vspace{1pt}}
+  },
+  // Bold: friendly sans with solid section bars. Education and projects come first.
+  launchpad: {
+    fonts: '\\usepackage{sourcesanspro}\n\\renewcommand{\\familydefault}{\\sfdefault}',
+    margins: 'top=0.55in,bottom=0.55in,left=0.7in,right=0.7in',
+    spacing: 1.08,
+    list: LIST('1.15em', '2pt', '3pt'),
+    gap: '\\vspace{6pt}',
+    macros: String.raw`
+\newcommand{\rzname}[1]{{\fontsize{28}{30}\selectfont\bfseries #1}\par\vspace{2pt}}
+\newcommand{\rzheadline}[1]{{\large\color{accent}\bfseries #1}\par\vspace{3pt}}
+\newcommand{\rzcontact}[1]{{\small #1}\par\vspace{2pt}}
+\newcommand{\rzsection}[1]{\vspace{11pt}\noindent\colorbox{accent}{\parbox{\dimexpr\linewidth-2\fboxsep}{\strut\color{white}\bfseries\MakeUppercase{#1}\strut}}\par\vspace{5pt}}
+\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill{\small #2}\par\noindent{\color{accent}\textbf{#3}}\hfill{\small #4}\par\vspace{2pt}}
+\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill{\small #2}\par\vspace{2pt}}
+\newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par\vspace{2pt}}
 `,
-  ink: String.raw`
-\newcommand{\rzname}[1]{{\LARGE\bfseries #1}\par\vspace{2pt}}
-\newcommand{\rzheadline}[1]{{\itshape #1}\par\vspace{1pt}}
-\newcommand{\rzcontact}[1]{{\small #1}\par}
-\newcommand{\rzsection}[1]{\vspace{9pt}\noindent{\bfseries\MakeUppercase{#1}}\par\vspace{2pt}}
-\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill #2\par\noindent\textit{#3}\hfill\textit{#4}\par\vspace{1pt}}
-\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill #2\par\vspace{1pt}}
-\newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par\vspace{1pt}}
+  },
+  // Signature: the look of a hand-tuned Overleaf resume. Green title and headings, gold rules, Charter text, dash bullets, tight margins.
+  signature: {
+    fonts: '\\usepackage{charter}',
+    margins: 'top=0.4in,bottom=0.45in,left=0.5in,right=0.5in',
+    spacing: 1.08,
+    list: LIST('2.1em', '1.2pt', '2pt', '-'),
+    gap: '\\vspace{5pt}',
+    macros: String.raw`
+\definecolor{accentline}{HTML}{A16F0B}
+\newcommand{\rzname}[1]{{\centering{\Huge\color{accent} #1}\par}\vspace{7pt}{\color{accentline}\hrule}\vspace{3pt}}
+\newcommand{\rzheadline}[1]{{\centering{\footnotesize\itshape #1}\par}\vspace{1pt}}
+\newcommand{\rzcontact}[1]{{\centering{\footnotesize #1}\par}\vspace{3pt}{\color{accentline}\hrule}\vspace{2pt}}
+\newcommand{\rzsection}[1]{\vspace{10pt}\noindent{\color{accent}\large\bfseries #1}\par\vspace{-5.5pt}\noindent{\color{accentline}\rule{\linewidth}{0.5pt}}\par\vspace{4pt}}
+\newcommand{\rzrole}[4]{\hspace{10pt}\textbf{#1}\hfill\textbf{#2}\par\hspace{10pt}\textit{#3}\hfill\textit{#4}\par\vspace{1.5pt}}
+\newcommand{\rzroleone}[2]{\hspace{10pt}\textbf{#1}\hfill\textbf{#2}\par\vspace{1.5pt}}
+\newcommand{\rzskill}[2]{\hspace{10pt}\textbf{#1:} #2\par\vspace{2pt}}
 `,
+  },
+  // Minimal: Times, black, no decoration. Space does the work.
+  ink: {
+    fonts: '\\usepackage{tgtermes}',
+    margins: 'top=0.7in,bottom=0.65in,left=0.85in,right=0.85in',
+    spacing: 1.08,
+    list: LIST('1.3em', '2.4pt', '3.5pt'),
+    gap: '\\vspace{8pt}',
+    macros: String.raw`
+\newcommand{\rzname}[1]{{\fontsize{23}{26}\selectfont\bfseries #1}\par\vspace{3pt}}
+\newcommand{\rzheadline}[1]{{\large\itshape #1}\par\vspace{3pt}}
+\newcommand{\rzcontact}[1]{{\small #1}\par\vspace{2pt}}
+\newcommand{\rzsection}[1]{\vspace{15pt}\noindent{\bfseries\MakeUppercase{#1}}\par\vspace{4pt}}
+\newcommand{\rzrole}[4]{\noindent\textbf{#1}\hfill{\small #2}\par\noindent\textit{#3}\hfill{\small\textit{#4}}\par\vspace{2.5pt}}
+\newcommand{\rzroleone}[2]{\noindent\textbf{#1}\hfill{\small #2}\par\vspace{2.5pt}}
+\newcommand{\rzskill}[2]{\noindent\textbf{#1:} #2\par\vspace{2pt}}
+`,
+  },
 })
 
-const LIST: Record<string, string> = {
-  default: '\\setlist[itemize]{leftmargin=1.2em,itemsep=1.2pt,topsep=2pt,parsep=0pt,partopsep=0pt,label={\\textbullet}}',
-  sprint: '\\setlist[itemize]{leftmargin=1.1em,itemsep=0.4pt,topsep=1pt,parsep=0pt,partopsep=0pt,label={\\textbullet}}',
-}
+const designOf = (id: string): Design => designs()[id] ?? designs().ledger
 
 function preamble(meta: TemplateMeta, o: BuildOptions, d: ResumeData) {
   const title = escapeLatex(`${d.basics.name || 'Resume'} - Resume`)
   const author = escapeLatex(d.basics.name || '')
+  const g = designOf(meta.id)
+  const paper = o.paper === 'a4' ? 'a4paper' : 'letterpaper'
   return String.raw`%% Generated by ProductRez - ${meta.name} template
 %% Single column, standard fonts, real text layer: built to survive ATS parsing.
-%% Compile with pdfLaTeX (Overleaf: Menu > Compiler > pdfLaTeX).
 \documentclass[${o.fontSize}pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{cmap}
-${FONTS[meta.id]}
-${geometry(meta.id, o)}
+${g.fonts}
+\usepackage[${paper},${g.margins}]{geometry}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage[hidelinks,pdftitle={${title}},pdfauthor={${author}}]{hyperref}
@@ -220,10 +288,11 @@ ${geometry(meta.id, o)}
 \pdfgentounicode=1
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
+\linespread{${g.spacing}}
 \raggedright
 \raggedbottom
-${meta.dense ? LIST.sprint : LIST.default}
-${macros()[meta.id].trim()}
+${g.list}
+${g.macros.trim()}
 `
 }
 
@@ -270,7 +339,7 @@ export function buildLatex(d: ResumeData, templateId: string, opts?: Partial<Bui
               : `\\rzroleone{${escapeLatex(x.title)}}{${dates(x.start, x.end)}}`
             return `${head}\n${items(x.bullets, o)}`
           })
-          .join('\\vspace{3pt}\n')
+          .join(`${designOf(meta.id).gap}\n`)
       )
     },
     projects: () => {
@@ -284,7 +353,7 @@ export function buildLatex(d: ResumeData, templateId: string, opts?: Partial<Bui
             const link = nonEmpty(p.link) ? `\\href{${escapeUrl(/^https?:\/\//i.test(p.link) ? p.link : `https://${p.link}`)}}{${escapeLatex(p.link.replace(/^https?:\/\/(www\.)?/i, ''))}}` : ''
             return `\\rzroleone{${title}}{${link}}\n${items(p.bullets, o)}`
           })
-          .join('\\vspace{3pt}\n')
+          .join(`${designOf(meta.id).gap}\n`)
       )
     },
     education: () => {
@@ -300,7 +369,7 @@ export function buildLatex(d: ResumeData, templateId: string, opts?: Partial<Bui
               .filter(Boolean)
             return `\\rzrole{${escapeLatex(e.school)}}{${dates(e.start, e.end)}}{${escapeLatex(e.degree)}}{${escapeLatex(e.location)}}\n${det.length ? items(det, o) : ''}`
           })
-          .join('\\vspace{2pt}\n')
+          .join(`${designOf(meta.id).gap}\n`)
       )
     },
     skills: () => {

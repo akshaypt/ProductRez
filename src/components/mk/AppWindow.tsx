@@ -76,7 +76,7 @@ function WritePane({ cursor, stop, root }: PaneProps) {
       <div className="aw-bar">
         <span className="tag">My PM resume ▾</span>
         {['Contact', 'Summary', 'Experience', 'Projects', 'Education', 'Skills'].map((x) => <span key={x} className="tag">{x}</span>)}
-        <span style={{ flex: 1 }} /><span className="tag on">Finish up &amp; preview</span>
+        <span style={{ flex: 1 }} /><span className="tag on">Preview</span>
       </div>
       <div className="aw-grid">
         <div style={{ background: 'var(--surface-2)', borderRadius: 14, padding: 14, height: 420, border: '1px solid var(--border)', overflow: 'hidden' }}>

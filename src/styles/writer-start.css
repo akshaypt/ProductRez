@@ -1,0 +1,67 @@
+/* Writer: start screen, template gallery, File menu, document title, download button */
+.start { max-width: 1180px; }
+.start-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+.start-head h1 { font-size: clamp(2rem, 4.2vw, 3rem); margin: 0 0 8px; }
+.start-head p { margin: 0; color: var(--text-2); max-width: 56ch; }
+.tg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 1100px) { .tg { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .tg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+.tg-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tg-card { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); transition: border-color 0.15s, transform 0.15s; align-content: start; }
+.tg-card:hover { border-color: var(--text-3); transform: translateY(-2px); }
+.tg-card:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.tg-card.on { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+.tg-doc { display: block; aspect-ratio: 8.5 / 11; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 24px -14px rgba(0,0,0,.6); }
+.tg-doc img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tg-meta { display: grid; gap: 2px; padding: 0 4px 4px; }
+.tg-meta b { font-weight: 600; }
+.tg-meta span { font-size: 0.8rem; color: var(--text-3); line-height: 1.4; }
+.tg-rec { font-style: normal; font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 1px 8px; justify-self: start; }
+.start-bar { position: sticky; bottom: 0; z-index: 5; margin-top: 22px; padding: 14px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--border); }
+.start-from { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.start-lbl { font-size: 0.86rem; color: var(--text-3); }
+@media (max-width: 900px) { .start-bar { bottom: calc(4.4rem + var(--safe-b, 0px)); } .start-bar .btn.lg { width: 100%; } }
+
+/* Document title and File menu (like a Google Doc) */
+.doc-title { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 6px 10px; font-size: 1.05rem; font-weight: 500; color: var(--text); width: min(26rem, 100%); flex: 0 1 26rem; min-width: 0; text-overflow: ellipsis; }
+.doc-title:hover { border-color: var(--border-strong); }
+.doc-title:focus { outline: none; border-color: var(--text-3); background: var(--surface); }
+.filemenu { position: relative; flex: none; }
+.filemenu-pop { left: 0; right: auto; min-width: 300px; max-height: min(70vh, 460px); overflow: auto; }
+.filemenu-pop button { grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px; }
+.filemenu-pop button.on { background: var(--surface-2); }
+.filemenu-pop button.danger { color: var(--red); }
+.filemenu-pop .fm-name { display: block; font-size: 0.9rem; color: var(--text); overflow-wrap: anywhere; }
+.filemenu-pop .fm-sub { display: block; font-size: 0.76rem; color: var(--text-3); }
+.filemenu-pop button:has(.fm-name) { grid-auto-flow: row; gap: 1px; }
+.fm-sep { height: 1px; background: var(--border); margin: 5px 4px; }
+.fm-label { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-3); padding: 4px 10px 2px; }
+
+/* Download button: a fixed width, so it never moves when its label changes */
+.writer-bar .bar-right { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }
+.btn-dl { min-width: 10.5rem; justify-content: center; white-space: nowrap; flex: none; }
+.btn-dl .spin { width: 15px; height: 15px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: dlspin 0.7s linear infinite; }
+@keyframes dlspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn-dl .spin { animation: none; border-right-color: currentColor; } }
+
+/* The real PDF as the preview */
+.pdf-wrap { padding: 12px; }
+.pdf-view { width: 100%; }
+.pdf-pages { display: grid; gap: 12px; justify-items: center; }
+.pdf-page { display: block; max-width: 100%; background: #fff; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 10px 28px -12px rgba(0,0,0,.5); }
+.pv-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+
+@media (max-width: 700px) {
+  .writer-bar .doc-title { flex: 1 1 100%; order: -1; width: 100%; }
+  .writer-bar .bar-right { margin-left: 0; flex: 1 1 100%; justify-content: space-between; }
+  .writer-bar .bar-right .btn-dl { margin-left: auto; }
+}
+
+/* Keep the toolbar (title, File, Download) in view while scrolling a long form */
+@media (min-width: 901px) {
+  .writer-bar { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 10px 0; margin-bottom: 0.9rem; }
+}
+
+.pdf-wait { display: grid; place-items: center; gap: 12px; align-content: center; aspect-ratio: 8.5 / 11; background: #fff; color: #555; border-radius: 3px; font-size: 0.9rem; }
+.pdf-wait .spin { width: 22px; height: 22px; border: 2px solid #bbb; border-right-color: transparent; border-radius: 50%; animation: dlspin 0.8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .pdf-wait .spin { animation: none; border-right-color: #bbb; } }

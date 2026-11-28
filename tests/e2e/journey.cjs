@@ -50,7 +50,8 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed 
   await p.goto(BASE + '/pricing')
   await p.click('[data-testid=buy-lifetime]')
   await p.waitForURL('**/writer', { timeout: 8000 })
-  await p.click('text=Load sample')
+  await p.getByRole('radio', { name: 'Sample' }).click()
+  await p.click('[data-testid=create-resume]')
   await p.waitForSelector('[data-testid=resume-paper]')
   // Download is always a PDF: one button, no menu of other formats.
   ok(/Download PDF/.test(await p.locator('[data-testid=export-btn]').innerText()), 'the Writer offers a single Download PDF button')

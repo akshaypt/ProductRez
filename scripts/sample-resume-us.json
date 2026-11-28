@@ -1,0 +1,86 @@
+{
+  "basics": {
+    "name": "Alex Morgan",
+    "headline": "Senior Product Manager · Payments & AI",
+    "email": "alex.morgan@example.com",
+    "phone": "+1 (415) 555-0142",
+    "location": "San Francisco, CA",
+    "linkedin": "linkedin.com/in/alexmorgan",
+    "website": ""
+  },
+  "summary": "Product manager who has taken two B2B payments products from 0 to $40M ARR. Strong in experimentation, pricing and LLM-powered automation.",
+  "experience": [
+    {
+      "id": "c85456d9-a44e-4a98-b9cb-ccb3b47ca67f",
+      "company": "Northwind Pay",
+      "title": "Senior Product Manager",
+      "location": "San Francisco, CA",
+      "start": "Jan 2021",
+      "end": "Present",
+      "bullets": [
+        "Owned the merchant onboarding roadmap across 3 squads; redesigned KYC after 40 customer interviews, lifting activation from 38% to 61% in two quarters",
+        "Launched usage-based pricing for 12,000 SMB accounts, adding $6.2M ARR and cutting churn from 5.1% to 3.8% via a 6-week A/B test",
+        "Built an LLM-assisted support copilot with Engineering and Support that deflected 27% of tickets and saved $1.1M annually"
+      ]
+    },
+    {
+      "id": "9e8daa62-2848-4ee7-b121-fbe749d6780e",
+      "company": "Halcyon Labs",
+      "title": "Product Manager",
+      "location": "Seattle, WA",
+      "start": "Mar 2018",
+      "end": "Dec 2020",
+      "bullets": [
+        "Shipped a self-serve billing portal for 8,000 customers, reducing support tickets 35% in 90 days",
+        "Ran 14 checkout experiments with SQL and Amplitude, improving conversion 12% (3.1% to 3.5%)"
+      ]
+    },
+    {
+      "id": "50fa1def-a6f8-4b61-930d-5c7181daad7a",
+      "company": "Brightpath",
+      "title": "Associate Product Manager",
+      "location": "Austin, TX",
+      "start": "Jul 2016",
+      "end": "Feb 2018",
+      "bullets": [
+        "Launched the first mobile checkout flow, driving 18% of revenue within two quarters",
+        "Wrote 40+ PRDs and ran weekly user interviews that reshaped the onboarding roadmap"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "dfed2559-72a1-494c-8044-1d20eb78929b",
+      "name": "Pricing Lab",
+      "tag": "Side project",
+      "link": "pricinglab.example.com",
+      "bullets": [
+        "Built a pricing-experiment simulator used by 1,500 PMs; featured in a product newsletter"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "11cd9242-82db-45e5-a64c-c6fb58f18eb3",
+      "school": "University of California, Berkeley",
+      "degree": "B.S. Computer Science",
+      "location": "Berkeley, CA",
+      "start": "2012",
+      "end": "2016",
+      "details": ""
+    }
+  ],
+  "skills": [
+    {
+      "id": "76241227-0b42-4cb5-a3f8-2864568ca691",
+      "label": "Product",
+      "items": "Roadmapping, Experimentation, Pricing, Customer discovery, Go-to-market"
+    },
+    {
+      "id": "f5a3b705-f099-4a26-9ee5-c2ce98fd145d",
+      "label": "Tools",
+      "items": "SQL, Amplitude, Looker, Jira, Figma"
+    }
+  ],
+  "extras": []
+}

@@ -47,13 +47,24 @@ real('Tectonic compile (offline, from the shipped cache)', () => {
     }
   }, 120000)
 
+  it('compiles every template with the Indian sample, on one page', async () => {
+    for (const t of TEMPLATES) {
+      const r = await compileTectonic(buildLatex(sampleResume('in'), t.id, { paper: 'a4', fontSize: t.fontSize, accent: t.accentDefault, boldMetrics: false }), RUNTIME)
+      expect(r.errors, t.id).toEqual([])
+      expect(r.ok, t.id).toBe(true)
+      expect(r.pages, t.id).toBe(1)
+    }
+  }, 120000)
+
   it.skipIf(!haveTxt)('keeps a clean text layer in reading order (what an ATS extracts)', async () => {
     const r = await compileTectonic(buildLatex(sampleResume(), 'ledger', { paper: 'letter', fontSize: 11, accent: '', boldMetrics: false }), RUNTIME)
     const text = pdfText(r.pdf)
     expect(text).toMatch(/Alex Morgan/)
     expect(text).toMatch(/Northwind Pay/)
-    expect(text.indexOf('Summary')).toBeLessThan(text.indexOf('Experience'))
-    expect(text.indexOf('Experience')).toBeLessThan(text.indexOf('Education'))
+    const low = text.toLowerCase() // small-caps headings come out as SUMMARY, which is what an ATS expects
+    expect(low.indexOf('summary')).toBeGreaterThan(-1)
+    expect(low.indexOf('summary')).toBeLessThan(low.indexOf('experience'))
+    expect(low.indexOf('experience')).toBeLessThan(low.indexOf('education'))
   }, 30000)
 
   it('is fast once warm', async () => {
