@@ -36,7 +36,7 @@ npm test -- tests/latexCompiler.test.ts      # runs against the real compiler; s
 
 ```bash
 cd services/latex-compiler
-gcloud run deploy latex-compiler --source . --region asia-south1 \
+gcloud run deploy latex-compiler --source . --region us-central1 \
   --memory 1Gi --cpu 1 --concurrency 3 --timeout 30 --min-instances 0 --max-instances 3 \
   --allow-unauthenticated --set-env-vars COMPILER_KEY=<a long random string>
 ```
