@@ -10,7 +10,7 @@ await p.goto(B+'/score');await p.waitForTimeout(1500);ok(new URL(p.url()).pathna
 await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.fill('input[type=email]','qa@test.dev');await p.getByRole('button',{name:/Continue/}).first().click();await p.waitForURL('**/score',{timeout:25000}).catch(()=>{});await p.waitForTimeout(1200)
 if(await p.getByRole('button',{name:/^Start$/}).count())await p.getByRole('button',{name:/^Start$/}).click()
 await p.goto(B+'/score');await p.waitForTimeout(1500)
-ok(await p.locator('[data-testid=file-input]').count()===1&&(await p.locator('main').innerText()).includes('scoring is always free'),n+': first visit shows the upload screen and says scoring is free')
+ok(await p.locator('[data-testid=file-input]').count()===1&&/scoring is always free/i.test(await p.locator('main').innerText()),n+': first visit shows the upload screen and says scoring is free')
 ok((await p.locator('main').innerText()).toLowerCase().includes('paste text')===false,n+': no paste option')
 await p.setInputFiles('[data-testid=file-input]',PDF);await p.waitForTimeout(2500)
 ok(await p.locator('select').count()===4,n+': level, focus, company and currency selects appear')

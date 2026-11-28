@@ -11,6 +11,7 @@ import { collectSubmission } from '../lib/g/collect'
 import { SCAN_MS, scanPlan, useScanTimeline, type ScanStage } from '../lib/g/scan'
 import { ConsentNote } from '../components/ConsentNote'
 import { WhyPicks } from '../components/WhyPicks'
+import { UploadSample } from '../components/score/UploadSample'
 import { AiLog } from '../components/g/AiLog'
 import '../styles/scan.css'
 import { mergePicks } from '../lib/g/autofill'
@@ -107,7 +108,7 @@ export default function Score() {
 
   return (
     <div className="page">
-      {!(saved && !showUpload) && (
+      {!(saved && !showUpload) && !(showUpload && phase !== 'running') && (
       <div className="page-head">
         <div>
           <span className="chip good">{ent.active ? 'Pro' : 'Free · scoring is always free'}</span>
@@ -151,15 +152,21 @@ export default function Score() {
           </div>
         </div>
       ) : showUpload ? (
-        <div className="stack">
+        <div className="up-grid">
+        <div className="stack up-main">
+          <header className="up-head">
+            <span className="up-eyebrow">{ent.active ? 'PM Resume Score · Pro' : 'PM Resume Score · free'}</span>
+            <h1>See your resume the way a hiring manager does</h1>
+            <p>Scored on impact, ownership, product craft, clarity and ATS safety. The file is read in your browser and never uploaded.</p>
+          </header>
           {saved && (
-            <div className="callout">
-              <Icon name="file" size={18} /> <span>Your account keeps one resume check. A new upload replaces <b>{saved.fileName}</b>.</span>
+            <div className="up-keep">
+              <span>Your account keeps one resume check. A new upload replaces <b>{saved.fileName}</b>.</span>
               <button className="link-btn" onClick={() => { setUploading(false); setErr('') }}>Cancel</button>
             </div>
           )}
           <div
-            className={`drop ${over ? 'over' : ''}`}
+            className={`drop up-drop ${over ? 'over' : ''}`}
             role="button"
             tabIndex={0}
             aria-label="Upload your resume"
@@ -170,9 +177,12 @@ export default function Score() {
             onDrop={(e) => { e.preventDefault(); setOver(false); void pick(e.dataTransfer.files[0]) }}
           >
             <input ref={input} type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden data-testid="file-input" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = '' }} />
-            <Icon name={loaded ? 'file' : 'upload'} size={44} />
-            <div className="big">{phase === 'reading' ? 'Reading your resume…' : loaded ? loaded.name : 'Drop your resume here'}</div>
-            <span className="muted">{loaded ? `${Math.round(loaded.size / 1024)} KB${loaded.pageCount ? ` · ${loaded.pageCount} page${loaded.pageCount > 1 ? 's' : ''}` : ''} · click to change` : 'or click to browse · PDF or DOCX, up to 5 MB'}</span>
+            <div className="up-page" aria-hidden="true"><i className="h" /><i /><i /><i style={{ width: '78%' }} /><i className="s" /><i /><i style={{ width: '88%' }} /><i style={{ width: '62%' }} /><i className="s" /><i /><i style={{ width: '80%' }} /></div>
+            <div className="up-drop-text">
+              <div className="big">{phase === 'reading' ? 'Reading your resume…' : over ? 'Drop to read it' : loaded ? loaded.name : 'Drop your resume here'}</div>
+              <span className="muted">{loaded ? `${Math.round(loaded.size / 1024)} KB${loaded.pageCount ? ` · ${loaded.pageCount} page${loaded.pageCount > 1 ? 's' : ''}` : ''}` : 'PDF or DOCX, up to 5 MB'}</span>
+              <span className="up-pick">{loaded ? 'Choose a different file' : 'Choose a file'}</span>
+            </div>
           </div>
           {loaded && (
             <div className="grid2" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
@@ -202,13 +212,15 @@ export default function Score() {
               <Icon name="x" size={18} /> <span>{err}</span>
             </div>
           )}
-          <button className="btn lg" onClick={run} disabled={!loaded || phase !== 'idle'}>
-            <Icon name="zap" size={20} /> Review my resume
-          </button>
+          <button className="btn lg up-go" onClick={run} disabled={!loaded || phase !== 'idle'}>Review my resume</button>
+          <p className="up-hint">{loaded ? 'Takes about 10 seconds' : 'Add your resume to start'}</p>
+          <ul className="up-facts">
+            {['Read in your browser', 'The file itself is never saved', 'Scoring is always free'].map((f) => <li key={f}><Icon name="check" size={15} strokeWidth={2.5} />{f}</li>)}
+          </ul>
           <ConsentNote />
-          <p className="faint" style={{ fontSize: '0.85rem' }}>
-            Scores measure PM-resume quality and parse-ability. No real ATS publishes a 0–100 number, so treat this as a diagnostic, not a guarantee. We save the parsed resume and score to your account, never the file itself.
-          </p>
+          <p className="up-legal">No real ATS publishes a 0–100 number, so treat the score as a diagnostic, not a guarantee.</p>
+        </div>
+        <UploadSample />
         </div>
       ) : saved ? (
         <ScoreDashboard report={saved.report} scan={saved} api={api} signedIn={!!user} onFix={goWriter} fixLabel={ent.active ? 'Fix in the Writer' : 'Unlock the Writer'} onUpload={() => { setUploading(true); setErr('') }} />
