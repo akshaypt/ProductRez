@@ -6,10 +6,8 @@ import { useApp } from '../state/app'
 import { ApiError, type Job } from '../lib/types'
 import { Icon } from '../components/Icon'
 import { AuthPrompt, LockCard } from '../components/Paywall'
-import { nextDrop, postedLabel } from '../lib/util'
+import { postedLabel } from '../lib/util'
 
-const TONES = ['#ffd6c9', '#d4c8ff', '#c9f0dd', '#ffe9a8', '#cfe0ff', '#ffd1e8']
-const tone = (s: string) => TONES[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % TONES.length]
 const LEVELS = { apm: 'APM / Entry', pm: 'PM', senior: 'Senior', lead: 'Lead / Group+' } as const
 const MODES = { remote: 'Remote', hybrid: 'Hybrid', onsite: 'On-site' } as const
 const NEW_MS = 72 * 3600 * 1000
@@ -35,7 +33,6 @@ function MatchLine({ job }: { job: Job }) {
 function JobCard({ job, idx = 0 }: { idx?: number; job: Job }) {
   return (
     <article className="job" style={{ ['--i' as string]: Math.min(idx, 12) }}>
-      <div className="logo-tile" style={{ background: tone(job.company) }} aria-hidden="true">{job.company[0]}</div>
       <div>
         <div className="t">{job.title}</div>
         <div className="muted">{job.company}</div>
@@ -75,7 +72,6 @@ export default function Jobs() {
   const [level, setLevel] = useState<string>('all')
   const [mode, setMode] = useState<string>('all')
   const [q, setQ] = useState('')
-  const [drop, setDrop] = useState(nextDrop())
 
   const loadJobs = () => {
     if (!api || !user || !ent.active) return
@@ -91,10 +87,6 @@ export default function Jobs() {
       .finally(() => setLoading(false))
   }
 
-  useEffect(() => {
-    const t = setInterval(() => setDrop(nextDrop()), 30000)
-    return () => clearInterval(t)
-  }, [])
   useEffect(() => {
     if (!api) return
     api.jobCounts().then(setCounts).catch(() => {})
@@ -125,7 +117,6 @@ export default function Jobs() {
   const open = (j: Job) => j.market === 'remote_global'
   const inCount = (jobs ?? []).filter((j) => j.country === 'IN' || open(j)).length
   const usCount = (jobs ?? []).filter((j) => j.country === 'US' || open(j)).length
-  const fresh = (jobs ?? []).filter(isNew).length
 
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
 
@@ -158,7 +149,6 @@ export default function Jobs() {
               <div className="rows">
                 {peek.map((j) => (
                   <article className="job" key={j.id}>
-                    <div className="logo-tile" style={{ background: tone(j.company) }} aria-hidden="true">{j.company[0]}</div>
                     <div>
                       <div className="t">{j.title}</div>
                       <div className="muted">{j.company}</div>
@@ -172,7 +162,7 @@ export default function Jobs() {
           ) : (
             <div className="blur" aria-hidden="true">
               {[0, 1, 2].map((i) => (
-                <div className="job" key={i}><div className="logo-tile" style={{ background: TONES[i] }}>★</div><div><div className="t">Senior Product Manager</div><div className="muted">Company name</div></div></div>
+                <div className="job" key={i}><div><div className="t">Senior Product Manager</div><div className="muted">Company name</div></div></div>
               ))}
             </div>
           )}
@@ -184,10 +174,6 @@ export default function Jobs() {
   return (
     <div className="page">
       {header}
-      <div className="drop-banner">
-        <Icon name="clock" />
-        <span><b>Next update in {drop.h}h {drop.m}m.</b> {fresh > 0 ? `${fresh} role${fresh > 1 ? 's' : ''} posted in the last 3 days. ` : ''}Roles older than 2 weeks are removed automatically.</span>
-      </div>
       {jobs && !hasMatch && (
         <div className="callout" style={{ marginBottom: 14 }}>
           <Icon name="score" size={18} /> <span>Score your resume to see how well each role matches you and what you are missing.</span>

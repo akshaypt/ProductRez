@@ -34,7 +34,7 @@ await p.screenshot({path:`j1-${n}-paid.png`})
 await p.getByLabel('PM focus').selectOption('ai_ml');await p.waitForTimeout(400);const ai=await p.locator('article.job').count();ok(ai>0&&ai<cards,n+': focus filter narrows ('+cards+' to '+ai+')')
 await p.getByLabel('PM focus').selectOption('all')
 await p.getByLabel('Sort').selectOption('new');await p.waitForTimeout(400);ok((await p.locator('article.job').first().innerText()).includes('· new'),n+': newest sort puts a new role first')
-ok((await p.locator('main').innerText()).includes('Next update in'),n+': banner says next update, not "drop"')
+ok(!(await p.locator('main').innerText()).includes('Next update in'),n+': the "Next update in" banner is gone')
 ok(!/LinkedIn|2 days/.test(await p.locator('main').innerText()),n+': no stale LinkedIn or 2-day copy on the page')
 const over=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(over<=0,n+': no horizontal overflow ('+over+')')
 ok(errs.length===0,n+': no errors '+JSON.stringify(errs.slice(0,2)));await c.close()}

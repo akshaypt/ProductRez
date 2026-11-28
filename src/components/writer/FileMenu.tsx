@@ -17,7 +17,7 @@ export function FileMenu({ list, cur, onNew, onCopy, onRename, onOpen, onDelete 
     return () => { document.removeEventListener('mousedown', down); window.removeEventListener('keydown', key) }
   }, [open])
   const run = (fn: () => void) => () => { setOpen(false); fn() }
-  const recent = [...list].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 8)
+  const recent = [...list].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 6)
   return (
     <div className="filemenu" ref={box}>
       <button className="btn sm ghost" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} data-testid="file-menu">File <Icon name="chevd" size={13} /></button>

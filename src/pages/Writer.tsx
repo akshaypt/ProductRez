@@ -192,7 +192,6 @@ export default function Writer() {
   const [starting, setStarting] = useState(false)
   const [titleDraft, setTitleDraft] = useState<string | null>(null)
   const titleRef = useRef<HTMLInputElement>(null)
-  const [jd, setJd] = useState('')
   const [savedScan, setSavedScan] = useState<LatestScan | null>(null)
   const saveTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const level = prefs.stage === 'senior' ? 'senior' : prefs.stage === 'aspiring' ? 'apm' : 'pm'
@@ -248,15 +247,6 @@ export default function Writer() {
       return null
     }
   }, [cur, level])
-
-  const matchReport = useMemo(() => {
-    if (!cur || jd.trim().length < 80) return null
-    try {
-      return scoreResume({ text: buildPlainText(cur.data), jobDescription: jd, targetLevel: level === 'apm' ? 'apm' : level === 'senior' ? 'senior' : 'auto' })
-    } catch {
-      return null
-    }
-  }, [cur, jd, level])
 
   // The real PDF is the preview, so what is on screen is exactly what gets downloaded. It updates a moment after the person stops editing.
   const generated = useMemo(() => {
@@ -467,13 +457,14 @@ export default function Writer() {
     }
   }
 
-  const score = matchReport ?? live
+  const score = live
   return (
-    <div className="page" style={{ maxWidth: 1440 }}>
+    <div className="page writer-page" style={{ maxWidth: 1440 }}>
       <div className="writer-bar">
         <input
           ref={titleRef}
           className="doc-title"
+          style={{ width: `${Math.min(Math.max((titleDraft ?? displayTitle(cur)).length + 2, 14), 40)}ch` }}
           value={titleDraft ?? displayTitle(cur)}
           placeholder="Untitled resume"
           aria-label="Resume name"
@@ -548,24 +539,13 @@ export default function Writer() {
           <div className="fside">
             <div className="wcard" style={{ textAlign: 'center' }}>
               <SemiGauge value={score?.overall ?? 0} size={230} />
-              <p className="faint" style={{ fontSize: '0.78rem', marginTop: 6 }}>{matchReport ? 'Scored against the job description below' : 'Live score of this draft'}</p>
+              <p className="faint" style={{ fontSize: '0.78rem', marginTop: 6 }}>Live score of this draft</p>
               <Link to="/score" className="btn ghost block" style={{ marginTop: 12 }}>Run the full review</Link>
             </div>
             <div className="wcard">
               <div className="tag" style={{ border: 0, padding: 0, height: 'auto', marginBottom: 10, display: 'flex' }}>Fix backlog</div>
               {(score?.findings ?? []).slice(0, 4).map((f) => (<div key={f.id} className="row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap', marginBottom: 8, fontSize: '0.86rem' }}><span className={`chip ${f.priority.toLowerCase()}`}>{f.priority}</span><span>{f.title}</span></div>))}
               {(score?.findings.length ?? 0) === 0 && <span className="muted" style={{ fontSize: '0.88rem' }}>Looking sharp. Nothing to fix.</span>}
-            </div>
-            <div className="wcard">
-              <div className="tag" style={{ border: 0, padding: 0, height: 'auto', marginBottom: 8, display: 'flex' }}>Keyword targeting</div>
-              <textarea className="textarea" rows={4} value={jd} onChange={(e) => setJd(e.target.value)} placeholder="Paste a job description to see which keywords your resume is missing…" aria-label="Job description" />
-              {matchReport?.keywordMatch && (
-                <div style={{ marginTop: 10 }}>
-                  <div className="row" style={{ justifyContent: 'space-between', fontSize: '0.86rem' }}><b>{matchReport.keywordMatch.percent}% match</b><span className="faint">{matchReport.keywordMatch.matched.length} of {matchReport.keywordMatch.matched.length + matchReport.keywordMatch.missing.length}</span></div>
-                  <div className="bar" style={{ margin: '6px 0 10px' }}><i style={{ width: `${matchReport.keywordMatch.percent}%`, background: 'var(--accent)' }} /></div>
-                  <div className="kw">{matchReport.keywordMatch.missing.slice(0, 10).map((k) => <span key={k} className="chip warn">{k}</span>)}</div>
-                </div>
-              )}
             </div>
           </div>
         </div>
