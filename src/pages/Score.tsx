@@ -48,7 +48,7 @@ export default function Score() {
       const r = await readResume(f)
       const s = await suggest(r)
       if (s.message) { setErr(s.message); return }
-      const fallback = prefs.stage === 'senior' ? 'Senior PM' : prefs.stage === 'aspiring' ? 'APM (0–2 yrs)' : 'Product Manager'
+      const fallback = LEVELS.find((l) => l.v === prefs.stage)?.label ?? 'Product Manager'
       setLoaded(r)
       // Take the previous auto-picks now: the updater below runs later, after the ref has been moved on to the new suggestion.
       const prevAuto = autoRef.current

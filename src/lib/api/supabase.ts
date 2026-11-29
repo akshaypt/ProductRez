@@ -109,10 +109,14 @@ export function createSupabaseApi(): Api {
       await sb.auth.signOut()
     },
     async getEntitlement(): Promise<Entitlement> {
-      const { data } = await sb.from('entitlements').select('plan,lifetime,expires_at').maybeSingle()
+      const { data } = await sb.from('entitlements').select('plan,lifetime,expires_at,updated_at').maybeSingle()
       if (!data) return { active: false, plan: 'none', expiresAt: null }
       const active = data.lifetime || (!!data.expires_at && new Date(data.expires_at) > new Date())
-      return { active, plan: active ? (data.plan as PlanId) : 'none', expiresAt: data.expires_at }
+      return { active, plan: active ? (data.plan as PlanId) : 'none', expiresAt: data.expires_at, activatedAt: (data.updated_at as string | null) ?? null }
+    },
+    async getLastPayment() {
+      const { data } = await sb.from('payments').select('plan,amount_paise,currency,status,created_at').eq('status', 'paid').order('created_at', { ascending: false }).limit(1).maybeSingle()
+      return data ? { plan: data.plan as string, amountPaise: Number(data.amount_paise), currency: String(data.currency ?? 'INR'), paidAt: data.created_at as string } : null
     },
     async getSavedScore() {
       const { data } = await sb.from('score_usage').select('report').order('created_at', { ascending: false }).limit(1).maybeSingle()

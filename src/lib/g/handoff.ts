@@ -27,7 +27,6 @@ export function takeHandoff(): Handoff | null {
   return h && Date.now() - h.ts < TTL ? h : null
 }
 
-export function stageFor(levelLabel: string | null): 'pm' | 'senior' {
-  const v = LEVELS.find((l) => l.label === levelLabel)?.v
-  return v === 'senior' || v === 'lead' ? 'senior' : 'pm'
+export function stageFor(levelLabel: string | null): 'apm' | 'pm' | 'senior' | 'lead' {
+  return LEVELS.find((l) => l.label === levelLabel)?.v ?? 'pm'
 }

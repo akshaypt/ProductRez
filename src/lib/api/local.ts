@@ -47,10 +47,10 @@ const DAY = 86400000
 
 export function createLocalApi(): Api {
   const entitlement = (): Entitlement => {
-    const e = read<{ plan: PlanId; expiresAt: string | null } | null>(K.ent, null)
+    const e = read<{ plan: PlanId; expiresAt: string | null; activatedAt?: string } | null>(K.ent, null)
     if (!e) return { active: false, plan: 'none', expiresAt: null }
     const active = e.plan === 'lifetime' || (!!e.expiresAt && new Date(e.expiresAt) > new Date())
-    return { active, plan: active ? e.plan : 'none', expiresAt: e.expiresAt }
+    return { active, plan: active ? e.plan : 'none', expiresAt: e.expiresAt, activatedAt: e.activatedAt ?? null }
   }
   const requirePaid = () => {
     if (!entitlement().active) throw new ApiError('paywall')
@@ -83,6 +83,11 @@ export function createLocalApi(): Api {
     async deleteAccount() {
       Object.keys(localStorage).filter((k) => k.startsWith('pr.')).forEach((k) => localStorage.removeItem(k))
       emit()
+    },
+    async getLastPayment() {
+      const e = entitlement()
+      const price = ({ month: 299, six_months: 599, lifetime: 999 } as Record<string, number>)[e.plan]
+      return e.active && e.activatedAt && price ? { plan: e.plan, amountPaise: price * 100, currency: 'INR', paidAt: e.activatedAt } : null
     },
     async getEntitlement() {
       return entitlement()
@@ -188,8 +193,9 @@ export function createLocalApi(): Api {
       const now = Date.now()
       const cur = entitlement()
       const base = cur.active && cur.expiresAt ? Math.max(now, new Date(cur.expiresAt).getTime()) : now
-      if (plan === 'lifetime') write(K.ent, { plan, expiresAt: null })
-      else write(K.ent, { plan, expiresAt: new Date(base + (plan === 'month' ? 30 : 182) * DAY).toISOString() })
+      const activatedAt = new Date(now).toISOString()
+      if (plan === 'lifetime') write(K.ent, { plan, expiresAt: null, activatedAt })
+      else write(K.ent, { plan, expiresAt: new Date(base + (plan === 'month' ? 30 : 182) * DAY).toISOString(), activatedAt })
     },
   }
 }

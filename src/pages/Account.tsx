@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
-import type { LatestScan } from '../lib/types'
+import type { LastPayment, LatestScan } from '../lib/types'
 import { Link, useNavigate } from 'react-router-dom'
 import { CONTACT_EMAIL } from '../data/site'
 import { useApp } from '../state/app'
 import { AuthPrompt } from '../components/Paywall'
-import { useInstall } from '../components/InstallPrompt'
+import { installSteps, useInstall } from '../components/InstallPrompt'
+import { PLANS } from '../data/plans'
+import { LEVELS } from '../lib/g/data'
+import '../styles/account.css'
 import { formatDate } from '../lib/util'
 import { Icon } from '../components/Icon'
 
@@ -16,24 +19,47 @@ export default function Account() {
   const [busy, setBusy] = useState(false)
   const nav = useNavigate()
   const [scan, setScan] = useState<LatestScan | null>(null)
+  const [pay, setPay] = useState<LastPayment | null>(null)
+  const [steps, setSteps] = useState(false)
   useEffect(() => { if (api && user) api.getLatestScan().then(setScan).catch(() => {}) }, [api, user])
+  useEffect(() => { if (api && user && ent.active) api.getLastPayment().then(setPay).catch(() => {}) }, [api, user, ent.active])
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 240 }} /></div>
   if (!user) return <div className="page"><AuthPrompt title="You’re not signed in" body="Sign in to see your plan and settings." onSignIn={() => openAuth()} /></div>
   return (
     <div className="page" style={{ maxWidth: 760, marginLeft: 0 }}>
       <div className="page-head"><div><h1 style={{ fontSize: 'clamp(2rem,4.5vw,3rem)' }}>Account</h1><p>{user.email}</p></div></div>
       <div className="stack">
-        <div className="card">
-          <h3>Plan</h3>
-          <p style={{ margin: '8px 0' }}>
-            {ent.active ? (ent.plan === 'lifetime' ? <><span className="chip good">Lifetime</span> You have access forever.</> : <><span className="chip good">Pro</span> Active until <b>{formatDate(ent.expiresAt)}</b>.</>) : <><span className="chip">Free</span> 1 free resume score.</>}
-          </p>
-          <Link className="btn" to="/pricing">{ent.active && ent.plan !== 'lifetime' ? 'Extend plan' : ent.active ? 'View plans' : 'Unlock everything'}</Link>
+        <div className="card stack plan-card">
+          <h3>Your plan</h3>
+          {ent.active ? (() => {
+            const plan = PLANS.find((p) => p.id === ent.plan)
+            const lifetime = ent.plan === 'lifetime'
+            const left = ent.expiresAt ? Math.max(0, Math.ceil((new Date(ent.expiresAt).getTime() - Date.now()) / 86_400_000)) : null
+            const bought = pay?.paidAt ?? ent.activatedAt ?? null
+            const money = pay ? `${pay.currency === 'INR' ? '₹' : pay.currency + ' '}${(pay.amountPaise / 100).toLocaleString('en-IN')}` : null
+            return (
+              <>
+                <div className="row" style={{ gap: 10 }}><span className="chip good">{plan?.name ?? 'Pro'}</span><span className="muted">Current plan · active</span></div>
+                <dl className="plan-facts">
+                  <div><dt>{pay ? 'Purchased on' : 'Started on'}</dt><dd>{bought ? formatDate(bought) : 'Not recorded'}</dd></div>
+                  {money && <div><dt>Amount paid</dt><dd>{money}</dd></div>}
+                  <div><dt>{lifetime ? 'Valid until' : 'Active until'}</dt><dd>{lifetime ? 'Never expires' : <>{formatDate(ent.expiresAt)}{left !== null && <span className="muted"> · {left} {left === 1 ? 'day' : 'days'} left</span>}</>}</dd></div>
+                </dl>
+                {!lifetime && <Link className="btn" to="/pricing" style={{ alignSelf: 'flex-start' }}>Extend plan</Link>}
+              </>
+            )
+          })() : (
+            <>
+              <div className="row" style={{ gap: 10 }}><span className="chip">Free</span><span className="muted">Current plan</span></div>
+              <p className="muted">1 free resume score. Unlock the Writer, Early Access Jobs and Learn.</p>
+              <Link className="btn" to="/pricing" style={{ alignSelf: 'flex-start' }}>Unlock everything</Link>
+            </>
+          )}
         </div>
         <div className="card stack">
           <h3>Preferences</h3>
           <div className="field"><span className="label">Currency for pay</span><div className="seg" role="group" aria-label="Currency">{(['INR', 'USD'] as const).map((c) => <button key={c} aria-pressed={prefs.currency === c} onClick={() => setPrefs({ currency: c })}>{c === 'INR' ? '₹ INR' : '$ USD'}</button>)}</div><span className="faint" style={{ fontSize: '0.85rem' }}>Used for pay bands in your next resume check. Left unset, we read it from your resume.</span></div>
-          <div className="field"><span className="label">Experience</span><div className="seg" role="group" aria-label="Stage">{([['aspiring', 'Aspiring'], ['pm', 'PM / APM'], ['senior', 'Senior+']] as const).map(([v, l]) => <button key={v} aria-pressed={prefs.stage === v} onClick={() => setPrefs({ stage: v })}>{l}</button>)}</div></div>
+          <div className="field"><label className="label" htmlFor="exp">Experience level</label><select id="exp" className="select" value={prefs.stage} onChange={(e) => setPrefs({ stage: e.target.value as typeof prefs.stage })}>{LEVELS.map((l) => <option key={l.v} value={l.v}>{l.label}</option>)}</select><span className="faint" style={{ fontSize: '0.85rem' }}>The same levels are used when you score a resume, filter jobs and pick a resume template.</span></div>
           <div className="field"><span className="label">Theme</span><div className="seg" role="group" aria-label="Theme">{(['system', 'light', 'dark'] as const).map((t) => <button key={t} aria-pressed={prefs.theme === t} onClick={() => setPrefs({ theme: t })}>{t[0].toUpperCase() + t.slice(1)}</button>)}</div></div>
         </div>
         <div className="card stack">
@@ -51,9 +77,15 @@ export default function Account() {
             <p className="muted">Nothing saved yet. Your latest resume check appears here once you score a resume.</p>
           )}
         </div>
-        <div className="card stack">
+        <div className="card stack install-card">
           <h3>Install the app</h3>
-          {installed ? <p className="muted">ProductRez is installed on this device.</p> : canInstall ? <button className="btn" onClick={install}><Icon name="download" size={18} /> Install ProductRez</button> : ios ? <p className="muted">On iPhone or iPad: tap the Share icon, then <b>Add to Home Screen</b>.</p> : <p className="muted">Use your browser’s menu → “Install app” to add ProductRez to your device.</p>}
+          {installed ? <p className="row" style={{ gap: 8 }}><Icon name="check" size={16} /> ProductRez is installed on this device.</p> : (
+            <>
+              <p className="muted">Opens full screen like an app, loads faster and keeps working with a weak connection.</p>
+              <button className="btn" style={{ alignSelf: 'flex-start' }} onClick={() => (canInstall ? void install() : setSteps(true))}><Icon name="download" size={18} /> Install ProductRez</button>
+              {steps && !canInstall && (() => { const h = installSteps(); return <div className="install-steps" role="note"><b>Install on {h.browser}</b><ol>{h.steps.map((t) => <li key={t}>{t}</li>)}</ol></div> })()}
+            </>
+          )}
         </div>
         <div className="card stack">
           <h3>Help &amp; legal</h3>

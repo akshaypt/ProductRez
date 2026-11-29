@@ -18,4 +18,4 @@ export function TemplateGallery({ selected, onSelect, recommended = [], compact 
   )
 }
 
-export const recommendedFor = (stage: string): string[] => (stage === 'apm' ? ['launchpad', 'ledger'] : stage === 'senior' ? ['northstar', 'sprint', 'ledger'] : ['roadmap', 'ledger'])
+export const recommendedFor = (stage: string): string[] => (stage === 'apm' ? ['launchpad', 'ledger'] : stage === 'senior' || stage === 'lead' ? ['northstar', 'sprint', 'ledger'] : ['roadmap', 'ledger'])

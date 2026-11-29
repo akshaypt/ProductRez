@@ -10,7 +10,11 @@ export interface Entitlement {
   active: boolean
   plan: PlanId | 'none'
   expiresAt: string | null
+  /** When the plan was last set (bought, extended or granted). */
+  activatedAt?: string | null
 }
+/** The latest completed payment, shown on the Account page. */
+export interface LastPayment { plan: string; amountPaise: number; currency: string; paidAt: string }
 export interface Job {
   id: string
   title: string
@@ -121,6 +125,7 @@ export interface Api {
   signOut(): Promise<void>
   deleteAccount(): Promise<void>
   getEntitlement(): Promise<Entitlement>
+  getLastPayment(): Promise<LastPayment | null>
   getSavedScore(): Promise<ScoreReport | null>
   getLatestScan(): Promise<LatestScan | null>
   saveLatestScan(s: Omit<LatestScan, 'updatedAt'>): Promise<void>

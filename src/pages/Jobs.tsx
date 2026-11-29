@@ -11,6 +11,7 @@ import '../styles/jobs.css'
 import { Facts, Logo, Score, Skills, LEVELS, MODES } from '../components/jobs/parts'
 import { cachedJobs, loadJobs } from '../lib/jobsStore'
 import { citiesOf } from '../lib/cities'
+import { LEVELS as LEVEL_OPTIONS } from '../lib/g/data'
 import { useViewed } from '../lib/viewedJobs'
 
 const PAGE = 15
@@ -122,7 +123,8 @@ export default function Jobs() {
     api.getLatestScan().then((s) => {
       if (!live || !s) return
       const prof = profileFromReport(s.report)
-      const lv = s.picks.level && s.picks.level in LEVELS ? s.picks.level : prof.level
+      const picked = LEVEL_OPTIONS.find((l) => l.label === s.picks.level)?.v // the score page stores the level's name
+      const lv = picked ?? prof.level
       const tr = s.picks.track && TRACKS.some((t) => t.v === s.picks.track) ? s.picks.track : prof.track
       setLevel((cur) => { if (cur === 'all' && lv in LEVELS) { setLevelFromResume(true); return lv } return cur })
       setTrack((cur) => (cur === 'all' && tr ? tr : cur))

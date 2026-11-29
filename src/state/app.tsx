@@ -8,7 +8,7 @@ import { anonId } from '../lib/g/collect'
 export interface Prefs {
   /** Chosen by the person, or read from their resume. Null until one of those happens; never guessed. */
   currency: Currency | null
-  stage: 'aspiring' | 'pm' | 'senior'
+  stage: 'apm' | 'pm' | 'senior' | 'lead' // the same four levels as the score page and the jobs filter
   onboarded: boolean
   theme: 'system' | 'light' | 'dark'
 }
@@ -43,7 +43,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Ctx['toasts']>([])
   const [prefs, setPrefsState] = useState<Prefs>(() => {
     const { region: _old, ...saved } = store.get<Partial<Prefs> & { region?: string }>('pr.prefs', {})
-    return { currency: null, stage: 'pm', onboarded: false, theme: 'dark', ...saved }
+    const stage = (saved.stage as string) === 'aspiring' ? 'apm' : saved.stage // older saves had 'aspiring'
+    return { currency: null, stage: 'pm', onboarded: false, theme: 'dark', ...saved, ...(stage ? { stage } : {}) } as Prefs
   })
 
   const setPrefs = useCallback((p: Partial<Prefs>) => {

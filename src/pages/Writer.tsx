@@ -194,7 +194,7 @@ export default function Writer() {
   const titleRef = useRef<HTMLInputElement>(null)
   const [savedScan, setSavedScan] = useState<LatestScan | null>(null)
   const saveTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const level = prefs.stage === 'senior' ? 'senior' : prefs.stage === 'aspiring' ? 'apm' : 'pm'
+  const level = prefs.stage
 
   useEffect(() => {
     if (!api || !user || !ent.active) {
@@ -205,7 +205,7 @@ export default function Writer() {
     api.listResumes().then((rs) => {
       const imported = params.get('import') ? store.get<ResumeData | null>('pr.writer.import', null) : null
       if (imported) {
-        const r = newResume(withIds(imported), recommendedFor(prefs.stage === 'senior' ? 'senior' : prefs.stage === 'aspiring' ? 'apm' : 'pm')[0])
+        const r = newResume(withIds(imported), recommendedFor(prefs.stage)[0])
         store.set('pr.writer.import', null)
         setList([r, ...rs])
         setCur(r)

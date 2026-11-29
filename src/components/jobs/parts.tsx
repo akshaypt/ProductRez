@@ -4,8 +4,10 @@ import { Icon } from '../Icon'
 import { useApp } from '../../state/app'
 import { useViewed } from '../../lib/viewedJobs'
 import { dayLabel } from '../../lib/util'
+import { LEVELS as LEVEL_OPTIONS } from '../../lib/g/data'
 
-export const LEVELS = { apm: 'APM / Entry', pm: 'PM', senior: 'Senior', lead: 'Lead / Group+' } as const
+/** The same four level names as the score page, onboarding and the account page. */
+export const LEVELS = Object.fromEntries(LEVEL_OPTIONS.map((l) => [l.v, l.label])) as Record<'apm' | 'pm' | 'senior' | 'lead', string>
 export const MODES = { remote: 'Remote', hybrid: 'Hybrid', onsite: 'On-site' } as const
 export const money = (j: Job) => (j.salary ? (j.salary.currency === 'INR' ? `₹${j.salary.min}–${j.salary.max}L` : `$${j.salary.min}–${j.salary.max}k`) : null)
 const hue = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h }

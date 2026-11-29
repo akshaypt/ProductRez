@@ -1,0 +1,10 @@
+/* Account: plan details and install steps */
+.plan-facts { display: grid; gap: 10px; margin: 4px 0 6px; }
+.plan-facts > div { display: grid; grid-template-columns: minmax(120px, 160px) 1fr; gap: 12px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--border); }
+.plan-facts dt { color: var(--text-2); font-size: 0.88rem; }
+.plan-facts dd { margin: 0; font-weight: 600; }
+.plan-facts dd .muted { font-weight: 400; }
+.install-steps { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); font-size: 0.92rem; }
+.install-steps ol { margin: 8px 0 0; padding-left: 1.2rem; display: grid; gap: 4px; }
+@media (max-width: 520px) { .plan-facts > div { grid-template-columns: 1fr; gap: 2px; } }
+.install-card > .btn, .plan-card > .btn { width: auto; justify-self: start; align-self: flex-start; }

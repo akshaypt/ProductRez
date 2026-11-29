@@ -1,12 +1,15 @@
 import { useFocusTrap } from '../lib/useFocusTrap'
 import { useState } from 'react'
 import { useApp, type Prefs } from '../state/app'
+import { LEVELS } from '../lib/g/data'
 
-const STAGES: { id: Prefs['stage']; t: string; d: string }[] = [
-  { id: 'aspiring', t: 'Aspiring PM', d: 'Breaking in or switching careers' },
-  { id: 'pm', t: 'PM / APM', d: '0–6 years in product' },
-  { id: 'senior', t: 'Senior PM or above', d: 'Leading products and people' },
-]
+const HINT: Record<Prefs['stage'], string> = {
+  apm: 'Breaking in, or your first years in product',
+  pm: 'Owning a product or area day to day',
+  senior: 'Leading a product line and mentoring',
+  lead: 'Leading PMs or a group of products',
+}
+const STAGES: { id: Prefs['stage']; t: string; d: string }[] = LEVELS.map((l) => ({ id: l.v, t: l.label, d: HINT[l.v] }))
 
 export function Onboarding() {
   const { user, prefs, setPrefs } = useApp()
