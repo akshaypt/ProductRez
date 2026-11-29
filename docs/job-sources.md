@@ -52,7 +52,7 @@ Each feed is independent: if one fails, the others still run (the run result sho
 |---|---|---|---|
 | Himalayas | none | remote roles worldwide with full descriptions, searched for "product manager" | kept only when open to India, the US or anywhere; labelled "via Himalayas" |
 | Remote OK | none | remote tech roles tagged product | its terms ask for a link back: Apply goes to its page, labelled "via Remote OK" |
-| Adzuna | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | India and US search | **off by default**; needs keys (their pricing and sign-up may need a card); short snippet only |
+| Adzuna | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | India search, one call per weekday (the free trial allows 25 calls a month; calls are logged in `feed_calls` and capped at 22 a month) | **off until both secrets exist**; the 9:00 AM run asks for it; short snippet only |
 
 Roles from feeds are stored with `source` set to the feed and no company board (`company_id` is null), so they age out after 72 hours like any other.
 Remotive, Arbeitnow and Working Nomads were checked and add almost nothing for product roles, so they are not used.

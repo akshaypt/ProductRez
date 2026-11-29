@@ -296,9 +296,20 @@ export async function enrich(c: BoardCo, r: RawJob, getJson: (url: string) => Pr
  * Adzuna is a licensed job-search API (not a company board): one search per country for product-manager roles.
  * Needs a free app id and key (ADZUNA_APP_ID, ADZUNA_APP_KEY). Its text is a short snippet, and every role must link back through `redirect_url`.
  */
-export const ADZUNA_COUNTRIES = ['in', 'us'] as const
-export const adzunaUrl = (country: string, page: number, id: string, key: string): string =>
-  `https://api.adzuna.com/v1/api/jobs/${country}/search/${page}?app_id=${encodeURIComponent(id)}&app_key=${encodeURIComponent(key)}&results_per_page=50&what=${encodeURIComponent('product manager')}&max_days_old=2&sort_by=date&content-type=application/json`
+/** India only, one call: the free trial allows 25 calls a month. */
+export const ADZUNA_COUNTRIES = ['in'] as const
+export const adzunaUrl = (country: string, page: number, id: string, key: string, maxDaysOld = 2): string =>
+  `https://api.adzuna.com/v1/api/jobs/${country}/search/${page}?app_id=${encodeURIComponent(id)}&app_key=${encodeURIComponent(key)}&results_per_page=50&what=${encodeURIComponent('product manager')}&max_days_old=${maxDaysOld}&sort_by=date&content-type=application/json`
+
+/** Whether Adzuna may be called now: a weekday in India, nothing in the last 20 hours, and under the monthly budget (22 of the 25 free calls). */
+export function adzunaAllowed(now: Date, callsThisMonth: number, hoursSinceLastCall: number | null): { ok: boolean; why?: string; monday: boolean } {
+  const ist = new Date(now.getTime() + 5.5 * 3_600_000)
+  const dow = ist.getUTCDay()
+  if (dow === 0 || dow === 6) return { ok: false, why: 'weekend', monday: false }
+  if (callsThisMonth >= 22) return { ok: false, why: 'monthly budget used', monday: dow === 1 }
+  if (hoursSinceLastCall !== null && hoursSinceLastCall < 20) return { ok: false, why: 'already called today', monday: dow === 1 }
+  return { ok: true, monday: dow === 1 } // Monday also has to cover the weekend
+}
 
 export function normalizeAdzuna(json: J, keep?: Keep, country = 'in'): (RawJob & { company: string })[] {
   return (json?.results ?? []).filter((j: J) => !keep || keep(String(j.title ?? ''), iso(j.created))).map((j: J) => ({

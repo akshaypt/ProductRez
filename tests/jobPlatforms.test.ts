@@ -208,3 +208,24 @@ describe('company careers pages (schema.org JobPosting)', () => {
     expect(normalizeCareers({ jobs: [{ title: 'Product Manager', datePosted: '2026-11-29', validThrough: '2026-10-01', _url: 'https://x/y' }] }, all, NOW)).toHaveLength(0)
   })
 })
+
+describe('Adzuna call budget (free trial: 25 calls a month)', () => {
+  it('calls once a day, on weekdays in India, inside the monthly budget', async () => {
+    const { adzunaAllowed } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    const tue = new Date('2026-12-01T03:30:00Z') // Tuesday 9:00 AM IST
+    const mon = new Date('2026-11-30T03:30:00Z') // Monday 9:00 AM IST
+    const sat = new Date('2026-11-28T03:30:00Z')
+    const sun = new Date('2026-11-29T03:30:00Z')
+    expect(adzunaAllowed(tue, 3, null)).toMatchObject({ ok: true, monday: false })
+    expect(adzunaAllowed(mon, 3, 63)).toMatchObject({ ok: true, monday: true })
+    expect(adzunaAllowed(sat, 0, null)).toMatchObject({ ok: false, why: 'weekend' })
+    expect(adzunaAllowed(sun, 0, null)).toMatchObject({ ok: false, why: 'weekend' })
+    expect(adzunaAllowed(tue, 3, 6)).toMatchObject({ ok: false, why: 'already called today' })
+    expect(adzunaAllowed(tue, 22, 24)).toMatchObject({ ok: false, why: 'monthly budget used' })
+    expect(adzunaAllowed(tue, 21, 24).ok).toBe(true)
+  })
+  it('a 9:00 AM IST run on a Sunday-evening UTC date is still judged by the India weekday', async () => {
+    const { adzunaAllowed } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    expect(adzunaAllowed(new Date('2026-11-29T20:00:00Z'), 0, null).ok).toBe(true) // Monday 1:30 AM in India
+  })
+})

@@ -1,6 +1,6 @@
 // @ts-nocheck - Deno runtime
 import { adminClient, safeEqual } from '../_shared/http.ts'
-import { robotsAllows, ADZUNA_COUNTRIES, adzunaUrl, boardIds, enrich, fetchBoard, himalayasUrl, keepFor, needsDetail, normalize, normalizeAdzuna, normalizeHimalayas, normalizeRemoteOk, REMOTEOK_URL, toRow } from '../_shared/jobs/sources.ts'
+import { robotsAllows, adzunaAllowed, ADZUNA_COUNTRIES, adzunaUrl, boardIds, enrich, fetchBoard, himalayasUrl, keepFor, needsDetail, normalize, normalizeAdzuna, normalizeHimalayas, normalizeRemoteOk, REMOTEOK_URL, toRow } from '../_shared/jobs/sources.ts'
 
 // Daily job ingestion, started by pg_cron (see the migration that schedules it). It reads each tracked company's public
 // job board (Greenhouse, Lever or Ashby), keeps fresh product-manager roles in the US, India and remote-global markets,
@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
 
   // Job feeds that list many companies, for roles outside the boards above. Himalayas and Remote OK are free and need no key;
   // Adzuna (a licensed search API) switches on only when its keys are set. Each feed is independent: one failing never stops the others.
-  const feeds: Record<string, { stored: number; error?: string }> = {}
+  const feeds: Record<string, { stored: number; error?: string; skipped?: string }> = {}
   const store = async (feed: string, token: string, raw: any[], now: Date) => { // eslint-disable-line @typescript-eslint/no-explicit-any
     const rows = raw.map((r) => toRow(r, { id: feed, ats: feed as any, token, name: r.company, archetype: null }, now, WINDOW_HOURS)).filter(Boolean)
     if (rows.length) { const { error: e } = await admin.from('jobs').upsert(rows, { onConflict: 'id' }); if (e) throw new Error(e.message); feeds[feed].stored += rows.length }
@@ -112,16 +112,23 @@ Deno.serve(async (req) => {
     }
   })
   await runFeed('remoteok', async (now) => store('remoteok', 'feed', normalizeRemoteOk(await getJson(REMOTEOK_URL), keepFor(now, WINDOW_HOURS)), now))
+  // Adzuna (licensed search API): the free trial allows 25 calls a month, so it is called at most once a day, on weekdays, for India only,
+  // and only when the run asks for it ({"adzuna": true}, set on the 9:00 AM job). Each call is logged first so a failure still counts.
   const azId = Deno.env.get('ADZUNA_APP_ID'), azKey = Deno.env.get('ADZUNA_APP_KEY')
-  if (azId && azKey) {
+  if (azId && azKey && body.adzuna === true) {
     await runFeed('adzuna', async (now) => {
-      for (const country of ADZUNA_COUNTRIES) {
-        for (let page = 1; page <= 4; page++) {
-          const json = await getJson(adzunaUrl(country, page, azId, azKey))
-          await store('adzuna', country, normalizeAdzuna(json, keepFor(now, WINDOW_HOURS), country), now)
-          if ((json?.results?.length ?? 0) < 50) break
-        }
-      }
+      const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString()
+      const { count } = await admin.from('feed_calls').select('*', { count: 'exact', head: true }).eq('feed', 'adzuna').gte('called_at', monthStart)
+      const { data: last } = await admin.from('feed_calls').select('called_at').eq('feed', 'adzuna').order('called_at', { ascending: false }).limit(1)
+      const since = last?.[0] ? (now.getTime() - new Date(last[0].called_at).getTime()) / 3_600_000 : null
+      const gate = adzunaAllowed(now, count ?? 0, since)
+      if (!gate.ok) { feeds.adzuna.skipped = gate.why; return }
+      await admin.from('feed_calls').insert({ feed: 'adzuna' })
+      const hours = gate.monday ? 72 : 15 // Monday's call also covers the weekend
+      const json = await getJson(adzunaUrl('in', 1, azId, azKey, gate.monday ? 4 : 2))
+      const raw = normalizeAdzuna(json, keepFor(now, hours), 'in')
+      const rows = raw.map((r) => toRow(r, { id: 'adzuna', ats: 'adzuna' as any, token: 'in', name: r.company, archetype: null }, now, hours)).filter(Boolean)
+      if (rows.length) { const { error: e } = await admin.from('jobs').upsert(rows, { onConflict: 'id' }); if (e) throw new Error(e.message); feeds.adzuna.stored += rows.length }
     })
   }
 
