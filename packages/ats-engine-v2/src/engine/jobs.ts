@@ -252,8 +252,8 @@ export interface ResumeProfile {
   salary: { currency: 'INR' | 'USD'; low: number; high: number } | null
 }
 
-/** Postings stay in the feed for two weeks. Company boards post few PM roles a day, so a 72-hour window would leave only a handful. */
-export const FEED_WINDOW_HOURS = 336
+/** Postings stay in the feed for 72 hours after they are posted, then they are removed. */
+export const FEED_WINDOW_HOURS = 72
 /** A posting counts as new for its first three days. */
 export const NEW_HOURS = 72
 

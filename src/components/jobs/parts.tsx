@@ -4,9 +4,12 @@ import { Icon } from '../Icon'
 
 export const LEVELS = { apm: 'APM / Entry', pm: 'PM', senior: 'Senior', lead: 'Lead / Group+' } as const
 export const MODES = { remote: 'Remote', hybrid: 'Hybrid', onsite: 'On-site' } as const
-const NEW_MS = 72 * 3600 * 1000
-export const isNew = (j: Job) => Date.now() - new Date(j.postedAt ?? j.postedOn).getTime() < NEW_MS
 export const money = (j: Job) => (j.salary ? (j.salary.currency === 'INR' ? `₹${j.salary.min}–${j.salary.max}L` : `$${j.salary.min}–${j.salary.max}k`) : null)
+/** How long ago it was posted, in hours while it is under a day, since every role here is under 72 hours old. */
+const posted = (j: Job) => {
+  const h = Math.max(0, Math.round((Date.now() - new Date(j.postedAt ?? j.postedOn).getTime()) / 3600000))
+  return h < 1 ? 'Just now' : h < 24 ? `${h}h ago` : `${Math.floor(h / 24)}d ago`
+}
 const hue = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h }
 
 export function Logo({ company, big }: { company: string; big?: boolean }) {
@@ -22,7 +25,7 @@ export function Facts({ job }: { job: Job }) {
       {mode && !inLoc && <span className="chip">{mode}</span>}
       {job.level && <span className="chip">{LEVELS[job.level]}</span>}
       {money(job) && <span className="chip good">{money(job)}</span>}
-      <span className={`chip ${isNew(job) ? 'accent' : ''}`}><Icon name="clock" size={12} /> {isNew(job) ? 'New' : job.postedOn}</span>
+      <span className="chip"><Icon name="clock" size={12} /> {posted(job)}</span>
       {job.sample && <span className="chip warn">sample</span>}
     </div>
   )

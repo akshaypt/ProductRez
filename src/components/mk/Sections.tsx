@@ -212,7 +212,7 @@ export function Bands() {
         <div className="rz-frame">
           <div className="band-head">
             <Headline parts={[{ t: 'Find new roles from company career pages' }, { t: 'and apply early', mute: true }]} />
-            <div><p className="lead">New product roles are collected from company career pages twice a day, at 7:00 AM and 7:00 PM IST, for the US and India. Roles older than two weeks are removed automatically, so the list stays current.</p><button className="btn" style={{ marginTop: '1.6rem' }} onClick={() => nav('/jobs')}>Browse jobs</button></div>
+            <div><p className="lead">New product roles are collected from company career pages twice a day, at 9:00 AM and 6:00 PM IST, for the US and India. Each role stays for 72 hours after it is posted, then it is removed, so the list stays current.</p><button className="btn" style={{ marginTop: '1.6rem' }} onClick={() => nav('/jobs')}>Browse jobs</button></div>
           </div>
           <div className="band-vis"><div>
             <div className="aw-bar" style={{ padding: '14px 16px 0' }}>
@@ -301,7 +301,7 @@ const FAQ: Record<string, [string, string][]> = {
   ],
   Jobs: [
     ['Where do the jobs come from?', 'Public LinkedIn job listings for product roles in the US and India, collected once each morning. Anything older than two days is dropped. You apply on LinkedIn.'],
-    ['Why only recent roles?', 'Recently posted roles get the most attention from recruiters. We collect new roles twice a day and remove anything older than two weeks, so your effort goes where it counts.'],
+    ['Why only recent roles?', 'Recently posted roles get the most attention from recruiters. We collect new roles twice a day and remove anything older than 72 hours, so your effort goes where it counts.'],
   ],
 }
 export function Faq() {

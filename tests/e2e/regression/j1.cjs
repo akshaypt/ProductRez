@@ -27,7 +27,6 @@ const cards=await p.locator('article.jc').count();ok(cards>10,n+': paid user see
 const chips=await p.locator('article.jc .jc-score').allInnerTexts();ok(chips.length===cards,n+': every role shows a match score')
 const scores=chips.map(x=>parseInt(x));ok(scores.every((s,i)=>i===0||scores[i-1]>=s),n+': sorted best match first ('+scores.slice(0,6).join(', ')+'…)')
 ok((await p.locator('article.jc .jc-skills').count())>0,n+': shows what is missing')
-ok(await p.locator('article.jc .chip.accent:has-text("New")').count()>0,n+': recent roles are flagged new')
 ok(await p.locator('article.jc .chip.good:has-text("$"), article.jc .chip.good:has-text("₹")').count()>0,n+': pay shows when posted')
 await p.screenshot({path:`j1-${n}-paid.png`})
 // description on demand, pagination, no repeated chips
@@ -49,7 +48,8 @@ ok(!(await p.locator('main').innerText()).includes('collected twice a day'),n+':
 if(await p.getByRole('button',{name:/Filters/}).isVisible()&&!(await p.getByLabel('PM focus').isVisible()))await p.getByRole('button',{name:/Filters/}).click()
 await p.getByLabel('PM focus').selectOption('ai_ml');await p.waitForTimeout(400);const ai=await p.locator('article.jc').count();ok(ai>0&&ai<cards,n+': focus filter narrows ('+cards+' to '+ai+')')
 await p.getByLabel('PM focus').selectOption('all')
-await p.getByLabel('Sort').selectOption('new');await p.waitForTimeout(400);ok((await p.locator('article.jc').first().innerText()).includes('New'),n+': newest sort puts a new role first')
+ok((await p.getByLabel('Sort').count())===0,n+': there is no Sort control: the list is always ranked by match')
+ok(!(await p.locator('article.jc').first().innerText()).includes('New'),n+': no New tag on any role')
 ok(!(await p.locator('main').innerText()).includes('Next update in'),n+': the "Next update in" banner is gone')
 ok(!/LinkedIn|2 days/.test(await p.locator('main').innerText()),n+': no stale LinkedIn or 2-day copy on the page')
 const over=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(over<=0,n+': no horizontal overflow ('+over+')')

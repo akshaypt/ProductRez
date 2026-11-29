@@ -41,7 +41,7 @@ export default function JobDetail() {
       <div className="page">{backBtn}
         <div className="card stack" style={{ textAlign: 'center', justifyItems: 'center', padding: '2.2rem 1.2rem' }}>
           <h3>This role is no longer listed</h3>
-          <p className="muted">Roles come off the list after two weeks, or sooner when the company closes them.</p>
+          <p className="muted">Roles come off the list 72 hours after they are posted, or sooner when the company closes them.</p>
           <Link className="btn sm" to="/jobs">See current roles</Link>
         </div>
       </div>

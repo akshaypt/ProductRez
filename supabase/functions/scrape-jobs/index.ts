@@ -1,11 +1,13 @@
 // @ts-nocheck - Deno runtime
 import { adminClient, safeEqual } from '../_shared/http.ts'
-import { boardUrl, greenhouseDetailUrl, htmlToText, keepFor, normalize, toRow } from '../_shared/jobs/sources.ts'
+import { boardIds, boardUrl, greenhouseDetailUrl, htmlToText, keepFor, normalize, toRow } from '../_shared/jobs/sources.ts'
 
 // Daily job ingestion, started by pg_cron (see the migration that schedules it). It reads each tracked company's public
 // job board (Greenhouse, Lever or Ashby), keeps fresh product-manager roles in the US, India and remote-global markets,
 // categorises them with the ATS engine, and stores them in `jobs`. Auth is a shared secret, like the Razorpay webhook uses a signature.
-const WINDOW_HOURS = 336 // two weeks: see FEED_WINDOW_HOURS in the ATS engine
+// A run collects only roles posted in the last 9 hours (runs are at 9:00 AM and 6:00 PM IST). Roles then stay listed for 72 hours
+// after posting: that cut-off is in the database (see FEED_WINDOW_HOURS in the ATS engine), not here.
+const WINDOW_HOURS = 9
 const CONCURRENCY = 4
 const FETCH_TIMEOUT_MS = 25_000
 const BUDGET_MS = 115_000 // stop starting new boards before the platform's wall-clock limit
@@ -57,6 +59,9 @@ Deno.serve(async (req) => {
           if (e) throw new Error(`save failed: ${e.message}`)
         }
         stored += rows.length
+        // Roles from earlier runs are not collected again, so mark the ones still open on the board as seen. Closed ones then drop out.
+        const open = boardIds(c.ats, json, c.token)
+        if (open.length) { const { error: te } = await admin.rpc('touch_jobs', { p_ids: open, p_now: now.toISOString() }); if (te) throw new Error(`touch failed: ${te.message}`) }
         ok.push(c.id)
         await admin.from('tracked_companies').update({ last_run_at: now.toISOString(), last_status: 'ok', last_job_count: rows.length }).eq('id', c.id)
       } catch (e) {

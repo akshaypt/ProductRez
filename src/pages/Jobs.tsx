@@ -72,7 +72,6 @@ export default function Jobs() {
   const top = useRef<HTMLDivElement>(null)
   const saved = useRef<Record<string, string>>((() => { try { return JSON.parse(sessionStorage.getItem('pr.jobs.view') || '{}') } catch { return {} } })())
   const [track, setTrack] = useState<string>(saved.current.track ?? 'all')
-  const [sort, setSort] = useState<'match' | 'new'>((saved.current.sort as 'match' | 'new') ?? 'match')
   const [fopen, setFopen] = useState(false)
   const [peek, setPeek] = useState<Job[]>([])
   const [level, setLevel] = useState<string>(saved.current.level ?? 'all')
@@ -116,12 +115,12 @@ export default function Jobs() {
   const hasMatch = (jobs ?? []).some((j) => j.match)
   const shown = useMemo(() => {
     const list = (jobs ?? []).filter((j) => (country === 'all' || j.market === 'remote_global' || j.country === country) && (level === 'all' || j.level === level) && (mode === 'all' || j.workMode === mode) && (track === 'all' || j.track === track) && (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q.toLowerCase())))
-    const by = sort === 'match' && hasMatch ? (x: Job, y: Job) => (y.match?.score ?? -1) - (x.match?.score ?? -1) : (x: Job, y: Job) => new Date(y.postedAt ?? y.postedOn).getTime() - new Date(x.postedAt ?? x.postedOn).getTime()
+    const by = hasMatch ? (x: Job, y: Job) => (y.match?.score ?? -1) - (x.match?.score ?? -1) : (x: Job, y: Job) => new Date(y.postedAt ?? y.postedOn).getTime() - new Date(x.postedAt ?? x.postedOn).getTime()
     return [...list].sort(by)
-  }, [jobs, country, level, mode, track, q, sort, hasMatch])
+  }, [jobs, country, level, mode, track, q, hasMatch])
   const firstRun = useRef(true)
-  useEffect(() => { if (firstRun.current) { firstRun.current = false; return } setPage(1) }, [country, level, mode, track, q, sort])
-  useEffect(() => { try { sessionStorage.setItem('pr.jobs.view', JSON.stringify({ level, track, mode, q, sort, page })) } catch { /* private mode */ } }, [level, track, mode, q, sort, page])
+  useEffect(() => { if (firstRun.current) { firstRun.current = false; return } setPage(1) }, [country, level, mode, track, q])
+  useEffect(() => { try { sessionStorage.setItem('pr.jobs.view', JSON.stringify({ level, track, mode, q, page })) } catch { /* private mode */ } }, [level, track, mode, q, page])
   const pages = Math.max(1, Math.ceil(shown.length / PAGE))
   const cur = Math.min(page, pages)
   const visible = shown.slice((cur - 1) * PAGE, cur * PAGE)
@@ -211,12 +210,6 @@ export default function Jobs() {
                 <option value="all">Any focus</option>
                 {TRACKS.map((t) => <option key={t.v} value={t.v}>{t.label}</option>)}
               </select>
-              {hasMatch && (
-                <select className="select" value={sort} onChange={(e) => setSort(e.target.value as 'match' | 'new')} aria-label="Sort">
-                  <option value="match">Best match</option>
-                  <option value="new">Newest</option>
-                </select>
-              )}
               <select className="select" value={mode} onChange={(e) => setMode(e.target.value)} aria-label="Work mode">
                 <option value="all">Any work mode</option>
                 {Object.entries(MODES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -236,7 +229,7 @@ export default function Jobs() {
               <div className="card stack" style={{ textAlign: 'center', justifyItems: 'center', padding: '2.2rem 1.2rem' }}>
                 <Icon name="clock" size={28} />
                 <h3>The first batch is on its way</h3>
-                <p className="muted" style={{ maxWidth: '34em' }}>New PM roles are collected from company job boards twice a day for the US, India and remote. Anything older than two weeks is removed automatically.</p>
+                <p className="muted" style={{ maxWidth: '34em' }}>New PM roles are collected from company job boards twice a day for the US, India and remote. Each role stays for 72 hours after it is posted, then it is removed.</p>
                 <p className="faint" style={{ fontSize: '0.9rem' }}>Meanwhile, tighten your resume in the Writer or pick a path in Learn.</p>
               </div>
             ) : (

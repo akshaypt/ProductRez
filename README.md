@@ -50,7 +50,7 @@ packages/ats-engine-v2     the scoring and matching engine shared by the app, th
 | Resume scoring is free | It runs in the browser with the v2 engine (`packages/ats-engine-v2`). `score-resume` and `consume_score()` are the older server-side path and are no longer used by the app |
 | One saved resume per account | `latest_scan` has `user_id` as its primary key; row-level security limits it to the owner |
 | Jobs / resources / saved resumes are paid | RLS policies using `has_access(auth.uid())`; the client cannot read them without a valid plan |
-| Jobs older than 14 days are hidden | RLS (`is_active` and posted within 14 days) **and** `finish_scrape()` removes stale rows after every run |
+| Jobs older than 72 hours are hidden and deleted | RLS (`is_active` and posted within 72 hours) **and** `finish_scrape()` removes stale rows after every run |
 | Free accounts only preview matches | `get_matched_jobs()` returns three rows without links unless `has_access()` is true |
 | LaTeX export is paid | `export-resume` edge function checks the entitlement |
 | Payments can't be forged | HMAC signature verification + amount check in the webhook; `grant_plan()` is idempotent per payment id and not callable by clients |

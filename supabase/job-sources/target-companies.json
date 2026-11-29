@@ -1,0 +1,2025 @@
+{
+ "_about": "The full target list (from the Target Companies artifact): every company we want job openings from. `board` is the job-board entry in companies.json that the collector reads. Rows marked `needs board` are not collected yet: find the company's Greenhouse, Lever or Ashby token (`node scripts/job-sources.mjs suggest \"<Company>\"`), or add an adapter for its careers site (see docs/job-sources.md), then add it with `add`.",
+ "companies": [
+  {
+   "name": "Google",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Microsoft",
+   "segment": "Big tech & MNC",
+   "tier": "A",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Adobe",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Atlassian",
+   "segment": "Big tech & MNC",
+   "tier": "A",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru / remote",
+   "mode": "Team Anywhere (remote ok)",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Intuit",
+   "segment": "Big tech & MNC",
+   "tier": "A",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "PayPal",
+   "segment": "Banks & fintech MNC",
+   "tier": "A",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Salesforce",
+   "segment": "Big tech & MNC",
+   "tier": "A",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Uber",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "eBay",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Walmart Global Tech",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Visa",
+   "segment": "Banks & fintech MNC",
+   "tier": "A",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Flipkart",
+   "segment": "Indian large & listed",
+   "tier": "B",
+   "stage": "Walmart-owned, IPO-bound",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Swiggy",
+   "segment": "Indian large & listed",
+   "tier": "B",
+   "stage": "Public (NSE, listed 2024)",
+   "base": "Bengaluru",
+   "mode": "Hybrid (team-level)",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Meesho",
+   "segment": "Indian large & listed",
+   "tier": "B",
+   "stage": "Public (NSE, listed 2025)",
+   "base": "Bengaluru",
+   "mode": "Flexible / hybrid",
+   "board": "lever:meesho",
+   "status": "tracked"
+  },
+  {
+   "name": "Groww",
+   "segment": "Indian large & listed",
+   "tier": "A",
+   "stage": "Public (NSE, listed 2025)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:groww",
+   "status": "tracked"
+  },
+  {
+   "name": "PhonePe",
+   "segment": "Indian large & listed",
+   "tier": "A",
+   "stage": "Private, IPO-bound",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Razorpay",
+   "segment": "Indian large & listed",
+   "tier": "A",
+   "stage": "Private, Series F",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:razorpaysoftwareprivatelimited",
+   "status": "tracked"
+  },
+  {
+   "name": "CRED",
+   "segment": "Indian large & listed",
+   "tier": "A",
+   "stage": "Private, Series F",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "lever:cred",
+   "status": "tracked"
+  },
+  {
+   "name": "Freshworks",
+   "segment": "B2B SaaS",
+   "tier": "A",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru / Chennai",
+   "mode": "Hybrid",
+   "board": "lever:freshworks",
+   "status": "tracked"
+  },
+  {
+   "name": "Postman",
+   "segment": "B2B SaaS",
+   "tier": "A",
+   "stage": "Private, Series D",
+   "base": "Bengaluru",
+   "mode": "Hybrid / remote-friendly",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Chargebee",
+   "segment": "B2B SaaS",
+   "tier": "A",
+   "stage": "Private, Series G",
+   "base": "Chennai / Bengaluru",
+   "mode": "Remote-friendly",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "CleverTap",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Private, Series D+",
+   "base": "Bengaluru / Mumbai",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Whatfix",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Private, Series E",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Zeta",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series D+",
+   "base": "Bengaluru / Mumbai",
+   "mode": "Hybrid",
+   "board": "lever:zeta",
+   "status": "tracked"
+  },
+  {
+   "name": "Juspay",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series D",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Rippling",
+   "segment": "B2B SaaS",
+   "tier": "A",
+   "stage": "Private, Series G",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Atlan",
+   "segment": "AI & data",
+   "tier": "B",
+   "stage": "Private, Series C",
+   "base": "Bengaluru / remote",
+   "mode": "Remote-friendly",
+   "board": "ashby:atlan",
+   "status": "tracked"
+  },
+  {
+   "name": "Cimpress",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Remote-first R&D",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Lenskart",
+   "segment": "Indian large & listed",
+   "tier": "B",
+   "stage": "Public (NSE, listed 2025)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Stripe",
+   "segment": "Banks & fintech MNC",
+   "tier": "A",
+   "stage": "Private, late stage",
+   "base": "Bengaluru hub / remote",
+   "mode": "Remote hub",
+   "board": "greenhouse:stripe",
+   "status": "tracked"
+  },
+  {
+   "name": "Confluent",
+   "segment": "AI & data",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru / remote India",
+   "mode": "Remote and hybrid roles",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "GitLab",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Remote",
+   "mode": "100% remote",
+   "board": "greenhouse:gitlab",
+   "status": "tracked"
+  },
+  {
+   "name": "Cloudflare",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Remote / hybrid",
+   "mode": "Remote-friendly",
+   "board": "greenhouse:cloudflare",
+   "status": "tracked"
+  },
+  {
+   "name": "DigitalOcean",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Remote",
+   "mode": "Remote-first",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Akamai",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Docker",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Private, Series C",
+   "base": "Remote",
+   "mode": "100% remote",
+   "board": "ashby:docker",
+   "status": "tracked"
+  },
+  {
+   "name": "Automattic",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Private, large",
+   "base": "Remote",
+   "mode": "Fully distributed",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Canonical",
+   "segment": "Remote-first",
+   "tier": "C",
+   "stage": "Private, large, profitable",
+   "base": "Remote",
+   "mode": "Fully remote",
+   "board": "greenhouse:canonical",
+   "status": "tracked"
+  },
+  {
+   "name": "Oracle",
+   "segment": "Big tech & MNC",
+   "tier": "A",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "SAP Labs India",
+   "segment": "Big tech & MNC",
+   "tier": "A",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "ServiceNow",
+   "segment": "Big tech & MNC",
+   "tier": "A",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Workday",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Pune / Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Cisco",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "NVIDIA",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Autodesk",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "LinkedIn",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Microsoft-owned",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "GitHub",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Microsoft-owned",
+   "base": "Remote",
+   "mode": "Remote-first",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "IBM",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Dell Technologies",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "NetApp",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Broadcom (VMware)",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Pure Storage",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:purestorage",
+   "status": "tracked"
+  },
+  {
+   "name": "F5",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Informatica",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Salesforce-owned",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Samsung R&D Bangalore",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (KRX)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Target",
+   "segment": "Big tech & MNC",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Lowe's",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Tesco Technology",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (LSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Expedia Group",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Sabre",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Amadeus",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (BME)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Thomson Reuters",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Citrix (Cloud Software Group)",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "McAfee",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Thoughtworks",
+   "segment": "Big tech & MNC",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Twilio",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Remote-friendly",
+   "board": "greenhouse:twilio",
+   "status": "tracked"
+  },
+  {
+   "name": "Zscaler",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:zscaler",
+   "status": "tracked"
+  },
+  {
+   "name": "Palo Alto Networks",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Okta",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:okta",
+   "status": "tracked"
+  },
+  {
+   "name": "Zoom",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Box",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Nutanix",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Rubrik",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:rubrik",
+   "status": "tracked"
+  },
+  {
+   "name": "Cohesity",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Qualtrics",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Private (Silver Lake)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:qualtrics",
+   "status": "tracked"
+  },
+  {
+   "name": "Procore",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "New Relic",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:newrelic",
+   "status": "tracked"
+  },
+  {
+   "name": "RingCentral",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "JFrog",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:jfrog",
+   "status": "tracked"
+  },
+  {
+   "name": "Harness",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Private, Series E",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Tekion",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "ashby:tekion",
+   "status": "tracked"
+  },
+  {
+   "name": "Navan",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "ION Group",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "lever:ion",
+   "status": "tracked"
+  },
+  {
+   "name": "Sprinklr",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Public (NYSE)",
+   "base": "Gurugram / Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Innovaccer",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Private, Series F",
+   "base": "Noida / Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Icertis",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Private, Series F",
+   "base": "Pune / Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "CommerceIQ",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Private, Series D",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:commerceiq",
+   "status": "tracked"
+  },
+  {
+   "name": "MoEngage",
+   "segment": "B2B SaaS",
+   "tier": "A",
+   "stage": "Private, Series F",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Hasura",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Private, Series C",
+   "base": "Bengaluru",
+   "mode": "Hybrid / remote",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Gupshup",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Exotel",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Private, Series D",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "LeadSquared",
+   "segment": "B2B SaaS",
+   "tier": "A",
+   "stage": "Private, Series C",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Capillary Technologies",
+   "segment": "B2B SaaS",
+   "tier": "B",
+   "stage": "Public (NSE, listed 2025)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Tally Solutions",
+   "segment": "B2B SaaS",
+   "tier": "A",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Amagi",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Private or newly listed",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Tracxn",
+   "segment": "B2B SaaS",
+   "tier": "C",
+   "stage": "Public (NSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Yellow.ai",
+   "segment": "AI & data",
+   "tier": "A",
+   "stage": "Private, Series C",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Observe.AI",
+   "segment": "AI & data",
+   "tier": "B",
+   "stage": "Private, Series C",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:observeai",
+   "status": "tracked"
+  },
+  {
+   "name": "Uniphore",
+   "segment": "AI & data",
+   "tier": "B",
+   "stage": "Private, Series E",
+   "base": "Chennai / Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Eightfold AI",
+   "segment": "AI & data",
+   "tier": "B",
+   "stage": "Private, Series E",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "ThoughtSpot",
+   "segment": "AI & data",
+   "tier": "B",
+   "stage": "Private, Series F",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Databricks",
+   "segment": "AI & data",
+   "tier": "B",
+   "stage": "Private, late stage",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:databricks",
+   "status": "tracked"
+  },
+  {
+   "name": "Snowflake",
+   "segment": "AI & data",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Pune / Bengaluru",
+   "mode": "Hybrid",
+   "board": "ashby:snowflake",
+   "status": "tracked"
+  },
+  {
+   "name": "MongoDB",
+   "segment": "AI & data",
+   "tier": "C",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:mongodb",
+   "status": "tracked"
+  },
+  {
+   "name": "Netradyne",
+   "segment": "AI & data",
+   "tier": "B",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:netradyne",
+   "status": "tracked"
+  },
+  {
+   "name": "Anthropic",
+   "segment": "AI & data",
+   "tier": "A",
+   "stage": "Private, late stage",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:anthropic",
+   "status": "tracked"
+  },
+  {
+   "name": "Ola Krutrim",
+   "segment": "AI & data",
+   "tier": "C",
+   "stage": "Ola group",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Amplitude",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Remote",
+   "mode": "Remote-friendly",
+   "board": "ashby:amplitude",
+   "status": "tracked"
+  },
+  {
+   "name": "Elastic",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Remote / Bengaluru",
+   "mode": "Distributed",
+   "board": "greenhouse:elastic",
+   "status": "tracked"
+  },
+  {
+   "name": "American Express",
+   "segment": "Banks & fintech MNC",
+   "tier": "A",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Capital One",
+   "segment": "Banks & fintech MNC",
+   "tier": "A",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Wells Fargo",
+   "segment": "Banks & fintech MNC",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Fidelity Investments",
+   "segment": "Banks & fintech MNC",
+   "tier": "B",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Standard Chartered",
+   "segment": "Banks & fintech MNC",
+   "tier": "B",
+   "stage": "Public (LSE)",
+   "base": "Bengaluru / Chennai",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Morgan Stanley",
+   "segment": "Banks & fintech MNC",
+   "tier": "C",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "ANZ",
+   "segment": "Banks & fintech MNC",
+   "tier": "C",
+   "stage": "Public (ASX)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Commonwealth Bank",
+   "segment": "Banks & fintech MNC",
+   "tier": "C",
+   "stage": "Public (ASX)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Mastercard",
+   "segment": "Banks & fintech MNC",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru / Pune",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "FIS",
+   "segment": "Banks & fintech MNC",
+   "tier": "B",
+   "stage": "Public (NYSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Worldpay",
+   "segment": "Banks & fintech MNC",
+   "tier": "B",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "ACI Worldwide",
+   "segment": "Banks & fintech MNC",
+   "tier": "B",
+   "stage": "Public (NASDAQ)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Finastra",
+   "segment": "Banks & fintech MNC",
+   "tier": "A",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Temenos",
+   "segment": "Banks & fintech MNC",
+   "tier": "B",
+   "stage": "Public (SIX)",
+   "base": "Bengaluru / Chennai",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Infosys Finacle",
+   "segment": "Banks & fintech MNC",
+   "tier": "B",
+   "stage": "Infosys product unit",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "LSEG",
+   "segment": "Banks & fintech MNC",
+   "tier": "C",
+   "stage": "Public (LSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Paytm",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Public (NSE)",
+   "base": "Noida / Bengaluru",
+   "mode": "Hybrid",
+   "board": "lever:paytm",
+   "status": "tracked"
+  },
+  {
+   "name": "Pine Labs",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Public (NSE, listed 2025)",
+   "base": "Noida / Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Cashfree Payments",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, growth stage",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Open",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series D",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "M2P Fintech",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Chennai / Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Perfios",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Navi",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, late stage",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "ashby:navi",
+   "status": "tracked"
+  },
+  {
+   "name": "KreditBee",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Moneyview",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Rupeek",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Uni Cards",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Yubi",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Khatabook",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "ClearTax",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "super.money",
+   "segment": "Fintech & insurtech",
+   "tier": "A",
+   "stage": "Flipkart group",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Axio",
+   "segment": "Fintech & insurtech",
+   "tier": "B",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Jupiter",
+   "segment": "Fintech & insurtech",
+   "tier": "B",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Fi Money",
+   "segment": "Fintech & insurtech",
+   "tier": "B",
+   "stage": "Private, Series C",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Slice",
+   "segment": "Fintech & insurtech",
+   "tier": "B",
+   "stage": "Small finance bank",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:slice",
+   "status": "tracked"
+  },
+  {
+   "name": "Zolve",
+   "segment": "Fintech & insurtech",
+   "tier": "B",
+   "stage": "Private, Series C",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Niyo",
+   "segment": "Fintech & insurtech",
+   "tier": "B",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Smallcase",
+   "segment": "Fintech & insurtech",
+   "tier": "B",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Zerodha",
+   "segment": "Fintech & insurtech",
+   "tier": "B",
+   "stage": "Bootstrapped, profitable",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Acko",
+   "segment": "Fintech & insurtech",
+   "tier": "B",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Digit Insurance",
+   "segment": "Fintech & insurtech",
+   "tier": "B",
+   "stage": "Public (NSE, listed 2024)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Medi Assist",
+   "segment": "Fintech & insurtech",
+   "tier": "C",
+   "stage": "Public (NSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "CoinSwitch",
+   "segment": "Fintech & insurtech",
+   "tier": "C",
+   "stage": "Private, Series C",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Zepto",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Private, late stage",
+   "base": "Mumbai / Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Rapido",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Private, Series E",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Myntra",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Flipkart group",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "BigBasket",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Tata Digital",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Cleartrip",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Flipkart group",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Agoda",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Booking Holdings",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:agoda",
+   "status": "tracked"
+  },
+  {
+   "name": "Licious",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Private, Series F",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "FreshToHome",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Curefoods",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Cult.fit",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "ShareChat",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Pocket FM",
+   "segment": "Consumer & marketplace",
+   "tier": "A",
+   "stage": "Private, Series D",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "lever:pocketfm",
+   "status": "tracked"
+  },
+  {
+   "name": "Dailyhunt (VerSe)",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "InMobi",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:inmobi",
+   "status": "tracked"
+  },
+  {
+   "name": "Glance",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "InMobi group",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:glance",
+   "status": "tracked"
+  },
+  {
+   "name": "Practo",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Unacademy",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "NoBroker",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Private, Series E",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Livspace",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "redBus",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "MakeMyTrip group",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Bluestone",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Public (NSE, listed 2025)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Wakefit",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Public (NSE, listed 2025)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "JioStar",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Large, listed parent",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "ZEE5",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Zee Entertainment group",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Truecaller",
+   "segment": "Consumer & marketplace",
+   "tier": "B",
+   "stage": "Public (Nasdaq Stockholm)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": "greenhouse:truecaller",
+   "status": "tracked"
+  },
+  {
+   "name": "Ola Consumer",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Private, late stage",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Ola Electric",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Public (NSE)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Ather Energy",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Public (NSE, listed 2025)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Mobile Premier League",
+   "segment": "Consumer & marketplace",
+   "tier": "C",
+   "stage": "Private, Series E",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Udaan",
+   "segment": "Supply chain & agri",
+   "tier": "A",
+   "stage": "Private, Series G",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Jumbotail",
+   "segment": "Supply chain & agri",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Captain Fresh",
+   "segment": "Supply chain & agri",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Ninjacart",
+   "segment": "Supply chain & agri",
+   "tier": "A",
+   "stage": "Private, Series C+",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Cropin",
+   "segment": "Supply chain & agri",
+   "tier": "A",
+   "stage": "Private, Series C",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "DeHaat",
+   "segment": "Supply chain & agri",
+   "tier": "A",
+   "stage": "Private, Series E",
+   "base": "Gurugram / Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "BigHaat",
+   "segment": "Supply chain & agri",
+   "tier": "B",
+   "stage": "Private, Series C",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Cargill",
+   "segment": "Supply chain & agri",
+   "tier": "B",
+   "stage": "Private, large",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Zetwerk",
+   "segment": "Supply chain & agri",
+   "tier": "B",
+   "stage": "Private, Series F",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "BlackBuck",
+   "segment": "Supply chain & agri",
+   "tier": "A",
+   "stage": "Public (NSE, listed 2024)",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Porter",
+   "segment": "Supply chain & agri",
+   "tier": "B",
+   "stage": "Private, late stage",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Shadowfax",
+   "segment": "Supply chain & agri",
+   "tier": "B",
+   "stage": "IPO-bound or recently listed",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Locus",
+   "segment": "Supply chain & agri",
+   "tier": "B",
+   "stage": "Private, Series C",
+   "base": "Bengaluru",
+   "mode": "Hybrid",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "Grafana Labs",
+   "segment": "Remote-first",
+   "tier": "C",
+   "stage": "Private, Series D",
+   "base": "Remote",
+   "mode": "Remote-first",
+   "board": "greenhouse:grafanalabs",
+   "status": "tracked"
+  },
+  {
+   "name": "Zapier",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Private, profitable",
+   "base": "Remote",
+   "mode": "Fully remote",
+   "board": "ashby:zapier",
+   "status": "tracked"
+  },
+  {
+   "name": "Deel",
+   "segment": "Remote-first",
+   "tier": "A",
+   "stage": "Private, Series D+",
+   "base": "Remote",
+   "mode": "Remote-first",
+   "board": "ashby:deel",
+   "status": "tracked"
+  },
+  {
+   "name": "Remote",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Private, Series C",
+   "base": "Remote",
+   "mode": "Remote-first",
+   "board": null,
+   "status": "needs board"
+  },
+  {
+   "name": "PostHog",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Private, Series E",
+   "base": "Remote",
+   "mode": "Remote-first",
+   "board": "ashby:posthog",
+   "status": "tracked"
+  },
+  {
+   "name": "Supabase",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Private, Series D",
+   "base": "Remote",
+   "mode": "Remote-first",
+   "board": "ashby:supabase",
+   "status": "tracked"
+  },
+  {
+   "name": "Vercel",
+   "segment": "Remote-first",
+   "tier": "B",
+   "stage": "Private, Series F",
+   "base": "Remote",
+   "mode": "Remote-friendly",
+   "board": "greenhouse:vercel",
+   "status": "tracked"
+  },
+  {
+   "name": "Turing",
+   "segment": "Remote-first",
+   "tier": "C",
+   "stage": "Private, Series E",
+   "base": "Remote / Bengaluru",
+   "mode": "Remote-friendly",
+   "board": "greenhouse:turing",
+   "status": "tracked"
+  }
+ ]
+}

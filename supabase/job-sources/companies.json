@@ -1,0 +1,1149 @@
+{
+ "_about": "Every company the job collector reads. This file is the source of truth: edit it, then run `node scripts/job-sources.mjs sync`. See docs/job-sources.md.",
+ "companies": [
+  {
+   "id": "ashby:1password",
+   "ats": "ashby",
+   "token": "1password",
+   "name": "1Password",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:airtable",
+   "ats": "ashby",
+   "token": "airtable",
+   "name": "Airtable",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:alchemy",
+   "ats": "ashby",
+   "token": "alchemy",
+   "name": "Alchemy",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:amplitude",
+   "ats": "ashby",
+   "token": "amplitude",
+   "name": "Amplitude",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:ashby",
+   "ats": "ashby",
+   "token": "ashby",
+   "name": "Ashby",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:atlan",
+   "ats": "ashby",
+   "token": "atlan",
+   "name": "Atlan",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:baseten",
+   "ats": "ashby",
+   "token": "baseten",
+   "name": "Baseten",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:benchling",
+   "ats": "ashby",
+   "token": "benchling",
+   "name": "Benchling",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:clerk",
+   "ats": "ashby",
+   "token": "clerk",
+   "name": "Clerk",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:cohere",
+   "ats": "ashby",
+   "token": "cohere",
+   "name": "Cohere",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:cursor",
+   "ats": "ashby",
+   "token": "cursor",
+   "name": "Cursor",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:decagon",
+   "ats": "ashby",
+   "token": "decagon",
+   "name": "Decagon",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:deel",
+   "ats": "ashby",
+   "token": "deel",
+   "name": "Deel",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:docker",
+   "ats": "ashby",
+   "token": "docker",
+   "name": "Docker",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:drata",
+   "ats": "ashby",
+   "token": "drata",
+   "name": "Drata",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:elevenlabs",
+   "ats": "ashby",
+   "token": "elevenlabs",
+   "name": "ElevenLabs",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:fireworks",
+   "ats": "ashby",
+   "token": "fireworks",
+   "name": "Fireworks",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:fullstory",
+   "ats": "ashby",
+   "token": "fullstory",
+   "name": "FullStory",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:harvey",
+   "ats": "ashby",
+   "token": "harvey",
+   "name": "Harvey",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:hex",
+   "ats": "ashby",
+   "token": "hex",
+   "name": "Hex",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:kustomer",
+   "ats": "ashby",
+   "token": "kustomer",
+   "name": "Kustomer",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:langchain",
+   "ats": "ashby",
+   "token": "langchain",
+   "name": "LangChain",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:launchdarkly",
+   "ats": "ashby",
+   "token": "launchdarkly",
+   "name": "LaunchDarkly",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:linear",
+   "ats": "ashby",
+   "token": "linear",
+   "name": "Linear",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:loom",
+   "ats": "ashby",
+   "token": "loom",
+   "name": "Loom",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:mercury",
+   "ats": "ashby",
+   "token": "mercury",
+   "name": "Mercury",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:modal",
+   "ats": "ashby",
+   "token": "modal",
+   "name": "Modal",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:navi",
+   "ats": "ashby",
+   "token": "navi",
+   "name": "Navi",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:notion",
+   "ats": "ashby",
+   "token": "notion",
+   "name": "Notion",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:openai",
+   "ats": "ashby",
+   "token": "openai",
+   "name": "OpenAI",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:perplexity",
+   "ats": "ashby",
+   "token": "perplexity",
+   "name": "Perplexity",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:persona",
+   "ats": "ashby",
+   "token": "persona",
+   "name": "Persona",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:pinecone",
+   "ats": "ashby",
+   "token": "pinecone",
+   "name": "Pinecone",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:plaid",
+   "ats": "ashby",
+   "token": "plaid",
+   "name": "Plaid",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:posthog",
+   "ats": "ashby",
+   "token": "posthog",
+   "name": "PostHog",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:pylon",
+   "ats": "ashby",
+   "token": "pylon",
+   "name": "Pylon",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:ramp",
+   "ats": "ashby",
+   "token": "ramp",
+   "name": "Ramp",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:replit",
+   "ats": "ashby",
+   "token": "replit",
+   "name": "Replit",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:runway",
+   "ats": "ashby",
+   "token": "runway",
+   "name": "Runway",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:sardine",
+   "ats": "ashby",
+   "token": "sardine",
+   "name": "Sardine",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:sarvam",
+   "ats": "ashby",
+   "token": "sarvam",
+   "name": "Sarvam AI",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:scaler",
+   "ats": "ashby",
+   "token": "scaler",
+   "name": "Scaler",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:sentry",
+   "ats": "ashby",
+   "token": "sentry",
+   "name": "Sentry",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:sierra",
+   "ats": "ashby",
+   "token": "sierra",
+   "name": "Sierra",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:snowflake",
+   "ats": "ashby",
+   "token": "snowflake",
+   "name": "Snowflake",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "ashby:snyk",
+   "ats": "ashby",
+   "token": "snyk",
+   "name": "Snyk",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:stytch",
+   "ats": "ashby",
+   "token": "stytch",
+   "name": "Stytch",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:supabase",
+   "ats": "ashby",
+   "token": "supabase",
+   "name": "Supabase",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:tekion",
+   "ats": "ashby",
+   "token": "tekion",
+   "name": "Tekion",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:unit",
+   "ats": "ashby",
+   "token": "unit",
+   "name": "Unit",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:vanta",
+   "ats": "ashby",
+   "token": "vanta",
+   "name": "Vanta",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:vercel",
+   "ats": "ashby",
+   "token": "vercel",
+   "name": "Vercel",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:watershed",
+   "ats": "ashby",
+   "token": "watershed",
+   "name": "Watershed",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:weaviate",
+   "ats": "ashby",
+   "token": "weaviate",
+   "name": "Weaviate",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:wiz",
+   "ats": "ashby",
+   "token": "wiz",
+   "name": "Wiz",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:workos",
+   "ats": "ashby",
+   "token": "workos",
+   "name": "WorkOS",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:zapier",
+   "ats": "ashby",
+   "token": "zapier",
+   "name": "Zapier",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:affirm",
+   "ats": "greenhouse",
+   "token": "affirm",
+   "name": "Affirm",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:agoda",
+   "ats": "greenhouse",
+   "token": "agoda",
+   "name": "Agoda",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:airbnb",
+   "ats": "greenhouse",
+   "token": "airbnb",
+   "name": "Airbnb",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:airtable",
+   "ats": "greenhouse",
+   "token": "airtable",
+   "name": "Airtable",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:anthropic",
+   "ats": "greenhouse",
+   "token": "anthropic",
+   "name": "Anthropic",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:asana",
+   "ats": "greenhouse",
+   "token": "asana",
+   "name": "Asana",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:block",
+   "ats": "greenhouse",
+   "token": "block",
+   "name": "Block",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:brex",
+   "ats": "greenhouse",
+   "token": "brex",
+   "name": "Brex",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:canonical",
+   "ats": "greenhouse",
+   "token": "canonical",
+   "name": "Canonical",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:carta",
+   "ats": "greenhouse",
+   "token": "carta",
+   "name": "Carta",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:chime",
+   "ats": "greenhouse",
+   "token": "chime",
+   "name": "Chime",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:cloudflare",
+   "ats": "greenhouse",
+   "token": "cloudflare",
+   "name": "Cloudflare",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:coinbase",
+   "ats": "greenhouse",
+   "token": "coinbase",
+   "name": "Coinbase",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:commerceiq",
+   "ats": "greenhouse",
+   "token": "commerceiq",
+   "name": "CommerceIQ",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:databricks",
+   "ats": "greenhouse",
+   "token": "databricks",
+   "name": "Databricks",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:datadog",
+   "ats": "greenhouse",
+   "token": "datadog",
+   "name": "Datadog",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:digit",
+   "ats": "greenhouse",
+   "token": "digit",
+   "name": "Digit",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:discord",
+   "ats": "greenhouse",
+   "token": "discord",
+   "name": "Discord",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:dropbox",
+   "ats": "greenhouse",
+   "token": "dropbox",
+   "name": "Dropbox",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:druva",
+   "ats": "greenhouse",
+   "token": "druva",
+   "name": "Druva",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:duolingo",
+   "ats": "greenhouse",
+   "token": "duolingo",
+   "name": "Duolingo",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:elastic",
+   "ats": "greenhouse",
+   "token": "elastic",
+   "name": "Elastic",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:faire",
+   "ats": "greenhouse",
+   "token": "faire",
+   "name": "Faire",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:figma",
+   "ats": "greenhouse",
+   "token": "figma",
+   "name": "Figma",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:fivetran",
+   "ats": "greenhouse",
+   "token": "fivetran",
+   "name": "Fivetran",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:flexport",
+   "ats": "greenhouse",
+   "token": "flexport",
+   "name": "Flexport",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:gitlab",
+   "ats": "greenhouse",
+   "token": "gitlab",
+   "name": "GitLab",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:glance",
+   "ats": "greenhouse",
+   "token": "glance",
+   "name": "Glance",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:grafanalabs",
+   "ats": "greenhouse",
+   "token": "grafanalabs",
+   "name": "Grafana Labs",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:groww",
+   "ats": "greenhouse",
+   "token": "groww",
+   "name": "Groww",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:gusto",
+   "ats": "greenhouse",
+   "token": "gusto",
+   "name": "Gusto",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:hubspotjobs",
+   "ats": "greenhouse",
+   "token": "hubspotjobs",
+   "name": "HubSpot",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:indeed",
+   "ats": "greenhouse",
+   "token": "indeed",
+   "name": "Indeed",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:inmobi",
+   "ats": "greenhouse",
+   "token": "inmobi",
+   "name": "InMobi",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:instacart",
+   "ats": "greenhouse",
+   "token": "instacart",
+   "name": "Instacart",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:intercom",
+   "ats": "greenhouse",
+   "token": "intercom",
+   "name": "Intercom",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:jfrog",
+   "ats": "greenhouse",
+   "token": "jfrog",
+   "name": "JFrog",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:lattice",
+   "ats": "greenhouse",
+   "token": "lattice",
+   "name": "Lattice",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:lyft",
+   "ats": "greenhouse",
+   "token": "lyft",
+   "name": "Lyft",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:mixpanel",
+   "ats": "greenhouse",
+   "token": "mixpanel",
+   "name": "Mixpanel",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:mongodb",
+   "ats": "greenhouse",
+   "token": "mongodb",
+   "name": "MongoDB",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:naukri",
+   "ats": "greenhouse",
+   "token": "naukri",
+   "name": "Naukri",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:netradyne",
+   "ats": "greenhouse",
+   "token": "netradyne",
+   "name": "Netradyne",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:newrelic",
+   "ats": "greenhouse",
+   "token": "newrelic",
+   "name": "New Relic",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:observeai",
+   "ats": "greenhouse",
+   "token": "observeai",
+   "name": "Observe.AI",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:okta",
+   "ats": "greenhouse",
+   "token": "okta",
+   "name": "Okta",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:pagerduty",
+   "ats": "greenhouse",
+   "token": "pagerduty",
+   "name": "PagerDuty",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:peloton",
+   "ats": "greenhouse",
+   "token": "peloton",
+   "name": "Peloton",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:pinterest",
+   "ats": "greenhouse",
+   "token": "pinterest",
+   "name": "Pinterest",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:purestorage",
+   "ats": "greenhouse",
+   "token": "purestorage",
+   "name": "Pure Storage",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:qualtrics",
+   "ats": "greenhouse",
+   "token": "qualtrics",
+   "name": "Qualtrics",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:razorpaysoftwareprivatelimited",
+   "ats": "greenhouse",
+   "token": "razorpaysoftwareprivatelimited",
+   "name": "Razorpay",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:reddit",
+   "ats": "greenhouse",
+   "token": "reddit",
+   "name": "Reddit",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:robinhood",
+   "ats": "greenhouse",
+   "token": "robinhood",
+   "name": "Robinhood",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:roblox",
+   "ats": "greenhouse",
+   "token": "roblox",
+   "name": "Roblox",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:rubrik",
+   "ats": "greenhouse",
+   "token": "rubrik",
+   "name": "Rubrik",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:samsara",
+   "ats": "greenhouse",
+   "token": "samsara",
+   "name": "Samsara",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:scaleai",
+   "ats": "greenhouse",
+   "token": "scaleai",
+   "name": "Scale AI",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:slice",
+   "ats": "greenhouse",
+   "token": "slice",
+   "name": "Slice",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:sofi",
+   "ats": "greenhouse",
+   "token": "sofi",
+   "name": "SoFi",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:squarespace",
+   "ats": "greenhouse",
+   "token": "squarespace",
+   "name": "Squarespace",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:stripe",
+   "ats": "greenhouse",
+   "token": "stripe",
+   "name": "Stripe",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:toast",
+   "ats": "greenhouse",
+   "token": "toast",
+   "name": "Toast",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:truecaller",
+   "ats": "greenhouse",
+   "token": "truecaller",
+   "name": "Truecaller",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:turing",
+   "ats": "greenhouse",
+   "token": "turing",
+   "name": "Turing",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:twilio",
+   "ats": "greenhouse",
+   "token": "twilio",
+   "name": "Twilio",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:vercel",
+   "ats": "greenhouse",
+   "token": "vercel",
+   "name": "Vercel",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:verkada",
+   "ats": "greenhouse",
+   "token": "verkada",
+   "name": "Verkada",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:webflow",
+   "ats": "greenhouse",
+   "token": "webflow",
+   "name": "Webflow",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:zscaler",
+   "ats": "greenhouse",
+   "token": "zscaler",
+   "name": "Zscaler",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "lever:coupa",
+   "ats": "lever",
+   "token": "coupa",
+   "name": "Coupa",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "lever:cred",
+   "ats": "lever",
+   "token": "cred",
+   "name": "CRED",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "lever:epifi",
+   "ats": "lever",
+   "token": "epifi",
+   "name": "Fi",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "lever:fampay",
+   "ats": "lever",
+   "token": "fampay",
+   "name": "FamPay",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "lever:freshworks",
+   "ats": "lever",
+   "token": "freshworks",
+   "name": "Freshworks",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "lever:highspot",
+   "ats": "lever",
+   "token": "highspot",
+   "name": "Highspot",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "lever:ion",
+   "ats": "lever",
+   "token": "ion",
+   "name": "ION Group",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "lever:meesho",
+   "ats": "lever",
+   "token": "meesho",
+   "name": "Meesho",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "lever:mindtickle",
+   "ats": "lever",
+   "token": "mindtickle",
+   "name": "Mindtickle",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "lever:outreach",
+   "ats": "lever",
+   "token": "outreach",
+   "name": "Outreach",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "lever:palantir",
+   "ats": "lever",
+   "token": "palantir",
+   "name": "Palantir",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "lever:paytm",
+   "ats": "lever",
+   "token": "paytm",
+   "name": "Paytm",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "lever:pocketfm",
+   "ats": "lever",
+   "token": "pocketfm",
+   "name": "Pocket FM",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "lever:spotify",
+   "ats": "lever",
+   "token": "spotify",
+   "name": "Spotify",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "lever:wealthfront",
+   "ats": "lever",
+   "token": "wealthfront",
+   "name": "Wealthfront",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "lever:zeta",
+   "ats": "lever",
+   "token": "zeta",
+   "name": "Zeta",
+   "archetype": "scaleup",
+   "active": true
+  }
+ ]
+}

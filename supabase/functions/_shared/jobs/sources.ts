@@ -153,6 +153,13 @@ export function normalizeAshby(json: J, keep?: Keep): RawJob[] {
     })
 }
 
+/** Ids of every posting currently open on a board, whatever its age. Used to tell which stored roles are still live. */
+export function boardIds(ats: Ats, json: unknown, token: string): string[] {
+  const j = json as J
+  const list: J[] = ats === 'lever' ? (Array.isArray(j) ? j : []) : (j?.jobs ?? [])
+  return list.filter((x) => ats !== 'ashby' || x.isListed !== false).map((x) => `${ats}:${token}:${String(x.id)}`)
+}
+
 export const normalize = (ats: Ats, json: unknown, keep?: Keep): RawJob[] => (ats === 'greenhouse' ? normalizeGreenhouse(json as J, keep) : ats === 'lever' ? normalizeLever(json as J, keep) : normalizeAshby(json as J, keep))
 
 /**

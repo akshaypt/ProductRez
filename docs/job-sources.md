@@ -1,0 +1,65 @@
+# Job sources
+
+The collector (`supabase/functions/scrape-jobs`) reads the public job boards of the companies listed in
+[`supabase/job-sources/companies.json`](../supabase/job-sources/companies.json). That file is the single list of where jobs come from.
+
+## Schedule and retention
+
+| What | Rule |
+|---|---|
+| When it runs | 9:00 AM and 6:00 PM IST (pg_cron job `scrape-jobs`, 03:30 and 12:30 UTC) |
+| What a run collects | Product-manager roles posted in the last 9 hours, in the US, India and remote-global markets |
+| How long a role stays | 72 hours after it was posted, then the database deletes it |
+| Closed roles | Dropped at the next run when they disappear from the company's board |
+
+## Today's coverage
+
+Three job-board platforms, each with a public JSON API. A company is one row: platform (`ats`), board `token`, display `name`, `archetype`.
+
+| Platform | `ats` | Token is the last part of… |
+|---|---|---|
+| Greenhouse | `greenhouse` | `boards.greenhouse.io/<token>` |
+| Lever | `lever` | `jobs.lever.co/<token>` |
+| Ashby | `ashby` | `jobs.ashbyhq.com/<token>` |
+
+`archetype` is one of `early_startup`, `scaleup`, `maang`, `enterprise` and feeds the company-type part of the match score.
+
+## The target list
+
+[`supabase/job-sources/target-companies.json`](../supabase/job-sources/target-companies.json) holds every company we want openings from (the Target Companies list: 202 companies,
+with segment, tier, stage and work mode). Each one is either `tracked` (it has a board in `companies.json` and is collected) or `needs board`
+(it is on the wish list but its careers site is not wired up yet, often because it uses Workday or its own site). To wire one up:
+
+```bash
+node scripts/job-sources.mjs suggest "Postman"                      # looks for a Greenhouse / Lever / Ashby board under the usual names
+node scripts/job-sources.mjs add ashby postman "Postman" scaleup    # adds it to companies.json
+```
+
+then set its `board` in `target-companies.json`, and `sync`.
+
+## Add a company
+
+```bash
+node scripts/job-sources.mjs add greenhouse stripe "Stripe" scaleup   # checks the board answers, then adds it to the file
+node scripts/job-sources.mjs sync                                     # upserts the list into the database
+```
+
+Or edit `companies.json` by hand, then run `check` (validates the file) and `sync`. Without a token on your machine, run
+`node scripts/job-sources.mjs sql` and paste the output into the Supabase SQL editor. The next scheduled run picks the company up.
+
+To stop reading a company, set `"active": false` and sync. Its stored roles age out within 72 hours.
+
+Useful checks: `node scripts/job-sources.mjs check` (no network) and `node scripts/job-sources.mjs probe` (asks every board for its roles).
+
+## Add a new kind of site
+
+For a platform that is not in the table (Workable, SmartRecruiters, a company's own careers API…), add an adapter in
+`supabase/functions/_shared/jobs/sources.ts`:
+
+1. Add the platform name to `Ats` and to `ATS` in `scripts/job-sources.mjs`, and to the `ats` check on `tracked_companies` (a migration).
+2. `boardUrl()` returns the API address for a token.
+3. `normalizeX(json, keep)` turns the response into `RawJob[]` (title, location, url, posted date, description, department, pay text).
+4. `boardIds(ats, json, token)` returns the id of every role currently open on the board, so closed roles can be detected.
+5. Add the platform to `normalize()` and a fixture test in `tests/`. Then add companies on it as above.
+
+Only use public APIs that the companies publish for this purpose. Do not scrape sites that forbid it.
