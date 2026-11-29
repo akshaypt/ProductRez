@@ -27,7 +27,7 @@ await p.waitForTimeout(800)
 const lv0=await p.getByLabel('Level').inputValue(),tr0=await p.getByLabel('PM focus').inputValue()
 ok(lv0!=='all'&&tr0!=='all',n+': level and focus start from the scored resume ('+lv0+', '+tr0+')')
 ok((await p.locator('.jc-count').innerText().catch(()=>'')).includes('set from your resume')||(await p.locator('main').innerText()).includes('No jobs match'),n+': the page says they come from the resume')
-{const few=(await p.locator('.jc-count').count())?parseInt(await p.locator('.jc-count').innerText()):0;await p.getByLabel('Level').selectOption('all');await p.getByLabel('PM focus').selectOption('all');await p.waitForTimeout(400)
+{const few=(await p.locator('.jc-count').count())?parseInt(await p.locator('.jc-count').innerText()):0;if(!(await p.getByLabel('Level').isVisible()))await p.getByRole('button',{name:/Filters/}).click();await p.getByLabel('Level').selectOption('all');await p.getByLabel('PM focus').selectOption('all');await p.waitForTimeout(400)
  const all=parseInt(await p.locator('.jc-count').innerText());ok(few<=all,n+': the resume filters only remove roles ('+few+' of '+all+')')}
 const cards=await p.locator('article.jc').count();ok(cards>10,n+': paid user sees the feed ('+cards+' roles)')
 const chips=await p.locator('article.jc .jc-score').allInnerTexts();ok(chips.length===cards,n+': every role shows a match score')
