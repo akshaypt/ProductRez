@@ -7,7 +7,7 @@ The collector (`supabase/functions/scrape-jobs`) reads the public job boards of 
 
 | What | Rule |
 |---|---|
-| When it runs | 9:00 AM IST (job `scrape-jobs`, 03:30 UTC, looks back 15 hours) and 6:00 PM IST (job `scrape-jobs-evening`, 12:30 UTC, looks back 9 hours). A Claude scheduled task also runs at 5:45 PM IST. Adzuna has its own job, `scrape-adzuna`, at 12:00 noon IST on weekdays |
+| When it runs | 9:00 AM IST (job `scrape-jobs`, 03:30 UTC, looks back 15 hours) and 6:00 PM IST (job `scrape-jobs-evening`, 12:30 UTC, looks back 9 hours). A Claude scheduled task also runs at 5:45 PM IST. Adzuna has its own job, `scrape-adzuna`, at 12:00 noon IST on weekdays (currently paused) |
 | What a run collects | Product-manager roles posted in the last 9 hours, in the US, India and remote-global markets |
 | How long a role stays | 72 hours after it was posted, then the database deletes it |
 | Closed roles | Dropped at the next run when they disappear from the company's board |

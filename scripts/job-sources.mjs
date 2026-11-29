@@ -136,20 +136,24 @@ async function main() {
     }
     if (!found) console.log('No board found under the usual names. Open the company careers page: if it is on Greenhouse, Lever or Ashby the token is in the address; otherwise it needs an adapter (docs/job-sources.md).')
   } else if (cmd === 'discover') {
-    const [file, flag] = args
+    const [file, ...rest] = args
+    const flag = rest.includes('--add') ? '--add' : ''
+    const outFile = rest.includes('--out') ? rest[rest.indexOf('--out') + 1] : null
+    const conc = Number(rest.includes('--concurrency') ? rest[rest.indexOf('--concurrency') + 1] : 12) || 12
     if (!file) { console.error('usage: discover <candidates.json> [--add]'); process.exit(2) }
     const cands = JSON.parse(readFileSync(file, 'utf8'))
     const have = new Set(data.companies.map((x) => x.id))
     const found = []
     let next = 0, done = 0
-    await Promise.all(Array.from({ length: 12 }, async () => {
+    await Promise.all(Array.from({ length: conc }, async () => {
       while (next < cands.length) {
         const c = cands[next++]
         const hits = (await findBoards(c)).filter((h) => !have.has(`${h.ats}:${h.token}`))
-        found.push(...hits.slice(0, 1))
+        found.push(...hits.slice(0, 1).map((h) => ({ ...h, origin: c.origin, archetype: c.archetype ?? h.archetype })))
         if (++done % 50 === 0) console.error(`  ${done}/${cands.length} checked, ${found.length} boards found`)
       }
     }))
+    if (outFile) writeFileSync(outFile, JSON.stringify(found, null, 1))
     for (const h of found) console.log(`${h.name.padEnd(28)} ${h.ats}:${h.token}  (${h.open} open, ${h.pm} PM)`)
     console.log(`\n${found.length} new boards found for ${cands.length} companies`)
     if (flag === '--add') {
