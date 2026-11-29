@@ -72,7 +72,7 @@ function BulletEditor({ value, role, level, onChange, onRemove, onMove, first, l
   return (
     <div className="bullet-edit">
       <div className="row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
-        <textarea ref={ref} className="textarea" rows={2} style={{ minHeight: 52 }} value={value} placeholder="Led X, which moved Y by Z% in N months" onChange={(e) => onChange(e.target.value)} aria-label="Bullet" />
+        <textarea ref={ref} className="textarea" rows={2} style={{ minHeight: 52 }} value={value} onChange={(e) => onChange(e.target.value)} aria-label="Bullet" />
         <div style={{ display: 'grid', gap: 4 }}>
           <button className="btn sm ghost" style={{ minHeight: 28, padding: '0 8px' }} onClick={() => onMove(-1)} disabled={first} aria-label="Move up"><Icon name="up" size={14} /></button>
           <button className="btn sm ghost" style={{ minHeight: 28, padding: '0 8px' }} onClick={() => onMove(1)} disabled={last} aria-label="Move down"><Icon name="down" size={14} /></button>
@@ -254,6 +254,8 @@ export default function Writer() {
     try { return buildLatex(cur.data, cur.template, { paper: cur.options.paper, fontSize: cur.options.fontSize, accent: cur.options.accent, boldMetrics: cur.options.boldMetrics }) } catch { return '' }
   }, [cur])
   const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting, pendingOpt ? 0 : 1400, cur?.id ?? null)
+  // On a narrow column the tab row scrolls sideways: keep the open tab in view.
+  useEffect(() => { document.querySelector('.wtab[aria-selected="true"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }) }, [tab])
   useEffect(() => {
     if (compiled.status === 'compiling') sawCompiling.current = true
     else if ((compiled.status === 'ok' || compiled.status === 'error' || compiled.status === 'unavailable') && sawCompiling.current) { sawCompiling.current = false; setPendingOpt(false) }
@@ -372,11 +374,12 @@ export default function Writer() {
           <div className="wcard"><h3 className="wh">Contact</h3><p className="muted wsub">Plain text only: ATS systems read this block first.</p>
             <div className="grid2">
               <F label="Full name" value={cur.data.basics.name} onChange={(v) => data((d) => (d.basics.name = v))} />
-              <F label="Headline" value={cur.data.basics.headline} placeholder="Senior Product Manager · Payments" onChange={(v) => data((d) => (d.basics.headline = v))} />
+              <F label="Headline" value={cur.data.basics.headline} onChange={(v) => data((d) => (d.basics.headline = v))} />
               <F label="Email" type="email" value={cur.data.basics.email} onChange={(v) => data((d) => (d.basics.email = v))} />
               <F label="Phone" value={cur.data.basics.phone} onChange={(v) => data((d) => (d.basics.phone = v))} />
-              <F label="Location" value={cur.data.basics.location} placeholder="Bengaluru, India" onChange={(v) => data((d) => (d.basics.location = v))} />
-              <F label="LinkedIn" value={cur.data.basics.linkedin} placeholder="linkedin.com/in/you" onChange={(v) => data((d) => (d.basics.linkedin = v))} />
+              <F label="Location" value={cur.data.basics.location} onChange={(v) => data((d) => (d.basics.location = v))} />
+              <F label="LinkedIn" value={cur.data.basics.linkedin} placeholder="linkedin.com/in/…" onChange={(v) => data((d) => (d.basics.linkedin = v))} />
+              <F label="GitHub" value={cur.data.basics.github ?? ''} placeholder="github.com/…" onChange={(v) => data((d) => (d.basics.github = v))} />
               <F label="Portfolio / website" value={cur.data.basics.website} onChange={(v) => data((d) => (d.basics.website = v))} />
             </div>
           </div>
@@ -384,19 +387,20 @@ export default function Writer() {
       case 'summary':
         return (
           <div className="wcard"><h3 className="wh">Summary</h3><p className="muted wsub">Optional. Two lines: who you are, your best proof point, what you want next.</p>
-            <textarea className="textarea" rows={5} value={cur.data.summary} placeholder="PM with N years in [domain]. Best proof point. What you want next." onChange={(e) => data((d) => (d.summary = e.target.value))} />
+            <textarea className="textarea" rows={5} value={cur.data.summary} onChange={(e) => data((d) => (d.summary = e.target.value))} />
           </div>
         )
       case 'experience':
         return (
           <div className="stack">
+            <p className="muted wsub" style={{ margin: '0 2px' }}>One bullet per achievement: start with a verb and add a number where you have one.</p>
             {cur.data.experience.map((x, xi) => (
               <div className="wcard" key={x.id}>
                 <div className="row" style={{ justifyContent: 'space-between' }}><h3 className="wh">{x.company || x.title || `Role ${xi + 1}`}</h3><div className="row" style={{ gap: 6 }}><button className="btn sm ghost" disabled={xi === 0} onClick={() => data((d) => { const e = d.experience; [e[xi - 1], e[xi]] = [e[xi], e[xi - 1]] })} aria-label="Move role up"><Icon name="up" size={14} /></button><button className="btn sm ghost" onClick={() => data((d) => d.experience.splice(xi, 1))} aria-label="Remove role"><Icon name="trash" size={14} /></button></div></div>
                 <div className="grid2" style={{ marginTop: 10 }}>
                   <F label="Company" value={x.company} onChange={(v) => data((d) => (d.experience[xi].company = v))} />
                   <F label="Title" value={x.title} onChange={(v) => data((d) => (d.experience[xi].title = v))} />
-                  <F label="Start" value={x.start} placeholder="Jan 2021" onChange={(v) => data((d) => (d.experience[xi].start = v))} />
+                  <F label="Start" value={x.start} placeholder="Mon YYYY" onChange={(v) => data((d) => (d.experience[xi].start = v))} />
                   <F label="End" value={x.end} placeholder="Present" onChange={(v) => data((d) => (d.experience[xi].end = v))} />
                   <F label="Location" value={x.location} onChange={(v) => data((d) => (d.experience[xi].location = v))} />
                 </div>
@@ -415,7 +419,7 @@ export default function Writer() {
                 <div className="row" style={{ justifyContent: 'space-between' }}><h3 className="wh">{p.name || `Project ${pi + 1}`}</h3><button className="btn sm ghost" onClick={() => data((d) => d.projects.splice(pi, 1))} aria-label="Remove project"><Icon name="trash" size={14} /></button></div>
                 <div className="grid2" style={{ marginTop: 10 }}>
                   <F label="Project" value={p.name} onChange={(v) => data((d) => (d.projects[pi].name = v))} />
-                  <F label="Tag" value={p.tag} placeholder="Side project, 2025" onChange={(v) => data((d) => (d.projects[pi].tag = v))} />
+                  <F label="Tag" value={p.tag} onChange={(v) => data((d) => (d.projects[pi].tag = v))} />
                   <F label="Link" value={p.link} onChange={(v) => data((d) => (d.projects[pi].link = v))} />
                 </div>
                 <div style={{ marginTop: 14 }}><Bullets items={p.bullets} role={p.name} level={level} onChange={(b) => data((d) => (d.projects[pi].bullets = b))} /></div>
@@ -461,7 +465,20 @@ export default function Writer() {
   }
 
   const score = live
-  return (
+  const tabsRow = (
+    <div className="wtabs" role="tablist" aria-label="Resume sections">
+      <div className="wtabs-in" style={{ ['--ix' as string]: Math.max(activeIdx, 0) }}>
+        <i className="wtab-ind" />
+        {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className="wtab" onClick={() => { lastTab.current = t.id; setTab(t.id) }}>{t.label}</button>)}
+      </div>
+      <button className="btn ghost wfinish-row" onClick={() => { lastTab.current = tab; setTab('finish') }}>Preview <Icon name="arrow" size={15} /></button>
+    </div>
+  )
+  const finishBtn = tab === 'finish'
+    ? <button className="btn ghost wclose" onClick={() => setTab(lastTab.current)} aria-label="Close preview and go back to editing"><Icon name="x" size={15} /> Close preview</button>
+    : <button className="btn ghost wfinish-top" onClick={() => { lastTab.current = tab; setTab('finish') }}>Preview <Icon name="arrow" size={15} /></button>
+
+    return (
     <div className="page writer-page" style={{ maxWidth: 1440 }}>
       <div className="writer-bar">
         <FileMenu
@@ -500,23 +517,17 @@ export default function Writer() {
             </span>
           )}
           {live && <div className="live-score" title="Live PM-resume score of your current draft"><b>{live.overall}</b><span className="mono faint">live score</span></div>}
+          {finishBtn}
           {exportMenu}
         </div>
       </div>
 
-      <div className="wtabs" role="tablist" aria-label="Resume sections">
-        <div className="wtabs-in" style={{ ['--ix' as string]: Math.max(activeIdx, 0) }}>
-          <i className="wtab-ind" style={{ opacity: tab === 'finish' ? 0 : 1 }} />
-          {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className="wtab" onClick={() => { lastTab.current = t.id; setTab(t.id) }}>{t.label}</button>)}
-        </div>
-        {tab === 'finish'
-          ? <button className="btn wfinish" onClick={() => setTab(lastTab.current)} aria-label="Close preview and go back to editing"><Icon name="x" size={15} /> Close preview</button>
-          : <button className="btn ghost wfinish" onClick={() => { lastTab.current = tab; setTab('finish') }}>Preview <Icon name="arrow" size={15} /></button>}
-      </div>
-
       {tab !== 'finish' ? (
         <div className={`writer ${mobileView ? 'show-preview' : ''}`}>
-          <div className="edit-col" key={tab} style={{ animation: 'tabIn .45s var(--ease) both' }}>{sectionBody()}</div>
+          <div className="edit-col">
+            {tabsRow}
+            <div key={tab} style={{ animation: 'tabIn .45s var(--ease) both' }}>{sectionBody()}</div>
+          </div>
           <div className="preview-col">
             {preview()}
           </div>

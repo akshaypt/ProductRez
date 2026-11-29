@@ -30,7 +30,8 @@ export function Facts({ job }: { job: Job }) {
 
 /** Turns the plain-text posting into headings, bullets and paragraphs. */
 export function Posting({ text }: { text: string }) {
-  const lines = text.split('\n').map((l) => l.trim())
+  // Some boards put the bullet mark on its own line, with the sentence on the next one: join them.
+  const lines = text.replace(/(^|\n)\s*[•·▪]\s*\n+\s*/g, '$1• ').split('\n').map((l) => l.trim())
   const out: React.ReactNode[] = []
   let bullets: string[] = []
   const flush = () => { if (bullets.length) { out.push(<ul key={`u${out.length}`}>{bullets.map((b, i) => <li key={i}>{b}</li>)}</ul>); bullets = [] } }

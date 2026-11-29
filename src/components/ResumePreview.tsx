@@ -31,7 +31,7 @@ function rich(text: string, auto: boolean) {
 }
 
 const dates = (s: string, e: string) => [s, e].filter(Boolean).join(' – ')
-const has = (s: string) => !!s && s.trim().length > 0
+const has = (s?: string) => !!s && s.trim().length > 0
 
 /** HTML twin of the LaTeX templates. Close, not pixel-identical: the .tex is the source of truth. */
 export function ResumePreview({ data, template, accent, paper, fontSize, boldMetrics = false, fit = true, width, onPages, showBreaks = true, xray = false }: Props) {
@@ -144,7 +144,7 @@ export function ResumePreview({ data, template, accent, paper, fontSize, boldMet
   )
 
   const b = data.basics
-  const contact = [b.email, b.phone, b.location, b.linkedin, b.website].filter(has).join('  |  ')
+  const contact = [b.email, b.phone, b.location, b.linkedin, b.github, b.website].filter(has).join('  |  ')
   const center = meta.align === 'center'
   const blocks: Record<string, React.ReactNode> = {
     summary: has(data.summary) && (

@@ -12,6 +12,8 @@ export interface Basics {
   location: string
   linkedin: string
   website: string
+  /** Optional: GitHub profile, shown in the contact line when set. */
+  github?: string
 }
 
 export interface ExperienceItem {

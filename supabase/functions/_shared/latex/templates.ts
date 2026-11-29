@@ -305,6 +305,7 @@ function contactLine(d: ResumeData): string {
   const link = (u: string) => (/^https?:\/\//i.test(u) ? u : `https://${u}`)
   const show = (u: string) => u.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')
   if (nonEmpty(b.linkedin)) parts.push(`\\href{${escapeUrl(link(b.linkedin))}}{${escapeLatex(show(b.linkedin))}}`)
+  if (nonEmpty(b.github)) parts.push(`\\href{${escapeUrl(link(b.github!))}}{${escapeLatex(show(b.github!))}}`)
   if (nonEmpty(b.website)) parts.push(`\\href{${escapeUrl(link(b.website))}}{${escapeLatex(show(b.website))}}`)
   return parts.join(' \\textbar{} ')
 }
@@ -405,7 +406,7 @@ export function buildLatex(d: ResumeData, templateId: string, opts?: Partial<Bui
 /** Plain-text export (for ATS portals that ask you to paste your resume). */
 export function buildPlainText(d: ResumeData): string {
   const b = d.basics
-  const out: string[] = [b.name, b.headline, [b.email, b.phone, b.location, b.linkedin, b.website].filter(Boolean).join(' | ')].filter(Boolean)
+  const out: string[] = [b.name, b.headline, [b.email, b.phone, b.location, b.linkedin, b.github, b.website].filter(Boolean).join(' | ')].filter(Boolean)
   const section = (t: string, lines: string[]) => lines.length && out.push('', t.toUpperCase(), ...lines)
   if (d.summary) section('Summary', [d.summary])
   section(

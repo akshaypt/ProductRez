@@ -89,7 +89,7 @@ export function htmlToText(html: string, max = 6000): string {
     .replace(/<\s*li[^>]*>/gi, '\n• ')
     .replace(/<\s*\/\s*(p|div|h[1-6]|ul|ol|tr)\s*>|<\s*br\s*\/?>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
-  return decode(t).replace(/[ \t ]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, max)
+  return decode(t).replace(/[ \t ]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/(^|\n)• ?\n+/g, '$1• ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max)
 }
 
 const iso = (v: unknown): string | null => {

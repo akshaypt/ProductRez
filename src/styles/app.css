@@ -350,7 +350,7 @@ button { font: inherit; color: inherit; }
 .kw { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
 /* ---------- writer ---------- */
-.writer { display: grid; grid-template-columns: minmax(340px, 0.9fr) 1.1fr; gap: 1.5rem; align-items: start; }
+.writer { display: grid; grid-template-columns: minmax(340px, 0.9fr) minmax(0, 1.1fr); gap: 1.5rem; align-items: start; }
 @media (max-width: 900px) { .writer { grid-template-columns: 1fr; } .writer .preview-col { display: none; } .writer.show-preview .edit-col { display: none; } .writer.show-preview .preview-col { display: block; } }
 .writer-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.25rem; }
 .acc { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin-bottom: 0.65rem; overflow: hidden; }

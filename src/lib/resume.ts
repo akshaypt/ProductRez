@@ -98,6 +98,8 @@ export function placeholderCount(d: ResumeData): number {
 
 export function withIds(d: ResumeData): ResumeData {
   const s = structuredClone(d)
+  const b = s.basics as ResumeData['basics'] & { portfolio?: string }
+  if (!b.website && b.portfolio) b.website = b.portfolio
   s.experience.forEach((x) => (x.id ||= uid()))
   s.projects.forEach((x) => (x.id ||= uid()))
   s.education.forEach((x) => (x.id ||= uid()))

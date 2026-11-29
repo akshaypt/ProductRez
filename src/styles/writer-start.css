@@ -78,17 +78,18 @@
 .pdf-note { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 10px; background: var(--red-soft); color: var(--red); font-size: 0.82rem; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .pdf-veil .spin { animation: none; border-right-color: var(--text-3); } }
 
-/* Section tabs: always fit the row; the Preview / Close preview button never gets pushed off */
-.wtabs { flex-wrap: nowrap; }
-.wtabs-in { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: hidden; }
-.wtab { padding: 0 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wfinish { flex: none; white-space: nowrap; }
-@media (max-width: 760px) {
-  .wtabs { flex-wrap: wrap; }
-  .wtabs-in { flex-basis: 100%; display: flex; overflow-x: auto; scrollbar-width: none; }
-  .wtabs-in::-webkit-scrollbar { display: none; }
-  .wtab { flex: none; padding: 0 0.9rem; }
-  .wtab-ind { display: none; }
-  .wtab[aria-selected='true'] { background: var(--accent-soft); }
-  .wfinish { width: 100%; justify-content: center; }
+/* Section tabs live on the form side only. They scroll sideways when the column is narrow instead of overflowing. */
+.edit-col, .preview-col { min-width: 0; }
+.wtabs { display: block; position: sticky; top: 0; z-index: 5; margin: 0 0 12px; padding: 2px 0 8px; background: var(--bg); }
+.wtabs-in { display: flex; width: 100%; overflow-x: auto; scrollbar-width: none; padding: 4px; gap: 2px; }
+.wtabs-in::-webkit-scrollbar { display: none; }
+.wtab { flex: none; padding: 0 0.85rem; white-space: nowrap; }
+.wtab-ind { display: none; }
+.wtab[aria-selected='true'] { background: var(--accent-soft); }
+.wfinish-row { display: none; }
+.wclose { white-space: nowrap; }
+@media (max-width: 900px) {
+  .wfinish-top { display: none; }
+  .wfinish-row { display: flex; width: 100%; justify-content: center; margin-top: 8px; }
+  .wtabs { position: static; }
 }

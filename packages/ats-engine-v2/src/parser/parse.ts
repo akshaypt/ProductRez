@@ -184,7 +184,8 @@ export function parseResume(rawText: string, now = new Date()): ParseResult {
   data.basics.linkedin = (headText.match(LINKEDIN) ?? joinedPlain.match(LINKEDIN))?.[0] ?? ''
   data.basics.github = (headText.match(GITHUB) ?? joinedPlain.match(GITHUB))?.[0] ?? ''
 
-  const urls = headText.match(new RegExp(URL, 'gi')) ?? []
+  // Scan for links only after removing email addresses, so the domain in a@gmail.com is never read as a website.
+  const urls = headText.replace(new RegExp(EMAIL.source, 'gi'), ' ').match(new RegExp(URL, 'gi')) ?? []
   const extraUrls = urls.filter((u) => !/linkedin|github|@/i.test(u) && !EMAIL.test(u))
   data.basics.portfolio = extraUrls.find((u) => PORTFOLIO_HINT.test(u)) ?? ''
   data.basics.website = extraUrls.find((u) => u !== data.basics.portfolio) ?? ''
