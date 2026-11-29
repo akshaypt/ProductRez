@@ -1930,6 +1930,14 @@
    "active": true
   },
   {
+   "id": "workday:expedia/wd108/search",
+   "ats": "workday",
+   "token": "expedia/wd108/search",
+   "name": "Expedia Group",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
    "id": "workday:fmr/wd1/FidelityCareers",
    "ats": "workday",
    "token": "fmr/wd1/FidelityCareers",
@@ -1978,11 +1986,27 @@
    "active": true
   },
   {
+   "id": "workday:paloaltonetworks/wd5/panwexternalcareers",
+   "ats": "workday",
+   "token": "paloaltonetworks/wd5/panwexternalcareers",
+   "name": "Palo Alto Networks",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
    "id": "workday:paypal/wd1/jobs",
    "ats": "workday",
    "token": "paypal/wd1/jobs",
    "name": "PayPal",
    "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "workday:ringcentral/wd1/RingCentral_Careers",
+   "ats": "workday",
+   "token": "ringcentral/wd1/RingCentral_Careers",
+   "name": "RingCentral",
+   "archetype": "enterprise",
    "active": true
   },
   {
@@ -2002,11 +2026,43 @@
    "active": true
   },
   {
+   "id": "workday:sprinklr/wd1/careers",
+   "ats": "workday",
+   "token": "sprinklr/wd1/careers",
+   "name": "Sprinklr",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
    "id": "workday:target/wd5/targetcareers",
    "ats": "workday",
    "token": "target/wd5/targetcareers",
    "name": "Target",
    "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:temenos/wd103/Temenoscareers",
+   "ats": "workday",
+   "token": "temenos/wd103/Temenoscareers",
+   "name": "Temenos",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:thomsonreuters/wd5/External_Career_Site",
+   "ats": "workday",
+   "token": "thomsonreuters/wd5/External_Career_Site",
+   "name": "Thomson Reuters",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:uniphore/wd503/Uniphore",
+   "ats": "workday",
+   "token": "uniphore/wd503/Uniphore",
+   "name": "Uniphore",
+   "archetype": "scaleup",
    "active": true
   },
   {
