@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 // @ts-expect-error plain ESM module with no types
-import { ARCHETYPES, ATS, toSql, validate } from '../scripts/job-sources.mjs'
+import { ARCHETYPES, ATS, candidateTokens, toSql, tokenGuesses, validate } from '../scripts/job-sources.mjs'
 import { boardIds, boardUrl } from '../supabase/functions/_shared/jobs/sources'
 
 const data = JSON.parse(readFileSync(new URL('../supabase/job-sources/companies.json', import.meta.url), 'utf8'))
@@ -39,6 +39,18 @@ describe('the target list', () => {
   it('has no company twice', () => {
     const names = targets.map((t: { name: string }) => t.name.toLowerCase())
     expect(new Set(names).size).toBe(names.length)
+  })
+})
+
+describe('finding a company\'s board', () => {
+  it('guesses tokens from the name, website and slug', () => {
+    expect(tokenGuesses('Pine Labs')).toContain('pinelabs')
+    expect(candidateTokens({ name: 'Acme Robotics Inc', website: 'https://www.acmebots.com/about', slug: 'acme-robotics' })).toEqual(expect.arrayContaining(['acmeroboticsinc', 'acmerobotics', 'acmebots']))
+  })
+  it('accepts Workday tokens as tenant/wdN/site only', () => {
+    const w = (token: string) => ({ companies: [{ id: `workday:${token}`, ats: 'workday', token, name: 'X', archetype: 'scaleup', active: true }] })
+    expect(validate(w('wf/wd1/WellsFargoJobs'))).toEqual([])
+    expect(validate(w('wf'))).not.toEqual([])
   })
 })
 

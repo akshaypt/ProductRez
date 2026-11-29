@@ -1144,6 +1144,166 @@
    "name": "Zeta",
    "archetype": "scaleup",
    "active": true
+  },
+  {
+   "id": "workday:adobe/wd5/external_experienced",
+   "ats": "workday",
+   "token": "adobe/wd5/external_experienced",
+   "name": "Adobe",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "workday:autodesk/wd1/Ext",
+   "ats": "workday",
+   "token": "autodesk/wd1/Ext",
+   "name": "Autodesk",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:capitalone/wd12/Capital_One",
+   "ats": "workday",
+   "token": "capitalone/wd12/Capital_One",
+   "name": "Capital One",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:cisco/wd5/Cisco_Careers",
+   "ats": "workday",
+   "token": "cisco/wd5/Cisco_Careers",
+   "name": "Cisco",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "workday:csgi/wd5/csgcareers",
+   "ats": "workday",
+   "token": "csgi/wd5/csgcareers",
+   "name": "Citrix (Cloud Software Group)",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:ebay/wd5/apply",
+   "ats": "workday",
+   "token": "ebay/wd5/apply",
+   "name": "eBay",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "workday:fmr/wd1/FidelityCareers",
+   "ats": "workday",
+   "token": "fmr/wd1/FidelityCareers",
+   "name": "Fidelity Investments",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:lowes/wd5/LWS_External_CS",
+   "ats": "workday",
+   "token": "lowes/wd5/LWS_External_CS",
+   "name": "Lowe's",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:lseg/wd3/Careers",
+   "ats": "workday",
+   "token": "lseg/wd3/Careers",
+   "name": "LSEG",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:mastercard/wd1/CorporateCareers",
+   "ats": "workday",
+   "token": "mastercard/wd1/CorporateCareers",
+   "name": "Mastercard",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "workday:ms/wd5/External",
+   "ats": "workday",
+   "token": "ms/wd5/External",
+   "name": "Morgan Stanley",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:nvidia/wd5/NVIDIAExternalCareerSite",
+   "ats": "workday",
+   "token": "nvidia/wd5/NVIDIAExternalCareerSite",
+   "name": "NVIDIA",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "workday:paypal/wd1/jobs",
+   "ats": "workday",
+   "token": "paypal/wd1/jobs",
+   "name": "PayPal",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "workday:salesforce/wd12/External_Career_Site",
+   "ats": "workday",
+   "token": "salesforce/wd12/External_Career_Site",
+   "name": "Salesforce",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "workday:sec/wd3/Samsung_Careers",
+   "ats": "workday",
+   "token": "sec/wd3/Samsung_Careers",
+   "name": "Samsung R&D Bangalore",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:target/wd5/targetcareers",
+   "ats": "workday",
+   "token": "target/wd5/targetcareers",
+   "name": "Target",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:visa/wd5/Visa",
+   "ats": "workday",
+   "token": "visa/wd5/Visa",
+   "name": "Visa",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "workday:wf/wd1/WellsFargoJobs",
+   "ats": "workday",
+   "token": "wf/wd1/WellsFargoJobs",
+   "name": "Wells Fargo",
+   "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "workday:workday/wd5/Workday",
+   "ats": "workday",
+   "token": "workday/wd5/Workday",
+   "name": "Workday",
+   "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "workday:zoom/wd5/Zoom",
+   "ats": "workday",
+   "token": "zoom/wd5/Zoom",
+   "name": "Zoom",
+   "archetype": "enterprise",
+   "active": true
   }
  ]
 }

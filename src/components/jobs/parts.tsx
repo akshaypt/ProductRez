@@ -12,6 +12,8 @@ const posted = (j: Job) => {
 }
 const hue = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h }
 
+export const viaAdzuna = (j: Job) => j.id.startsWith('adzuna:')
+
 export function Logo({ company, big }: { company: string; big?: boolean }) {
   return <div className={`jc-logo ${big ? 'big' : ''}`} style={{ ['--h' as string]: hue(company) }} aria-hidden="true">{company.slice(0, 1).toUpperCase()}</div>
 }
@@ -26,6 +28,7 @@ export function Facts({ job }: { job: Job }) {
       {job.level && <span className="chip">{LEVELS[job.level]}</span>}
       {money(job) && <span className="chip good">{money(job)}</span>}
       <span className="chip"><Icon name="clock" size={12} /> {posted(job)}</span>
+      {viaAdzuna(job) && <span className="chip" title="This role comes from Adzuna's job search">via Adzuna</span>}
       {job.sample && <span className="chip warn">sample</span>}
     </div>
   )

@@ -1,0 +1,3061 @@
+{
+ "total": 1186,
+ "jobPostings": [
+  {
+   "title": "Lead Product Manager",
+   "externalPath": "/job/CHARLOTTE-NC/Lead-Product-Manager_R-575972-1",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "R-575972",
+    "Posting End Date: 12/06/2026"
+   ]
+  },
+  {
+   "title": "Omni Authentication Lead Product Manager",
+   "externalPath": "/job/CHARLOTTE-NC/Omni-Authentication-Lead-Product-Manager_R-587663",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 10 Days Ago",
+   "bulletFields": [
+    "R-587663",
+    "Posting End Date: 12/03/2026"
+   ]
+  },
+  {
+   "title": "Lead Product Manager Digital & Direct Investing",
+   "externalPath": "/job/CHARLOTTE-NC/Lead-Product-Manager-Digital---Direct-Investing_R-587802",
+   "locationsText": "CHARLOTTE, NC",
+   "postedOn": "Posted 10 Days Ago",
+   "bulletFields": [
+    "R-587802",
+    "Posting End Date: 11/29/2026"
+   ]
+  },
+  {
+   "title": "Senior Lead Product Manager - Merchant Services",
+   "externalPath": "/job/ATLANTA-GA/Senior-Lead-Product-Manager---Merchant-Services_R-587739-1",
+   "locationsText": "6 Locations",
+   "postedOn": "Posted 4 Days Ago",
+   "bulletFields": [
+    "R-587739",
+    "Posting End Date: 12/08/2026"
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "facetParameter": "jobFamilyGroup",
+   "descriptor": "Job Family Group",
+   "values": [
+    {
+     "descriptor": "Client Management",
+     "id": "b5c3287c76c20100b3189ca700b20000",
+     "count": 1050
+    },
+    {
+     "descriptor": "Operations",
+     "id": "b5c3287c76c20100b3189fb253530002",
+     "count": 49
+    },
+    {
+     "descriptor": "Technology",
+     "id": "b5c3287c76c20100b318a19542940001",
+     "count": 31
+    },
+    {
+     "descriptor": "Product Management",
+     "id": "b5c3287c76c20100b318a04db6d00001",
+     "count": 12
+    },
+    {
+     "descriptor": "Strategy & Execution",
+     "id": "b5c3287c76c20100b318a0e7d1fd0002",
+     "count": 11
+    },
+    {
+     "descriptor": "Data & Analytics",
+     "id": "b5c3287c76c20100b3189b6fdb430000",
+     "count": 9
+    },
+    {
+     "descriptor": "Administrative & Corporate Services",
+     "id": "b5c3287c76c20100b31899a0b0b40000",
+     "count": 9
+    },
+    {
+     "descriptor": "Investments & Trading",
+     "id": "b5c3287c76c20100b3189e7c224b0001",
+     "count": 4
+    },
+    {
+     "descriptor": "Governance & Controls",
+     "id": "b5c3287c76c20100b3189de0b9690000",
+     "count": 4
+    },
+    {
+     "descriptor": "Legal & Investigations",
+     "id": "b5c3287c76c20100b3189f175e1d0000",
+     "count": 3
+    },
+    {
+     "descriptor": "Research",
+     "id": "b5c3287c76c20100b318a0e7d1fd0000",
+     "count": 2
+    },
+    {
+     "descriptor": "Finance & Accounting",
+     "id": "b5c3287c76c20100b3189d45bb6f0000",
+     "count": 1
+    },
+    {
+     "descriptor": "Human Resources",
+     "id": "b5c3287c76c20100b3189de0b9690002",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "jobFamily",
+   "descriptor": "Job Family",
+   "values": [
+    {
+     "descriptor": "Branch Banking",
+     "id": "a12abed26cbb1001bbfcae6cee650000",
+     "count": 835
+    },
+    {
+     "descriptor": "Business Client Management",
+     "id": "6cee717ed86e0100b325087f62110002",
+     "count": 87
+    },
+    {
+     "descriptor": "Home Mortgage",
+     "id": "6e69675061111001bbfcfb22885f0000",
+     "count": 85
+    },
+    {
+     "descriptor": "Wealth Client Management",
+     "id": "6cee717ed86e0100b3250a4f403c0002",
+     "count": 31
+    },
+    {
+     "descriptor": "Technology Engineering",
+     "id": "6cee717ed86e0100b325200f972a0001",
+     "count": 29
+    },
+    {
+     "descriptor": "Contact Center",
+     "id": "50008f06455b1001bbfd49d084a60000",
+     "count": 27
+    },
+    {
+     "descriptor": "Strategic Execution",
+     "id": "6cee717ed86e0100b3251798bb840002",
+     "count": 10
+    },
+    {
+     "descriptor": "Traditional Product Management",
+     "id": "6cee717ed86e0100b32515c8d8270002",
+     "count": 7
+    },
+    {
+     "descriptor": "Commercial Lending Operations",
+     "id": "dc1e57cb34ad1001bbfea06f9c750000",
+     "count": 6
+    },
+    {
+     "descriptor": "Quality Control",
+     "id": "459f0bfa559e1001bbfd421873b30000",
+     "count": 6
+    },
+    {
+     "descriptor": "Early Career Programs",
+     "id": "a474682131921001babf17eb9f800000",
+     "count": 6
+    },
+    {
+     "descriptor": "Credit Portfolio Management",
+     "id": "6cee717ed86e0100b3250a4f403c0000",
+     "count": 6
+    },
+    {
+     "descriptor": "Advanced Analytics",
+     "id": "1018d766e49a1001be3a1fcd33700000",
+     "count": 5
+    },
+    {
+     "descriptor": "Digital Product Management & Experience Design",
+     "id": "6cee717ed86e0100b32515c8d8270000",
+     "count": 5
+    },
+    {
+     "descriptor": "Investment Operations",
+     "id": "446c89609e671001bbfce6c83acb0000",
+     "count": 5
+    },
+    {
+     "descriptor": "Independent Risk Management",
+     "id": "6cee717ed86e0100b3250df1c7b00000",
+     "count": 4
+    },
+    {
+     "descriptor": "Analytics",
+     "id": "6cee717ed86e0100b32506af913b0000",
+     "count": 4
+    },
+    {
+     "descriptor": "Lending Operations",
+     "id": "592cbc38bbce1001bbffaceefd150000",
+     "count": 4
+    },
+    {
+     "descriptor": "Client Management Enablement",
+     "id": "6cee717ed86e0100b325091934dc0002",
+     "count": 4
+    },
+    {
+     "descriptor": "Counsel",
+     "id": "6cee717ed86e0100b32510f615390002",
+     "count": 3
+    },
+    {
+     "descriptor": "Trading",
+     "id": "6cee717ed86e0100b32510f615390000",
+     "count": 3
+    },
+    {
+     "descriptor": "Business Development",
+     "id": "6cee717ed86e0100b325091934dc0000",
+     "count": 2
+    },
+    {
+     "descriptor": "Investment Research",
+     "id": "6cee717ed86e0100b3251662f6540002",
+     "count": 2
+    },
+    {
+     "descriptor": "Administrative Assistance & Office Management",
+     "id": "6cee717ed86e0100b325214556310002",
+     "count": 1
+    },
+    {
+     "descriptor": "Technology Operations",
+     "id": "6cee717ed86e0100b32520aa42290002",
+     "count": 1
+    },
+    {
+     "descriptor": "Change Management",
+     "id": "6cee717ed86e0100b32516fd0d880000",
+     "count": 1
+    },
+    {
+     "descriptor": "Business Operations",
+     "id": "6cee717ed86e0100b325135e6d2b0000",
+     "count": 1
+    },
+    {
+     "descriptor": "Investment Solutions & Management",
+     "id": "6cee717ed86e0100b325105c23ce0000",
+     "count": 1
+    },
+    {
+     "descriptor": "Total Rewards",
+     "id": "6cee717ed86e0100b3250f27337b0002",
+     "count": 1
+    },
+    {
+     "descriptor": "Architecture",
+     "id": "c552daa57e621001a3012862ce310000",
+     "count": 1
+    },
+    {
+     "descriptor": "Finance",
+     "id": "6cee717ed86e0100b3250c208bbd0000",
+     "count": 1
+    },
+    {
+     "descriptor": "Procurement",
+     "id": "6cee717ed86e0100b325231627e30000",
+     "count": 1
+    },
+    {
+     "descriptor": "Development Programs",
+     "id": "6cee717ed86e0100b32521e09df70002",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "timeType",
+   "descriptor": "Full-time/Part-time",
+   "values": [
+    {
+     "descriptor": "Full time",
+     "id": "50c5418d15190102da8c58e585d90001",
+     "count": 1000
+    },
+    {
+     "descriptor": "Part time",
+     "id": "50c5418d15190102da8c58e585d90000",
+     "count": 125
+    }
+   ]
+  },
+  {
+   "facetParameter": "workerSubType",
+   "descriptor": "Employee Type",
+   "values": [
+    {
+     "descriptor": "Regular",
+     "id": "2d264dd4beb00100f05a7cc5745b0001",
+     "count": 1182
+    },
+    {
+     "descriptor": "Intern (Fixed Term) (Trainee)",
+     "id": "2d264dd4beb00100f05a7d60652a0000",
+     "count": 3
+    },
+    {
+     "descriptor": "Fixed Term (Fixed Term)",
+     "id": "2d264dd4beb00100f05a7cc5745b0002",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "locationMainGroup",
+   "values": [
+    {
+     "facetParameter": "locationHierarchy1",
+     "descriptor": "Region",
+     "values": [
+      {
+       "descriptor": "Americas",
+       "id": "6cee717ed86e0100c34b9ba355480001",
+       "count": 252
+      },
+      {
+       "descriptor": "APAC",
+       "id": "6cee717ed86e0100c34ba24aa2cb0000",
+       "count": 40
+      },
+      {
+       "descriptor": "EMEA",
+       "id": "6cee717ed86e0100c34938c34f450001",
+       "count": 5
+      }
+     ]
+    },
+    {
+     "facetParameter": "locationCountry",
+     "descriptor": "Country",
+     "values": [
+      {
+       "descriptor": "Canada",
+       "id": "a30a87ed25634629aa6c3958aa2b91ea",
+       "count": 1
+      },
+      {
+       "descriptor": "France",
+       "id": "54c5b6971ffb4bf0b116fe7651ec789a",
+       "count": 1
+      },
+      {
+       "descriptor": "Hong Kong",
+       "id": "d4afdeb461d446e4babd204bd102dba8",
+       "count": 1
+      },
+      {
+       "descriptor": "India",
+       "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+       "count": 23
+      },
+      {
+       "descriptor": "Philippines",
+       "id": "e56f1daf83e04bacae794ba5c5593560",
+       "count": 15
+      },
+      {
+       "descriptor": "Singapore",
+       "id": "80938777cac5440fab50d729f9634969",
+       "count": 1
+      },
+      {
+       "descriptor": "United Kingdom",
+       "id": "29247e57dbaf46fb855b224e03170bc7",
+       "count": 4
+      },
+      {
+       "descriptor": "United States of America",
+       "id": "bc33aa3152ec42d4995f4791a106ed09",
+       "count": 251
+      }
+     ]
+    },
+    {
+     "facetParameter": "locationRegionStateProvince",
+     "descriptor": "State",
+     "values": [
+      {
+       "descriptor": "Alabama",
+       "id": "31475924e5494080a8a458bf4fa293ed",
+       "count": 3
+      },
+      {
+       "descriptor": "Alaska",
+       "id": "c8891443252c4c4ea9427be64d755b9f",
+       "count": 5
+      },
+      {
+       "descriptor": "Alberta",
+       "id": "588eb24f950e4c5b93d5ad3f37aebad2",
+       "count": 1
+      },
+      {
+       "descriptor": "Arizona",
+       "id": "c7b20b0d4bc04711a00900569e9afabd",
+       "count": 9
+      },
+      {
+       "descriptor": "British Columbia",
+       "id": "cb76ca97a13347548a188f23caa96b17",
+       "count": 1
+      },
+      {
+       "descriptor": "California",
+       "id": "ec3d210e4240442e99a28fa70419aec5",
+       "count": 31
+      },
+      {
+       "descriptor": "Colorado",
+       "id": "a83d6eabae3b49718c4ce09eeb66fd0b",
+       "count": 1
+      },
+      {
+       "descriptor": "Connecticut",
+       "id": "bffb3e4c9a4a4542bc6bd075a4c26247",
+       "count": 3
+      },
+      {
+       "descriptor": "Delaware",
+       "id": "18b4cf9ddb4e4542a39614cb55b4dde7",
+       "count": 3
+      },
+      {
+       "descriptor": "District of Columbia",
+       "id": "0d2bcd0308f541938f3ae29e7cc69ae0",
+       "count": 2
+      },
+      {
+       "descriptor": "Florida",
+       "id": "9c1a239b35bd4598856e5393b249b8a1",
+       "count": 23
+      },
+      {
+       "descriptor": "Georgia",
+       "id": "dec8eabbb13d45bdb159b8e25d896110",
+       "count": 10
+      },
+      {
+       "descriptor": "Hong Kong Island",
+       "id": "babac0c144424375a4d9fec322aa0176",
+       "count": 1
+      },
+      {
+       "descriptor": "Idaho",
+       "id": "b1c017b8f6294b0e82773aaca1dce33e",
+       "count": 4
+      },
+      {
+       "descriptor": "Illinois",
+       "id": "d8bb292ed9fe44a2899a990ad569538c",
+       "count": 9
+      },
+      {
+       "descriptor": "Iowa",
+       "id": "a9be12393ccd460ea46d08c249ce6c8b",
+       "count": 6
+      },
+      {
+       "descriptor": "Karn\u0101taka",
+       "id": "701eb5584934425d930bc84b9e8b04eb",
+       "count": 18
+      },
+      {
+       "descriptor": "Louisiana",
+       "id": "777facb47a8442bfba79628424812d64",
+       "count": 1
+      },
+      {
+       "descriptor": "Maryland",
+       "id": "586509e6daa741808206b095fee97e8f",
+       "count": 4
+      },
+      {
+       "descriptor": "Massachusetts",
+       "id": "c66d738416b74fb180376cf59cc7ec8f",
+       "count": 2
+      },
+      {
+       "descriptor": "Minnesota",
+       "id": "02f3984b69ba450080e456fe733f6741",
+       "count": 13
+      },
+      {
+       "descriptor": "Mississippi",
+       "id": "7c552cab901d4a1aa359a9cfc62850a7",
+       "count": 1
+      },
+      {
+       "descriptor": "Missouri",
+       "id": "790e3c3ddfaa4123905237a05f1df9e9",
+       "count": 5
+      },
+      {
+       "descriptor": "Montana",
+       "id": "d649a916a12e4680887c98d5836d0647",
+       "count": 7
+      },
+      {
+       "descriptor": "National Capital Region",
+       "id": "aa699087f7cd4868b3e3e1d3d94fc4f6",
+       "count": 15
+      },
+      {
+       "descriptor": "Nebraska",
+       "id": "3a652942d5f84071a48bc94a2b17d331",
+       "count": 3
+      },
+      {
+       "descriptor": "Nevada",
+       "id": "33e7c3874e0e4d28a8047926aa4a1d21",
+       "count": 5
+      },
+      {
+       "descriptor": "New Jersey",
+       "id": "9b56fe16bdf74b2cbad8b644cdf6015a",
+       "count": 12
+      },
+      {
+       "descriptor": "New Mexico",
+       "id": "32c182efea294964a9000772bc740672",
+       "count": 2
+      },
+      {
+       "descriptor": "New York",
+       "id": "9819bf0148e54f89adb255aa7bead635",
+       "count": 12
+      },
+      {
+       "descriptor": "North Carolina",
+       "id": "1486a0a4a8464c3b9ec482d4038deb99",
+       "count": 41
+      },
+      {
+       "descriptor": "Ohio",
+       "id": "41493c81d9214eb190fd14067c7d974d",
+       "count": 1
+      },
+      {
+       "descriptor": "Ontario",
+       "id": "218a720b28a74c67b5c6d42c00bdadfa",
+       "count": 1
+      },
+      {
+       "descriptor": "Oregon",
+       "id": "6fcc4198762c4a7c807486c849fe94dd",
+       "count": 3
+      },
+      {
+       "descriptor": "Paris",
+       "id": "ebb12344cdf342b8964fa62c3a68ef07",
+       "count": 1
+      },
+      {
+       "descriptor": "Pennsylvania",
+       "id": "f620a79f2dc44473828b42881312de2b",
+       "count": 12
+      },
+      {
+       "descriptor": "South Carolina",
+       "id": "1d2632a43d204a2799bcd38b57e8a26e",
+       "count": 9
+      },
+      {
+       "descriptor": "South Dakota",
+       "id": "745d76f06d2b41738aecee630c5888a0",
+       "count": 1
+      },
+      {
+       "descriptor": "Telang\u0101na",
+       "id": "3cfc61cd0cf4100004b86c8483b80007",
+       "count": 5
+      },
+      {
+       "descriptor": "Texas",
+       "id": "fc77e3a1ab36487f9646d14f7242dd77",
+       "count": 33
+      },
+      {
+       "descriptor": "Utah",
+       "id": "9bf006cfb5a44c51b84138e1a0e7d805",
+       "count": 7
+      },
+      {
+       "descriptor": "Virginia",
+       "id": "e0889a76c58d4fff9b54b80dadc49000",
+       "count": 16
+      },
+      {
+       "descriptor": "Washington",
+       "id": "de9b48948ef8421db97ddf4ea206e931",
+       "count": 6
+      },
+      {
+       "descriptor": "Wisconsin",
+       "id": "96f29b3353ac4653b1a860751618e36b",
+       "count": 3
+      },
+      {
+       "descriptor": "Wyoming",
+       "id": "0022bee925f740b0a078f707a1868642",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "facetParameter": "locations",
+     "descriptor": "City",
+     "values": [
+      {
+       "descriptor": "ABINGTON, PA",
+       "id": "bddaef21b52c01016acc59a5cba10000",
+       "count": 1
+      },
+      {
+       "descriptor": "ADDISON, TX",
+       "id": "d3fe893e81ef01016aa20475032c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ADVANCE, NC",
+       "id": "c38dd28885e4010169e5535424b00000",
+       "count": 1
+      },
+      {
+       "descriptor": "ALEXANDRIA, VA",
+       "id": "d3fe893e81ef01016aa171f44ff40000",
+       "count": 3
+      },
+      {
+       "descriptor": "AMES, IA",
+       "id": "d3fe893e81ef01016aa6f06a48ad0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ANACORTES, WA",
+       "id": "c38dd28885e4010169e28685b7940000",
+       "count": 2
+      },
+      {
+       "descriptor": "ANCHORAGE, AK",
+       "id": "c38dd28885e4010169e0d5c91f720000",
+       "count": 1
+      },
+      {
+       "descriptor": "ANDOVER, MN",
+       "id": "c38dd28885e4010169e262f9ed6b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ANKENY, IA",
+       "id": "d3fe893e81ef01016aa6611dc09c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ANNAPOLIS, MD",
+       "id": "d3fe893e81ef01016aa1610802ef0000",
+       "count": 1
+      },
+      {
+       "descriptor": "APEX, NC",
+       "id": "fc3e7f5ef59f01016aa254acdc1c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "APPLETON, WI",
+       "id": "bddaef21b52c01016acb14b3b2bf0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ARCHDALE, NC",
+       "id": "c38dd28885e4010169e4100a56cd0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ARDEN, NC",
+       "id": "fc3e7f5ef59f01016aa23d2ba7e30000",
+       "count": 1
+      },
+      {
+       "descriptor": "ARDEN HILLS, MN",
+       "id": "bddaef21b52c01016acfebb7237d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ARDSLEY, NY",
+       "id": "c38dd28885e4010169e5ce793e8b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ARLINGTON, VA",
+       "id": "fc3e7f5ef59f01016aa14d5f9b5a0000",
+       "count": 3
+      },
+      {
+       "descriptor": "ASHBURN, VA",
+       "id": "c38dd28885e4010169e6dc4588df0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ASHEBORO, NC",
+       "id": "c38dd28885e4010169e1935bc4110000",
+       "count": 1
+      },
+      {
+       "descriptor": "ASHEVILLE, NC",
+       "id": "fc3e7f5ef59f01016aa0fe42ba750000",
+       "count": 3
+      },
+      {
+       "descriptor": "ATLANTA, GA",
+       "id": "c38dd28885e4010169e653b842cb0000",
+       "count": 6
+      },
+      {
+       "descriptor": "ATLANTIC CITY, NJ",
+       "id": "c38dd28885e4010169e2518bfdfe0000",
+       "count": 1
+      },
+      {
+       "descriptor": "AUBURN, AL",
+       "id": "d3fe893e81ef01016aa64e5f88cf0000",
+       "count": 1
+      },
+      {
+       "descriptor": "AUSTIN, TX",
+       "id": "c38dd28885e4010169e4bc1c653c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BALTIMORE, MD",
+       "id": "fc3e7f5ef59f01016aa172bb8f310000",
+       "count": 1
+      },
+      {
+       "descriptor": "BANNOCKBURN, IL",
+       "id": "41745bace7441001e58c70028ed60000",
+       "count": 1
+      },
+      {
+       "descriptor": "BARRINGTON, IL",
+       "id": "bddaef21b52c01016acb43d5479b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BARROW, AK",
+       "id": "d3fe893e81ef01016aa70f3e98550000",
+       "count": 1
+      },
+      {
+       "descriptor": "BARTONVILLE, TX",
+       "id": "e85edb6e76731019879161625e050000",
+       "count": 1
+      },
+      {
+       "descriptor": "BATON ROUGE, LA",
+       "id": "d3fe893e81ef01016aa5cc9ee97f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BEAUMONT, TX",
+       "id": "c38dd28885e4010169e249b25daf0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BEAVER DAM, WI",
+       "id": "bddaef21b52c01016acf8ec69b5f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BEAVERTON, OR",
+       "id": "fc3e7f5ef59f01016aa2402f86f80000",
+       "count": 1
+      },
+      {
+       "descriptor": "BELLEVUE, NE",
+       "id": "c38dd28885e4010169e36e3e61480000",
+       "count": 1
+      },
+      {
+       "descriptor": "BELMONT, NC",
+       "id": "c38dd28885e4010169e241cc1f620000",
+       "count": 1
+      },
+      {
+       "descriptor": "Bengaluru, India",
+       "id": "bddaef21b52c01016acd172f97db0000",
+       "count": 18
+      },
+      {
+       "descriptor": "BETHEL, AK",
+       "id": "d3fe893e81ef01016aa6a8765dcb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BETHESDA, MD",
+       "id": "bddaef21b52c01016acdc0394d3d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BEVERLY HILLS, CA",
+       "id": "d3fe893e81ef01016aa5f8b5eb280000",
+       "count": 1
+      },
+      {
+       "descriptor": "BILLINGS, MT",
+       "id": "fc3e7f5ef59f01016aa2a31ae0a70000",
+       "count": 1
+      },
+      {
+       "descriptor": "BLACKWOOD, NJ",
+       "id": "bddaef21b52c01016acb03cb70590000",
+       "count": 1
+      },
+      {
+       "descriptor": "BLAINE, MN",
+       "id": "fc3e7f5ef59f01016aa61f2aaaa60000",
+       "count": 1
+      },
+      {
+       "descriptor": "BLOOMFIELD, CT",
+       "id": "bddaef21b52c01016ad1fd9b6c4d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BOCA RATON, FL",
+       "id": "d3fe893e81ef01016aa494ea330b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BOISE, ID",
+       "id": "fc3e7f5ef59f01016aa4ce38c96c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BOSTON, MA",
+       "id": "c38dd28885e4010169e445d3f4ca0000",
+       "count": 2
+      },
+      {
+       "descriptor": "BOULDER CITY, NV",
+       "id": "fc3e7f5ef59f01016aa4565b26050000",
+       "count": 1
+      },
+      {
+       "descriptor": "BOUNTIFUL, UT",
+       "id": "d3fe893e81ef01016aa4b9bc686e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BOZEMAN, MT",
+       "id": "d3fe893e81ef01016aa20475032b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BRADENTON, FL",
+       "id": "bddaef21b52c01016ace848b17c90000",
+       "count": 1
+      },
+      {
+       "descriptor": "BROOKHAVEN, PA",
+       "id": "fc3e7f5ef59f01016aa85003a3230000",
+       "count": 1
+      },
+      {
+       "descriptor": "BROOKLYN, NY",
+       "id": "d3fe893e81ef01016aa339328caf0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BROOKSHIRE, TX",
+       "id": "fc3e7f5ef59f01016aa792598f4f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BRYAN, TX",
+       "id": "d3fe893e81ef01016aa0c8ff9c730000",
+       "count": 1
+      },
+      {
+       "descriptor": "BUFFALO, NY",
+       "id": "d3fe893e81ef01016aa25109ec360000",
+       "count": 1
+      },
+      {
+       "descriptor": "BULLHEAD CITY, AZ",
+       "id": "fc3e7f5ef59f01016aa5021b54fd0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BURLESON, TX",
+       "id": "c38dd28885e4010169e578bfcabe0000",
+       "count": 1
+      },
+      {
+       "descriptor": "BURNSVILLE, NC",
+       "id": "d3fe893e81ef01016aa4533923f40000",
+       "count": 1
+      },
+      {
+       "descriptor": "CALABASAS, CA",
+       "id": "fc3e7f5ef59f01016aa7c51738e30000",
+       "count": 1
+      },
+      {
+       "descriptor": "Calgary, Canada",
+       "id": "fc3e7f5ef59f01016aa38bdbeed60000",
+       "count": 1
+      },
+      {
+       "descriptor": "CAMP HILL, PA",
+       "id": "bddaef21b52c01016ad2118b91ec0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CAPE CANAVERAL, FL",
+       "id": "fc3e7f5ef59f01016aa552e3e1d40000",
+       "count": 1
+      },
+      {
+       "descriptor": "CARLSBAD, CA",
+       "id": "d3fe893e81ef01016aa4b31673b50000",
+       "count": 1
+      },
+      {
+       "descriptor": "CARSON CITY, NV",
+       "id": "bddaef21b52c01016acc6226a29c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CAYCE, SC",
+       "id": "d3fe893e81ef01016aa5d8b95a790000",
+       "count": 1
+      },
+      {
+       "descriptor": "CENTERVILLE, UT",
+       "id": "bddaef21b52c01016ad04feec6010000",
+       "count": 1
+      },
+      {
+       "descriptor": "CENTRALIA, WA",
+       "id": "c38dd28885e4010169e430087a860000",
+       "count": 1
+      },
+      {
+       "descriptor": "CENTRAL SINGAPORE,",
+       "id": "c38dd28885e4010169e3054697db0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CHANDLER, AZ",
+       "id": "fc3e7f5ef59f01016aa87b9304120000",
+       "count": 5
+      },
+      {
+       "descriptor": "CHAPEL HILL, NC",
+       "id": "fc3e7f5ef59f01016aa888dc5c730000",
+       "count": 1
+      },
+      {
+       "descriptor": "CHAPIN, SC",
+       "id": "bddaef21b52c01016ad1674e30e70000",
+       "count": 1
+      },
+      {
+       "descriptor": "CHARLESTON, SC",
+       "id": "c38dd28885e4010169e10e88e17e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CHARLOTTE, NC",
+       "id": "d3fe893e81ef01016aa0660e38d30000",
+       "count": 26
+      },
+      {
+       "descriptor": "CHARLOTTESVILLE, VA",
+       "id": "d3fe893e81ef01016aa6a7db5b7a0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CHESHIRE, CT",
+       "id": "d3fe893e81ef01016aa4f1d181730000",
+       "count": 1
+      },
+      {
+       "descriptor": "CHESTER, VA",
+       "id": "fc3e7f5ef59f01016aa314f7c3910000",
+       "count": 1
+      },
+      {
+       "descriptor": "CHICAGO, IL",
+       "id": "d3fe893e81ef01016aa545aa40360000",
+       "count": 5
+      },
+      {
+       "descriptor": "CHIPLEY, FL",
+       "id": "d3fe893e81ef01016aa5a42c33190000",
+       "count": 1
+      },
+      {
+       "descriptor": "CHULA VISTA, CA",
+       "id": "bddaef21b52c01016accc3d6a9810000",
+       "count": 1
+      },
+      {
+       "descriptor": "CITY OF INDUSTRY, CA",
+       "id": "d3fe893e81ef01016aa5b77c1b3e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CITY OF LONDON,",
+       "id": "d3fe893e81ef01016aa26b37b9f40000",
+       "count": 4
+      },
+      {
+       "descriptor": "CLARKS SUMMIT, PA",
+       "id": "c38dd28885e4010169e1d47b64310000",
+       "count": 1
+      },
+      {
+       "descriptor": "CLAYTON, NC",
+       "id": "c38dd28885e4010169e28986e4eb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CLEMENTON, NJ",
+       "id": "d3fe893e81ef01016aa3cc8c0be00000",
+       "count": 1
+      },
+      {
+       "descriptor": "CLEMMONS, NC",
+       "id": "c38dd28885e4010169e1aae073ce0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CLERMONT, FL",
+       "id": "fc3e7f5ef59f01016aa3b99a70ec0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CLIFTON, NJ",
+       "id": "bddaef21b52c01016acd5e711e7d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CLIVE, IA",
+       "id": "c38dd28885e4010169e4cd0a93dc0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CLOQUET, MN",
+       "id": "c38dd28885e4010169e32ab2e5d90000",
+       "count": 1
+      },
+      {
+       "descriptor": "CLOVER, SC",
+       "id": "c38dd28885e4010169e2351db3c90000",
+       "count": 1
+      },
+      {
+       "descriptor": "COCOA, FL",
+       "id": "fc3e7f5ef59f01016aa3054dda630000",
+       "count": 1
+      },
+      {
+       "descriptor": "COCOA BEACH, FL",
+       "id": "fc3e7f5ef59f01016aa51999bb4f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "COLUMBIA, SC",
+       "id": "fc3e7f5ef59f01016aa59ed26e240000",
+       "count": 2
+      },
+      {
+       "descriptor": "COLUMBUS, OH",
+       "id": "bddaef21b52c01016acefddd4bb50000",
+       "count": 1
+      },
+      {
+       "descriptor": "COMFORT, TX",
+       "id": "fc3e7f5ef59f01016aa722a5163e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CONCORD, CA",
+       "id": "c38dd28885e4010169e6ffd8329e0000",
+       "count": 2
+      },
+      {
+       "descriptor": "CONCORD, NC",
+       "id": "c38dd28885e4010169e2e2e909560000",
+       "count": 1
+      },
+      {
+       "descriptor": "CORAL GABLES, FL",
+       "id": "d3fe893e81ef01016aa3f6d8f9940000",
+       "count": 1
+      },
+      {
+       "descriptor": "CORONA, CA",
+       "id": "c38dd28885e4010169e5953be3640000",
+       "count": 1
+      },
+      {
+       "descriptor": "CYPRESS, TX",
+       "id": "c38dd28885e4010169e47584ca2c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "DALLAS, PA",
+       "id": "bddaef21b52c01016acba8af6ebc0000",
+       "count": 1
+      },
+      {
+       "descriptor": "DALLAS, TX",
+       "id": "d3fe893e81ef01016aa6f67d24080000",
+       "count": 3
+      },
+      {
+       "descriptor": "DALY CITY, CA",
+       "id": "fc3e7f5ef59f01016aa409329fec0000",
+       "count": 1
+      },
+      {
+       "descriptor": "DANBURY, CT",
+       "id": "bddaef21b52c01016acb311b4b820000",
+       "count": 1
+      },
+      {
+       "descriptor": "DAVIDSON, NC",
+       "id": "d3fe893e81ef01016aa3b62edad30000",
+       "count": 1
+      },
+      {
+       "descriptor": "DAYTONA BEACH, FL",
+       "id": "bddaef21b52c01016acf4491fd780000",
+       "count": 1
+      },
+      {
+       "descriptor": "DEERFIELD, IL",
+       "id": "d3fe893e81ef01016aa0886f60120000",
+       "count": 1
+      },
+      {
+       "descriptor": "DELAND, FL",
+       "id": "fc3e7f5ef59f01016aa7a6df0a5e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "DEL REY OAKS, CA",
+       "id": "bddaef21b52c01016acf9b6dfdca0000",
+       "count": 1
+      },
+      {
+       "descriptor": "DELTA JUNCTION, AK",
+       "id": "fc3e7f5ef59f01016aa27eea5d400000",
+       "count": 1
+      },
+      {
+       "descriptor": "DELTONA, FL",
+       "id": "d3fe893e81ef01016aa6055e32ca0000",
+       "count": 1
+      },
+      {
+       "descriptor": "DENVER, CO",
+       "id": "c38dd28885e4010169e3d0051cf10000",
+       "count": 1
+      },
+      {
+       "descriptor": "DEPTFORD, NJ",
+       "id": "d3fe893e81ef01016aa58aabba280000",
+       "count": 1
+      },
+      {
+       "descriptor": "DES MOINES, IA",
+       "id": "d3fe893e81ef01016aa12499efd70000",
+       "count": 3
+      },
+      {
+       "descriptor": "DRAPER, UT",
+       "id": "fc3e7f5ef59f01016aa1f2741a9e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "DRIPPING SPRINGS, TX",
+       "id": "fc3e7f5ef59f01016aa3d7231c560000",
+       "count": 1
+      },
+      {
+       "descriptor": "DULUTH, GA",
+       "id": "bddaef21b52c01016ad1167d1a490000",
+       "count": 1
+      },
+      {
+       "descriptor": "DULUTH, MN",
+       "id": "c38dd28885e4010169e3d4d6f6460000",
+       "count": 1
+      },
+      {
+       "descriptor": "DUNMORE, PA",
+       "id": "c38dd28885e4010169e4b3a313cb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "DURHAM, NC",
+       "id": "c38dd28885e4010169e1639afd5a0000",
+       "count": 2
+      },
+      {
+       "descriptor": "EASTCHESTER, NY",
+       "id": "c38dd28885e4010169e6bf53d8ea0000",
+       "count": 1
+      },
+      {
+       "descriptor": "EAST HARTFORD, CT",
+       "id": "fc3e7f5ef59f01016aa7d12b289b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "EAU CLAIRE, WI",
+       "id": "bddaef21b52c01016ad01ca621890000",
+       "count": 1
+      },
+      {
+       "descriptor": "EDGEWATER, FL",
+       "id": "bddaef21b52c01016ad13069da5f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "EDWARDSVILLE, PA",
+       "id": "fc3e7f5ef59f01016aa5c85bf9100000",
+       "count": 1
+      },
+      {
+       "descriptor": "EGG HARBOR TOWNSHIP, NJ",
+       "id": "d3fe893e81ef01016aa35f3ab2dc0000",
+       "count": 1
+      },
+      {
+       "descriptor": "EL CAJON, CA",
+       "id": "fc3e7f5ef59f01016aa89afc13f30000",
+       "count": 1
+      },
+      {
+       "descriptor": "EL CENTRO, CA",
+       "id": "fc3e7f5ef59f01016aa1bf3cd0080000",
+       "count": 1
+      },
+      {
+       "descriptor": "ELKIN, NC",
+       "id": "c38dd28885e4010169e53489e6ef0000",
+       "count": 1
+      },
+      {
+       "descriptor": "EL SEGUNDO, CA",
+       "id": "c38dd28885e4010169e0e30f09540000",
+       "count": 1
+      },
+      {
+       "descriptor": "Elysee, France",
+       "id": "fc3e7f5ef59f01016aa491fd8dbf0000",
+       "count": 1
+      },
+      {
+       "descriptor": "EMMETT, ID",
+       "id": "fc3e7f5ef59f01016aa4825b2f010000",
+       "count": 1
+      },
+      {
+       "descriptor": "ENCINITAS, CA",
+       "id": "bddaef21b52c01016acb5132c2660000",
+       "count": 1
+      },
+      {
+       "descriptor": "ESCONDIDO, CA",
+       "id": "fc3e7f5ef59f01016aa6175343290000",
+       "count": 2
+      },
+      {
+       "descriptor": "EVANSTON, IL",
+       "id": "d3fe893e81ef01016aa2fa6871ff0000",
+       "count": 1
+      },
+      {
+       "descriptor": "EXTON, PA",
+       "id": "c38dd28885e4010169e56399d0f70000",
+       "count": 1
+      },
+      {
+       "descriptor": "FAIRBANKS, AK",
+       "id": "bddaef21b52c01016ad132d300180000",
+       "count": 1
+      },
+      {
+       "descriptor": "FALLS CHURCH, VA",
+       "id": "d3fe893e81ef01016aa6c5914b860000",
+       "count": 1
+      },
+      {
+       "descriptor": "FARMERS BRANCH, TX",
+       "id": "c38dd28885e4010169e3358d8cca0000",
+       "count": 1
+      },
+      {
+       "descriptor": "FARMINGTON, NM",
+       "id": "bddaef21b52c01016acc5739d5060000",
+       "count": 1
+      },
+      {
+       "descriptor": "FAYETTEVILLE, GA",
+       "id": "bddaef21b52c01016accc33c05eb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "FLAGSTAFF, AZ",
+       "id": "bddaef21b52c01016acc0f71ce7b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "FOLSOM, PA",
+       "id": "fc3e7f5ef59f01016aa7863933e20000",
+       "count": 1
+      },
+      {
+       "descriptor": "FOND DU LAC, WI",
+       "id": "c38dd28885e4010169e5056b270a0000",
+       "count": 1
+      },
+      {
+       "descriptor": "FOREST LAKE, MN",
+       "id": "fc3e7f5ef59f01016aa7e95c501d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "FORT MILL, SC",
+       "id": "c38dd28885e4010169e66e4612220000",
+       "count": 1
+      },
+      {
+       "descriptor": "FORT MOHAVE, AZ",
+       "id": "c38dd28885e4010169e29d748ee00000",
+       "count": 1
+      },
+      {
+       "descriptor": "FORT WORTH, TX",
+       "id": "fc3e7f5ef59f01016aa7ae2c36430000",
+       "count": 1
+      },
+      {
+       "descriptor": "FREEHOLD, NJ",
+       "id": "c38dd28885e4010169e25c5d99140000",
+       "count": 1
+      },
+      {
+       "descriptor": "FREEPORT, IL",
+       "id": "fc3e7f5ef59f01016aa50f5bfbde0000",
+       "count": 1
+      },
+      {
+       "descriptor": "FREMONT, CA",
+       "id": "fc3e7f5ef59f01016aa8021ff93f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "FRIDAY HARBOR, WA",
+       "id": "fc3e7f5ef59f01016aa1fdeda5b80000",
+       "count": 1
+      },
+      {
+       "descriptor": "FRIDLEY, MN",
+       "id": "d3fe893e81ef01016aa28a18393d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "FRISCO, TX",
+       "id": "d3fe893e81ef01016aa517de0c4c0000",
+       "count": 2
+      },
+      {
+       "descriptor": "GAITHERSBURG, MD",
+       "id": "d3fe893e81ef01016aa15b9b1ea10000",
+       "count": 1
+      },
+      {
+       "descriptor": "GARDENA, CA",
+       "id": "bddaef21b52c01016acb8b1c52c90000",
+       "count": 1
+      },
+      {
+       "descriptor": "GARDEN CITY, GA",
+       "id": "d3fe893e81ef01016aa6c9c9f7110000",
+       "count": 1
+      },
+      {
+       "descriptor": "GARNER, NC",
+       "id": "fc3e7f5ef59f01016aa257adcce60000",
+       "count": 1
+      },
+      {
+       "descriptor": "GEORGETOWN, TX",
+       "id": "fc3e7f5ef59f01016aa65cb3e96f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "GLASSBORO, NJ",
+       "id": "c38dd28885e4010169e030c5b1fc0000",
+       "count": 1
+      },
+      {
+       "descriptor": "GLEN BURNIE, MD",
+       "id": "d3fe893e81ef01016aa639dcb1850000",
+       "count": 1
+      },
+      {
+       "descriptor": "GLENCOE, IL",
+       "id": "22168190c6f710000e1481fae9df0000",
+       "count": 1
+      },
+      {
+       "descriptor": "GLENOLDEN, PA",
+       "id": "fc3e7f5ef59f01016aa6cd862ce80000",
+       "count": 1
+      },
+      {
+       "descriptor": "GRAHAM, NC",
+       "id": "d3fe893e81ef01016aa5312d10b00000",
+       "count": 1
+      },
+      {
+       "descriptor": "GRAND ISLAND, NE",
+       "id": "c38dd28885e4010169e4e2f6508a0000",
+       "count": 1
+      },
+      {
+       "descriptor": "GRANGEVILLE, ID",
+       "id": "c38dd28885e4010169e325e187df0000",
+       "count": 1
+      },
+      {
+       "descriptor": "GREAT FALLS, MT",
+       "id": "d3fe893e81ef01016aa3ab4e30220000",
+       "count": 1
+      },
+      {
+       "descriptor": "GREAT FALLS, MT",
+       "id": "c38dd28885e4010169e048e422810000",
+       "count": 1
+      },
+      {
+       "descriptor": "GREEN BAY, WI",
+       "id": "c38dd28885e4010169e3f0a47ad70000",
+       "count": 1
+      },
+      {
+       "descriptor": "GURNEE, IL",
+       "id": "7a035f5845d21001e5869114df450000",
+       "count": 1
+      },
+      {
+       "descriptor": "HALES CORNERS, WI",
+       "id": "4aee9e0121e61001e22fe399ef340000",
+       "count": 1
+      },
+      {
+       "descriptor": "HANOVER, MD",
+       "id": "c38dd28885e4010169e1aa3ab7ad0000",
+       "count": 1
+      },
+      {
+       "descriptor": "HARTFORD, CT",
+       "id": "fc3e7f5ef59f01016aa6cceb52670000",
+       "count": 1
+      },
+      {
+       "descriptor": "HASTINGS, NE",
+       "id": "fc3e7f5ef59f01016aa65de7d5f10000",
+       "count": 1
+      },
+      {
+       "descriptor": "HAVERTOWN, PA",
+       "id": "d3fe893e81ef01016aa7340631890000",
+       "count": 2
+      },
+      {
+       "descriptor": "HAVRE, MT",
+       "id": "d3fe893e81ef01016aa235550bb80000",
+       "count": 1
+      },
+      {
+       "descriptor": "HAWLEY, PA",
+       "id": "bddaef21b52c01016ad0c33a21250000",
+       "count": 1
+      },
+      {
+       "descriptor": "HEBER CITY, UT",
+       "id": "fc3e7f5ef59f01016aa7137e0f250000",
+       "count": 1
+      },
+      {
+       "descriptor": "HELENA, MT",
+       "id": "fc3e7f5ef59f01016aa4eed0ca840000",
+       "count": 1
+      },
+      {
+       "descriptor": "HENDERSON, NV",
+       "id": "c38dd28885e4010169dfef91707a0000",
+       "count": 2
+      },
+      {
+       "descriptor": "HIGH POINT, NC",
+       "id": "c38dd28885e4010169e2ba726ab50000",
+       "count": 1
+      },
+      {
+       "descriptor": "HILTON HEAD ISLAND, SC",
+       "id": "fc3e7f5ef59f01016aa75e718aba0000",
+       "count": 2
+      },
+      {
+       "descriptor": "HOLBROOK, NY",
+       "id": "3475e344f8651001e59bed32a3ae0000",
+       "count": 1
+      },
+      {
+       "descriptor": "HOLLYWOOD, FL",
+       "id": "fc3e7f5ef59f01016aa69e81fbc90000",
+       "count": 1
+      },
+      {
+       "descriptor": "Hong Kong, Hong Kong",
+       "id": "d3fe893e81ef01016aa615a1dabc0000",
+       "count": 1
+      },
+      {
+       "descriptor": "HOUSTON, TX",
+       "id": "bddaef21b52c01016acc49670d270000",
+       "count": 7
+      },
+      {
+       "descriptor": "HOWELL, NJ",
+       "id": "fc3e7f5ef59f01016aa19470290e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "HUMBLE, TX",
+       "id": "c38dd28885e4010169e30411d12a0000",
+       "count": 1
+      },
+      {
+       "descriptor": "HUNTERSVILLE, NC",
+       "id": "c38dd28885e4010169e5b3f4c9eb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "HUNTINGTON, NY",
+       "id": "d3fe893e81ef01016aa70b09e4600000",
+       "count": 1
+      },
+      {
+       "descriptor": "HUNTINGTON BEACH, CA",
+       "id": "c38dd28885e4010169e2d6d61a790000",
+       "count": 1
+      },
+      {
+       "descriptor": "HUNTINGTON STATION, NY",
+       "id": "7c83664398311001e52a621719bf0000",
+       "count": 1
+      },
+      {
+       "descriptor": "Hyderabad, India",
+       "id": "bddaef21b52c01016acaf37b87fe0000",
+       "count": 5
+      },
+      {
+       "descriptor": "IDAHO FALLS, ID",
+       "id": "c38dd28885e4010169e0207c5c000000",
+       "count": 1
+      },
+      {
+       "descriptor": "INCLINE VILLAGE, NV",
+       "id": "fc3e7f5ef59f01016aa85def88ea0000",
+       "count": 1
+      },
+      {
+       "descriptor": "INDIAN HARBOUR BEACH, FL",
+       "id": "d3fe893e81ef01016a9fe39d74cb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "INDIANOLA, IA",
+       "id": "bddaef21b52c01016acf3cbac8180000",
+       "count": 1
+      },
+      {
+       "descriptor": "INGLEWOOD, CA",
+       "id": "c38dd28885e4010169e25c5d99150000",
+       "count": 1
+      },
+      {
+       "descriptor": "IRVING, TX",
+       "id": "d3fe893e81ef01016aa316cabcb70000",
+       "count": 9
+      },
+      {
+       "descriptor": "ISELIN, NJ",
+       "id": "bddaef21b52c01016acf09563e580000",
+       "count": 1
+      },
+      {
+       "descriptor": "JACKSON, MS",
+       "id": "bddaef21b52c01016aceb62a87b30000",
+       "count": 1
+      },
+      {
+       "descriptor": "JACKSON, NJ",
+       "id": "c38dd28885e4010169e353b3c7fd0000",
+       "count": 1
+      },
+      {
+       "descriptor": "JACKSONVILLE, FL",
+       "id": "d3fe893e81ef01016aa4d7e83af80000",
+       "count": 1
+      },
+      {
+       "descriptor": "JANESVILLE, WI",
+       "id": "d3fe893e81ef01016aa71b4ddbb50000",
+       "count": 1
+      },
+      {
+       "descriptor": "JERSEY CITY, NJ",
+       "id": "c38dd28885e4010169e24cb5dfa00000",
+       "count": 1
+      },
+      {
+       "descriptor": "JOHNS ISLAND, SC",
+       "id": "d3fe893e81ef01016aa2a494bd660000",
+       "count": 1
+      },
+      {
+       "descriptor": "JOHNSTON, IA",
+       "id": "bddaef21b52c01016acc879511e50000",
+       "count": 1
+      },
+      {
+       "descriptor": "KAMIAH, ID",
+       "id": "fc3e7f5ef59f01016aa249d752990000",
+       "count": 1
+      },
+      {
+       "descriptor": "KANNAPOLIS, NC",
+       "id": "d3fe893e81ef01016aa1897f4cc60000",
+       "count": 1
+      },
+      {
+       "descriptor": "KATY, TX",
+       "id": "bddaef21b52c01016acbae1a81980000",
+       "count": 1
+      },
+      {
+       "descriptor": "KEARNS, UT",
+       "id": "bddaef21b52c01016acf30a0c3000000",
+       "count": 1
+      },
+      {
+       "descriptor": "KELLER, TX",
+       "id": "c38dd28885e4010169e39866e5c60000",
+       "count": 1
+      },
+      {
+       "descriptor": "KERRVILLE, TX",
+       "id": "c38dd28885e4010169e5df60e2fe0000",
+       "count": 1
+      },
+      {
+       "descriptor": "KEY BISCAYNE, FL",
+       "id": "bddaef21b52c01016ad126c58bd70000",
+       "count": 1
+      },
+      {
+       "descriptor": "KING, NC",
+       "id": "c38dd28885e4010169e551855f6d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "KINGMAN, AZ",
+       "id": "bddaef21b52c01016ad0421624bc0000",
+       "count": 1
+      },
+      {
+       "descriptor": "KING OF PRUSSIA, PA",
+       "id": "d3fe893e81ef01016aa76a49d9ac0000",
+       "count": 1
+      },
+      {
+       "descriptor": "KOTZEBUE, AK",
+       "id": "bddaef21b52c01016acdea80169e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LA CROSSE, WI",
+       "id": "d3fe893e81ef01016aa1ecef67050000",
+       "count": 1
+      },
+      {
+       "descriptor": "LADERA RANCH, CA",
+       "id": "d3fe893e81ef01016aa0f6c9ff8f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LADY LAKE, FL",
+       "id": "d3fe893e81ef01016aa6890bbd450000",
+       "count": 1
+      },
+      {
+       "descriptor": "LAGUNA BEACH, CA",
+       "id": "c38dd28885e4010169e00ef878b00000",
+       "count": 2
+      },
+      {
+       "descriptor": "LAGUNA HILLS, CA",
+       "id": "bddaef21b52c01016acd4bbb85ba0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LA JOLLA, CA",
+       "id": "fc3e7f5ef59f01016aa2d63f9b040000",
+       "count": 1
+      },
+      {
+       "descriptor": "LAKE GROVE, NY",
+       "id": "3c01f50ec4481001e469fbb9672f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LAKELAND, FL",
+       "id": "c38dd28885e4010169e02b595c460000",
+       "count": 1
+      },
+      {
+       "descriptor": "LAKEWOOD, NJ",
+       "id": "bddaef21b52c01016ad221e264de0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LANCASTER, SC",
+       "id": "c38dd28885e4010169e2f3cb9fca0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LANSDOWNE, PA",
+       "id": "d3fe893e81ef01016aa2c23e8b840000",
+       "count": 1
+      },
+      {
+       "descriptor": "LA QUINTA, CA",
+       "id": "c38dd28885e4010169e0f362995e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LARCHMONT, NY",
+       "id": "fc3e7f5ef59f01016aa18a32862d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LAS VEGAS, NV",
+       "id": "c38dd28885e4010169e59670aa810000",
+       "count": 3
+      },
+      {
+       "descriptor": "LEANDER, TX",
+       "id": "7b9373f3e2191019879557634a960000",
+       "count": 1
+      },
+      {
+       "descriptor": "LEESBURG, FL",
+       "id": "c38dd28885e4010169e1949117cb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LEWISVILLE, NC",
+       "id": "bddaef21b52c01016ace0c665a900000",
+       "count": 1
+      },
+      {
+       "descriptor": "LEXINGTON, NC",
+       "id": "d3fe893e81ef01016aa28549b0780000",
+       "count": 1
+      },
+      {
+       "descriptor": "LEXINGTON, SC",
+       "id": "bddaef21b52c01016ad1a3b872cb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LINCOLN, NE",
+       "id": "c38dd28885e4010169e4436c1b2f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "LINO LAKES, MN",
+       "id": "bddaef21b52c01016ad152c7efc40000",
+       "count": 1
+      },
+      {
+       "descriptor": "LINTHICUM HEIGHTS, MD",
+       "id": "fc3e7f5ef59f01016aa7cf5b20280000",
+       "count": 1
+      },
+      {
+       "descriptor": "LIVINGSTON, MT",
+       "id": "d3fe893e81ef01016aa3ac8375800000",
+       "count": 1
+      },
+      {
+       "descriptor": "LORTON, VA",
+       "id": "bddaef21b52c01016ad0313000ab0000",
+       "count": 2
+      },
+      {
+       "descriptor": "LOS ANGELES, CA",
+       "id": "c38dd28885e4010169e25f5f99ee0000",
+       "count": 4
+      },
+      {
+       "descriptor": "MACON, GA",
+       "id": "fc3e7f5ef59f01016aa1627060fa0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MADISON, WI",
+       "id": "d3fe893e81ef01016aa00733c5b40000",
+       "count": 1
+      },
+      {
+       "descriptor": "MAGNA, UT",
+       "id": "bddaef21b52c01016acd29dc77af0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MAMARONECK, NY",
+       "id": "fc3e7f5ef59f01016aa6ae3013a40000",
+       "count": 1
+      },
+      {
+       "descriptor": "MANAHAWKIN, NJ",
+       "id": "d3fe893e81ef01016aa49752dfc80000",
+       "count": 1
+      },
+      {
+       "descriptor": "MANCHESTER TOWNSHIP, NJ",
+       "id": "d3fe893e81ef01016aa517de0c4e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MANITOWOC, WI",
+       "id": "c38dd28885e4010169e01eaeb7c00000",
+       "count": 1
+      },
+      {
+       "descriptor": "MANSFIELD, TX",
+       "id": "d3fe893e81ef01016aa5187836b70000",
+       "count": 1
+      },
+      {
+       "descriptor": "MAPLEWOOD, MN",
+       "id": "c38dd28885e4010169e3912b57a10000",
+       "count": 1
+      },
+      {
+       "descriptor": "MARGATE CITY, NJ",
+       "id": "d3fe893e81ef01016aa4bf2f0db10000",
+       "count": 1
+      },
+      {
+       "descriptor": "MARIANNA, FL",
+       "id": "bddaef21b52c01016acf5c1f1dcb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MARINA, CA",
+       "id": "fc3e7f5ef59f01016aa7c3e2c63d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MARION, NC",
+       "id": "bddaef21b52c01016acc679972b60000",
+       "count": 1
+      },
+      {
+       "descriptor": "MCALLEN, TX",
+       "id": "fc3e7f5ef59f01016aa76477e5260000",
+       "count": 1
+      },
+      {
+       "descriptor": "MCKINNEY, TX",
+       "id": "d3fe893e81ef01016aa1610802ee0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MCLEAN, VA",
+       "id": "bddaef21b52c01016acb4bbc8a140000",
+       "count": 4
+      },
+      {
+       "descriptor": "MEBANE, NC",
+       "id": "bddaef21b52c01016acebd6462e10000",
+       "count": 1
+      },
+      {
+       "descriptor": "MEDFORD, OR",
+       "id": "fc3e7f5ef59f01016aa289c231480000",
+       "count": 1
+      },
+      {
+       "descriptor": "MEDIA, PA",
+       "id": "c38dd28885e4010169e0d0f1d7690000",
+       "count": 1
+      },
+      {
+       "descriptor": "MEDINA, MN",
+       "id": "fc3e7f5ef59f01016aa4e3f87d720000",
+       "count": 1
+      },
+      {
+       "descriptor": "MELBOURNE, FL",
+       "id": "bddaef21b52c01016acd2f4f28740000",
+       "count": 3
+      },
+      {
+       "descriptor": "MELISSA, TX",
+       "id": "01f0625968f61001e57ab2ff49b30000",
+       "count": 1
+      },
+      {
+       "descriptor": "MENOMONEE FALLS, WI",
+       "id": "fc3e7f5ef59f01016aa4ed9ac9f00000",
+       "count": 1
+      },
+      {
+       "descriptor": "MEQUON, WI",
+       "id": "fc3e7f5ef59f01016aa8221e9d0e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MERIDEN, CT",
+       "id": "fc3e7f5ef59f01016aa596fa114f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MERRITT ISLAND, FL",
+       "id": "d3fe893e81ef01016aa2fa6872000000",
+       "count": 1
+      },
+      {
+       "descriptor": "MESA, AZ",
+       "id": "fc3e7f5ef59f01016aa2afbad5770000",
+       "count": 1
+      },
+      {
+       "descriptor": "MESQUITE, TX",
+       "id": "d3fe893e81ef01016aa65f501a4e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "METAIRIE, LA",
+       "id": "fc3e7f5ef59f01016aa34e5613370000",
+       "count": 1
+      },
+      {
+       "descriptor": "MIAMI, FL",
+       "id": "bddaef21b52c01016acc42c86b280000",
+       "count": 2
+      },
+      {
+       "descriptor": "MIAMI GARDENS, FL",
+       "id": "d3fe893e81ef01016aa4b61da7cd0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MIAMI SPRINGS, FL",
+       "id": "bddaef21b52c01016ad0f1b305ed0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MIDDLETOWN, CT",
+       "id": "c38dd28885e4010169e07a8c5e500000",
+       "count": 1
+      },
+      {
+       "descriptor": "MIDLOTHIAN, VA",
+       "id": "bddaef21b52c01016ad12afe8bef0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MILFORD, PA",
+       "id": "d3fe893e81ef01016aa299bf59370000",
+       "count": 1
+      },
+      {
+       "descriptor": "MILLBRAE, CA",
+       "id": "fc3e7f5ef59f01016aa43d11ddb50000",
+       "count": 1
+      },
+      {
+       "descriptor": "MILPITAS, CA",
+       "id": "fc3e7f5ef59f01016aa6049a66f10000",
+       "count": 2
+      },
+      {
+       "descriptor": "MILWAUKEE, WI",
+       "id": "c38dd28885e4010169dffe0dc87d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MINNEAPOLIS, MN",
+       "id": "c38dd28885e4010169e04be882180000",
+       "count": 9
+      },
+      {
+       "descriptor": "MISSOULA, MT",
+       "id": "c38dd28885e4010169e49d517c140000",
+       "count": 1
+      },
+      {
+       "descriptor": "MISSOURI CITY, TX",
+       "id": "d3fe893e81ef01016aa12499efd80000",
+       "count": 1
+      },
+      {
+       "descriptor": "MOBILE, AL",
+       "id": "d3fe893e81ef01016aa05ecf12350000",
+       "count": 1
+      },
+      {
+       "descriptor": "MONTEREY, CA",
+       "id": "bddaef21b52c01016ad0b2504af70000",
+       "count": 1
+      },
+      {
+       "descriptor": "MOORESVILLE, NC",
+       "id": "fc3e7f5ef59f01016aa490ca303c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MORGAN HILL, CA",
+       "id": "fc3e7f5ef59f01016aa592bdd7dd0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MORGANTON, NC",
+       "id": "c38dd28885e4010169e01ce0b1dc0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MOUNT AIRY, NC",
+       "id": "c38dd28885e4010169e72a09da080000",
+       "count": 1
+      },
+      {
+       "descriptor": "MOUNT DORA, FL",
+       "id": "c38dd28885e4010169e6f9d3ba1b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "MOUNT PLEASANT, SC",
+       "id": "d3fe893e81ef01016aa1e043cb360000",
+       "count": 2
+      },
+      {
+       "descriptor": "MURRAY, UT",
+       "id": "bddaef21b52c01016acc604f79e30000",
+       "count": 2
+      },
+      {
+       "descriptor": "MURRIETA, CA",
+       "id": "d3fe893e81ef01016aa740a784780000",
+       "count": 1
+      },
+      {
+       "descriptor": "MYRTLE BEACH, SC",
+       "id": "d3fe893e81ef01016aa19a5b91ca0000",
+       "count": 1
+      },
+      {
+       "descriptor": "NAPERVILLE, IL",
+       "id": "d3fe893e81ef01016aa464271b9e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "NAPLES, FL",
+       "id": "d3fe893e81ef01016aa5dcefdcc80000",
+       "count": 1
+      },
+      {
+       "descriptor": "NEW BERLIN, WI",
+       "id": "c38dd28885e4010169e15a8b817b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "NEW CANEY, TX",
+       "id": "bddaef21b52c01016acc7cb8f2270000",
+       "count": 1
+      },
+      {
+       "descriptor": "NEWLAND, NC",
+       "id": "c38dd28885e4010169e5535424b10000",
+       "count": 1
+      },
+      {
+       "descriptor": "NEWPORT BEACH, CA",
+       "id": "d3fe893e81ef01016aa6890bbd440000",
+       "count": 1
+      },
+      {
+       "descriptor": "NEW PORT RICHEY, FL",
+       "id": "d3fe893e81ef01016aa4870b1f060000",
+       "count": 1
+      },
+      {
+       "descriptor": "NEW PRAGUE, MN",
+       "id": "d3fe893e81ef01016aa4ef67dfe90000",
+       "count": 1
+      },
+      {
+       "descriptor": "NEW SMYRNA BEACH, FL",
+       "id": "d3fe893e81ef01016aa18ab2fd910000",
+       "count": 1
+      },
+      {
+       "descriptor": "NEWTOWN, CT",
+       "id": "bddaef21b52c01016acc096abacd0000",
+       "count": 1
+      },
+      {
+       "descriptor": "NEWTOWN SQUARE, PA",
+       "id": "bddaef21b52c01016acd7b56fc870000",
+       "count": 1
+      },
+      {
+       "descriptor": "NEW YORK, NY",
+       "id": "bddaef21b52c01016acbf91118930000",
+       "count": 3
+      },
+      {
+       "descriptor": "NEW YORK, NY",
+       "id": "bddaef21b52c01016acf4a9b971c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "NOME, AK",
+       "id": "bddaef21b52c01016ace19241dbb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "NORRISTOWN, PA",
+       "id": "bddaef21b52c01016ad1137941060000",
+       "count": 1
+      },
+      {
+       "descriptor": "NORTH CHARLESTON, SC",
+       "id": "c38dd28885e4010169e0c1424bdb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "NORTH HAVEN, CT",
+       "id": "c38dd28885e4010169e0dda24a730000",
+       "count": 1
+      },
+      {
+       "descriptor": "NORTH POLE, AK",
+       "id": "bddaef21b52c01016acd7550605f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "OAK BROOK, IL",
+       "id": "d3fe893e81ef01016aa5e392bc920000",
+       "count": 1
+      },
+      {
+       "descriptor": "OAK HARBOR, WA",
+       "id": "bddaef21b52c01016acdf1c793760000",
+       "count": 1
+      },
+      {
+       "descriptor": "OCEAN CITY, NJ",
+       "id": "fc3e7f5ef59f01016aa1a2f1b5ae0000",
+       "count": 1
+      },
+      {
+       "descriptor": "OCEANSIDE, CA",
+       "id": "c38dd28885e4010169e317fe8df70000",
+       "count": 1
+      },
+      {
+       "descriptor": "OMAHA, NE",
+       "id": "fc3e7f5ef59f01016aa2662c81c30000",
+       "count": 2
+      },
+      {
+       "descriptor": "ONTARIO, OR",
+       "id": "d3fe893e81ef01016aa4c063d1600000",
+       "count": 1
+      },
+      {
+       "descriptor": "ORANGE CITY, FL",
+       "id": "d3fe893e81ef01016aa731052e2f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ORLANDO, FL",
+       "id": "fc3e7f5ef59f01016aa4fd499d030000",
+       "count": 3
+      },
+      {
+       "descriptor": "ORLAND PARK, IL",
+       "id": "c38dd28885e4010169e190f211120000",
+       "count": 2
+      },
+      {
+       "descriptor": "ORMOND BEACH, FL",
+       "id": "c38dd28885e4010169e4da6bc4a10000",
+       "count": 1
+      },
+      {
+       "descriptor": "OROFINO, ID",
+       "id": "bddaef21b52c01016ad1ed5004060000",
+       "count": 1
+      },
+      {
+       "descriptor": "PACIFICA, CA",
+       "id": "bddaef21b52c01016acd4bbb85b90000",
+       "count": 1
+      },
+      {
+       "descriptor": "PAHRUMP, NV",
+       "id": "c38dd28885e4010169e3b4c2a31c0000",
+       "count": 2
+      },
+      {
+       "descriptor": "PALM BAY, FL",
+       "id": "bddaef21b52c01016acd186482340000",
+       "count": 1
+      },
+      {
+       "descriptor": "PALM COAST, FL",
+       "id": "bddaef21b52c01016ad203a275170000",
+       "count": 1
+      },
+      {
+       "descriptor": "PALM DESERT, CA",
+       "id": "d3fe893e81ef01016aa6180fce620000",
+       "count": 1
+      },
+      {
+       "descriptor": "PALM VALLEY, TX",
+       "id": "fc3e7f5ef59f01016aa5d4fc642c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "PANAMA CITY, FL",
+       "id": "d3fe893e81ef01016aa703c7cfc30000",
+       "count": 1
+      },
+      {
+       "descriptor": "PANAMA CITY BEACH, FL",
+       "id": "c38dd28885e4010169e6497dc4750000",
+       "count": 1
+      },
+      {
+       "descriptor": "PARAMUS, NJ",
+       "id": "fc3e7f5ef59f01016aa3ef4495d10000",
+       "count": 1
+      },
+      {
+       "descriptor": "PARK CITY, UT",
+       "id": "bddaef21b52c01016ace13ace4290000",
+       "count": 1
+      },
+      {
+       "descriptor": "PARKVILLE, MD",
+       "id": "bddaef21b52c01016ad07efc152b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "PASADENA, CA",
+       "id": "bddaef21b52c01016acd29dc77b00000",
+       "count": 1
+      },
+      {
+       "descriptor": "PASADENA, MD",
+       "id": "bddaef21b52c01016acf76132c250000",
+       "count": 1
+      },
+      {
+       "descriptor": "PASADENA, TX",
+       "id": "bddaef21b52c01016acb372825630000",
+       "count": 1
+      },
+      {
+       "descriptor": "PEARLAND, TX",
+       "id": "c38dd28885e4010169e64ab284710000",
+       "count": 1
+      },
+      {
+       "descriptor": "PEMBROKE PINES, FL",
+       "id": "c38dd28885e4010169e747185c000000",
+       "count": 1
+      },
+      {
+       "descriptor": "PETERSBURG, AK",
+       "id": "c38dd28885e4010169e383e5e83d0000",
+       "count": 2
+      },
+      {
+       "descriptor": "PEWAUKEE, WI",
+       "id": "c38dd28885e4010169e2f3cb9fc90000",
+       "count": 1
+      },
+      {
+       "descriptor": "PFLUGERVILLE, TX",
+       "id": "d3fe893e81ef01016aa27e10995c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "PHENIX CITY, AL",
+       "id": "c38dd28885e4010169e6c4c2fa700000",
+       "count": 1
+      },
+      {
+       "descriptor": "PHILADELPHIA, PA",
+       "id": "fc3e7f5ef59f01016aa1bf3cd0070000",
+       "count": 4
+      },
+      {
+       "descriptor": "PHOENIX, AZ",
+       "id": "d3fe893e81ef01016aa65e1bcc780000",
+       "count": 1
+      },
+      {
+       "descriptor": "PIERRE, SD",
+       "id": "c38dd28885e4010169e52fb861d70000",
+       "count": 1
+      },
+      {
+       "descriptor": "PINEVILLE, NC",
+       "id": "fc3e7f5ef59f01016aa443b0c6e10000",
+       "count": 1
+      },
+      {
+       "descriptor": "PITTSBURGH, PA",
+       "id": "d3fe893e81ef01016aa3502e44ae0000",
+       "count": 1
+      },
+      {
+       "descriptor": "PITTSTON, PA",
+       "id": "fc3e7f5ef59f01016aa197739a680000",
+       "count": 1
+      },
+      {
+       "descriptor": "PLAINVIEW, NY",
+       "id": "2d21b941a1ea1001e5a8ac271e6e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "PLANO, TX",
+       "id": "fc3e7f5ef59f01016aa1a4bed9de0000",
+       "count": 1
+      },
+      {
+       "descriptor": "PLANTSVILLE, CT",
+       "id": "fc3e7f5ef59f01016aa52bad4c690000",
+       "count": 1
+      },
+      {
+       "descriptor": "PLEASANT HILL, IA",
+       "id": "c38dd28885e4010169e61d7244540000",
+       "count": 1
+      },
+      {
+       "descriptor": "PLUMSTEADVILLE, PA",
+       "id": "bddaef21b52c01016ad10ba409970000",
+       "count": 1
+      },
+      {
+       "descriptor": "POMONA, NJ",
+       "id": "c38dd28885e4010169e4391fb3080000",
+       "count": 1
+      },
+      {
+       "descriptor": "PONTE VEDRA BEACH, FL",
+       "id": "bddaef21b52c01016acc08d03abf0000",
+       "count": 2
+      },
+      {
+       "descriptor": "POOLER, GA",
+       "id": "fc3e7f5ef59f01016aa4be8d308b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "PORT ORANGE, FL",
+       "id": "d3fe893e81ef01016aa6982127b30000",
+       "count": 1
+      },
+      {
+       "descriptor": "PROSPECT, CT",
+       "id": "fc3e7f5ef59f01016aa578d071cc0000",
+       "count": 1
+      },
+      {
+       "descriptor": "PROSPER, TX",
+       "id": "d3fe893e81ef01016aa0bc50f5310000",
+       "count": 2
+      },
+      {
+       "descriptor": "PURCHASE, NY",
+       "id": "d3fe893e81ef01016aa38e5bddad0000",
+       "count": 1
+      },
+      {
+       "descriptor": "RALEIGH, NC",
+       "id": "c38dd28885e4010169e1427389e30000",
+       "count": 3
+      },
+      {
+       "descriptor": "RALSTON, NE",
+       "id": "fc3e7f5ef59f01016aa7b396f94e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "RENO, NV",
+       "id": "fc3e7f5ef59f01016aa1cdb1a79b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "RENTON, WA",
+       "id": "d3fe893e81ef01016aa62f9f72ba0000",
+       "count": 1
+      },
+      {
+       "descriptor": "RICHMOND, VA",
+       "id": "d3fe893e81ef01016aa77797e3520000",
+       "count": 2
+      },
+      {
+       "descriptor": "RIDGEFIELD, CT",
+       "id": "fc3e7f5ef59f01016aa3ceb64bcb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "RIGBY, ID",
+       "id": "c38dd28885e4010169e32715ff3e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ROCKFORD, IL",
+       "id": "bddaef21b52c01016acbc6500f2e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ROCK HILL, SC",
+       "id": "bddaef21b52c01016acb739c75d80000",
+       "count": 1
+      },
+      {
+       "descriptor": "ROCKLEDGE, FL",
+       "id": "c38dd28885e4010169e5fb186a4c0000",
+       "count": 2
+      },
+      {
+       "descriptor": "ROCK SPRINGS, WY",
+       "id": "fc3e7f5ef59f01016aa6c1760a880000",
+       "count": 1
+      },
+      {
+       "descriptor": "ROCKY HILL, CT",
+       "id": "c38dd28885e4010169e44aa7ce6b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "ROLLING HILLS, CA",
+       "id": "d3fe893e81ef01016aa12534fc950000",
+       "count": 1
+      },
+      {
+       "descriptor": "RONKONKOMA, NY",
+       "id": "c38dd28885e4010169e46c76f1b60000",
+       "count": 1
+      },
+      {
+       "descriptor": "ROSEVILLE, MN",
+       "id": "fc3e7f5ef59f01016aa5fa56d5670000",
+       "count": 1
+      },
+      {
+       "descriptor": "ROSWELL, GA",
+       "id": "bddaef21b52c01016ad26ba370980000",
+       "count": 1
+      },
+      {
+       "descriptor": "RUTHERFORDTON, NC",
+       "id": "c38dd28885e4010169e12a5415d50000",
+       "count": 1
+      },
+      {
+       "descriptor": "SACRAMENTO, CA",
+       "id": "bddaef21b52c01016ad255431c180000",
+       "count": 1
+      },
+      {
+       "descriptor": "SAINT LOUIS, MO",
+       "id": "fc3e7f5ef59f01016aa62ed77eae0000",
+       "count": 5
+      },
+      {
+       "descriptor": "SAINT PAUL, MN",
+       "id": "bddaef21b52c01016acc4a00bf800000",
+       "count": 1
+      },
+      {
+       "descriptor": "SALINAS, CA",
+       "id": "c38dd28885e4010169e12df352420000",
+       "count": 1
+      },
+      {
+       "descriptor": "SALISBURY, NC",
+       "id": "bddaef21b52c01016ace47ba3df80000",
+       "count": 1
+      },
+      {
+       "descriptor": "SALT LAKE CITY, UT",
+       "id": "fc3e7f5ef59f01016aa7aec73b570000",
+       "count": 6
+      },
+      {
+       "descriptor": "SAN ANTONIO, TX",
+       "id": "c38dd28885e4010169e4079503ea0000",
+       "count": 4
+      },
+      {
+       "descriptor": "SAN BRUNO, CA",
+       "id": "d3fe893e81ef01016aa25be3b98c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "SAN DIEGO, CA",
+       "id": "fc3e7f5ef59f01016aa3b73204330000",
+       "count": 5
+      },
+      {
+       "descriptor": "SAN FRANCISCO, CA",
+       "id": "d3fe893e81ef01016aa196bbcd5a0000",
+       "count": 5
+      },
+      {
+       "descriptor": "SAN JOSE, CA",
+       "id": "c38dd28885e4010169e4ee6aa0a10000",
+       "count": 2
+      },
+      {
+       "descriptor": "SAN MARCOS, CA",
+       "id": "c38dd28885e4010169e69fd54ce80000",
+       "count": 1
+      },
+      {
+       "descriptor": "SANTA ANA, CA",
+       "id": "fc3e7f5ef59f01016aa4782223280000",
+       "count": 1
+      },
+      {
+       "descriptor": "SANTA CLARA, CA",
+       "id": "d3fe893e81ef01016aa6c893ae820000",
+       "count": 1
+      },
+      {
+       "descriptor": "SANTA FE, NM",
+       "id": "d3fe893e81ef01016aa2e67cd08d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "SANTEE, CA",
+       "id": "d3fe893e81ef01016aa5c73640690000",
+       "count": 1
+      },
+      {
+       "descriptor": "SAVANNAH, GA",
+       "id": "bddaef21b52c01016acb773c039b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "SCARSDALE, NY",
+       "id": "fc3e7f5ef59f01016aa3a656f2660000",
+       "count": 1
+      },
+      {
+       "descriptor": "SCHAUMBURG, IL",
+       "id": "c38dd28885e4010169e1f8ab400b0000",
+       "count": 2
+      },
+      {
+       "descriptor": "SCRANTON, PA",
+       "id": "fc3e7f5ef59f01016aa286c061f30000",
+       "count": 1
+      },
+      {
+       "descriptor": "SEALY, TX",
+       "id": "d3fe893e81ef01016aa07e2ff49d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "SEATTLE, WA",
+       "id": "d3fe893e81ef01016aa2aa0448f10000",
+       "count": 1
+      },
+      {
+       "descriptor": "SEBASTIAN, FL",
+       "id": "d3fe893e81ef01016aa75b30843a0000",
+       "count": 1
+      },
+      {
+       "descriptor": "SEVERN, MD",
+       "id": "d3fe893e81ef01016aa62acb2e3c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "SEVERNA PARK, MD",
+       "id": "c38dd28885e4010169e66daaf7640000",
+       "count": 1
+      },
+      {
+       "descriptor": "SEYMOUR, CT",
+       "id": "c38dd28885e4010169e7071723600000",
+       "count": 1
+      },
+      {
+       "descriptor": "SHELTON, CT",
+       "id": "d3fe893e81ef01016aa23a2758530000",
+       "count": 1
+      },
+      {
+       "descriptor": "SHIPROCK, NM",
+       "id": "bddaef21b52c01016acfd134c4660000",
+       "count": 1
+      },
+      {
+       "descriptor": "SHIRLEY, NY",
+       "id": "01d07dd3220b1001e5abe13cf6000000",
+       "count": 1
+      },
+      {
+       "descriptor": "SHOREWOOD, WI",
+       "id": "bddaef21b52c01016ad1b36747400000",
+       "count": 1
+      },
+      {
+       "descriptor": "SICKLERVILLE, NJ",
+       "id": "c38dd28885e4010169e1cddaabd00000",
+       "count": 1
+      },
+      {
+       "descriptor": "SILER CITY, NC",
+       "id": "bddaef21b52c01016acd92e5aeed0000",
+       "count": 1
+      },
+      {
+       "descriptor": "SIOUX CITY, IA",
+       "id": "fc3e7f5ef59f01016aa5a007a1d20000",
+       "count": 1
+      },
+      {
+       "descriptor": "SKAGWAY, AK",
+       "id": "c38dd28885e4010169e63d7135f80000",
+       "count": 1
+      },
+      {
+       "descriptor": "SOMERS POINT, NJ",
+       "id": "bddaef21b52c01016ad254a8f6820000",
+       "count": 1
+      },
+      {
+       "descriptor": "SOUTH AMBOY, NJ",
+       "id": "c38dd28885e4010169e0528e26e80000",
+       "count": 1
+      },
+      {
+       "descriptor": "SOUTHBURY, CT",
+       "id": "fc3e7f5ef59f01016aa2940e15e10000",
+       "count": 1
+      },
+      {
+       "descriptor": "SOUTH SAN FRANCISCO, CA",
+       "id": "bddaef21b52c01016acf7de680a50000",
+       "count": 1
+      },
+      {
+       "descriptor": "SPRING, TX",
+       "id": "bddaef21b52c01016acddd288b440000",
+       "count": 1
+      },
+      {
+       "descriptor": "SPRINGFIELD, PA",
+       "id": "bddaef21b52c01016acf5442aa100000",
+       "count": 1
+      },
+      {
+       "descriptor": "SPRING LAKE PARK, MN",
+       "id": "bddaef21b52c01016ace4ac134330000",
+       "count": 1
+      },
+      {
+       "descriptor": "STATESBORO, GA",
+       "id": "fc3e7f5ef59f01016aa400284f2f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "STATESVILLE, NC",
+       "id": "d3fe893e81ef01016aa2eef0f5de0000",
+       "count": 1
+      },
+      {
+       "descriptor": "STOCKBRIDGE, GA",
+       "id": "d3fe893e81ef01016aa436dc5aa00000",
+       "count": 1
+      },
+      {
+       "descriptor": "STRATFORD, NJ",
+       "id": "bddaef21b52c01016acd2b1315b60000",
+       "count": 1
+      },
+      {
+       "descriptor": "SUGAR LAND, TX",
+       "id": "fc3e7f5ef59f01016aa46912cd430000",
+       "count": 1
+      },
+      {
+       "descriptor": "SUMTER, SC",
+       "id": "fc3e7f5ef59f01016aa3e89fbefd0000",
+       "count": 1
+      },
+      {
+       "descriptor": "SUNNYVALE, CA",
+       "id": "c38dd28885e4010169e1cad85f120000",
+       "count": 1
+      },
+      {
+       "descriptor": "SYOSSET, NY",
+       "id": "d3fe893e81ef01016aa28a18393c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "TAGUIG CITY, 00",
+       "id": "5866592e2df81001e5af09ce5a3b0000",
+       "count": 11
+      },
+      {
+       "descriptor": "Taguig City, Philippines",
+       "id": "d3fe893e81ef01016aa5f81bc1ba0000",
+       "count": 4
+      },
+      {
+       "descriptor": "TAMPA, FL",
+       "id": "bddaef21b52c01016acc14de61910000",
+       "count": 3
+      },
+      {
+       "descriptor": "TAVARES, FL",
+       "id": "fc3e7f5ef59f01016aa4491dbf2b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "TEMECULA, CA",
+       "id": "d3fe893e81ef01016aa16b4e8a190000",
+       "count": 1
+      },
+      {
+       "descriptor": "TEMPE, AZ",
+       "id": "fc3e7f5ef59f01016aa6f86266a00000",
+       "count": 2
+      },
+      {
+       "descriptor": "THE VILLAGES, FL",
+       "id": "c38dd28885e4010169e3696f812a0000",
+       "count": 1
+      },
+      {
+       "descriptor": "THE WOODLANDS, TX",
+       "id": "c38dd28885e4010169e5056b27090000",
+       "count": 1
+      },
+      {
+       "descriptor": "THOMASVILLE, NC",
+       "id": "c38dd28885e4010169e330b9433c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "TITUSVILLE, FL",
+       "id": "d3fe893e81ef01016aa6812ff1000000",
+       "count": 1
+      },
+      {
+       "descriptor": "TOMS RIVER, NJ",
+       "id": "bddaef21b52c01016ad1997a23350000",
+       "count": 1
+      },
+      {
+       "descriptor": "Toronto, Canada",
+       "id": "d3fe893e81ef01016aa3e382fdd30000",
+       "count": 1
+      },
+      {
+       "descriptor": "TUCKERTON, NJ",
+       "id": "c38dd28885e4010169e18d5431f50000",
+       "count": 1
+      },
+      {
+       "descriptor": "TWO HARBORS, MN",
+       "id": "d3fe893e81ef01016aa1ba506b290000",
+       "count": 1
+      },
+      {
+       "descriptor": "URBANDALE, IA",
+       "id": "d3fe893e81ef01016aa45d76ca430000",
+       "count": 1
+      },
+      {
+       "descriptor": "Vancouver, Canada",
+       "id": "d3fe893e81ef01016aa3b62edad20000",
+       "count": 1
+      },
+      {
+       "descriptor": "VANCOUVER, WA",
+       "id": "bddaef21b52c01016acc40fa573c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "VERNON HILLS, IL",
+       "id": "d3fe893e81ef01016aa44dce3bf40000",
+       "count": 1
+      },
+      {
+       "descriptor": "VICTORIA, TX",
+       "id": "c38dd28885e4010169e56f142d6b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "VISTA, CA",
+       "id": "fc3e7f5ef59f01016aa65cb3e96e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WALLINGFORD, CT",
+       "id": "d3fe893e81ef01016aa11888530c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WALL TOWNSHIP, NJ",
+       "id": "bddaef21b52c01016ace4a2757510000",
+       "count": 1
+      },
+      {
+       "descriptor": "WARRENTON, VA",
+       "id": "bddaef21b52c01016acbed8f89710000",
+       "count": 1
+      },
+      {
+       "descriptor": "WASHINGTON, DC",
+       "id": "0c3e29697a5010000d39d8c4920c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WASHINGTON DC",
+       "id": "bddaef21b52c01016ad21d0848230000",
+       "count": 1
+      },
+      {
+       "descriptor": "WATERBURY, CT",
+       "id": "bddaef21b52c01016ace1f29e2b60000",
+       "count": 1
+      },
+      {
+       "descriptor": "WATERTOWN, CT",
+       "id": "bddaef21b52c01016acf279440fe0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WAUKEE, IA",
+       "id": "d3fe893e81ef01016aa376d2cc240000",
+       "count": 1
+      },
+      {
+       "descriptor": "WAUSAU, WI",
+       "id": "d3fe893e81ef01016aa5a730bb2d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WAUWATOSA, WI",
+       "id": "c38dd28885e4010169e70c826ff70000",
+       "count": 1
+      },
+      {
+       "descriptor": "WEAVERVILLE, NC",
+       "id": "d3fe893e81ef01016aa2a52ecefa0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WESLEY CHAPEL, NC",
+       "id": "c38dd28885e4010169e1f8ab400d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WEST ALLIS, WI",
+       "id": "d3fe893e81ef01016aa212edbc200000",
+       "count": 1
+      },
+      {
+       "descriptor": "WEST DES MOINES, IA",
+       "id": "d3fe893e81ef01016aa3aab3f3000000",
+       "count": 3
+      },
+      {
+       "descriptor": "WEST MILFORD, NJ",
+       "id": "c38dd28885e4010169e64f83346e0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WEST PALM BEACH, FL",
+       "id": "c38dd28885e4010169e75d0101870000",
+       "count": 1
+      },
+      {
+       "descriptor": "WEST VALLEY CITY, UT",
+       "id": "fc3e7f5ef59f01016aa2a4e861380000",
+       "count": 1
+      },
+      {
+       "descriptor": "WESTWORTH, TX",
+       "id": "bddaef21b52c01016ad1292e83f00000",
+       "count": 1
+      },
+      {
+       "descriptor": "WHITE BEAR LAKE, MN",
+       "id": "c38dd28885e4010169e350151a0a0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WHITE PLAINS, NY",
+       "id": "c38dd28885e4010169e0934a352f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WILKES BARRE, PA",
+       "id": "bddaef21b52c01016acf3e8b0e220000",
+       "count": 1
+      },
+      {
+       "descriptor": "WILKESBORO, NC",
+       "id": "bddaef21b52c01016ad1997a23360000",
+       "count": 1
+      },
+      {
+       "descriptor": "WILLIAMSBURG, VA",
+       "id": "bddaef21b52c01016acdf7cfa5800000",
+       "count": 1
+      },
+      {
+       "descriptor": "WILMINGTON, DE",
+       "id": "fc3e7f5ef59f01016aa2fcdb1e8d0000",
+       "count": 3
+      },
+      {
+       "descriptor": "WILMINGTON, NC",
+       "id": "bddaef21b52c01016acb709919f20000",
+       "count": 1
+      },
+      {
+       "descriptor": "WILTON, CT",
+       "id": "fc3e7f5ef59f01016aa43f7a147f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WINSTON SALEM, NC",
+       "id": "d3fe893e81ef01016aa4ddeeafaa0000",
+       "count": 2
+      },
+      {
+       "descriptor": "WINTER PARK, FL",
+       "id": "bddaef21b52c01016ad0b98ca2db0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WOLCOTT, CT",
+       "id": "bddaef21b52c01016accc94552ed0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WOODBRIDGE, NJ",
+       "id": "fc3e7f5ef59f01016aa37323d6150000",
+       "count": 2
+      },
+      {
+       "descriptor": "WOODBRIDGE, VA",
+       "id": "d3fe893e81ef01016aa1388b55ba0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WOODBURY, NJ",
+       "id": "fc3e7f5ef59f01016aa69d4ad8c80000",
+       "count": 1
+      },
+      {
+       "descriptor": "WOODS CROSS, UT",
+       "id": "fc3e7f5ef59f01016aa6e944ea5b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "WOODSTOCK, GA",
+       "id": "d3fe893e81ef01016aa4e6f72a2d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "YADKINVILLE, NC",
+       "id": "d3fe893e81ef01016aa6e59007fb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "YONKERS, NY",
+       "id": "bddaef21b52c01016ace636ebeeb0000",
+       "count": 1
+      },
+      {
+       "descriptor": "YORBA LINDA, CA",
+       "id": "bddaef21b52c01016acc94d5bda30000",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "userAuthenticated": false
+}

@@ -1,0 +1,82 @@
+{
+ "jobPostingInfo": {
+  "id": "174de6787b6010001e5691440aaa0000",
+  "title": "Lead Product Manager",
+  "jobDescription": "<p><b>About this role:</b></p><p>The Wealth &amp; Investment Management (WIM) Chief Product Office (CPO) is seeking a Lead Product Manager to serve as the Platform Reliability and Incident Management lead for the firm&#39;s advisory, trading, portfolio management, and client-facing platforms. This senior individual contributor role will establish and lead the operational reliability framework across critical wealth management platforms, serving as the business authority during major production incidents and driving end-to-end incident management, root cause remediation, and platform resiliency efforts. Responsibilities include governance of incident management processes, executive stakeholder communications during critical events, platform health reporting, resiliency testing, and oversight of corrective action execution. This position supports ongoing efforts to improve platform reliabi",
+  "location": "CHARLOTTE, NC",
+  "additionalLocations": [
+   "SAINT LOUIS, MO"
+  ],
+  "postedOn": "Posted 4 Days Ago",
+  "startDate": "2026-11-25",
+  "timeType": "Full time",
+  "jobReqId": "R-575972",
+  "jobPostingId": "Lead-Product-Manager_R-575972-1",
+  "jobPostingSiteId": "WellsFargoJobs",
+  "country": {
+   "descriptor": "United States of America",
+   "id": "bc33aa3152ec42d4995f4791a106ed09"
+  },
+  "canApply": true,
+  "posted": true,
+  "includeResumeParsing": true,
+  "jobRequisitionLocation": {
+   "descriptor": "144039-NC-550 S Tryon",
+   "country": {
+    "descriptor": "United States of America",
+    "id": "bc33aa3152ec42d4995f4791a106ed09",
+    "alpha2Code": "US"
+   }
+  },
+  "externalUrl": "https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs/job/CHARLOTTE-NC/Lead-Product-Manager_R-575972-1",
+  "questionnaireId": "add6c00ead64100012034c35aebe0000",
+  "endDate": "2026-12-07"
+ },
+ "hiringOrganization": {
+  "name": "D13 Wells Fargo Clearing Services, LLC",
+  "url": ""
+ },
+ "similarJobs": [
+  {
+   "title": "Senior Lead Product Manager - Fraud and Claims Management",
+   "externalPath": "/job/CHARLOTTE-NC/Senior-Lead-Product-Manager---Fraud-and-Claims-Management_R-581146-1",
+   "timeType": "Full time",
+   "locationsText": "4 Locations",
+   "postedOn": "Posted 4 Days Ago",
+   "startDate": "2026-11-25"
+  },
+  {
+   "title": "Senior Lead Product Manager - Merchant Services",
+   "externalPath": "/job/ATLANTA-GA/Senior-Lead-Product-Manager---Merchant-Services_R-587739-1",
+   "timeType": "Full time",
+   "locationsText": "6 Locations",
+   "postedOn": "Posted 4 Days Ago",
+   "startDate": "2026-11-25"
+  },
+  {
+   "title": "Lead Product Manager Digital & Direct Investing",
+   "externalPath": "/job/CHARLOTTE-NC/Lead-Product-Manager-Digital---Direct-Investing_R-587802",
+   "timeType": "Full time",
+   "locationsText": "CHARLOTTE, NC",
+   "postedOn": "Posted 10 Days Ago",
+   "startDate": "2026-11-19"
+  },
+  {
+   "title": "Omni Authentication Lead Product Manager",
+   "externalPath": "/job/CHARLOTTE-NC/Omni-Authentication-Lead-Product-Manager_R-587663",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 10 Days Ago",
+   "startDate": "2026-11-19"
+  },
+  {
+   "title": "Senior Lead Product Manager, Deposit Pricing & Liquidity Strategy",
+   "externalPath": "/job/CHARLOTTE-NC/Senior-Lead-Product-Manager--Deposit-Pricing---Liquidity-Strategy_R-572679",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 13 Days Ago",
+   "startDate": "2026-11-16"
+  }
+ ],
+ "userAuthenticated": false
+}

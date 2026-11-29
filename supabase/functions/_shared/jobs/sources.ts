@@ -1,9 +1,14 @@
-// Job-board adapters: turn Greenhouse, Lever and Ashby public postings into classified rows for the `jobs` table.
+// Job-board adapters: turn Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee and Workday public postings into classified rows for the `jobs` table.
 // Pure functions only (no network, no Deno APIs) so they run in the edge function, in scripts and in the tests alike.
 // The categorisation itself lives in the ATS engine: packages/ats-engine-v2/src/engine/jobs.ts.
 import { classifyJob, FEED_WINDOW_HOURS, isProductManagerTitle } from '../../../../packages/ats-engine-v2/src/engine/jobs.ts'
 
-export type Ats = 'greenhouse' | 'lever' | 'ashby'
+export type Ats = 'greenhouse' | 'lever' | 'ashby' | 'workable' | 'smartrecruiters' | 'recruitee' | 'workday'
+export const PLATFORMS: Ats[] = ['greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee', 'workday']
+
+export type Source = Ats | 'adzuna'
+/** What it takes to read a board: the platform and the company's token on it. */
+export type BoardCo = { ats: Ats; token: string }
 
 export interface Company {
   id: string // "greenhouse:stripe"
@@ -23,13 +28,15 @@ export interface RawJob {
   department: string
   compensation: string
   workplace: 'remote' | 'hybrid' | 'onsite' | null
+  /** Platform-specific pointer used to fetch the full posting (Workday: the posting's path). */
+  ref?: string
 }
 
 export interface JobRow {
   id: string
   title: string
   company: string
-  company_id: string
+  company_id: string | null // null for roles that come from a job-search API rather than a company board
   location: string
   country: 'US' | 'IN' | 'OTHER'
   market: 'india' | 'us' | 'remote_global'
@@ -47,17 +54,49 @@ export interface JobRow {
   url: string
   posted_on: string
   posted_at: string
-  source: Ats
+  source: Source
   is_active: true
   last_seen_at: string
 }
 
-export const boardUrl = (c: Pick<Company, 'ats' | 'token'>): string =>
-  c.ats === 'greenhouse'
-    ? `https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(c.token)}/jobs` // the list is small; full text is fetched per kept role
-    : c.ats === 'lever'
-      ? `https://api.lever.co/v0/postings/${encodeURIComponent(c.token)}?mode=json`
-      : `https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(c.token)}?includeCompensation=true`
+const wd = (token: string) => { const [tenant, dc, site] = token.split('/'); return { tenant, dc, site, base: `https://${tenant}.${dc}.myworkdayjobs.com` } }
+
+export const boardUrl = (c: BoardCo): string => {
+  const t = encodeURIComponent(c.token)
+  switch (c.ats) {
+    case 'greenhouse': return `https://boards-api.greenhouse.io/v1/boards/${t}/jobs` // the list is small; full text is fetched per kept role
+    case 'lever': return `https://api.lever.co/v0/postings/${t}?mode=json`
+    case 'ashby': return `https://api.ashbyhq.com/posting-api/job-board/${t}?includeCompensation=true`
+    case 'workable': return `https://apply.workable.com/api/v1/widget/accounts/${t}?details=true`
+    case 'recruitee': return `https://${t}.recruitee.com/api/offers/`
+    case 'smartrecruiters': return `https://api.smartrecruiters.com/v1/companies/${t}/postings?limit=100&q=product%20manager`
+    case 'workday': { const w = wd(c.token); return `${w.base}/wday/cxs/${w.tenant}/${w.site}/jobs` } // a POST; see fetchBoard
+  }
+}
+
+/** Reads a whole board (all pages) through the caller's `getJson`, which GETs or POSTs and returns parsed JSON or throws. */
+export async function fetchBoard(c: BoardCo, getJson: (url: string, init?: { method: string; body: string; headers: Record<string, string> }) => Promise<any>): Promise<unknown> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  if (c.ats === 'workday') {
+    // Workday has no date sort and "Product Manager" matches loosely, so read the best-ranked 100 and filter by title and date.
+    const all: any[] = [] // eslint-disable-line @typescript-eslint/no-explicit-any
+    for (let offset = 0; offset < 100; offset += 20) {
+      const j = await getJson(boardUrl(c), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ appliedFacets: {}, limit: 20, offset, searchText: 'product manager' }) })
+      all.push(...(j?.jobPostings ?? []))
+      if (offset + 20 >= (j?.total ?? 0)) break
+    }
+    return { jobPostings: all }
+  }
+  if (c.ats === 'smartrecruiters') {
+    const all: any[] = [] // eslint-disable-line @typescript-eslint/no-explicit-any
+    for (let offset = 0; offset < 300; offset += 100) {
+      const j = await getJson(`${boardUrl(c)}&offset=${offset}`)
+      all.push(...(j?.content ?? []))
+      if (offset + 100 >= (j?.totalFound ?? 0)) break
+    }
+    return { content: all }
+  }
+  return getJson(boardUrl(c))
+}
 
 /** Greenhouse sends the description only on a per-job request when you ask for the list without `content`. */
 export const greenhouseDetailUrl = (token: string, id: string): string => `https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(token)}/jobs/${encodeURIComponent(id)}`
@@ -153,20 +192,158 @@ export function normalizeAshby(json: J, keep?: Keep): RawJob[] {
     })
 }
 
+/** Dates without a time ("2026-11-29") count as "now" when they are today, so a role posted today is never judged older than it is. */
+const dateOnly = (v: unknown, now: Date): string | null => {
+  if (!v) return null
+  const x = String(v)
+  if (/^\d{4}-\d{2}-\d{2}$/.test(x)) return x === now.toISOString().slice(0, 10) ? now.toISOString() : `${x}T23:59:59.000Z`
+  return iso(x.replace(' UTC', 'Z').replace(/^(\d{4}-\d{2}-\d{2}) (\d)/, '$1T$2'))
+}
+
+/** Workday only says "Posted Today", "Posted 4 Days Ago" or "Posted 30+ Days Ago". */
+export function workdayPostedAt(text: string, now: Date): string | null {
+  const t = String(text ?? '').toLowerCase()
+  if (t.includes('today')) return now.toISOString()
+  if (t.includes('yesterday')) return new Date(now.getTime() - 86_400_000).toISOString()
+  const n = t.match(/(\d+)\+?\s*days?/)
+  return n ? new Date(now.getTime() - Number(n[1]) * 86_400_000).toISOString() : null
+}
+
+export function normalizeWorkable(json: J, keep?: Keep, now = new Date()): RawJob[] {
+  return (json?.jobs ?? []).filter((j: J) => !keep || keep(String(j.title ?? ''), dateOnly(j.published_on ?? j.created_at, now))).map((j: J) => ({
+    sourceId: String(j.shortcode),
+    title: String(j.title ?? ''),
+    location: [j.city, j.state, j.country].filter(Boolean).join(', '),
+    url: String(j.url ?? j.shortlink ?? ''),
+    postedAt: dateOnly(j.published_on ?? j.created_at, now),
+    description: htmlToText(String(j.description ?? '')),
+    department: String(j.department ?? ''),
+    compensation: '',
+    workplace: String(j.telecommuting) === 'true' ? 'remote' : null,
+  }))
+}
+
+export function normalizeRecruitee(json: J, keep?: Keep, now = new Date()): RawJob[] {
+  return (json?.offers ?? []).filter((j: J) => j.status === 'published' && (!keep || keep(String(j.title ?? ''), dateOnly(j.published_at ?? j.created_at, now)))).map((j: J) => ({
+    sourceId: String(j.id),
+    title: String(j.title ?? ''),
+    location: String(j.location ?? ''),
+    url: String(j.careers_url ?? ''),
+    postedAt: dateOnly(j.published_at ?? j.created_at, now),
+    description: htmlToText(`${j.description ?? ''}\n${j.requirements ?? ''}`),
+    department: String(j.department ?? ''),
+    compensation: '',
+    workplace: j.remote === true ? 'remote' : null,
+  }))
+}
+
+export function normalizeSmartRecruiters(json: J, keep?: Keep, token = ''): RawJob[] {
+  return (json?.content ?? []).filter((j: J) => !keep || keep(String(j.name ?? ''), iso(j.releasedDate))).map((j: J) => ({
+    sourceId: String(j.id),
+    title: String(j.name ?? ''),
+    location: String(j.location?.fullLocation ?? [j.location?.city, j.location?.country].filter(Boolean).join(', ')),
+    url: `https://jobs.smartrecruiters.com/${token}/${j.id}`,
+    postedAt: iso(j.releasedDate),
+    description: '', // filled in by enrich()
+    department: String(j.department?.label ?? j.function?.label ?? ''),
+    compensation: '',
+    workplace: j.location?.remote === true ? 'remote' : j.location?.hybrid === true ? 'hybrid' : null,
+  }))
+}
+
+export function normalizeWorkday(json: J, keep?: Keep, token = '', now = new Date()): RawJob[] {
+  const w = wd(token)
+  return (json?.jobPostings ?? []).filter((j: J) => !keep || keep(String(j.title ?? ''), workdayPostedAt(j.postedOn, now))).map((j: J) => ({
+    sourceId: String(j.externalPath ?? '').split('/').pop() ?? '',
+    title: String(j.title ?? ''),
+    location: String(j.locationsText ?? ''), // "2 Locations": enrich() replaces it with the real places
+    url: `${w.base}/${w.site}${j.externalPath ?? ''}`,
+    postedAt: workdayPostedAt(j.postedOn, now),
+    description: '',
+    department: '',
+    compensation: '',
+    workplace: null,
+    ref: String(j.externalPath ?? ''),
+  }))
+}
+
+/** Platforms whose list does not carry the full posting, so each kept role is fetched once more. */
+export const needsDetail = (ats: Ats): boolean => ats === 'greenhouse' || ats === 'smartrecruiters' || ats === 'workday'
+
+export async function enrich(c: BoardCo, r: RawJob, getJson: (url: string) => Promise<any>): Promise<void> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  if (c.ats === 'greenhouse') {
+    r.description = htmlToText(String((await getJson(greenhouseDetailUrl(c.token, r.sourceId))).content ?? ''))
+  } else if (c.ats === 'smartrecruiters') {
+    const d = await getJson(`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(c.token)}/postings/${encodeURIComponent(r.sourceId)}`)
+    const sec = d?.jobAd?.sections ?? {}
+    r.description = htmlToText(['jobDescription', 'qualifications', 'additionalInformation'].map((k) => String(sec[k]?.text ?? '')).join('\n'))
+    if (d?.postingUrl) r.url = String(d.postingUrl)
+  } else if (c.ats === 'workday') {
+    const w = wd(c.token)
+    const d = (await getJson(`${w.base}/wday/cxs/${w.tenant}/${w.site}${r.ref}`))?.jobPostingInfo ?? {}
+    r.description = htmlToText(String(d.jobDescription ?? ''))
+    r.location = [d.location, ...(d.additionalLocations ?? []), d.country?.descriptor].filter(Boolean).join('; ') || r.location
+    if (d.externalUrl) r.url = String(d.externalUrl)
+  }
+}
+
+/**
+ * Adzuna is a licensed job-search API (not a company board): one search per country for product-manager roles.
+ * Needs a free app id and key (ADZUNA_APP_ID, ADZUNA_APP_KEY). Its text is a short snippet, and every role must link back through `redirect_url`.
+ */
+export const ADZUNA_COUNTRIES = ['in', 'us'] as const
+export const adzunaUrl = (country: string, page: number, id: string, key: string): string =>
+  `https://api.adzuna.com/v1/api/jobs/${country}/search/${page}?app_id=${encodeURIComponent(id)}&app_key=${encodeURIComponent(key)}&results_per_page=50&what=${encodeURIComponent('product manager')}&max_days_old=2&sort_by=date&content-type=application/json`
+
+export function normalizeAdzuna(json: J, keep?: Keep, country = 'in'): (RawJob & { company: string })[] {
+  return (json?.results ?? []).filter((j: J) => !keep || keep(String(j.title ?? ''), iso(j.created))).map((j: J) => ({
+    sourceId: `${country}-${String(j.id)}`,
+    title: String(j.title ?? '').replace(/<\/?[^>]+>/g, ''),
+    company: String(j.company?.display_name ?? ''),
+    location: String(j.location?.display_name ?? ''),
+    url: String(j.redirect_url ?? ''),
+    postedAt: iso(j.created),
+    description: htmlToText(String(j.description ?? '')),
+    department: '',
+    compensation: j.salary_min && j.salary_max ? `${country === 'in' ? 'INR' : 'USD'} ${Math.round(j.salary_min)} - ${Math.round(j.salary_max)}` : '',
+    workplace: null,
+  })).filter((r: { company: string }) => r.company)
+}
+
 /** Ids of every posting currently open on a board, whatever its age. Used to tell which stored roles are still live. */
 export function boardIds(ats: Ats, json: unknown, token: string): string[] {
   const j = json as J
-  const list: J[] = ats === 'lever' ? (Array.isArray(j) ? j : []) : (j?.jobs ?? [])
-  return list.filter((x) => ats !== 'ashby' || x.isListed !== false).map((x) => `${ats}:${token}:${String(x.id)}`)
+  const ids: string[] =
+    ats === 'lever' ? (Array.isArray(j) ? j : []).map((x: J) => String(x.id))
+    : ats === 'ashby' ? (j?.jobs ?? []).filter((x: J) => x.isListed !== false).map((x: J) => String(x.id))
+    : ats === 'workable' ? (j?.jobs ?? []).map((x: J) => String(x.shortcode))
+    : ats === 'recruitee' ? (j?.offers ?? []).filter((x: J) => x.status === 'published').map((x: J) => String(x.id))
+    : ats === 'smartrecruiters' ? (j?.content ?? []).map((x: J) => String(x.id))
+    : ats === 'workday' ? (j?.jobPostings ?? []).map((x: J) => String(x.externalPath ?? '').split('/').pop() ?? '')
+    : (j?.jobs ?? []).map((x: J) => String(x.id))
+  return ids.filter(Boolean).map((id) => `${ats}:${token}:${id}`)
 }
 
-export const normalize = (ats: Ats, json: unknown, keep?: Keep): RawJob[] => (ats === 'greenhouse' ? normalizeGreenhouse(json as J, keep) : ats === 'lever' ? normalizeLever(json as J, keep) : normalizeAshby(json as J, keep))
+export const normalize = (ats: Ats, json: unknown, keep?: Keep, token = '', now = new Date()): RawJob[] => {
+  const x = json as J
+  switch (ats) {
+    case 'greenhouse': return normalizeGreenhouse(x, keep)
+    case 'lever': return normalizeLever(x, keep)
+    case 'ashby': return normalizeAshby(x, keep)
+    case 'workable': return normalizeWorkable(x, keep, now)
+    case 'recruitee': return normalizeRecruitee(x, keep, now)
+    case 'smartrecruiters': return normalizeSmartRecruiters(x, keep, token)
+    case 'workday': return normalizeWorkday(x, keep, token, now)
+  }
+}
 
 /**
  * Classifies a posting and returns the row to store, or null when it should be skipped:
  * not a product-manager role, outside the US, India and remote-global markets, or older than the freshness window.
  */
-export function toRow(raw: RawJob, company: Company, now: Date, windowHours = FEED_WINDOW_HOURS): JobRow | null {
+/** A company board, or the stand-in used for roles that come from Adzuna's search API. */
+export type RowCompany = Omit<Company, 'ats'> & { ats: Source }
+export function toRow(raw: RawJob, company: RowCompany, now: Date, windowHours = FEED_WINDOW_HOURS): JobRow | null {
   if (!raw.title || !raw.url || !raw.postedAt) return null
   const posted = new Date(raw.postedAt)
   const ageH = (now.getTime() - posted.getTime()) / 3_600_000
@@ -177,7 +354,7 @@ export function toRow(raw: RawJob, company: Company, now: Date, windowHours = FE
     id: `${company.ats}:${company.token}:${raw.sourceId}`,
     title: raw.title.slice(0, 200),
     company: company.name,
-    company_id: company.id,
+    company_id: company.ats === 'adzuna' ? null : company.id,
     location: raw.location.slice(0, 200),
     country: c.country,
     market: c.market,

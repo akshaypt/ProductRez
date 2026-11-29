@@ -14,15 +14,27 @@ The collector (`supabase/functions/scrape-jobs`) reads the public job boards of 
 
 ## Today's coverage
 
-Three job-board platforms, each with a public JSON API. A company is one row: platform (`ats`), board `token`, display `name`, `archetype`.
+Seven job-board platforms with public JSON APIs, plus one optional licensed search API. A company is one row: platform (`ats`), board `token`, display `name`, `archetype`.
 
-| Platform | `ats` | Token is the last part of… |
-|---|---|---|
-| Greenhouse | `greenhouse` | `boards.greenhouse.io/<token>` |
-| Lever | `lever` | `jobs.lever.co/<token>` |
-| Ashby | `ashby` | `jobs.ashbyhq.com/<token>` |
+| Platform | `ats` | Token | How it is read |
+|---|---|---|---|
+| Greenhouse | `greenhouse` | last part of `boards.greenhouse.io/<token>` | list, then one request per kept role for the text |
+| Lever | `lever` | last part of `jobs.lever.co/<token>` | one request, text included |
+| Ashby | `ashby` | last part of `jobs.ashbyhq.com/<token>` | one request, text and pay included |
+| Workable | `workable` | last part of `apply.workable.com/<token>` | one request, text included. Dates have no time of day |
+| Recruitee | `recruitee` | the subdomain in `<token>.recruitee.com` | one request, text included |
+| SmartRecruiters | `smartrecruiters` | company id in `jobs.smartrecruiters.com/<Id>` (case matters) | search for "product manager", then the text per kept role |
+| Workday | `workday` | `tenant/wdN/site` from `<tenant>.<wdN>.myworkdayjobs.com/<site>` | search for "product manager" (top 100), then the text per kept role. Dates are "Posted N days ago" |
 
 `archetype` is one of `early_startup`, `scaleup`, `maang`, `enterprise` and feeds the company-type part of the match score.
+
+### Adzuna (optional, licensed)
+
+Adzuna is a job-search API, not a company board: it covers the wider market without scraping anyone. It is **off until two Supabase
+secrets exist**: `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` (free keys from developer.adzuna.com; Project settings, Edge Functions, Secrets).
+Each run searches India and the US for "product manager", keeps roles posted in the run window, and stores them with `source = 'adzuna'`
+and no company board. Its text is a short snippet, so the role page says so, labels the role "via Adzuna", and Apply goes through
+Adzuna's link as their terms require.
 
 ## The target list
 
@@ -49,6 +61,16 @@ Or edit `companies.json` by hand, then run `check` (validates the file) and `syn
 
 To stop reading a company, set `"active": false` and sync. Its stored roles age out within 72 hours.
 
+Find boards for many companies at once (a JSON list of `{ name, website?, slug?, archetype? }`):
+
+```bash
+node scripts/job-sources.mjs discover candidates.json          # shows the boards it finds (right company, at least one PM role)
+node scripts/job-sources.mjs discover candidates.json --add    # writes them to companies.json; then run sync
+```
+
+A manual run can look further back than the usual 9 hours, up to the 72-hour limit, for example to refill the list:
+call the `scrape-jobs` function with `{"windowHours": 72}`.
+
 Useful checks: `node scripts/job-sources.mjs check` (no network) and `node scripts/job-sources.mjs probe` (asks every board for its roles).
 
 ## Add a new kind of site
@@ -56,7 +78,7 @@ Useful checks: `node scripts/job-sources.mjs check` (no network) and `node scrip
 For a platform that is not in the table (Workable, SmartRecruiters, a company's own careers API…), add an adapter in
 `supabase/functions/_shared/jobs/sources.ts`:
 
-1. Add the platform name to `Ats` and to `ATS` in `scripts/job-sources.mjs`, and to the `ats` check on `tracked_companies` (a migration).
+1. Add the platform name to `Ats` and `PLATFORMS` in `sources.ts`, to `ATS` in `scripts/job-sources.mjs`, and to the `ats` check on `tracked_companies` (a migration).
 2. `boardUrl()` returns the API address for a token.
 3. `normalizeX(json, keep)` turns the response into `RawJob[]` (title, location, url, posted date, description, department, pay text).
 4. `boardIds(ats, json, token)` returns the id of every role currently open on the board, so closed roles can be detected.

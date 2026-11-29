@@ -5,7 +5,7 @@ import { useApp } from '../state/app'
 import type { Job } from '../lib/types'
 import { Icon } from '../components/Icon'
 import { AuthPrompt, LockCard } from '../components/Paywall'
-import { Facts, Logo, Posting, Score } from '../components/jobs/parts'
+import { Facts, Logo, Posting, Score, viaAdzuna } from '../components/jobs/parts'
 import { loadJobs } from '../lib/jobsStore'
 import '../styles/jobs.css'
 
@@ -68,6 +68,7 @@ export default function JobDetail() {
           {text === undefined ? <div className="skeleton" style={{ height: 220 }} />
             : text ? <Posting text={text} />
             : <p className="muted">No description was published. Use Apply to read it on the company site.</p>}
+          {viaAdzuna(job) && <p className="faint" style={{ fontSize: '0.82rem', marginTop: 14 }}>This is a short summary. The full posting is on the employer's page: use Apply. Job data from <a href="https://www.adzuna.com" target="_blank" rel="noopener noreferrer">Adzuna</a>.</p>}
         </section>
 
         <aside className="jd-side" aria-label="How you match">
