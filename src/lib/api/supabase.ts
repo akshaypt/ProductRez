@@ -167,6 +167,11 @@ export function createSupabaseApi(): Api {
       if (error) throw new ApiError('paywall')
       return (data ?? []).map(rowToJob)
     },
+    async jobDescription(id) {
+      const { data, error } = await sb.rpc('get_job_description', { p_id: id })
+      if (error) throw new ApiError('paywall')
+      return (data as string | null) ?? null
+    },
     async peekMatches() {
       return ((await matched(3)) ?? []).filter((j) => j.locked && j.match)
     },

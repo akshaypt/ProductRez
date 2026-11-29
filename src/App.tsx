@@ -13,6 +13,7 @@ const Jobs = lazy(() => import('./pages/Jobs'))
 const Learn = lazy(() => import('./pages/Learn'))
 const Pricing = lazy(() => import('./pages/Pricing'))
 const Account = lazy(() => import('./pages/Account'))
+const JobDetail = lazy(() => import('./pages/JobDetail'))
 
 const Fallback = () => <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
 
@@ -32,6 +33,7 @@ export default function App() {
               <Route path="/score" element={<Score />} />
               <Route path="/writer" element={<Writer />} />
               <Route path="/jobs" element={<Jobs />} />
+              <Route path="/jobs/:id" element={<JobDetail />} />
               <Route path="/learn" element={<Learn />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/account" element={<Account />} />

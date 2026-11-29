@@ -1,0 +1,70 @@
+import { skillLabel } from '@ats'
+import type { Job } from '../../lib/types'
+import { Icon } from '../Icon'
+
+export const LEVELS = { apm: 'APM / Entry', pm: 'PM', senior: 'Senior', lead: 'Lead / Group+' } as const
+export const MODES = { remote: 'Remote', hybrid: 'Hybrid', onsite: 'On-site' } as const
+const NEW_MS = 72 * 3600 * 1000
+export const isNew = (j: Job) => Date.now() - new Date(j.postedAt ?? j.postedOn).getTime() < NEW_MS
+export const money = (j: Job) => (j.salary ? (j.salary.currency === 'INR' ? `₹${j.salary.min}–${j.salary.max}L` : `$${j.salary.min}–${j.salary.max}k`) : null)
+const hue = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h }
+
+export function Logo({ company, big }: { company: string; big?: boolean }) {
+  return <div className={`jc-logo ${big ? 'big' : ''}`} style={{ ['--h' as string]: hue(company) }} aria-hidden="true">{company.slice(0, 1).toUpperCase()}</div>
+}
+
+/** "Remote - US" already says remote, so the work-mode chip is dropped when the location carries it. */
+export function Facts({ job }: { job: Job }) {
+  const mode = job.workMode ? MODES[job.workMode] : null
+  const inLoc = !!mode && (job.location || '').toLowerCase().includes(mode.toLowerCase())
+  return (
+    <div className="jc-facts">
+      {mode && !inLoc && <span className="chip">{mode}</span>}
+      {job.level && <span className="chip">{LEVELS[job.level]}</span>}
+      {money(job) && <span className="chip good">{money(job)}</span>}
+      <span className={`chip ${isNew(job) ? 'accent' : ''}`}><Icon name="clock" size={12} /> {isNew(job) ? 'New' : job.postedOn}</span>
+      {job.sample && <span className="chip warn">sample</span>}
+    </div>
+  )
+}
+
+/** Turns the plain-text posting into headings, bullets and paragraphs. */
+export function Posting({ text }: { text: string }) {
+  const lines = text.split('\n').map((l) => l.trim())
+  const out: React.ReactNode[] = []
+  let bullets: string[] = []
+  const flush = () => { if (bullets.length) { out.push(<ul key={`u${out.length}`}>{bullets.map((b, i) => <li key={i}>{b}</li>)}</ul>); bullets = [] } }
+  lines.forEach((l, i) => {
+    if (!l) { flush(); return }
+    if (l.startsWith('•')) { bullets.push(l.replace(/^•\s*/, '')); return }
+    flush()
+    const next = lines.slice(i + 1).find(Boolean)
+    const heading = l.length <= 60 && !/[.!?]$/.test(l) && !!next
+    out.push(heading ? <h4 key={`h${i}`}>{l.replace(/:$/, '')}</h4> : <p key={`p${i}`}>{l}</p>)
+  })
+  flush()
+  return <div className="posting">{out}</div>
+}
+
+export function Skills({ job }: { job: Job }) {
+  if (!job.match) return null
+  const { matched, missing } = job.match
+  const total = matched.length + missing.length
+  if (total === 0) return null
+  const m = matched.slice(0, 4)
+  const x = missing.slice(0, 3)
+  return (
+    <div className="jc-skills" aria-label="Skills this role asks for">
+      {m.map((k) => <span key={k} className="sk have"><Icon name="check" size={11} /> {skillLabel(k)}</span>)}
+      {x.map((k) => <span key={k} className="sk lack">{skillLabel(k)}</span>)}
+      {total > m.length + x.length && <span className="sk more">+{total - m.length - x.length}</span>}
+    </div>
+  )
+}
+
+export function Score({ job }: { job: Job }) {
+  if (!job.match) return null
+  const s = job.match.score
+  const tone = s >= 70 ? 'good' : s >= 45 ? 'mid' : 'low'
+  return <div className={`jc-score ${tone}`} title="Skills, focus, pay and freshness compared with your latest resume"><b>{s}%</b><span>match</span></div>
+}

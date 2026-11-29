@@ -12,11 +12,12 @@ await p.goto(B+'/account');await p.waitForTimeout(800);log(n,'plan card:',(await
 await p.goto(B+'/pricing');await p.waitForTimeout(800);log(n,'pricing after buying 1 month buttons:',(await p.locator('main button').allInnerTexts()).filter(Boolean).slice(0,5))
 // JOBS
 await p.goto(B+'/jobs');await p.waitForTimeout(1500)
-const before=await p.locator('[data-testid=job], .job').count()
-await p.locator('select[aria-label=Location]').selectOption('IN');await p.waitForTimeout(500);const india=await p.locator('[data-testid=job], .job').count()
-await p.locator('select[aria-label=Location]').selectOption('all');await p.waitForTimeout(500);const both=await p.locator('[data-testid=job], .job').count()
+const roles=async(p)=>{const t=await p.locator('.jc-count').first().innerText().catch(()=>'0 roles');return +(t.match(/^(\d+)/)||[0,0])[1]}
+const before=await roles(p)
+await p.locator('select[aria-label=Location]').selectOption('IN');await p.waitForTimeout(500);const india=await roles(p)
+await p.locator('select[aria-label=Location]').selectOption('all');await p.waitForTimeout(500);const both=await roles(p)
 ok(india>0&&india<both,n+': the Location filter narrows the list ('+both+' to '+india+')')
-await p.getByPlaceholder(/Search title/).fill('zzzzqq');await p.waitForTimeout(500);const none=await p.locator('[data-testid=job], .job').count()
+await p.getByPlaceholder(/Search title/).fill('zzzzqq');await p.waitForTimeout(500);const none=await roles(p)
 ok(none===0,n+': search with no match shows zero rows');log(n,'empty state text:',(await p.locator('main').innerText()).replace(/\s+/g,' ').slice(-200))
 await p.getByPlaceholder(/Search title/).fill('');await p.waitForTimeout(300)
 ok((await p.getByRole('button',{name:/^Save$/}).count())===0,n+': there is no Save button and no pipeline')

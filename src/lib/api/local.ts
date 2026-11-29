@@ -129,6 +129,10 @@ export function createLocalApi(): Api {
       requirePaid()
       return rank(demoJobs())
     },
+    async jobDescription() {
+      requirePaid()
+      return 'About the role\nOwn the roadmap for a core product area and work with design and engineering to ship it.\n\nWhat you will do\n• Talk to customers every week\n• Set goals and measure results\n• Write clear specs and make trade-offs explicit\n\nWhat we look for\n• Shipped products used by real people\n• Comfort with data and SQL'
+    },
     async peekMatches() {
       const ranked = rank(demoJobs()).filter((j) => j.match).slice(0, 3)
       return ranked.map((j) => ({ ...j, url: '', locked: true }))

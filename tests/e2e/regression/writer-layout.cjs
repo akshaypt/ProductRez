@@ -41,7 +41,7 @@ for (const [w,h,n] of [[1440,900,'1440'],[1809,909,'1809']]) {
  await seed(p,'http://localhost:4176');await p.goto('http://localhost:4176/jobs');await p.waitForTimeout(1800)
  if(await p.getByRole('button',{name:/^Start$/}).count()){await p.getByRole('button',{name:/^Start$/}).click();await p.waitForTimeout(400)}
  const txt=await p.locator('main').innerText()
- ok(await p.locator('.job').count()>0, 'jobs: listings shown ('+await p.locator('.job').count()+')')
+ ok(await p.locator('.jc').count()>0, 'jobs: listings shown ('+await p.locator('.jc').count()+')')
  ok(await p.locator('.logo-tile').count()===0, 'jobs: the placeholder company squares are gone')
  ok(!/Next update in|posted in the last 3 days|older than 2 weeks are removed automatically/i.test(txt), 'jobs: the "Next update in…" banner is gone')
  await p.screenshot({path:D+'jobs-clean.png'}); ok(errs.length===0,'jobs: no page errors '+(errs[0]||'')); await c.close()}

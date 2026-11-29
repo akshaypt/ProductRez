@@ -132,6 +132,8 @@ export interface Api {
   scoreResume(input: ScoreInput): Promise<ScoreReport>
   jobCounts(): Promise<{ US: number; IN: number; total: number }>
   listJobs(): Promise<Job[]>
+  /** The full posting text of one role (paid accounts). Null when there is none. */
+  jobDescription(id: string): Promise<string | null>
   /** The top matches a free account may preview (no links). Empty when there is nothing to match yet. */
   peekMatches(): Promise<Job[]>
   listResources(): Promise<{ resources: Resource[]; paths: LearningPath[] }>
