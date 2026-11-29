@@ -7,7 +7,7 @@ The collector (`supabase/functions/scrape-jobs`) reads the public job boards of 
 
 | What | Rule |
 |---|---|
-| When it runs | 9:00 AM IST (job `scrape-jobs`, 03:30 UTC, looks back 15 hours) and 6:00 PM IST (job `scrape-jobs-evening`, 12:30 UTC, looks back 9 hours). A Claude scheduled task also runs at 5:45 PM IST. Adzuna has its own job, `scrape-adzuna`, at 12:00 noon IST on weekdays (currently paused) |
+| When it runs | 9:00 AM IST (jobs `scrape-jobs`, `scrape-jobs-m1..m3`, from 03:30 UTC, look back 15 hours) and 6:00 PM IST (`scrape-jobs-evening`, `scrape-jobs-e1..e3`, from 12:30 UTC, look back 9 hours); each is 4 shards five minutes apart. A Claude scheduled task also runs at 5:45 PM IST. Adzuna has its own job, `scrape-adzuna`, at 12:00 noon IST on weekdays (currently paused) |
 | What a run collects | Product-manager roles posted in the last 9 hours, in the US, India and remote-global markets |
 | How long a role stays | 72 hours after it was posted, then the database deletes it |
 | Closed roles | Dropped at the next run when they disappear from the company's board |
@@ -57,6 +57,23 @@ Each feed is independent: if one fails, the others still run (the run result sho
 Roles from feeds are stored with `source` set to the feed and no company board (`company_id` is null), so they age out after 72 hours like any other.
 Remotive, Arbeitnow and Working Nomads were checked and add almost nothing for product roles, so they are not used.
 To add another feed: write a `normalizeX` in `sources.ts`, add the name to `Feed`/`FEEDS`, call it in `scrape-jobs/index.ts` with `runFeed`, and add its name and link to `FEED_NAMES` in `src/components/jobs/parts.tsx`.
+
+## The company lists
+
+| File | What it is |
+|---|---|
+| `supabase/job-sources/companies.json` | the sources read every run: **922** (856 job boards on 7 platforms and 66 company careers pages). Each has an `origin` |
+| `supabase/job-sources/product-companies.json` | the **master list**: 5,000+ product companies we screened, each with a `tier` (A well-known / unicorn / large / top YC, B established or remote-first, C small early-stage) and a `board` when its job board is wired (`wired`) or `needs board` |
+| `supabase/job-sources/excluded-companies.json` | IT services, consulting, outsourcing and agency firms, left out on purpose: not product companies |
+| `supabase/job-sources/target-companies.json` | the 202 companies on the original Target Companies list |
+
+Where the candidates came from: Y Combinator's public company list, Wikipedia's unicorn list, the "hiring without whiteboards" and "awesome remote job"
+lists, public tech companies, and careers pages that link to a job board. A board is added only when it belongs to the right company (checked
+against the board's own text or name) and has a product role now or 8+ open roles.
+
+**How runs are split.** The Supabase function reads the boards in 4 shards (`{"shards": 4, "shard": 0..3}`), five minutes apart, because one call cannot
+hold 850 boards in memory. Open feeds run once, on shard 0. Careers pages are too slow for the function, so only the daily Claude run
+(`scripts/scrape-local.mjs`, about 10 minutes) reads them.
 
 ## The target list
 

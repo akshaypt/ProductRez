@@ -81,9 +81,14 @@ Deno.serve(async (req) => {
     }
     return new Response(JSON.stringify({ adzuna: out }), { headers: { 'content-type': 'application/json' } })
   }
-  let q = admin.from('tracked_companies').select('id, ats, token, name, archetype').eq('active', true).order('last_run_at', { ascending: true, nullsFirst: true }) // least recently read first, so a run that stops early picks up where the last one left off
+  let q = admin.from('tracked_companies').select('id, ats, token, name, archetype').eq('active', true).neq('ats', 'careers') // careers pages are read page by page, too slow for this function: the daily Claude run reads them
+    .order('last_run_at', { ascending: true, nullsFirst: true }) // least recently read first, so a run that stops early picks up where the last one left off
   if (Array.isArray(body.companies) && body.companies.length) q = q.in('id', body.companies)
-  const { data: companies, error } = await q
+  const { data: all, error } = await q
+  // A run can take one share of the boards ({"shards": 4, "shard": 0..3}): the function has limited memory, so the full list is read in parts.
+  const shards = Math.max(1, Number(body.shards) || 1), shard = Number(body.shard) || 0
+  const slot = (id: string) => { let h = 5381; for (const ch of id) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return h % shards }
+  const companies = (all ?? []).filter((c: { id: string }) => slot(c.id) === shard)
   if (error) return new Response(JSON.stringify({ error: error.message }), { status: 500 })
 
   const ok: string[] = []
@@ -106,7 +111,9 @@ Deno.serve(async (req) => {
             try { await enrich(c, r, (u) => getJson(u)) } catch { /* keep the role without a description rather than lose it */ }
           }
         }
-        const rows = raw.map((r) => toRow(r, c, now, WINDOW_HOURS)).filter(Boolean)
+        const byId = new Map<string, unknown>() // a board can list the same role twice; one row per id
+        for (const r of raw) { const row = toRow(r, c, now, WINDOW_HOURS); if (row) byId.set(row.id, row) }
+        const rows = [...byId.values()]
         for (let i = 0; i < rows.length; i += 100) {
           const { error: e } = await admin.from('jobs').upsert(rows.slice(i, i + 100), { onConflict: 'id' })
           if (e) throw new Error(`save failed: ${e.message}`)
@@ -139,14 +146,14 @@ Deno.serve(async (req) => {
     feeds[feed] = { stored: 0 }
     try { await fn(new Date()) } catch (e) { feeds[feed].error = String(e?.message ?? e).slice(0, 160) }
   }
-  await runFeed('himalayas', async (now) => {
+  if (shard === 0) await runFeed('himalayas', async (now) => {
     for (let page = 1; page <= 3; page++) {
       const json = await getJson(himalayasUrl(page))
       await store('himalayas', 'feed', normalizeHimalayas(json, keepFor(now, WINDOW_HOURS)), now)
       if ((json?.jobs?.length ?? 0) < 20) break
     }
   })
-  await runFeed('remoteok', async (now) => store('remoteok', 'feed', normalizeRemoteOk(await getJson(REMOTEOK_URL), keepFor(now, WINDOW_HOURS)), now))
+  if (shard === 0) await runFeed('remoteok', async (now) => store('remoteok', 'feed', normalizeRemoteOk(await getJson(REMOTEOK_URL), keepFor(now, WINDOW_HOURS)), now))
   // Close postings that disappeared from boards we read successfully, and clear anything past the window.
   const { data: fin, error: finErr } = await admin.rpc('finish_scrape', { ok_companies: ok, run_started: started.toISOString() })
   if (finErr) errors.push({ company: '_cleanup', error: `finish_scrape: ${finErr.message}`.slice(0, 200) }) // never let the clean-up fail silently again

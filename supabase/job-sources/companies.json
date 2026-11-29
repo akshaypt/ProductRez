@@ -20,6 +20,33 @@
    "origin": "yc"
   },
   {
+   "id": "ashby:FINNY",
+   "ats": "ashby",
+   "token": "FINNY",
+   "name": "FINNY AI",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "ashby:Mapbox",
+   "ats": "ashby",
+   "token": "Mapbox",
+   "name": "mapbox.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "ashby:Raindrop",
+   "ats": "ashby",
+   "token": "Raindrop",
+   "name": "Raindrop",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "ashby:abacum",
    "ats": "ashby",
    "token": "abacum",
@@ -164,6 +191,15 @@
    "origin": "yc"
   },
   {
+   "id": "ashby:ambient.ai",
+   "ats": "ashby",
+   "token": "ambient.ai",
+   "name": "Ambient.ai",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "ashby:amplitude",
    "ats": "ashby",
    "token": "amplitude",
@@ -252,6 +288,15 @@
    "archetype": "early_startup",
    "active": true,
    "origin": "curated"
+  },
+  {
+   "id": "ashby:ashby-embed-demo-org",
+   "ats": "ashby",
+   "token": "ashby-embed-demo-org",
+   "name": "Knowtex",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "ashby:asimov",
@@ -396,6 +441,24 @@
    "archetype": "early_startup",
    "active": true,
    "origin": "yc"
+  },
+  {
+   "id": "ashby:binti",
+   "ats": "ashby",
+   "token": "binti",
+   "name": "Binti",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
+   "id": "ashby:biorender-inc",
+   "ats": "ashby",
+   "token": "biorender-inc",
+   "name": "BioRender",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "ashby:blacksmith",
@@ -848,6 +911,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "ashby:doit",
+   "ats": "ashby",
+   "token": "doit",
+   "name": "DoIT",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "ashby:doppler",
    "ats": "ashby",
    "token": "doppler",
@@ -1181,6 +1253,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "ashby:gigaml",
+   "ats": "ashby",
+   "token": "gigaml",
+   "name": "Giga",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "ashby:gigs",
    "ats": "ashby",
    "token": "gigs",
@@ -1253,6 +1334,15 @@
    "origin": "yc"
   },
   {
+   "id": "ashby:happyrobot.ai",
+   "ats": "ashby",
+   "token": "happyrobot.ai",
+   "name": "HappyRobot",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "ashby:harperinsure",
    "ats": "ashby",
    "token": "harperinsure",
@@ -1287,6 +1377,24 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "yc"
+  },
+  {
+   "id": "ashby:helion",
+   "ats": "ashby",
+   "token": "helion",
+   "name": "Helion Energy",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "ashby:helpscout",
+   "ats": "ashby",
+   "token": "helpscout",
+   "name": "Help Scout",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
   },
   {
    "id": "ashby:hex",
@@ -1415,6 +1523,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "ashby:instructure",
+   "ats": "ashby",
+   "token": "instructure",
+   "name": "Instructure",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "ashby:interfere",
    "ats": "ashby",
    "token": "interfere",
@@ -1422,6 +1539,15 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "yc"
+  },
+  {
+   "id": "ashby:ironcladhq",
+   "ats": "ashby",
+   "token": "ironcladhq",
+   "name": "Ironclad",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "ashby:iterable",
@@ -1766,6 +1892,15 @@
    "origin": "curated"
   },
   {
+   "id": "ashby:method",
+   "ats": "ashby",
+   "token": "method",
+   "name": "Method Financial",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "ashby:metriport",
    "ats": "ashby",
    "token": "metriport",
@@ -1845,6 +1980,15 @@
    "archetype": "early_startup",
    "active": true,
    "origin": "curated"
+  },
+  {
+   "id": "ashby:ncontracts",
+   "ats": "ashby",
+   "token": "ncontracts",
+   "name": "Venminder",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "ashby:nectar",
@@ -2252,6 +2396,15 @@
    "origin": "curated"
   },
   {
+   "id": "ashby:quo",
+   "ats": "ashby",
+   "token": "quo",
+   "name": "Quo (fka OpenPhone)",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "ashby:quora",
    "ats": "ashby",
    "token": "quora",
@@ -2619,6 +2772,15 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "yc"
+  },
+  {
+   "id": "ashby:slash-financial",
+   "ats": "ashby",
+   "token": "slash-financial",
+   "name": "Slash",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "ashby:snowflake",
@@ -3233,6 +3395,15 @@
    "origin": "curated"
   },
   {
+   "id": "ashby:wheel",
+   "ats": "ashby",
+   "token": "wheel",
+   "name": "Wheel",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "ashby:whoop",
    "ats": "ashby",
    "token": "whoop",
@@ -3240,6 +3411,15 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "unicorn"
+  },
+  {
+   "id": "ashby:within.ai",
+   "ats": "ashby",
+   "token": "within.ai",
+   "name": "Within",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "ashby:wiz",
@@ -3339,6 +3519,600 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "curated"
+  },
+  {
+   "id": "careers:https://adapty.io/careers/",
+   "ats": "careers",
+   "token": "https://adapty.io/careers/",
+   "name": "Adapty.io",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://besimple.ai/jobs",
+   "ats": "careers",
+   "token": "https://besimple.ai/jobs",
+   "name": "Besimple AI",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://booko.com/careers",
+   "ats": "careers",
+   "token": "https://booko.com/careers",
+   "name": "Booko",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://career.anyfin.com/jobs",
+   "ats": "careers",
+   "token": "https://career.anyfin.com/jobs",
+   "name": "Anyfin",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.carbonfact.com/",
+   "ats": "careers",
+   "token": "https://careers.carbonfact.com/",
+   "name": "Carbonfact",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.cerrion.com/",
+   "ats": "careers",
+   "token": "https://careers.cerrion.com/",
+   "name": "Cerrion",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.dare.global/",
+   "ats": "careers",
+   "token": "https://careers.dare.global/",
+   "name": "Dare",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.gitguardian.com/",
+   "ats": "careers",
+   "token": "https://careers.gitguardian.com/",
+   "name": "GitGuardian",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.humand.co/",
+   "ats": "careers",
+   "token": "https://careers.humand.co/",
+   "name": "Humand",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.iubenda.com/",
+   "ats": "careers",
+   "token": "https://careers.iubenda.com/",
+   "name": "Iubenda",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.katalon.com/",
+   "ats": "careers",
+   "token": "https://careers.katalon.com/",
+   "name": "katalon.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.pagerduty.com/jobs/search",
+   "ats": "careers",
+   "token": "https://careers.pagerduty.com/jobs/search",
+   "name": "Jeli",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.replika.com/",
+   "ats": "careers",
+   "token": "https://careers.replika.com/",
+   "name": "Replika",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.tails.com/",
+   "ats": "careers",
+   "token": "https://careers.tails.com/",
+   "name": "tails.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://careers.trella.app/",
+   "ats": "careers",
+   "token": "https://careers.trella.app/",
+   "name": "Trella",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://corgi.com/careers",
+   "ats": "careers",
+   "token": "https://corgi.com/careers",
+   "name": "Corgi",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://dodo.ai/careers/",
+   "ats": "careers",
+   "token": "https://dodo.ai/careers/",
+   "name": "Dodo",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://elnino.tech/careers",
+   "ats": "careers",
+   "token": "https://elnino.tech/careers",
+   "name": "El Niño",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://glints.com/companies/glints-taploker/fd0b938b-cd04-4481-b3bd-b5bbd9bf6e45",
+   "ats": "careers",
+   "token": "https://glints.com/companies/glints-taploker/fd0b938b-cd04-4481-b3bd-b5bbd9bf6e45",
+   "name": "Glints",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://hamming.ai/careers",
+   "ats": "careers",
+   "token": "https://hamming.ai/careers",
+   "name": "Hamming AI",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://hightouch.com/careers",
+   "ats": "careers",
+   "token": "https://hightouch.com/careers",
+   "name": "Hightouch",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://holidaypirates.group/careers",
+   "ats": "careers",
+   "token": "https://holidaypirates.group/careers",
+   "name": "HolidayPirates",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://icalialabs.com/careers",
+   "ats": "careers",
+   "token": "https://icalialabs.com/careers",
+   "name": "Icalia Labs",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://interfaze.ai/careers",
+   "ats": "careers",
+   "token": "https://interfaze.ai/careers",
+   "name": "Interfaze",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://jobs.co.uk/",
+   "ats": "careers",
+   "token": "https://jobs.co.uk/",
+   "name": "Digistain",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://jobs.fourthwall.com/",
+   "ats": "careers",
+   "token": "https://jobs.fourthwall.com/",
+   "name": "Fourthwall",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://jobs.haddock.app/",
+   "ats": "careers",
+   "token": "https://jobs.haddock.app/",
+   "name": "haddock",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://jobs.salesfive.com/",
+   "ats": "careers",
+   "token": "https://jobs.salesfive.com/",
+   "name": "Salesfive",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://jobs.stacc.com/",
+   "ats": "careers",
+   "token": "https://jobs.stacc.com/",
+   "name": "Stacc",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://lamarhealth.com/company/careers",
+   "ats": "careers",
+   "token": "https://lamarhealth.com/company/careers",
+   "name": "Lamar Health",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://lightberry.com/careers",
+   "ats": "careers",
+   "token": "https://lightberry.com/careers",
+   "name": "Lightberry",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://lugg.com/mover/jobs",
+   "ats": "careers",
+   "token": "https://lugg.com/mover/jobs",
+   "name": "Lugg",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://lumari.ai/careers",
+   "ats": "careers",
+   "token": "https://lumari.ai/careers",
+   "name": "Lumari",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://muzz.com/us/en/careers/",
+   "ats": "careers",
+   "token": "https://muzz.com/us/en/careers/",
+   "name": "Muzz",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://nl.jobs.jumbo.com/en/jobs/",
+   "ats": "careers",
+   "token": "https://nl.jobs.jumbo.com/en/jobs/",
+   "name": "Jumbo",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://nuvocargo.com/careers",
+   "ats": "careers",
+   "token": "https://nuvocargo.com/careers",
+   "name": "Nuvocargo",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://perit.ai/careers",
+   "ats": "careers",
+   "token": "https://perit.ai/careers",
+   "name": "Perit.AI",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://pibit.ai/jobs",
+   "ats": "careers",
+   "token": "https://pibit.ai/jobs",
+   "name": "Pibit.ai",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://powerus.de/jobs",
+   "ats": "careers",
+   "token": "https://powerus.de/jobs",
+   "name": "PowerUs",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://proofline.sh/careers/",
+   "ats": "careers",
+   "token": "https://proofline.sh/careers/",
+   "name": "proofline.sh",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://realuptime.io/careers",
+   "ats": "careers",
+   "token": "https://realuptime.io/careers",
+   "name": "RealUptime",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://revion.inc/careers",
+   "ats": "careers",
+   "token": "https://revion.inc/careers",
+   "name": "Revion",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://serpapi.com/careers",
+   "ats": "careers",
+   "token": "https://serpapi.com/careers",
+   "name": "SerpApi",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://servo7.com/careers",
+   "ats": "careers",
+   "token": "https://servo7.com/careers",
+   "name": "Servo7",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://solvatechnology.com/careers",
+   "ats": "careers",
+   "token": "https://solvatechnology.com/careers",
+   "name": "Solva",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://spacelift.io/careers",
+   "ats": "careers",
+   "token": "https://spacelift.io/careers",
+   "name": "Spacelift",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://spott.io/careers",
+   "ats": "careers",
+   "token": "https://spott.io/careers",
+   "name": "Spott",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://steinmetzmotors.com/careers",
+   "ats": "careers",
+   "token": "https://steinmetzmotors.com/careers",
+   "name": "Steinmetz",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://tasklet.ai/careers",
+   "ats": "careers",
+   "token": "https://tasklet.ai/careers",
+   "name": "Tasklet",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.artie.com/careers",
+   "ats": "careers",
+   "token": "https://www.artie.com/careers",
+   "name": "Artie",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.axelerant.com/careers",
+   "ats": "careers",
+   "token": "https://www.axelerant.com/careers",
+   "name": "Axelerant",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.bitchief.com/careers",
+   "ats": "careers",
+   "token": "https://www.bitchief.com/careers",
+   "name": "Bitchief Technology Services",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.bitsoflove.be/careers",
+   "ats": "careers",
+   "token": "https://www.bitsoflove.be/careers",
+   "name": "Bits of Love",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.directshifts.com/careers",
+   "ats": "careers",
+   "token": "https://www.directshifts.com/careers",
+   "name": "DirectShifts",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.getbalance.com/careers/",
+   "ats": "careers",
+   "token": "https://www.getbalance.com/careers/",
+   "name": "Balance",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.guesty.com/careers/",
+   "ats": "careers",
+   "token": "https://www.guesty.com/careers/",
+   "name": "Guesty",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.heycharge.com/careers/",
+   "ats": "careers",
+   "token": "https://www.heycharge.com/careers/",
+   "name": "HeyCharge",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.hudu.com/careers",
+   "ats": "careers",
+   "token": "https://www.hudu.com/careers",
+   "name": "Hudu",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.jarmin.ai/careers",
+   "ats": "careers",
+   "token": "https://www.jarmin.ai/careers",
+   "name": "Jarmin",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.oway.io/careers/",
+   "ats": "careers",
+   "token": "https://www.oway.io/careers/",
+   "name": "Oway",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.promptarmor.com/careers",
+   "ats": "careers",
+   "token": "https://www.promptarmor.com/careers",
+   "name": "PromptArmor",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.prosights.co/careers",
+   "ats": "careers",
+   "token": "https://www.prosights.co/careers",
+   "name": "ProSights",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.relari.ai/careers",
+   "ats": "careers",
+   "token": "https://www.relari.ai/careers",
+   "name": "Relari",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.usestable.com/careers",
+   "ats": "careers",
+   "token": "https://www.usestable.com/careers",
+   "name": "Stable",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://www.vahan.ai/jobs/",
+   "ats": "careers",
+   "token": "https://www.vahan.ai/jobs/",
+   "name": "Vahan",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "careers:https://yassir.com/career/",
+   "ats": "careers",
+   "token": "https://yassir.com/career/",
+   "name": "Yassir",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "greenhouse:6sense",
@@ -3665,6 +4439,15 @@
    "origin": "freefordev"
   },
   {
+   "id": "greenhouse:baselayer",
+   "ats": "greenhouse",
+   "token": "baselayer",
+   "name": "Baselayer",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "greenhouse:betterment",
    "ats": "greenhouse",
    "token": "betterment",
@@ -3701,6 +4484,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "greenhouse:blend",
+   "ats": "greenhouse",
+   "token": "blend",
+   "name": "Blend",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "greenhouse:block",
    "ats": "greenhouse",
    "token": "block",
@@ -3708,6 +4500,15 @@
    "archetype": "maang",
    "active": true,
    "origin": "curated"
+  },
+  {
+   "id": "greenhouse:brave",
+   "ats": "greenhouse",
+   "token": "brave",
+   "name": "Brave",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
   },
   {
    "id": "greenhouse:brex",
@@ -4016,6 +4817,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "greenhouse:courtyardinc",
+   "ats": "greenhouse",
+   "token": "courtyardinc",
+   "name": "Courtyard.io",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "greenhouse:cresta",
    "ats": "greenhouse",
    "token": "cresta",
@@ -4032,6 +4842,15 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:customerio",
+   "ats": "greenhouse",
+   "token": "customerio",
+   "name": "Customer.io",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
   },
   {
    "id": "greenhouse:databricks",
@@ -4124,6 +4943,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "greenhouse:doximity",
+   "ats": "greenhouse",
+   "token": "doximity",
+   "name": "Doximity",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "greenhouse:dragos",
    "ats": "greenhouse",
    "token": "dragos",
@@ -4196,6 +5024,15 @@
    "origin": "poteto"
   },
   {
+   "id": "greenhouse:emergentlabsinc",
+   "ats": "greenhouse",
+   "token": "emergentlabsinc",
+   "name": "Emergent",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "greenhouse:emplifi",
    "ats": "greenhouse",
    "token": "emplifi",
@@ -4203,6 +5040,15 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:enigmaio",
+   "ats": "greenhouse",
+   "token": "enigmaio",
+   "name": "Enigma",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "greenhouse:epicgames",
@@ -4340,6 +5186,24 @@
    "origin": "poteto"
   },
   {
+   "id": "greenhouse:generalassembly",
+   "ats": "greenhouse",
+   "token": "generalassembly",
+   "name": "General Assembly",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
+   "id": "greenhouse:generallegalllp",
+   "ats": "greenhouse",
+   "token": "generallegalllp",
+   "name": "General Legal",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "greenhouse:generalproximity",
    "ats": "greenhouse",
    "token": "generalproximity",
@@ -4401,6 +5265,15 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:goguardian",
+   "ats": "greenhouse",
+   "token": "goguardian",
+   "name": "GoGuardian",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
   },
   {
    "id": "greenhouse:grafanalabs",
@@ -4907,6 +5780,15 @@
    "origin": "curated"
   },
   {
+   "id": "greenhouse:nearform",
+   "ats": "greenhouse",
+   "token": "nearform",
+   "name": "NearForm",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "greenhouse:neo4j",
    "ats": "greenhouse",
    "token": "neo4j",
@@ -5114,6 +5996,15 @@
    "origin": "yc"
   },
   {
+   "id": "greenhouse:paveakatroveinformationtechnologies",
+   "ats": "greenhouse",
+   "token": "paveakatroveinformationtechnologies",
+   "name": "Pave",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "greenhouse:paxlabs",
    "ats": "greenhouse",
    "token": "paxlabs",
@@ -5168,6 +6059,15 @@
    "origin": "curated"
   },
   {
+   "id": "greenhouse:podium81",
+   "ats": "greenhouse",
+   "token": "podium81",
+   "name": "Podium",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "greenhouse:prodigal",
    "ats": "greenhouse",
    "token": "prodigal",
@@ -5220,6 +6120,15 @@
    "archetype": "early_startup",
    "active": true,
    "origin": "yc"
+  },
+  {
+   "id": "greenhouse:pumpcareers",
+   "ats": "greenhouse",
+   "token": "pumpcareers",
+   "name": "Pump.co",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "greenhouse:purestorage",
@@ -5582,6 +6491,15 @@
    "origin": "freefordev"
   },
   {
+   "id": "greenhouse:straitsx",
+   "ats": "greenhouse",
+   "token": "straitsx",
+   "name": "FAZZ",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "greenhouse:stripe",
    "ats": "greenhouse",
    "token": "stripe",
@@ -5744,6 +6662,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "greenhouse:usenourish",
+   "ats": "greenhouse",
+   "token": "usenourish",
+   "name": "Nourish",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "greenhouse:vercel",
    "ats": "greenhouse",
    "token": "vercel",
@@ -5861,6 +6788,15 @@
    "origin": "poteto"
   },
   {
+   "id": "greenhouse:wikimedia",
+   "ats": "greenhouse",
+   "token": "wikimedia",
+   "name": "Wikimedia",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "greenhouse:wise",
    "ats": "greenhouse",
    "token": "wise",
@@ -5933,6 +6869,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "greenhouse:ziprecruiter",
+   "ats": "greenhouse",
+   "token": "ziprecruiter",
+   "name": "ZipRecruiter",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "greenhouse:zocdoc",
    "ats": "greenhouse",
    "token": "zocdoc",
@@ -5949,6 +6894,15 @@
    "archetype": "enterprise",
    "active": true,
    "origin": "curated"
+  },
+  {
+   "id": "lever:Instrumentl",
+   "ats": "lever",
+   "token": "Instrumentl",
+   "name": "Instrumentl",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "lever:activecampaign",
@@ -6192,6 +7146,15 @@
    "archetype": "early_startup",
    "active": true,
    "origin": "yc"
+  },
+  {
+   "id": "lever:heetch",
+   "ats": "lever",
+   "token": "heetch",
+   "name": "Heetch",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
   },
   {
    "id": "lever:highspot",
@@ -6527,6 +7490,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "lever:teamsnap",
+   "ats": "lever",
+   "token": "teamsnap",
+   "name": "TeamSnap",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "lever:tovala",
    "ats": "lever",
    "token": "tovala",
@@ -6752,6 +7724,15 @@
    "origin": "poteto"
   },
   {
+   "id": "recruitee:virtual7jobs",
+   "ats": "recruitee",
+   "token": "virtual7jobs",
+   "name": "virtual7",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "smartrecruiters:Asos",
    "ats": "smartrecruiters",
    "token": "Asos",
@@ -6869,6 +7850,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "smartrecruiters:Servicenow",
+   "ats": "smartrecruiters",
+   "token": "Servicenow",
+   "name": "ServiceNow",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "remote-list"
+  },
+  {
    "id": "smartrecruiters:Shaped",
    "ats": "smartrecruiters",
    "token": "Shaped",
@@ -6914,6 +7904,15 @@
    "origin": "unicorn"
   },
   {
+   "id": "workable:netguru",
+   "ats": "workable",
+   "token": "netguru",
+   "name": "Netguru",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "workable:panorama-education",
    "ats": "workable",
    "token": "panorama-education",
@@ -6921,6 +7920,15 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "yc"
+  },
+  {
+   "id": "workable:platzi",
+   "ats": "workable",
+   "token": "platzi",
+   "name": "Platzi",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "workable:povio",
@@ -6948,6 +7956,24 @@
    "archetype": "early_startup",
    "active": true,
    "origin": "yc"
+  },
+  {
+   "id": "workable:weekday-1",
+   "ats": "workable",
+   "token": "weekday-1",
+   "name": "Weekday",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "workable:writesonic",
+   "ats": "workable",
+   "token": "writesonic",
+   "name": "Writesonic",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "workday:adobe/wd5/external_experienced",
@@ -6995,6 +8021,15 @@
    "origin": "curated"
   },
   {
+   "id": "workday:doubleverify/wd5/DV_Careers",
+   "ats": "workday",
+   "token": "doubleverify/wd5/DV_Careers",
+   "name": "Rockerbox",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "workday:ebay/wd5/apply",
    "ats": "workday",
    "token": "ebay/wd5/apply",
@@ -7020,6 +8055,15 @@
    "archetype": "enterprise",
    "active": true,
    "origin": "curated"
+  },
+  {
+   "id": "workday:goto/wd5/GoToCareers",
+   "ats": "workday",
+   "token": "goto/wd5/GoToCareers",
+   "name": "Miradore",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "workday:lowes/wd5/LWS_External_CS",
@@ -7049,6 +8093,15 @@
    "origin": "curated"
   },
   {
+   "id": "workday:material/wd1/Material_External_Career_Site",
+   "ats": "workday",
+   "token": "material/wd1/Material_External_Career_Site",
+   "name": "Srijan Technologies",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "workday:ms/wd5/External",
    "ats": "workday",
    "token": "ms/wd5/External",
@@ -7056,6 +8109,15 @@
    "archetype": "enterprise",
    "active": true,
    "origin": "curated"
+  },
+  {
+   "id": "workday:myhrhome/wd1/OneMainCareers",
+   "ats": "workday",
+   "token": "myhrhome/wd1/OneMainCareers",
+   "name": "OneMain Financial",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "workday:nvidia/wd5/NVIDIAExternalCareerSite",
@@ -7085,6 +8147,24 @@
    "origin": "curated"
   },
   {
+   "id": "workday:qualys/wd5/Careers",
+   "ats": "workday",
+   "token": "qualys/wd5/Careers",
+   "name": "qualys.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
+   "id": "workday:redhat/wd5/jobs",
+   "ats": "workday",
+   "token": "redhat/wd5/jobs",
+   "name": "RedHat for Developers",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "workday:ringcentral/wd1/RingCentral_Careers",
    "ats": "workday",
    "token": "ringcentral/wd1/RingCentral_Careers",
@@ -7112,6 +8192,15 @@
    "origin": "curated"
   },
   {
+   "id": "workday:springernature/wd3/SpringerNatureCareers",
+   "ats": "workday",
+   "token": "springernature/wd3/SpringerNatureCareers",
+   "name": "Springer Nature Digital",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
+  },
+  {
    "id": "workday:sprinklr/wd1/careers",
    "ats": "workday",
    "token": "sprinklr/wd1/careers",
@@ -7119,6 +8208,15 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "curated"
+  },
+  {
+   "id": "workday:swisscom/wd103/SwisscomExternalCareers",
+   "ats": "workday",
+   "token": "swisscom/wd103/SwisscomExternalCareers",
+   "name": "Swisscom",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "workday:target/wd5/targetcareers",
@@ -7155,6 +8253,15 @@
    "archetype": "scaleup",
    "active": true,
    "origin": "curated"
+  },
+  {
+   "id": "workday:usertesting/wd12/UserTesting",
+   "ats": "workday",
+   "token": "usertesting/wd12/UserTesting",
+   "name": "UserTesting",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "careers-page"
   },
   {
    "id": "workday:visa/wd5/Visa",

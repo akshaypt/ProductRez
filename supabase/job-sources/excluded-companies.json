@@ -1,0 +1,125 @@
+{
+"_about": "Companies left out of the list on purpose: IT services, consulting, outsourcing and agencies are not product companies.",
+"companies": [
+{
+"name": "Mu Sigma",
+"origin": "unicorn",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Morning Consult",
+"origin": "unicorn",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Accenture",
+"origin": "public-tech",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Agency Enterprise Studio",
+"origin": "poteto",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Clockwork Consulting",
+"origin": "poteto",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Cloud Consultants",
+"origin": "poteto",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Endava",
+"origin": "poteto",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Grafton Studio",
+"origin": "poteto",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Pragmateam",
+"origin": "poteto",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Rebase Consulting",
+"origin": "poteto",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Stride Consulting",
+"origin": "poteto",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Test Double",
+"origin": "poteto",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "ThoughtWorks",
+"origin": "poteto",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Google AI Studio",
+"origin": "freefordev",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "MeetBackdrops",
+"origin": "freefordev",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "CyberShield Studio",
+"origin": "freefordev",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "conveyor.cloud",
+"origin": "freefordev",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Plasmic",
+"origin": "freefordev",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Shadcn Studio",
+"origin": "freefordev",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Android Studio",
+"origin": "freefordev",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Components.studio",
+"origin": "freefordev",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Visual Studio Code",
+"origin": "freefordev",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Visual Studio Community",
+"origin": "freefordev",
+"reason": "services / consulting / outsourcing / agency"
+},
+{
+"name": "Spark Studio",
+"origin": "yc",
+"reason": "services / consulting / outsourcing / agency"
+}
+]
+}

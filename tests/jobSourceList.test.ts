@@ -62,3 +62,28 @@ describe('boardIds', () => {
     expect(boardIds('lever', null, 'acme')).toEqual([])
   })
 })
+
+describe('the master list of product companies', () => {
+  const master = JSON.parse(readFileSync(new URL('../supabase/job-sources/product-companies.json', import.meta.url), 'utf8')).companies as { name: string; tier: string; board: string | null; status: string }[]
+  const excluded = JSON.parse(readFileSync(new URL('../supabase/job-sources/excluded-companies.json', import.meta.url), 'utf8')).companies as { name: string }[]
+  const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+  it('holds 1,000+ companies, each with a tier, and every wired one points at a real source', () => {
+    expect(master.length).toBeGreaterThan(1000)
+    const ids = new Set(data.companies.map((c: { id: string }) => c.id))
+    for (const m of master) {
+      expect(['A', 'B', 'C'], m.name).toContain(m.tier)
+      expect(m.status, m.name).toBe(m.board ? 'wired' : 'needs board')
+      if (m.board) expect(ids.has(m.board), `${m.name} -> ${m.board}`).toBe(true)
+    }
+  })
+  it('has no company twice, and none of the left-out services and consulting firms', () => {
+    const names = master.map((m) => key(m.name))
+    expect(new Set(names).size).toBe(names.length)
+    const out = new Set(excluded.map((e) => key(e.name)))
+    expect(master.filter((m) => out.has(key(m.name)))).toEqual([])
+  })
+  it('wires at least 800 sources, and every careers page address is https', () => {
+    expect(data.companies.length).toBeGreaterThan(800)
+    for (const c of data.companies.filter((x: { ats: string }) => x.ats === 'careers')) expect(c.token).toMatch(/^https:\/\//)
+  })
+})
