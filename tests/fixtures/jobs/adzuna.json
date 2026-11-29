@@ -1,0 +1,124 @@
+{
+ "count": 112,
+ "results": [
+  {
+   "company": {
+    "display_name": "UnitedHealth Group",
+    "__CLASS__": "Adzuna::API::Response::Company"
+   },
+   "longitude": 77.3225,
+   "salary_is_predicted": "0",
+   "description": "Requisition number: 2373572 Job category: Technology Primary Responsibilities:  Product Ownership and Strategy (20%)  Own and drive specific cloud networking product areas within the Public Cloud portfolio, including connectivity, ingress/egress, service networking, network security, traffic management, DNS, and hybrid cloud networking  Partner with senior product leadership to define vision, roadmap priorities, and quarterly objectives for networking capabilities  Work closely with application\u2026",
+   "location": {
+    "display_name": "Noida, Ghaziabad",
+    "__CLASS__": "Adzuna::API::Response::Location",
+    "area": [
+     "India",
+     "Uttar Pradesh",
+     "Ghaziabad",
+     "Noida"
+    ]
+   },
+   "id": "5982439799",
+   "latitude": 28.56579,
+   "redirect_url": "https://www.adzuna.in/details/5982439799?utm_medium=api&utm_source=be157ef8",
+   "category": {
+    "label": "IT Jobs",
+    "tag": "it-jobs",
+    "__CLASS__": "Adzuna::API::Response::Category"
+   },
+   "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MjQzOTc5OSIsInMiOiJJR1pxZXVmcjhSR2RaNFZKZUUyRTZRIn0.9gj2XApOz3T3Ddidt-EeKNNTkiYaNrcjnBPDZGgCT7c",
+   "created": "2026-11-29T12:44:55Z",
+   "title": "Technical Product Manager",
+   "__CLASS__": "Adzuna::API::Response::Job"
+  },
+  {
+   "latitude": 12.95703,
+   "id": "5982439780",
+   "location": {
+    "display_name": "Bangalore, Karnataka",
+    "__CLASS__": "Adzuna::API::Response::Location",
+    "area": [
+     "India",
+     "Karnataka",
+     "Bangalore"
+    ]
+   },
+   "description": "Work Schedule Standard (Mon-Fri) Environmental Conditions Office Job Description The opportunity: Help shape the next generation of digital and AI-enabled experiences at Thermo Fisher Scientific. As Product Manager for digital portals and solutions, you will connect regional business needs with product strategy, delivery priorities, and measurable commercial outcomes. You will mainly focus on a marketing portal which is a strategic departmental initiative supporting lead visibility, sharing, tr\u2026",
+   "longitude": 77.59837,
+   "salary_is_predicted": "0",
+   "company": {
+    "display_name": "ThermoFisher Scientific",
+    "__CLASS__": "Adzuna::API::Response::Company"
+   },
+   "__CLASS__": "Adzuna::API::Response::Job",
+   "created": "2026-11-29T12:44:53Z",
+   "title": "Senior Digital Product Manager - AI-enthusiastic",
+   "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiSUdacWV1ZnI4UkdkWjRWSmVFMkU2USIsImkiOiI1OTgyNDM5NzgwIn0.JIGaEGR5c3nacyCjKEkQ60ExC0h1lj7zjK77no04tjI",
+   "category": {
+    "__CLASS__": "Adzuna::API::Response::Category",
+    "label": "IT Jobs",
+    "tag": "it-jobs"
+   },
+   "redirect_url": "https://www.adzuna.in/details/5982439780?utm_medium=api&utm_source=be157ef8"
+  },
+  {
+   "__CLASS__": "Adzuna::API::Response::Job",
+   "title": "PAM - Product Owner - Identity and Access Management",
+   "created": "2026-11-29T12:44:43Z",
+   "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiSUdacWV1ZnI4UkdkWjRWSmVFMkU2USIsImkiOiI1OTgyNDM5NjcwIn0.Uwi3XbMozTyluYrpFBvP30W0ItNui9Wiq39Xq-8U4WU",
+   "category": {
+    "__CLASS__": "Adzuna::API::Response::Category",
+    "tag": "it-jobs",
+    "label": "IT Jobs"
+   },
+   "redirect_url": "https://www.adzuna.in/details/5982439670?utm_medium=api&utm_source=be157ef8",
+   "id": "5982439670",
+   "latitude": 12.95703,
+   "location": {
+    "display_name": "Bangalore, Karnataka",
+    "__CLASS__": "Adzuna::API::Response::Location",
+    "area": [
+     "India",
+     "Karnataka",
+     "Bangalore"
+    ]
+   },
+   "description": "Bangalore, India Full time JR1132687 Job Description : About us With over 200 brands sold in nearly 180 countries, Diageo is home to some of the world's most iconic drinks. From Johnnie Walker and Guinness to Tanqueray, Smirnoff and Don Julio, we craft brands chosen for life's moments - from everyday connections to landmark celebrations. Bring your talent, curiosity and ambition, and strive for your personal best alongside people who challenge, support and learn from each other. Together, as on\u2026",
+   "longitude": 77.59837,
+   "salary_is_predicted": "0",
+   "company": {
+    "__CLASS__": "Adzuna::API::Response::Company",
+    "display_name": "Diageo"
+   }
+  },
+  {
+   "location": {
+    "__CLASS__": "Adzuna::API::Response::Location",
+    "area": [
+     "India",
+     "Karnataka",
+     "Bangalore"
+    ],
+    "display_name": "Bangalore, Karnataka"
+   },
+   "id": "5982438545",
+   "company": {
+    "__CLASS__": "Adzuna::API::Response::Company",
+    "display_name": "Google"
+   },
+   "salary_is_predicted": "0",
+   "description": "Senior Product Manager, Geo Local Data Share Senior Product Manager, Geo Local Data _corporate_fare_ Google _place_ Bengaluru, Karnataka, India Advanced Experience owning outcomes and decision making, solving ambiguous problems and influencing stakeholders; deep expertise in domain. Share Senior Product Manager, Geo Local Data Minimum qualifications:  Bachelor's degree or equivalent practical experience.  8 years of experience in product management or a related technical role.  3 years of exper\u2026",
+   "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MjQzODU0NSIsInMiOiJJR1pxZXVmcjhSR2RaNFZKZUUyRTZRIn0.82XbT234cg4zd1yVqmeD7J5vfoD7XEoLGmNMU1NtgL8",
+   "title": "Senior Product Manager, Geo Local Data",
+   "created": "2026-11-29T12:43:26Z",
+   "__CLASS__": "Adzuna::API::Response::Job",
+   "redirect_url": "https://www.adzuna.in/details/5982438545?utm_medium=api&utm_source=be157ef8",
+   "category": {
+    "__CLASS__": "Adzuna::API::Response::Category",
+    "label": "IT Jobs",
+    "tag": "it-jobs"
+   }
+  }
+ ]
+}

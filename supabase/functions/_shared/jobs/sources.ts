@@ -299,7 +299,7 @@ export async function enrich(c: BoardCo, r: RawJob, getJson: (url: string) => Pr
 /** India only, one call: the free trial allows 25 calls a month. */
 export const ADZUNA_COUNTRIES = ['in'] as const
 export const adzunaUrl = (country: string, page: number, id: string, key: string, maxDaysOld = 2): string =>
-  `https://api.adzuna.com/v1/api/jobs/${country}/search/${page}?app_id=${encodeURIComponent(id)}&app_key=${encodeURIComponent(key)}&results_per_page=50&what=${encodeURIComponent('product manager')}&max_days_old=${maxDaysOld}&sort_by=date&content-type=application/json`
+  `https://api.adzuna.com/v1/api/jobs/${country}/search/${page}?app_id=${encodeURIComponent(id)}&app_key=${encodeURIComponent(key)}&results_per_page=50&title_only=${encodeURIComponent('product manager')}&max_days_old=${maxDaysOld}&sort_by=date&content-type=application/json`
 
 /** Whether Adzuna may be called now: a weekday in India, nothing in the last 20 hours, and under the monthly budget (22 of the 25 free calls). */
 export function adzunaAllowed(now: Date, callsThisMonth: number, hoursSinceLastCall: number | null): { ok: boolean; why?: string; monday: boolean } {

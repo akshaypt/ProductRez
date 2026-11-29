@@ -107,6 +107,14 @@ describe('Adzuna (licensed search API)', () => {
     expect(raw[0].compensation).toBe('INR 3000000 - 4500000')
     expect(adzunaUrl('in', 1, 'id', 'key')).toContain('/jobs/in/search/1?app_id=id&app_key=key')
   })
+  it('reads a real India response (captured from the live API)', async () => {
+    const { normalizeAdzuna } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    const raw = normalizeAdzuna(fx('adzuna'), all, 'in')
+    expect(raw.length).toBeGreaterThan(0)
+    expect(raw[0].url).toContain('adzuna.in')
+    expect(raw[0].company).not.toBe('')
+    expect(raw[0].postedAt).toMatch(/^2026-/)
+  })
   it('is stored with no company board and its own source', () => {
     const r = { sourceId: 'in-5001', title: 'Senior Product Manager', location: 'Bengaluru, Karnataka', url: 'https://www.adzuna.in/land/ad/5001', postedAt: NOW.toISOString(), description: 'Own the roadmap. SQL.', department: '', compensation: '', workplace: null } as const
     const row = toRow({ ...r }, { id: 'adzuna', ats: 'adzuna', token: 'in', name: 'Acme Pay', archetype: null }, NOW, 9)
