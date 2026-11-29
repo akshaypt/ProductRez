@@ -52,7 +52,7 @@
 .pv-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
 
 @media (max-width: 700px) {
-  .writer-bar .doc-title { flex: 1 1 100%; order: -1; width: 100%; }
+  .writer-bar .doc-title { flex: 1 1 0; min-width: 0; width: auto !important; order: 0; }
   .writer-bar .bar-right { margin-left: 0; flex: 1 1 100%; justify-content: space-between; }
   .writer-bar .bar-right .btn-dl { margin-left: auto; }
 }
@@ -69,3 +69,26 @@
 .pdf-wait { display: grid; place-items: center; gap: 12px; align-content: center; aspect-ratio: 8.5 / 11; background: #fff; color: #555; border-radius: 3px; font-size: 0.9rem; }
 .pdf-wait .spin { width: 22px; height: 22px; border: 2px solid #bbb; border-right-color: transparent; border-radius: 50%; animation: dlspin 0.8s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .pdf-wait .spin { animation: none; border-right-color: #bbb; } }
+
+/* Preview: dims and says so while a paper / size / colour change is compiling */
+.pdf-wrap { position: relative; }
+.pdf-wrap.is-updating .pdf-view { opacity: 0.35; filter: grayscale(0.3); transition: opacity 0.2s; pointer-events: none; }
+.pdf-veil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 0.92rem; font-weight: 600; color: var(--text); text-shadow: 0 0 10px var(--bg); }
+.pdf-veil .spin { width: 20px; height: 20px; border: 2px solid var(--text-3); border-right-color: transparent; border-radius: 50%; animation: dlspin 0.8s linear infinite; }
+.pdf-note { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 10px; background: var(--red-soft); color: var(--red); font-size: 0.82rem; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .pdf-veil .spin { animation: none; border-right-color: var(--text-3); } }
+
+/* Section tabs: always fit the row; the Preview / Close preview button never gets pushed off */
+.wtabs { flex-wrap: nowrap; }
+.wtabs-in { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: hidden; }
+.wtab { padding: 0 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wfinish { flex: none; white-space: nowrap; }
+@media (max-width: 760px) {
+  .wtabs { flex-wrap: wrap; }
+  .wtabs-in { flex-basis: 100%; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .wtabs-in::-webkit-scrollbar { display: none; }
+  .wtab { flex: none; padding: 0 0.9rem; }
+  .wtab-ind { display: none; }
+  .wtab[aria-selected='true'] { background: var(--accent-soft); }
+  .wfinish { width: 100%; justify-content: center; }
+}

@@ -46,6 +46,7 @@ const dup=await p.evaluate(()=>[...document.querySelectorAll('.jc')].filter(c=>{
 ok(dup===0,n+': a work mode already in the location is not repeated ('+dup+')')
 ok(!(await p.locator('main').innerText()).includes('collected twice a day'),n+': the intro paragraph is gone')
 // filters
+if(await p.getByRole('button',{name:/Filters/}).isVisible()&&!(await p.getByLabel('PM focus').isVisible()))await p.getByRole('button',{name:/Filters/}).click()
 await p.getByLabel('PM focus').selectOption('ai_ml');await p.waitForTimeout(400);const ai=await p.locator('article.jc').count();ok(ai>0&&ai<cards,n+': focus filter narrows ('+cards+' to '+ai+')')
 await p.getByLabel('PM focus').selectOption('all')
 await p.getByLabel('Sort').selectOption('new');await p.waitForTimeout(400);ok((await p.locator('article.jc').first().innerText()).includes('New'),n+': newest sort puts a new role first')

@@ -5,7 +5,7 @@ import { displayTitle, timeAgo } from '../../lib/resumeTitle'
 import type { StoredResume } from '../../lib/types'
 
 /** A Google-Docs-style File menu: New, Make a copy, Rename, Open recent, Delete. */
-export function FileMenu({ list, cur, onNew, onCopy, onRename, onOpen, onDelete }: { list: StoredResume[]; cur: StoredResume; onNew: () => void; onCopy: () => void; onRename: () => void; onOpen: (id: string) => void; onDelete: () => void }) {
+export function FileMenu({ list, cur, onNew, onTemplate, onCopy, onRename, onOpen, onDelete }: { list: StoredResume[]; cur: StoredResume; onNew: () => void; onTemplate: () => void; onCopy: () => void; onRename: () => void; onOpen: (id: string) => void; onDelete: () => void }) {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -24,6 +24,7 @@ export function FileMenu({ list, cur, onNew, onCopy, onRename, onOpen, onDelete 
       {open && (
         <div className="card pop filemenu-pop" role="menu">
           <button role="menuitem" onClick={run(onNew)}><Icon name="plus" size={15} /> New resume</button>
+          <button role="menuitem" onClick={run(onTemplate)}><Icon name="layout" size={15} /> Change template</button>
           <button role="menuitem" onClick={run(onCopy)}><Icon name="copy" size={15} /> Make a copy</button>
           <button role="menuitem" onClick={run(onRename)}><Icon name="edit" size={15} /> Rename</button>
           {recent.length > 0 && (

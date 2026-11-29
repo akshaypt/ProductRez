@@ -180,9 +180,9 @@ export default function Writer() {
   const [list, setList] = useState<StoredResume[]>([])
   const [cur, setCur] = useState<StoredResume | null>(null)
   const [loaded, setLoaded] = useState(false)
-  const [pages, setPages] = useState(1)
-  const [fill, setFill] = useState(0)
-  const [xray, setXray] = useState(false)
+  const [pendingOpt, setPendingOpt] = useState(false) // a paper / size / colour change is waiting for its new PDF
+  const lastTab = useRef<Tab>('experience')
+  const sawCompiling = useRef(false)
   const [mobileView, setMobileView] = useState(false)
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const [pdfBusy, setPdfBusy] = useState(false)
@@ -253,7 +253,11 @@ export default function Writer() {
     if (!cur) return ''
     try { return buildLatex(cur.data, cur.template, { paper: cur.options.paper, fontSize: cur.options.fontSize, accent: cur.options.accent, boldMetrics: cur.options.boldMetrics }) } catch { return '' }
   }, [cur])
-  const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting, 1400, cur?.id ?? null)
+  const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting, pendingOpt ? 0 : 1400, cur?.id ?? null)
+  useEffect(() => {
+    if (compiled.status === 'compiling') sawCompiling.current = true
+    else if ((compiled.status === 'ok' || compiled.status === 'error' || compiled.status === 'unavailable') && sawCompiling.current) { sawCompiling.current = false; setPendingOpt(false) }
+  }, [compiled.status])
 
   if (!ready || !loaded) return <div className="page"><div className="skeleton" style={{ height: 420 }} /></div>
   if (!user) return <div className="page"><AuthPrompt title="Sign in to build your resume" body="The Writer turns your experience into a recruiter-ready, ATS-safe LaTeX resume." onSignIn={() => openAuth('Sign in to open the Resume Writer.')} /></div>
@@ -295,7 +299,7 @@ export default function Writer() {
   }
 
   const meta = templateById(cur.template)
-  const setOpt = (o: Partial<BuildOpts>) => patch((r) => ({ ...r, options: { ...r.options, ...o } }))
+  const setOpt = (o: Partial<BuildOpts>) => { setPendingOpt(true); patch((r) => ({ ...r, options: { ...r.options, ...o } })) }
   const ph = placeholderCount(cur.data)
   const guard = () => {
     if (ph > 0 && !window.confirm(`${ph} [placeholder] ${ph > 1 ? 'blanks are' : 'blank is'} still in your resume. Export anyway?`)) return false
@@ -343,24 +347,23 @@ export default function Writer() {
     </button>
   )
 
-  // Preview: the real compiled PDF. The built-in HTML preview is used only for the X-ray overlay, or until the first PDF arrives.
-  const showPdf = !xray && !!compiled.good?.pdf && !compiled.unavailable
-  const pg = showPdf ? (compiled.good?.pages ?? 1) : pages
-  const updating = !compiled.unavailable && (compiled.status === 'compiling' || (compiled.status === 'idle' && !!generated))
+  // Preview: the real compiled PDF. The built-in HTML preview is only a fallback when no compiler is reachable.
+  const showPdf = !!compiled.good?.pdf && !compiled.unavailable
   // Until this resume's own PDF is ready, show a quiet placeholder rather than an approximation that then jumps.
-  const waiting = !xray && !compiled.unavailable && !compiled.good
+  const waiting = !compiled.unavailable && !compiled.good
+  // Changing paper size, font size or colour dims the page and says so until the new PDF is in.
+  const veil = pendingOpt && !compiled.unavailable
   const preview = (style?: React.CSSProperties) => showPdf
-    ? <div className="paper-wrap pdf-wrap" style={style} data-testid="pdf-preview"><PdfView bytes={compiled.good!.pdf!} label={`${displayTitle(cur)} preview`} /></div>
+    ? (
+      <div className={`paper-wrap pdf-wrap ${veil ? 'is-updating' : ''}`} style={style} data-testid="pdf-preview" aria-busy={veil}>
+        <PdfView bytes={compiled.good!.pdf!} label={`${displayTitle(cur)} preview`} />
+        {veil && <div className="pdf-veil" role="status" aria-live="polite"><span className="spin" aria-hidden="true" /> Updating your resume…</div>}
+        {!veil && compiled.status === 'error' && <div className="pdf-note" role="status">Preview could not update. Showing the last version.</div>}
+      </div>
+    )
     : waiting
     ? <div className="paper-wrap pdf-wrap" style={style} aria-busy="true"><div className="pdf-wait"><span className="spin" aria-hidden="true" />Preparing your preview…</div></div>
-    : <div className="paper-wrap" style={style}><ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} xray={xray} onPages={(n, f) => { setPages(n); setFill(f) }} /></div>
-  const pageChip = (title?: string) => (
-    <span className={`chip fillchip ${pg > 1 ? 'bad' : 'good'}`} title={title}>
-      {!showPdf && <span className="fill"><i style={{ width: `${Math.round(fill * 100)}%` }} /></span>}
-      {pg > 1 ? `${pg} pages · trim to 1` : showPdf ? '1 page' : `1 page · ${Math.round(fill * 100)}% full`}
-    </span>
-  )
-  const updatingChip = updating ? <span className="chip" role="status" aria-live="polite">Updating…</span> : compiled.status === 'error' ? <span className="chip bad">Preview could not update</span> : null
+    : <div className="paper-wrap" style={style}><ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} /></div>
 
   const sectionBody = () => {
     switch (tab) {
@@ -461,6 +464,16 @@ export default function Writer() {
   return (
     <div className="page writer-page" style={{ maxWidth: 1440 }}>
       <div className="writer-bar">
+        <FileMenu
+          list={list.some((r) => r.id === cur.id) ? list : [cur, ...list]}
+          cur={cur}
+          onNew={() => setStarting(true)}
+          onTemplate={() => setTplOpen(true)}
+          onCopy={() => { const r = { ...structuredClone(cur), id: uid(), title: `${displayTitle(cur)} (copy)`, updatedAt: new Date().toISOString() }; setList((l) => [r, ...l]); setCur(r); toast('Made a copy') }}
+          onRename={() => titleRef.current?.focus()}
+          onOpen={(id) => { const r = list.find((x) => x.id === id); if (r) setCur(r) }}
+          onDelete={() => { if (!window.confirm(`Delete “${displayTitle(cur)}”? This cannot be undone.`)) return; api?.deleteResume(cur.id); const rest = list.filter((x) => x.id !== cur.id); setList(rest); setCur(rest[0] ?? null) }}
+        />
         <input
           ref={titleRef}
           className="doc-title"
@@ -480,15 +493,6 @@ export default function Writer() {
             setTitleDraft(null)
           }}
         />
-        <FileMenu
-          list={list.some((r) => r.id === cur.id) ? list : [cur, ...list]}
-          cur={cur}
-          onNew={() => setStarting(true)}
-          onCopy={() => { const r = { ...structuredClone(cur), id: uid(), title: `${displayTitle(cur)} (copy)`, updatedAt: new Date().toISOString() }; setList((l) => [r, ...l]); setCur(r); toast('Made a copy') }}
-          onRename={() => titleRef.current?.focus()}
-          onOpen={(id) => { const r = list.find((x) => x.id === id); if (r) setCur(r) }}
-          onDelete={() => { if (!window.confirm(`Delete “${displayTitle(cur)}”? This cannot be undone.`)) return; api?.deleteResume(cur.id); const rest = list.filter((x) => x.id !== cur.id); setList(rest); setCur(rest[0] ?? null) }}
-        />
         <div className="bar-right">
           {saveState !== 'idle' && (
             <span className={`save-ind ${saveState}`} role="status" aria-live="polite">
@@ -503,20 +507,17 @@ export default function Writer() {
       <div className="wtabs" role="tablist" aria-label="Resume sections">
         <div className="wtabs-in" style={{ ['--ix' as string]: Math.max(activeIdx, 0) }}>
           <i className="wtab-ind" style={{ opacity: tab === 'finish' ? 0 : 1 }} />
-          {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className="wtab" onClick={() => setTab(t.id)}>{t.label}</button>)}
+          {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className="wtab" onClick={() => { lastTab.current = t.id; setTab(t.id) }}>{t.label}</button>)}
         </div>
-        <button role="tab" aria-selected={tab === 'finish'} className={`btn ${tab === 'finish' ? '' : 'ghost'} wfinish`} onClick={() => setTab('finish')}>Preview <Icon name="arrow" size={15} /></button>
+        {tab === 'finish'
+          ? <button className="btn wfinish" onClick={() => setTab(lastTab.current)} aria-label="Close preview and go back to editing"><Icon name="x" size={15} /> Close preview</button>
+          : <button className="btn ghost wfinish" onClick={() => { lastTab.current = tab; setTab('finish') }}>Preview <Icon name="arrow" size={15} /></button>}
       </div>
 
       {tab !== 'finish' ? (
         <div className={`writer ${mobileView ? 'show-preview' : ''}`}>
           <div className="edit-col" key={tab} style={{ animation: 'tabIn .45s var(--ease) both' }}>{sectionBody()}</div>
           <div className="preview-col">
-            <div className="row" style={{ marginBottom: 8, justifyContent: 'space-between' }}>
-              <span className="row" style={{ gap: 6 }}>{pageChip('How full the last page is')}{updatingChip}</span>
-              <span className="row" style={{ gap: 6 }}><button className={`chip btnish ${xray ? 'on' : ''}`} onClick={() => setXray((x) => !x)} aria-pressed={xray}><Icon name="scan" size={12} /> X-ray</button><button className="chip btnish" onClick={() => setTplOpen(true)}><Icon name="layout" size={12} /> {meta.name}</button></span>
-            </div>
-            {xray && <p className="xr-legend"><i className="lg0" /> activity only <i className="lg1" /> needs a number <i className="lg3" /> strong</p>}
             {preview()}
           </div>
         </div>
@@ -524,16 +525,11 @@ export default function Writer() {
         <div className="finish" style={{ animation: 'tabIn .45s var(--ease) both' }}>
           <div>
             <div className="ftool">
-              <button className="tag on" onClick={() => setTplOpen(true)}><Icon name="layout" size={13} /> Template · {meta.name}</button>
               <div className="seg" role="group" aria-label="Paper"><button aria-pressed={cur.options.paper === 'letter'} onClick={() => setOpt({ paper: 'letter' })}>US Letter</button><button aria-pressed={cur.options.paper === 'a4'} onClick={() => setOpt({ paper: 'a4' })}>A4</button></div>
               <div className="seg" role="group" aria-label="Font size"><button aria-pressed={cur.options.fontSize === 10} onClick={() => setOpt({ fontSize: 10 })}>10pt</button><button aria-pressed={cur.options.fontSize === 11} onClick={() => setOpt({ fontSize: 11 })}>11pt</button></div>
               {meta.accentChoices.length > 1 && <div className="row" style={{ gap: 8 }} role="group" aria-label="Accent colour">{meta.accentChoices.map((c) => <button key={c} className="swatch" style={{ background: `#${c}` }} aria-label={`Accent #${c}`} aria-pressed={cur.options.accent === c} onClick={() => setOpt({ accent: c })} />)}</div>}
               <label className="row" style={{ gap: 8, fontSize: '0.84rem', color: 'var(--text-2)' }}><button type="button" className={`tog2 ${cur.options.boldMetrics ? 'on' : ''}`} aria-pressed={cur.options.boldMetrics} onClick={() => setOpt({ boldMetrics: !cur.options.boldMetrics })} aria-label="Bold metrics" />Bold metrics</label>
-              <span style={{ flex: 1 }} />
-              <button className={`tag ${xray ? 'on' : ''}`} onClick={() => setXray((x) => !x)} aria-pressed={xray}><Icon name="scan" size={13} /> X-ray</button>
-              {pageChip()}{updatingChip}
             </div>
-            {xray && <p className="xr-legend"><i className="lg0" /> activity only <i className="lg1" /> needs a number <i className="lg3" /> strong</p>}
             {preview({ marginTop: 10 })}
           </div>
           <div className="fside">
@@ -557,7 +553,7 @@ export default function Writer() {
         </button>
       )}
       <style>{`#mobile-toggle{display:none}@media(max-width:900px){#mobile-toggle{display:inline-flex}}`}</style>
-      <TemplateModal open={tplOpen} onClose={() => setTplOpen(false)} data={cur.data} current={cur.template} stage={level} onPick={(id) => patch((r) => ({ ...r, template: id, options: { ...r.options, accent: templateById(id).accentDefault, fontSize: templateById(id).fontSize } }))} />
+      <TemplateModal open={tplOpen} onClose={() => setTplOpen(false)} data={cur.data} current={cur.template} stage={level} onPick={(id) => { setPendingOpt(true); patch((r) => ({ ...r, template: id, options: { ...r.options, accent: templateById(id).accentDefault, fontSize: templateById(id).fontSize } })) }} />
       {printing && createPortal(
         <div id="print-root">
           <style>{`@page{size:${cur.options.paper === 'a4' ? 'A4' : 'letter'};margin:0}`}</style>

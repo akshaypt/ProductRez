@@ -573,7 +573,7 @@ button { font: inherit; color: inherit; }
 /* writer on phones: compact toolbar so the form starts on the first screen */
 @media (max-width: 640px) {
   .writer-bar { gap: 0.4rem; margin-bottom: 0.6rem; }
-  .writer-bar .input { flex: 1 1 100%; max-width: none !important; order: -1; }
+  .writer-bar .input { flex: 1 1 100%; max-width: none !important; }
   .writer-bar .bl { display: none; }
   .writer-bar .btn.sm { padding: 0 0.7rem; }
   .wtabs { margin-bottom: 0.8rem; }
