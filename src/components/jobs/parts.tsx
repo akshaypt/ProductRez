@@ -3,15 +3,11 @@ import type { Job } from '../../lib/types'
 import { Icon } from '../Icon'
 import { useApp } from '../../state/app'
 import { useViewed } from '../../lib/viewedJobs'
+import { dayLabel } from '../../lib/util'
 
 export const LEVELS = { apm: 'APM / Entry', pm: 'PM', senior: 'Senior', lead: 'Lead / Group+' } as const
 export const MODES = { remote: 'Remote', hybrid: 'Hybrid', onsite: 'On-site' } as const
 export const money = (j: Job) => (j.salary ? (j.salary.currency === 'INR' ? `₹${j.salary.min}–${j.salary.max}L` : `$${j.salary.min}–${j.salary.max}k`) : null)
-/** How long ago it was posted, in hours while it is under a day, since every role here is under 72 hours old. */
-const posted = (j: Job) => {
-  const h = Math.max(0, Math.round((Date.now() - new Date(j.postedAt ?? j.postedOn).getTime()) / 3600000))
-  return h < 1 ? 'Just now' : h < 24 ? `${h}h ago` : `${Math.floor(h / 24)}d ago`
-}
 const hue = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h }
 
 /** Roles from an open job feed (not a company's own board) carry the feed's name, which we must show and link to. */
@@ -37,7 +33,7 @@ export function Facts({ job }: { job: Job }) {
       {mode && !inLoc && <span className="chip">{mode}</span>}
       {job.level && <span className="chip">{LEVELS[job.level]}</span>}
       {money(job) && <span className="chip good">{money(job)}</span>}
-      <span className="chip"><Icon name="clock" size={12} /> {posted(job)}</span>
+      <span className="chip"><Icon name="clock" size={12} /> {dayLabel(job.postedAt ?? job.postedOn)}</span>
       {feedOf(job) && <span className="chip" title={`This role comes from ${feedOf(job)!.name}`}>via {feedOf(job)!.name}</span>}
       {isViewed(job.id) && <span className="chip viewed" title="You clicked Apply on this role"><Icon name="check" size={12} /> Viewed</span>}
       {job.sample && <span className="chip warn">sample</span>}

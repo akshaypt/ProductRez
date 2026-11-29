@@ -1,6 +1,13 @@
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ')
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`)
 
+/** When a role was posted, by calendar day in the viewer's time zone: Today, Yesterday or 2 days ago (roles are removed after 72 hours). */
+export function dayLabel(iso: string, now = new Date()): string {
+  const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+  const days = Math.round((day(now) - day(new Date(iso))) / 86_400_000)
+  return days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : '2 days ago'
+}
+
 export function postedLabel(isoDate: string): string {
   const today = new Date().toISOString().slice(0, 10)
   const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10)

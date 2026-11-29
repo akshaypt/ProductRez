@@ -30,6 +30,8 @@ ok((await p.locator('.jc-count').innerText().catch(()=>'')).includes('set from y
 {const few=(await p.locator('.jc-count').count())?parseInt(await p.locator('.jc-count').innerText()):0;if(!(await p.getByLabel('Level').isVisible()))await p.getByRole('button',{name:/Filters/}).click();await p.getByLabel('Level').selectOption('all');await p.getByLabel('PM focus').selectOption('all');await p.waitForTimeout(400)
  const all=parseInt(await p.locator('.jc-count').innerText());ok(few<=all,n+': the resume filters only remove roles ('+few+' of '+all+')')}
 const cards=await p.locator('article.jc').count();ok(cards>10,n+': paid user sees the feed ('+cards+' roles)')
+{const times=(await p.locator('article.jc .jc-facts .chip').allInnerTexts()).filter((x)=>/today|yesterday|ago|\d+\s?h\b|just now/i.test(x))
+ ok(times.length>0&&times.every((x)=>/^(Today|Yesterday|2 days ago)$/.test(x.trim()))&&!times.some((x)=>/\d+h ago|Just now/.test(x)),n+': posted tags are only Today, Yesterday or 2 days ago ('+[...new Set(times.map((x)=>x.trim()))].join(', ')+')')}
 // one Apply button, a City filter, and a Viewed mark after Apply is clicked
 ok((await p.locator('article.jc a.jc-apply').first().innerText()).trim()==='Apply',n+': the only button on a card is Apply')
 ok((await p.locator('article.jc').first().innerText()).includes('View on')===false,n+': no "View on" button')
@@ -69,7 +71,7 @@ await p.getByLabel('PM focus').selectOption('all')
 ok((await p.getByLabel('Sort').count())===0,n+': there is no Sort control: the list is always ranked by match')
 ok(!(await p.locator('article.jc').first().innerText()).includes('New'),n+': no New tag on any role')
 ok(!(await p.locator('main').innerText()).includes('Next update in'),n+': the "Next update in" banner is gone')
-ok(!/LinkedIn|2 days/.test(await p.locator('main').innerText()),n+': no stale LinkedIn or 2-day copy on the page')
+ok(!/LinkedIn|2 days (old|of)|after 2 days|within 2 days|two days/i.test(await p.locator('main').innerText()),n+': no stale LinkedIn or 2-day copy on the page')
 const over=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(over<=0,n+': no horizontal overflow ('+over+')')
 ok(errs.length===0,n+': no errors '+JSON.stringify(errs.slice(0,2)));await c.close()}
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED')})()
