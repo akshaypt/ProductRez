@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 
 const FILE = fileURLToPath(new URL('../supabase/job-sources/companies.json', import.meta.url))
 const PROJECT_REF = process.env.SUPABASE_PROJECT_REF || 'wsoahtpfjuihyyjorqwu'
-export const ATS = ['greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee', 'workday']
+export const ATS = ['greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee', 'workday', 'careers']
 export const ARCHETYPES = ['early_startup', 'scaleup', 'maang', 'enterprise']
 
 const load = () => JSON.parse(readFileSync(FILE, 'utf8'))
@@ -28,7 +28,8 @@ export function validate(data) {
     const where = `companies[${i}] (${c.id ?? '?'})`
     if (c.id !== `${c.ats}:${c.token}`) problems.push(`${where}: id must be "<ats>:<token>"`)
     if (!ATS.includes(c.ats)) problems.push(`${where}: ats must be one of ${ATS.join(', ')}`)
-    if (!c.token || /[^\w.\/-]/.test(c.token) || (c.ats === 'workday' ? c.token.split('/').length !== 3 : c.token.includes('/'))) problems.push(`${where}: token missing or malformed (Workday tokens are tenant/wdN/site)`)
+    if (c.ats === 'careers') { if (!/^https:\/\/[^\s]+$/.test(c.token ?? '')) problems.push(`${where}: a careers token must be the https address of the careers page or sitemap`) }
+    else if (!c.token || /[^\w.\/-]/.test(c.token) || (c.ats === 'workday' ? c.token.split('/').length !== 3 : c.token.includes('/'))) problems.push(`${where}: token missing or malformed (Workday tokens are tenant/wdN/site)`)
     if (!c.name) problems.push(`${where}: name missing`)
     if (!ARCHETYPES.includes(c.archetype)) problems.push(`${where}: archetype must be one of ${ARCHETYPES.join(', ')}`)
     if (typeof c.active !== 'boolean') problems.push(`${where}: active must be true or false`)
@@ -46,6 +47,7 @@ const boardUrl = (c) => {
   if (c.ats === 'workable') return `https://apply.workable.com/api/v1/widget/accounts/${t}?details=true`
   if (c.ats === 'recruitee') return `https://${t}.recruitee.com/api/offers/`
   if (c.ats === 'smartrecruiters') return `https://api.smartrecruiters.com/v1/companies/${t}/postings?limit=1`
+  if (c.ats === 'careers') return c.token
   const [tenant, dc, site] = c.token.split('/')
   return `https://${tenant}.${dc}.myworkdayjobs.com/wday/cxs/${tenant}/${site}/jobs`
 }

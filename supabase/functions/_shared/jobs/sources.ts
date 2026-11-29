@@ -3,8 +3,8 @@
 // The categorisation itself lives in the ATS engine: packages/ats-engine-v2/src/engine/jobs.ts.
 import { classifyJob, FEED_WINDOW_HOURS, isProductManagerTitle } from '../../../../packages/ats-engine-v2/src/engine/jobs.ts'
 
-export type Ats = 'greenhouse' | 'lever' | 'ashby' | 'workable' | 'smartrecruiters' | 'recruitee' | 'workday'
-export const PLATFORMS: Ats[] = ['greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee', 'workday']
+export type Ats = 'greenhouse' | 'lever' | 'ashby' | 'workable' | 'smartrecruiters' | 'recruitee' | 'workday' | 'careers'
+export const PLATFORMS: Ats[] = ['greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee', 'workday', 'careers']
 
 /** Where a stored role came from: a company board (Ats) or an open job feed that lists many companies. */
 export type Feed = 'adzuna' | 'himalayas' | 'remoteok'
@@ -74,11 +74,13 @@ export const boardUrl = (c: BoardCo): string => {
     case 'recruitee': return `https://${t}.recruitee.com/api/offers/`
     case 'smartrecruiters': return `https://api.smartrecruiters.com/v1/companies/${t}/postings?limit=100&q=product%20manager`
     case 'workday': { const w = wd(c.token); return `${w.base}/wday/cxs/${w.tenant}/${w.site}/jobs` } // a POST; see fetchBoard
+    case 'careers': return c.token // the company's own careers page or sitemap; see crawlCareers
   }
 }
 
 /** Reads a whole board (all pages) through the caller's `getJson`, which GETs or POSTs and returns parsed JSON or throws. */
-export async function fetchBoard(c: BoardCo, getJson: (url: string, init?: { method: string; body: string; headers: Record<string, string> }) => Promise<any>): Promise<unknown> { // eslint-disable-line @typescript-eslint/no-explicit-any
+export async function fetchBoard(c: BoardCo, getJson: (url: string, init?: { method: string; body: string; headers: Record<string, string> }) => Promise<any>, io?: CareersIo): Promise<unknown> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  if (c.ats === 'careers') { if (!io) throw new Error('careers pages need a page reader'); return crawlCareers(c, io) }
   if (c.ats === 'workday') {
     // Workday has no date sort and "Product Manager" matches loosely, so read the best-ranked 100 and filter by title and date.
     const all: any[] = [] // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -368,6 +370,139 @@ export function normalizeRemoteOk(json: J, keep?: Keep): (RawJob & { company: st
   })).filter((r: { company: string; url: string }) => r.company && r.url)
 }
 
+/* ------------------------------------------------------------------ company careers pages (schema.org JobPosting) */
+// Many companies publish each opening with schema.org "JobPosting" data in the page, the same markup Google for Jobs reads. For a company
+// that is not on a job-board platform we read its own careers page (or sitemap), follow the links that look like product roles, and read that
+// data. We never read a page its robots.txt disallows for crawlers, and we identify ourselves.
+
+export interface CareersIo {
+  /** The page text, or throws. */
+  getText: (url: string) => Promise<string>
+  /** False when the site's robots.txt disallows the address for us. */
+  allowed: (url: string) => Promise<boolean>
+}
+
+/** Small robots.txt reader: the rules for our name, else for everyone; longest matching rule wins, and Allow beats Disallow on a tie. */
+export function robotsAllows(robots: string, path: string, agent = 'productrezbot'): boolean {
+  const groups: { agents: string[]; rules: { allow: boolean; path: string }[] }[] = []
+  let cur: (typeof groups)[number] | null = null
+  let lastWasAgent = false
+  for (const raw of robots.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, '').trim()
+    const m = line.match(/^([a-z-]+)\s*:\s*(.*)$/i)
+    if (!m) continue
+    const k = m[1].toLowerCase(), v = m[2].trim()
+    if (k === 'user-agent') { if (!cur || !lastWasAgent) { cur = { agents: [], rules: [] }; groups.push(cur) } cur.agents.push(v.toLowerCase()); lastWasAgent = true; continue }
+    lastWasAgent = false
+    if (cur && (k === 'allow' || k === 'disallow')) cur.rules.push({ allow: k === 'allow', path: v })
+  }
+  const mine = groups.filter((g) => g.agents.some((a) => a !== '*' && agent.includes(a)))
+  const rules = (mine.length ? mine : groups.filter((g) => g.agents.includes('*'))).flatMap((g) => g.rules).filter((r) => r.path !== '')
+  let best: { allow: boolean; len: number } | null = null
+  for (const r of rules) {
+    const re = new RegExp('^' + r.path.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$'))
+    if (re.test(path) && (!best || r.path.length > best.len || (r.path.length === best.len && r.allow))) best = { allow: r.allow, len: r.path.length }
+  }
+  return best ? best.allow : true
+}
+
+/** Every schema.org JobPosting found in a page's JSON-LD, including ones nested in @graph and ItemList. */
+export function jsonLdPostings(html: string): J[] {
+  const out: J[] = []
+  const walk = (n: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+    if (!n || typeof n !== 'object') return
+    if (Array.isArray(n)) return n.forEach(walk)
+    const t = ([] as string[]).concat(n['@type'] ?? []).map((x) => String(x).toLowerCase())
+    if (t.includes('jobposting')) out.push(n)
+    for (const k of ['@graph', 'itemListElement', 'item', 'mainEntity']) if (n[k]) walk(n[k])
+  }
+  for (const m of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try { walk(JSON.parse(m[1].trim())) } catch { /* a page with broken JSON-LD just has no postings */ }
+  }
+  return out
+}
+
+const hash = (s: string) => { let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return h.toString(36) }
+const JOB_LINK = /(job|career|opening|position|vacanc|requisition|role)/i
+const PRODUCT_LINK = /product[-_ %20]*(manager|management|lead|owner|head|director|vp)|\bpm\b|head[-_ ]of[-_ ]product|group[-_ ]product|director[-_ ]product|vp[-_ ]product/i
+
+/** Addresses on a careers page (or sitemap) that look like product-role postings on the same site. */
+export function careerLinks(html: string, base: string): string[] {
+  const host = new URL(base).hostname.replace(/^www\./, '')
+  const root = host.split('.').slice(-2).join('.')
+  const urls = new Set<string>()
+  const add = (href: string, text = '') => {
+    try {
+      const u = new URL(href.replace(/&amp;/g, '&'), base)
+      if (!/^https?:$/.test(u.protocol) || !u.hostname.endsWith(root)) return
+      u.hash = ''
+      if (JOB_LINK.test(u.pathname + u.search) && (PRODUCT_LINK.test(decodeURIComponent(u.pathname + u.search)) || PRODUCT_LINK.test(text))) urls.add(u.toString())
+    } catch { /* not a link */ }
+  }
+  if (/<(urlset|sitemapindex)\b/i.test(html)) for (const m of html.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)) add(m[1])
+  else for (const m of html.matchAll(/<a\b[^>]*?href=["']([^"'#][^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi)) add(m[1], m[2].replace(/<[^>]+>/g, ' '))
+  return [...urls]
+}
+
+/** Reads a careers page or sitemap and returns the JobPosting records of its product roles. */
+export async function crawlCareers(c: BoardCo, io: CareersIo, maxPages = 40): Promise<{ jobs: J[] }> {
+  const jobs: J[] = []
+  const seen = new Set<string>()
+  const take = (list: J[], url: string) => { for (const j of list) { const u = String(j.url ?? j.sameAs ?? url); if (!seen.has(u)) { seen.add(u); jobs.push({ ...j, _url: u }) } } }
+  if (!(await io.allowed(c.token))) throw new Error('robots.txt disallows this page')
+  let html = await io.getText(c.token)
+  // A sitemap index points at more sitemaps: follow the ones that look like jobs.
+  if (/<sitemapindex\b/i.test(html)) {
+    const kids = [...html.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => m[1]).filter((u) => JOB_LINK.test(u)).slice(0, 4)
+    html = (await Promise.all(kids.map((k) => io.getText(k).catch(() => '')))).join('\n')
+  }
+  take(jsonLdPostings(html), c.token) // the listing page itself may carry the postings
+  const links = careerLinks(html, c.token).filter((u) => !seen.has(u)).slice(0, maxPages)
+  for (let i = 0; i < links.length; i += 5) {
+    await Promise.all(links.slice(i, i + 5).map(async (u) => {
+      try {
+        if (!(await io.allowed(u))) return
+        take(jsonLdPostings(await io.getText(u)), u)
+      } catch { /* one page failing does not lose the rest */ }
+    }))
+  }
+  return { jobs }
+}
+
+export function normalizeCareers(json: J, keep?: Keep, now = new Date(), company = ''): RawJob[] {
+  const place = (l: J): string => {
+    const a = l?.address ?? l
+    return [a?.addressLocality, a?.addressRegion, typeof a?.addressCountry === 'object' ? a.addressCountry?.name : a?.addressCountry].filter(Boolean).join(', ')
+  }
+  const out: RawJob[] = []
+  for (const j of json?.jobs ?? []) {
+    const title = String(j.title ?? j.name ?? '').trim()
+    const url = String(j._url ?? j.url ?? '')
+    const posted = dateOnly(j.datePosted, now)
+    if (!title || !url || !posted) continue
+    if (j.validThrough && new Date(j.validThrough).getTime() < now.getTime() - 86_400_000) continue // already closed
+    if (keep && !keep(title, posted)) continue
+    const remote = String(j.jobLocationType ?? '').toUpperCase() === 'TELECOMMUTE'
+    const locs = ([] as J[]).concat(j.jobLocation ?? []).map(place).filter(Boolean)
+    const req = ([] as J[]).concat(j.applicantLocationRequirements ?? []).map((r) => String(r?.name ?? '')).filter(Boolean)
+    const sal = j.baseSalary?.value ?? {}
+    const per = String(sal.unitText ?? '').toUpperCase()
+    out.push({
+      sourceId: hash(url),
+      title,
+      location: [...locs, ...(remote ? req.map((r) => `Remote, ${r}`) : [])].join('; ') || (remote ? 'Remote' : ''),
+      url,
+      postedAt: posted,
+      description: htmlToText(String(j.description ?? '')),
+      department: String(j.industry ?? j.occupationalCategory ?? ''),
+      compensation: sal.minValue && sal.maxValue && per === 'YEAR' ? `${j.baseSalary?.currency ?? ''} ${sal.minValue} - ${sal.maxValue}` : '',
+      workplace: remote ? 'remote' : null,
+      company: String(j.hiringOrganization?.name ?? company),
+    } as RawJob)
+  }
+  return out
+}
+
 /** Ids of every posting currently open on a board, whatever its age. Used to tell which stored roles are still live. */
 export function boardIds(ats: Ats, json: unknown, token: string): string[] {
   const j = json as J
@@ -378,6 +513,7 @@ export function boardIds(ats: Ats, json: unknown, token: string): string[] {
     : ats === 'recruitee' ? (j?.offers ?? []).filter((x: J) => x.status === 'published').map((x: J) => String(x.id))
     : ats === 'smartrecruiters' ? (j?.content ?? []).map((x: J) => String(x.id))
     : ats === 'workday' ? (j?.jobPostings ?? []).map((x: J) => String(x.externalPath ?? '').split('/').pop() ?? '')
+    : ats === 'careers' ? (j?.jobs ?? []).map((x: J) => hash(String(x._url ?? x.url ?? '')))
     : (j?.jobs ?? []).map((x: J) => String(x.id))
   return ids.filter(Boolean).map((id) => `${ats}:${token}:${id}`)
 }
@@ -392,6 +528,7 @@ export const normalize = (ats: Ats, json: unknown, keep?: Keep, token = '', now 
     case 'recruitee': return normalizeRecruitee(x, keep, now)
     case 'smartrecruiters': return normalizeSmartRecruiters(x, keep, token)
     case 'workday': return normalizeWorkday(x, keep, token, now)
+    case 'careers': return normalizeCareers(x, keep, now)
   }
 }
 

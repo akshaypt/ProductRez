@@ -154,3 +154,57 @@ describe('remote roles are kept only when open to India, the US or anywhere', ()
     expect(normalizeHimalayas(mk([]), all)[0].location).toBe('Remote, Worldwide')
   })
 })
+
+describe('company careers pages (schema.org JobPosting)', () => {
+  const text = (n: string) => readFileSync(`tests/fixtures/jobs/${n}`, 'utf8')
+  it('reads robots.txt: our own group wins, the longest rule wins, no file means allowed', async () => {
+    const { robotsAllows } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    const txt = 'User-agent: *\nDisallow: /private\nDisallow: /careers/admin\nAllow: /careers/\n'
+    expect(robotsAllows(txt, '/careers/jobs/x')).toBe(true)
+    expect(robotsAllows(txt, '/private/a')).toBe(false)
+    expect(robotsAllows(txt, '/careers/admin/x')).toBe(false) // longer Disallow beats Allow /careers/
+    // a group written for our bot replaces the general one
+    expect(robotsAllows(`${txt}\nUser-agent: ProductRezBot\nDisallow: /blocked\n`, '/private/a')).toBe(true)
+    expect(robotsAllows(`${txt}\nUser-agent: ProductRezBot\nDisallow: /blocked\n`, '/blocked/x')).toBe(false)
+    expect(robotsAllows('User-agent: *\nDisallow: /', '/anything')).toBe(false)
+    expect(robotsAllows('User-agent: *\nDisallow: /\n\nUser-agent: ProductRezBot\nAllow: /', '/anything')).toBe(true)
+    expect(robotsAllows('', '/x')).toBe(true)
+  })
+  it('finds JobPosting data inside @graph and ignores other JSON-LD', async () => {
+    const { jsonLdPostings } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    const p = jsonLdPostings(text('careers_detail.html'))
+    expect(p).toHaveLength(1)
+    expect(p[0].title).toBe('Senior Product Manager, Payments')
+    expect(jsonLdPostings('<script type="application/ld+json">{broken</script>')).toEqual([])
+  })
+  it('follows only product-role links on the same site, and reads a sitemap the same way', async () => {
+    const { careerLinks } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    expect(careerLinks(text('careers_listing.html'), 'https://acme.com/careers').sort()).toEqual([
+      'https://acme.com/careers/jobs/senior-product-manager-payments-1234',
+      'https://careers.acme.com/openings/head-of-product-9',
+    ])
+    expect(careerLinks(text('careers_sitemap.xml'), 'https://acme.com/sitemap.xml')).toEqual(['https://acme.com/careers/jobs/senior-product-manager-payments-1234'])
+  })
+  it('crawls a listing, reads each detail page, turns them into roles, and never reads a disallowed page', async () => {
+    const { crawlCareers, normalizeCareers } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    const read: string[] = []
+    const io = {
+      getText: async (u: string) => { read.push(u); return u.endsWith('/careers') ? text('careers_listing.html') : text('careers_detail.html') },
+      allowed: async (u: string) => !u.includes('head-of-product'),
+    }
+    const json = await crawlCareers({ ats: 'careers', token: 'https://acme.com/careers' }, io)
+    expect(read.some((u) => u.includes('head-of-product'))).toBe(false)
+    const raw = normalizeCareers(json, all, NOW, 'Acme')
+    expect(raw).toHaveLength(1)
+    expect(raw[0]).toMatchObject({ title: 'Senior Product Manager, Payments', location: 'Bengaluru, Karnataka, IN', compensation: 'INR 3000000 - 4500000' })
+    expect(raw[0].postedAt).toBe(NOW.toISOString()) // dated today
+    expect(raw[0].description).toContain('SQL')
+    const row = toRow(raw[0], co('careers', 'https://acme.com/careers', 'Acme Pay') as never, NOW, 9)
+    expect(row).toMatchObject({ market: 'india', source: 'careers', company: 'Acme Pay' })
+  })
+  it('stops when the careers page itself is disallowed, and skips postings that are already closed', async () => {
+    const { crawlCareers, normalizeCareers } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    await expect(crawlCareers({ ats: 'careers', token: 'https://acme.com/careers' }, { getText: async () => '', allowed: async () => false })).rejects.toThrow(/robots/)
+    expect(normalizeCareers({ jobs: [{ title: 'Product Manager', datePosted: '2026-11-29', validThrough: '2026-10-01', _url: 'https://x/y' }] }, all, NOW)).toHaveLength(0)
+  })
+})

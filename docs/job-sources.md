@@ -24,9 +24,24 @@ Seven job-board platforms with public JSON APIs, plus one optional licensed sear
 | Workable | `workable` | last part of `apply.workable.com/<token>` | one request, text included. Dates have no time of day |
 | Recruitee | `recruitee` | the subdomain in `<token>.recruitee.com` | one request, text included |
 | SmartRecruiters | `smartrecruiters` | company id in `jobs.smartrecruiters.com/<Id>` (case matters) | search for "product manager", then the text per kept role |
+| Careers page | `careers` | the https address of the company's careers page or sitemap | follows links that look like product roles, reads each page's schema.org `JobPosting` data. Only where `robots.txt` allows |
 | Workday | `workday` | `tenant/wdN/site` from `<tenant>.<wdN>.myworkdayjobs.com/<site>` | search for "product manager" (top 100), then the text per kept role. Dates are "Posted N days ago" |
 
 `archetype` is one of `early_startup`, `scaleup`, `maang`, `enterprise` and feeds the company-type part of the match score.
+
+### Company careers pages
+
+For a company that is not on one of those platforms, we read its own careers page. Many sites publish each opening with schema.org
+`JobPosting` data, the same markup Google for Jobs reads. The reader (`crawlCareers` in `sources.ts`) fetches the careers page or sitemap,
+follows links that look like product roles on the same site, and reads that data from each page. It always checks `robots.txt` first (a
+group for `ProductRezBot` replaces the general one), skips anything disallowed, identifies itself as `ProductRezBot`, and reads at most 40
+pages per company per run. A page that renders its job list only with JavaScript has nothing to read, so it cannot be used.
+
+```bash
+node scripts/careers-discover.mjs candidates.json found.json   # finds careers pages that list jobs and carry JobPosting data
+```
+
+then add the ones you want to `companies.json` as `{ "id": "careers:<url>", "ats": "careers", "token": "<url>", ... }` and `sync`.
 
 ### Open job feeds (companies not on the list)
 

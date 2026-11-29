@@ -1,6 +1,6 @@
 // @ts-nocheck - Deno runtime
 import { adminClient, safeEqual } from '../_shared/http.ts'
-import { ADZUNA_COUNTRIES, adzunaUrl, boardIds, enrich, fetchBoard, himalayasUrl, keepFor, needsDetail, normalize, normalizeAdzuna, normalizeHimalayas, normalizeRemoteOk, REMOTEOK_URL, toRow } from '../_shared/jobs/sources.ts'
+import { robotsAllows, ADZUNA_COUNTRIES, adzunaUrl, boardIds, enrich, fetchBoard, himalayasUrl, keepFor, needsDetail, normalize, normalizeAdzuna, normalizeHimalayas, normalizeRemoteOk, REMOTEOK_URL, toRow } from '../_shared/jobs/sources.ts'
 
 // Daily job ingestion, started by pg_cron (see the migration that schedules it). It reads each tracked company's public
 // job board (Greenhouse, Lever or Ashby), keeps fresh product-manager roles in the US, India and remote-global markets,
@@ -13,6 +13,25 @@ const FETCH_TIMEOUT_MS = 25_000
 const BUDGET_MS = 115_000 // stop starting new boards before the platform's wall-clock limit
 
 const HEADERS = { 'user-agent': 'ProductRezBot/1.0 (+https://productrez-app.vercel.app)', accept: 'application/json' }
+
+/** Company careers pages: plain GETs of public pages, as ProductRezBot, and only where the site's robots.txt allows it. */
+const robotsCache = new Map<string, Promise<string | null>>() // origin -> robots.txt text, '' when the site has none, null when it could not be read
+const careersIo = {
+  async getText(url: string) {
+    const res = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), headers: { 'user-agent': HEADERS['user-agent'], accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5' } })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return (await res.text()).slice(0, 2_000_000)
+  },
+  async allowed(url: string) {
+    const u = new URL(url)
+    if (!robotsCache.has(u.origin)) {
+      robotsCache.set(u.origin, fetch(`${u.origin}/robots.txt`, { signal: AbortSignal.timeout(10_000), headers: { 'user-agent': HEADERS['user-agent'] } })
+        .then(async (r) => (r.ok ? (await r.text()).slice(0, 500_000) : r.status === 404 || r.status === 410 ? '' : null)).catch(() => null))
+    }
+    const txt = await robotsCache.get(u.origin)
+    return txt === null ? false : robotsAllows(txt ?? '', u.pathname + u.search)
+  },
+}
 
 /** GET (or POST, for Workday) a public board address and return parsed JSON. */
 async function getJson(url: string, init?: { method: string; body: string; headers: Record<string, string> }) {
@@ -46,8 +65,8 @@ Deno.serve(async (req) => {
       const c = companies[next++]
       try {
         const now = new Date()
-        const json = await fetchBoard(c, getJson)
-        seen += Array.isArray(json) ? json.length : ((json as any)?.jobs?.length ?? (json as any)?.offers?.length ?? (json as any)?.content?.length ?? (json as any)?.jobPostings?.length ?? 0)
+        const json = await fetchBoard(c, getJson, careersIo)
+        seen += Array.isArray(json) ? json.length : ((json as any)?.jobs?.length ?? (json as any)?.offers?.length ?? (json as any)?.content?.length ?? (json as any)?.jobPostings?.length ?? (json as any)?.jobs?.length ?? 0)
         // Filter by title and date before touching any text: most postings are not fresh product-manager roles.
         const raw = normalize(c.ats, json, keepFor(now, WINDOW_HOURS), c.token, now)
         if (needsDetail(c.ats)) {
