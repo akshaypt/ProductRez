@@ -94,7 +94,7 @@ export async function findBoards(c) {
       const pm = titles.filter((x) => PM_TITLE.test(x)).length
       let same = JSON.stringify(Array.isArray(r.json) ? r.json.slice(0, 25) : (r.json?.jobs ?? r.json?.offers ?? r.json?.content ?? []).slice(0, 25)).toLowerCase().includes(key)
       if (ats === 'greenhouse') { try { const b = await (await fetch(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(t)}`, { signal: AbortSignal.timeout(15000) })).json(); same = norm(b.name ?? '').includes(key) } catch { same = false } }
-      if (same && pm > 0) hits.push({ name: c.name, ats, token: t, open: r.count, pm, archetype: c.archetype ?? 'scaleup' })
+      if (same && (pm > 0 || r.count >= 8)) hits.push({ name: c.name, ats, token: t, open: r.count, pm, archetype: c.archetype ?? 'scaleup' }) // the right company, with a PM role now or a real hiring team
     }
     if (hits.length) break
   }
