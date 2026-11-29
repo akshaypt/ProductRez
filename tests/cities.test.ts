@@ -16,6 +16,14 @@ describe('city names from a role location', () => {
     expect(citiesOf('Remote')).toEqual([])
     expect(citiesOf('Seattle (Hybrid) | Remote')).toEqual(['Seattle'])
   })
+  it('ignores country and state codes and "Only" text', () => {
+    expect(citiesOf('IL - Chicago')).toEqual(['Chicago'])
+    expect(citiesOf('GB')).toEqual([])
+    expect(citiesOf('IL')).toEqual([])
+    expect(citiesOf('US Only')).toEqual([])
+    expect(citiesOf('Remote - US Only')).toEqual([])
+    expect(citiesOf('London, GB')).toEqual(['London'])
+  })
   it('ignores countries, states and vague text', () => {
     for (const l of ['India', 'United States', 'India or the US', '2 Locations', 'Worldwide', 'Karnataka', '']) expect(citiesOf(l), l).toEqual([])
   })

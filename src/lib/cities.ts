@@ -16,14 +16,15 @@ export function citiesOf(location: string): string[] {
   for (let part of location.split(/;|\||\n/)) {
     part = part
       .replace(/\(.*?\)/g, ' ') // "(Remote)", "(Hybrid)"
-      .replace(/^\s*(IN|US|UK|CA)\s*[-–:]\s*/i, '') // "IN - Bengaluru"
+      .replace(/^\s*[A-Z]{2}\s*[-–:]\s*/, '') // a country or state code in front: "IN - Bengaluru", "IL - Chicago"
       .replace(/\s+[-–]\s*(remote|hybrid|on-?site)\b.*$/i, '') // "New York - Remote"
       .replace(/\bremote\b[,:\s-]*/gi, ' ')
       .trim()
     if (!part || /\b(or|the|and)\b/i.test(part) && part.split(/\s+/).length > 3) continue // "India or the US"
     // "Bengaluru, Karnataka" -> "Bengaluru"; "Bangalore,India" -> "Bangalore"
     const city = part.split(',')[0].trim().replace(/\s+/g, ' ')
-    if (!city || city.length > 26 || /\d/.test(city) || NOT_A_CITY.test(city)) continue
+    // not a city: empty, too long, has digits, a country/region word, a bare 2-3 letter code (GB, IL, USA), or "US Only"-style text
+    if (!city || city.length > 26 || /\d/.test(city) || NOT_A_CITY.test(city) || /\bonly\b/i.test(city) || (/^[A-Za-z]{1,3}$/.test(city) && city === city.toUpperCase())) continue
     const key = city.toLowerCase()
     // keep the spelling as written ('McLean') unless it is all lower or all upper case
     const name = ALIASES[key] ?? (city === city.toLowerCase() || city === city.toUpperCase() ? title(key) : city)
