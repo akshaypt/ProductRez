@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { profileFromReport } from '@ats'
 import { Link } from 'react-router-dom'
 import { TRACKS } from '../lib/g/data'
 import { useApp } from '../state/app'
@@ -11,6 +12,7 @@ import { Facts, Logo, Score, Skills, LEVELS, MODES } from '../components/jobs/pa
 import { cachedJobs, loadJobs } from '../lib/jobsStore'
 
 const PAGE = 15
+const LEVEL_ORDER = ['apm', 'pm', 'senior', 'lead']
 type Market = 'all' | 'US' | 'IN'
 
 /** Best guess of where the person is, with no network call: the time zone their device is set to. */
@@ -70,7 +72,7 @@ export default function Jobs() {
   const pickMarket = (m: Market) => { setCountryTouched(true); setCountry(m); try { localStorage.setItem(KEY_MARKET, m) } catch { /* private mode */ } }
   const [page, setPage] = useState(Number(((): string => { try { return JSON.parse(sessionStorage.getItem('pr.jobs.view') || '{}').page ?? '1' } catch { return '1' } })()) || 1)
   const top = useRef<HTMLDivElement>(null)
-  const saved = useRef<Record<string, string>>((() => { try { return JSON.parse(sessionStorage.getItem('pr.jobs.view') || '{}') } catch { return {} } })())
+  const saved = useRef<Record<string, any>>((() => { try { return JSON.parse(sessionStorage.getItem('pr.jobs.view') || '{}') } catch { return {} } })())
   const [track, setTrack] = useState<string>(saved.current.track ?? 'all')
   const [fopen, setFopen] = useState(false)
   const [peek, setPeek] = useState<Job[]>([])
@@ -78,6 +80,9 @@ export default function Jobs() {
   const [mode, setMode] = useState<string>(saved.current.mode ?? 'all')
   const [q, setQ] = useState(saved.current.q ?? '')
   const activeFilters = [level, track, mode].filter((v) => v !== 'all').length
+  const [fromResume, setFromResume] = useState(false)
+  const [levelFromResume, setLevelFromResume] = useState(false) // the level came from the resume, so roles one step either side still count
+  const chosen = useRef(saved.current.chosen === true) // set once the person changes a filter themselves; only then are filters remembered
 
   const fetchJobs = () => {
     if (!api || !user || !ent.active) return
@@ -104,7 +109,26 @@ export default function Jobs() {
     fetchJobs()
   }, [api, user?.id, ent.active])
 
+  // Level and focus start from the person's scored resume, so roles that do not fit them are not shown. A choice they made earlier wins.
+  useEffect(() => {
+    if (!api || !user || !ent.active) return
+    if (chosen.current) return
+    let live = true
+    api.getLatestScan().then((s) => {
+      if (!live || !s) return
+      const prof = profileFromReport(s.report)
+      const lv = s.picks.level && s.picks.level in LEVELS ? s.picks.level : prof.level
+      const tr = s.picks.track && TRACKS.some((t) => t.v === s.picks.track) ? s.picks.track : prof.track
+      setLevel((cur) => { if (cur === 'all' && lv in LEVELS) { setLevelFromResume(true); return lv } return cur })
+      setTrack((cur) => (cur === 'all' && tr ? tr : cur))
+      setFromResume(true)
+    }).catch(() => {})
+    return () => { live = false }
+  }, [api, user?.id, ent.active])
+
   const clearFilters = () => {
+    chosen.current = true
+    setLevelFromResume(false)
     pickMarket('all')
     setLevel('all')
     setTrack('all')
@@ -114,13 +138,13 @@ export default function Jobs() {
 
   const hasMatch = (jobs ?? []).some((j) => j.match)
   const shown = useMemo(() => {
-    const list = (jobs ?? []).filter((j) => (country === 'all' || j.market === 'remote_global' || j.country === country) && (level === 'all' || j.level === level) && (mode === 'all' || j.workMode === mode) && (track === 'all' || j.track === track) && (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q.toLowerCase())))
+    const list = (jobs ?? []).filter((j) => (country === 'all' || j.market === 'remote_global' || j.country === country) && (level === 'all' || !j.level || (levelFromResume ? Math.abs(LEVEL_ORDER.indexOf(j.level) - LEVEL_ORDER.indexOf(level)) <= 1 : j.level === level)) && (mode === 'all' || j.workMode === mode) && (track === 'all' || !j.track || j.track === 'generalist' || j.track === track) && (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q.toLowerCase())))
     const by = hasMatch ? (x: Job, y: Job) => (y.match?.score ?? -1) - (x.match?.score ?? -1) : (x: Job, y: Job) => new Date(y.postedAt ?? y.postedOn).getTime() - new Date(x.postedAt ?? x.postedOn).getTime()
     return [...list].sort(by)
-  }, [jobs, country, level, mode, track, q, hasMatch])
+  }, [jobs, country, level, levelFromResume, mode, track, q, hasMatch])
   const firstRun = useRef(true)
   useEffect(() => { if (firstRun.current) { firstRun.current = false; return } setPage(1) }, [country, level, mode, track, q])
-  useEffect(() => { try { sessionStorage.setItem('pr.jobs.view', JSON.stringify({ level, track, mode, q, page })) } catch { /* private mode */ } }, [level, track, mode, q, page])
+  useEffect(() => { try { sessionStorage.setItem('pr.jobs.view', JSON.stringify({ level, track, mode, q, page, chosen: chosen.current })) } catch { /* private mode */ } }, [level, track, mode, q, page])
   const pages = Math.max(1, Math.ceil(shown.length / PAGE))
   const cur = Math.min(page, pages)
   const visible = shown.slice((cur - 1) * PAGE, cur * PAGE)
@@ -202,20 +226,20 @@ export default function Jobs() {
               <Icon name="filter" size={15} /> Filters{activeFilters > 0 && <b>{activeFilters}</b>}
             </button>
             <div className={`jf-panel ${fopen ? 'open' : ''}`} id="jf-panel">
-              <select className="select" value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Level">
+              <select className="select" value={level} onChange={(e) => { chosen.current = true; setLevelFromResume(false); setLevel(e.target.value) }} aria-label="Level">
                 <option value="all">Any level</option>
                 {Object.entries(LEVELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
-              <select className="select" value={track} onChange={(e) => setTrack(e.target.value)} aria-label="PM focus">
+              <select className="select" value={track} onChange={(e) => { chosen.current = true; setTrack(e.target.value) }} aria-label="PM focus">
                 <option value="all">Any focus</option>
                 {TRACKS.map((t) => <option key={t.v} value={t.v}>{t.label}</option>)}
               </select>
-              <select className="select" value={mode} onChange={(e) => setMode(e.target.value)} aria-label="Work mode">
+              <select className="select" value={mode} onChange={(e) => { chosen.current = true; setMode(e.target.value) }} aria-label="Work mode">
                 <option value="all">Any work mode</option>
                 {Object.entries(MODES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </div>
-            <input className="input jf-q" placeholder="Search title, company, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search jobs" />
+            <input className="input jf-q" placeholder="Search title, company, city…" value={q} onChange={(e) => { chosen.current = true; setQ(e.target.value) }} aria-label="Search jobs" />
           </div>
           {!jobs && !loadError ? (
             <div className="skeleton" style={{ height: 260 }} />
@@ -239,7 +263,7 @@ export default function Jobs() {
               </div>
             )
           ) : <>
-            <div className="jc-count" ref={top}>{shown.length} {shown.length === 1 ? 'role' : 'roles'}{shown.length > PAGE ? ` · showing ${(cur - 1) * PAGE + 1}–${Math.min(cur * PAGE, shown.length)}` : ''}</div>
+            <div className="jc-count" ref={top}>{shown.length} {shown.length === 1 ? 'role' : 'roles'}{shown.length > PAGE ? ` · showing ${(cur - 1) * PAGE + 1}–${Math.min(cur * PAGE, shown.length)}` : ''}{fromResume && (level !== 'all' || track !== 'all') ? ' · level and focus are set from your resume' : ''}</div>
             <div className="jc-list">{visible.map((j, i) => <JobCard key={j.id} idx={i} job={j} />)}</div>
             {pages > 1 && (
               <nav className="jc-pager" aria-label="Pages">
