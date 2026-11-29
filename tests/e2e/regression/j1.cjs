@@ -30,6 +30,18 @@ ok((await p.locator('.jc-count').innerText().catch(()=>'')).includes('set from y
 {const few=(await p.locator('.jc-count').count())?parseInt(await p.locator('.jc-count').innerText()):0;if(!(await p.getByLabel('Level').isVisible()))await p.getByRole('button',{name:/Filters/}).click();await p.getByLabel('Level').selectOption('all');await p.getByLabel('PM focus').selectOption('all');await p.waitForTimeout(400)
  const all=parseInt(await p.locator('.jc-count').innerText());ok(few<=all,n+': the resume filters only remove roles ('+few+' of '+all+')')}
 const cards=await p.locator('article.jc').count();ok(cards>10,n+': paid user sees the feed ('+cards+' roles)')
+// one Apply button, a City filter, and a Viewed mark after Apply is clicked
+ok((await p.locator('article.jc a.jc-apply').first().innerText()).trim()==='Apply',n+': the only button on a card is Apply')
+ok((await p.locator('article.jc').first().innerText()).includes('View on')===false,n+': no "View on" button')
+{if(!(await p.getByLabel('City').isVisible()))await p.getByRole('button',{name:/Filters/}).click()
+ const opts=await p.getByLabel('City').locator('option').allInnerTexts();ok(opts.length>1&&opts[0]==='Any city',n+': a City filter lists cities ('+(opts.length-1)+')')
+ if(opts.length>1){const total=parseInt(await p.locator('.jc-count').innerText());await p.getByLabel('City').selectOption({index:1});await p.waitForTimeout(400)
+  const after=parseInt(await p.locator('.jc-count').innerText());ok(after>0&&after<=total,n+': picking a city narrows the list ('+total+' to '+after+', '+opts[1]+')')
+  await p.getByLabel('City').selectOption('all');await p.waitForTimeout(300)}}
+{const card=p.locator('article.jc').first();ok((await card.locator('.chip.viewed').count())===0,n+': not marked Viewed before Apply')
+ const [pop]=await Promise.all([c.waitForEvent('page',{timeout:8000}).catch(()=>null),card.locator('a.jc-apply').click()]);if(pop)await pop.close().catch(()=>{})
+ await p.waitForTimeout(500);ok((await p.locator('article.jc').first().locator('.chip.viewed').count())===1,n+': clicking Apply marks the role Viewed')
+ await p.reload();await p.waitForTimeout(1500);ok((await p.locator('.chip.viewed').count())>=1,n+': the Viewed mark is still there after a reload')}
 const chips=await p.locator('article.jc .jc-score').allInnerTexts();ok(chips.length===cards,n+': every role shows a match score')
 const scores=chips.map(x=>parseInt(x));ok(scores.every((s,i)=>i===0||scores[i-1]>=s),n+': sorted best match first ('+scores.slice(0,6).join(', ')+'…)')
 ok((await p.locator('article.jc .jc-skills').count())>0,n+': shows what is missing')

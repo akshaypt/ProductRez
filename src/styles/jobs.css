@@ -73,3 +73,7 @@
   .jd-bar { display: block; position: sticky; bottom: 70px; padding: 10px 0; background: linear-gradient(to top, var(--bg) 70%, transparent); }
   .jd-bar .btn { width: 100%; justify-content: center; min-height: 46px; }
 }
+
+/* A role the person clicked Apply on */
+.chip.viewed { background: var(--surface-2); color: var(--text-2); border-color: var(--border); }
+.jc.is-viewed .jc-title { color: var(--text-2); }

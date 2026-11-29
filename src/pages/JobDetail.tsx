@@ -7,12 +7,14 @@ import { Icon } from '../components/Icon'
 import { AuthPrompt, LockCard } from '../components/Paywall'
 import { Facts, Logo, Posting, Score, feedOf } from '../components/jobs/parts'
 import { loadJobs } from '../lib/jobsStore'
+import { useViewed } from '../lib/viewedJobs'
 import '../styles/jobs.css'
 
 export default function JobDetail() {
   const { id = '' } = useParams()
   const nav = useNavigate()
   const { user, ent, api, openAuth, ready } = useApp()
+  const { mark } = useViewed(user?.id)
   const [job, setJob] = useState<Job | null | undefined>(undefined) // undefined: loading, null: not found
   const [text, setText] = useState<string | null | undefined>(undefined)
   const [error, setError] = useState(false)
@@ -59,7 +61,7 @@ export default function JobDetail() {
           <div className="jc-sub">{job.company}<span aria-hidden="true"> · </span><Icon name="pin" size={12} /> {job.location || job.country}</div>
           <Facts job={job} />
         </div>
-        <a className="btn dark jd-apply" href={job.url} target="_blank" rel="noopener noreferrer">{feedOf(job) ? `View on ${feedOf(job)!.name}` : 'Apply on company site'} <Icon name="external" size={14} /></a>
+        <a className="btn dark jd-apply" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => mark(job.id)}>Apply <Icon name="external" size={14} /></a>
       </header>
 
       <div className="jd-grid">
@@ -85,7 +87,7 @@ export default function JobDetail() {
         </aside>
       </div>
 
-      <div className="jd-bar"><a className="btn dark" href={job.url} target="_blank" rel="noopener noreferrer">{feedOf(job) ? `View on ${feedOf(job)!.name}` : 'Apply on company site'} <Icon name="external" size={14} /></a></div>
+      <div className="jd-bar"><a className="btn dark" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => mark(job.id)}>Apply <Icon name="external" size={14} /></a></div>
     </div>
   )
 }

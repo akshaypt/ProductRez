@@ -8,8 +8,10 @@ import { Icon } from '../components/Icon'
 import { AuthPrompt, LockCard } from '../components/Paywall'
 import { postedLabel } from '../lib/util'
 import '../styles/jobs.css'
-import { Facts, Logo, Score, Skills, LEVELS, MODES, feedOf } from '../components/jobs/parts'
+import { Facts, Logo, Score, Skills, LEVELS, MODES } from '../components/jobs/parts'
 import { cachedJobs, loadJobs } from '../lib/jobsStore'
+import { citiesOf } from '../lib/cities'
+import { useViewed } from '../lib/viewedJobs'
 
 const PAGE = 15
 const LEVEL_ORDER = ['apm', 'pm', 'senior', 'lead']
@@ -41,8 +43,10 @@ function MatchLine({ job }: { job: Job }) {
 }
 
 function JobCard({ job, idx = 0 }: { idx?: number; job: Job }) {
+  const { user } = useApp()
+  const { isViewed, mark } = useViewed(user?.id)
   return (
-    <article className="jc" style={{ ['--i' as string]: Math.min(idx, 12) }}>
+    <article className={`jc ${isViewed(job.id) ? 'is-viewed' : ''}`} style={{ ['--i' as string]: Math.min(idx, 12) }}>
       <Link to={`/jobs/${encodeURIComponent(job.id)}`} className="jc-main" aria-label={`${job.title}, ${job.company}`}>
         <Logo company={job.company} />
         <div className="jc-body">
@@ -53,7 +57,7 @@ function JobCard({ job, idx = 0 }: { idx?: number; job: Job }) {
         </div>
         <Score job={job} />
       </Link>
-      <a className="btn sm dark jc-apply" href={job.url} target="_blank" rel="noopener noreferrer">{feedOf(job) ? `View on ${feedOf(job)!.name}` : 'Apply'} <Icon name="external" size={14} /></a>
+      <a className="btn sm dark jc-apply" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => mark(job.id)}>Apply <Icon name="external" size={14} /></a>
     </article>
   )
 }
@@ -78,8 +82,9 @@ export default function Jobs() {
   const [peek, setPeek] = useState<Job[]>([])
   const [level, setLevel] = useState<string>(saved.current.level ?? 'all')
   const [mode, setMode] = useState<string>(saved.current.mode ?? 'all')
+  const [city, setCity] = useState<string>(saved.current.city ?? 'all')
   const [q, setQ] = useState(saved.current.q ?? '')
-  const activeFilters = [level, track, mode].filter((v) => v !== 'all').length
+  const activeFilters = [level, track, mode, city].filter((v) => v !== 'all').length
   const [fromResume, setFromResume] = useState(false)
   const [levelFromResume, setLevelFromResume] = useState(false) // the level came from the resume, so roles one step either side still count
   const chosen = useRef(saved.current.chosen === true) // set once the person changes a filter themselves; only then are filters remembered
@@ -133,18 +138,29 @@ export default function Jobs() {
     setLevel('all')
     setTrack('all')
     setMode('all')
+    setCity('all')
     setQ('')
   }
 
   const hasMatch = (jobs ?? []).some((j) => j.match)
   const shown = useMemo(() => {
-    const list = (jobs ?? []).filter((j) => (country === 'all' || j.market === 'remote_global' || j.country === country) && (level === 'all' || !j.level || (levelFromResume ? Math.abs(LEVEL_ORDER.indexOf(j.level) - LEVEL_ORDER.indexOf(level)) <= 1 : j.level === level)) && (mode === 'all' || j.workMode === mode) && (track === 'all' || !j.track || j.track === 'generalist' || j.track === track) && (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q.toLowerCase())))
+    const list = (jobs ?? []).filter((j) => (country === 'all' || j.market === 'remote_global' || j.country === country) && (level === 'all' || !j.level || (levelFromResume ? Math.abs(LEVEL_ORDER.indexOf(j.level) - LEVEL_ORDER.indexOf(level)) <= 1 : j.level === level)) && (mode === 'all' || j.workMode === mode) && (city === 'all' || citiesOf(j.location).includes(city)) && (track === 'all' || !j.track || j.track === 'generalist' || j.track === track) && (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q.toLowerCase())))
     const by = hasMatch ? (x: Job, y: Job) => (y.match?.score ?? -1) - (x.match?.score ?? -1) : (x: Job, y: Job) => new Date(y.postedAt ?? y.postedOn).getTime() - new Date(x.postedAt ?? x.postedOn).getTime()
     return [...list].sort(by)
-  }, [jobs, country, level, levelFromResume, mode, track, q, hasMatch])
+  }, [jobs, country, level, levelFromResume, mode, track, city, q, hasMatch])
+  // Cities of the roles in the chosen market, most roles first.
+  const cityOptions = useMemo(() => {
+    const n = new Map<string, number>()
+    for (const j of jobs ?? []) {
+      if (!(country === 'all' || j.market === 'remote_global' || j.country === country)) continue
+      for (const c of citiesOf(j.location)) n.set(c, (n.get(c) ?? 0) + 1)
+    }
+    return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  }, [jobs, country])
+  useEffect(() => { if (city !== 'all' && jobs && !cityOptions.some(([c]) => c === city)) setCity('all') }, [cityOptions, city, jobs])
   const firstRun = useRef(true)
-  useEffect(() => { if (firstRun.current) { firstRun.current = false; return } setPage(1) }, [country, level, mode, track, q])
-  useEffect(() => { try { sessionStorage.setItem('pr.jobs.view', JSON.stringify({ level, track, mode, q, page, chosen: chosen.current })) } catch { /* private mode */ } }, [level, track, mode, q, page])
+  useEffect(() => { if (firstRun.current) { firstRun.current = false; return } setPage(1) }, [country, level, mode, track, city, q])
+  useEffect(() => { try { sessionStorage.setItem('pr.jobs.view', JSON.stringify({ level, track, mode, city, q, page, chosen: chosen.current })) } catch { /* private mode */ } }, [level, track, mode, city, q, page])
   const pages = Math.max(1, Math.ceil(shown.length / PAGE))
   const cur = Math.min(page, pages)
   const visible = shown.slice((cur - 1) * PAGE, cur * PAGE)
@@ -229,6 +245,10 @@ export default function Jobs() {
               <select className="select" value={level} onChange={(e) => { chosen.current = true; setLevelFromResume(false); setLevel(e.target.value) }} aria-label="Level">
                 <option value="all">Any level</option>
                 {Object.entries(LEVELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+              <select className="select" value={city} onChange={(e) => { chosen.current = true; setCity(e.target.value) }} aria-label="City">
+                <option value="all">Any city</option>
+                {cityOptions.map(([c, n]) => <option key={c} value={c}>{c} ({n})</option>)}
               </select>
               <select className="select" value={track} onChange={(e) => { chosen.current = true; setTrack(e.target.value) }} aria-label="PM focus">
                 <option value="all">Any focus</option>

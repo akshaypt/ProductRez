@@ -1,6 +1,8 @@
 import { skillLabel } from '@ats'
 import type { Job } from '../../lib/types'
 import { Icon } from '../Icon'
+import { useApp } from '../../state/app'
+import { useViewed } from '../../lib/viewedJobs'
 
 export const LEVELS = { apm: 'APM / Entry', pm: 'PM', senior: 'Senior', lead: 'Lead / Group+' } as const
 export const MODES = { remote: 'Remote', hybrid: 'Hybrid', onsite: 'On-site' } as const
@@ -26,6 +28,8 @@ export function Logo({ company, big }: { company: string; big?: boolean }) {
 
 /** "Remote - US" already says remote, so the work-mode chip is dropped when the location carries it. */
 export function Facts({ job }: { job: Job }) {
+  const { user } = useApp()
+  const { isViewed } = useViewed(user?.id)
   const mode = job.workMode ? MODES[job.workMode] : null
   const inLoc = !!mode && (job.location || '').toLowerCase().includes(mode.toLowerCase())
   return (
@@ -35,6 +39,7 @@ export function Facts({ job }: { job: Job }) {
       {money(job) && <span className="chip good">{money(job)}</span>}
       <span className="chip"><Icon name="clock" size={12} /> {posted(job)}</span>
       {feedOf(job) && <span className="chip" title={`This role comes from ${feedOf(job)!.name}`}>via {feedOf(job)!.name}</span>}
+      {isViewed(job.id) && <span className="chip viewed" title="You clicked Apply on this role"><Icon name="check" size={12} /> Viewed</span>}
       {job.sample && <span className="chip warn">sample</span>}
     </div>
   )
