@@ -126,7 +126,8 @@ Deno.serve(async (req) => {
   }
 
   // Close postings that disappeared from boards we read successfully, and clear anything past the window.
-  const { data: fin } = await admin.rpc('finish_scrape', { ok_companies: ok, run_started: started.toISOString() })
+  const { data: fin, error: finErr } = await admin.rpc('finish_scrape', { ok_companies: ok, run_started: started.toISOString() })
+  if (finErr) errors.push({ company: '_cleanup', error: `finish_scrape: ${finErr.message}`.slice(0, 200) }) // never let the clean-up fail silently again
   const summary = {
     companies_total: companies.length, companies_ok: ok.length, companies_failed: errors.length, jobs_seen: seen, jobs_stored: stored,
     deactivated: fin?.deactivated ?? 0, purged: fin?.purged ?? 0, partial,
