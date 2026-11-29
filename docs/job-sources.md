@@ -28,13 +28,20 @@ Seven job-board platforms with public JSON APIs, plus one optional licensed sear
 
 `archetype` is one of `early_startup`, `scaleup`, `maang`, `enterprise` and feeds the company-type part of the match score.
 
-### Adzuna (optional, licensed)
+### Open job feeds (companies not on the list)
 
-Adzuna is a job-search API, not a company board: it covers the wider market without scraping anyone. It is **off until two Supabase
-secrets exist**: `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` (free keys from developer.adzuna.com; Project settings, Edge Functions, Secrets).
-Each run searches India and the US for "product manager", keeps roles posted in the run window, and stores them with `source = 'adzuna'`
-and no company board. Its text is a short snippet, so the role page says so, labels the role "via Adzuna", and Apply goes through
-Adzuna's link as their terms require.
+Besides company boards, each run reads feeds that list many companies, so roles from companies we have not added still show up.
+Each feed is independent: if one fails, the others still run (the run result shows `feeds.<name>.stored` or an `error`).
+
+| Feed | Key | What it gives | Rules we follow |
+|---|---|---|---|
+| Himalayas | none | remote roles worldwide with full descriptions, searched for "product manager" | kept only when open to India, the US or anywhere; labelled "via Himalayas" |
+| Remote OK | none | remote tech roles tagged product | its terms ask for a link back: Apply goes to its page, labelled "via Remote OK" |
+| Adzuna | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | India and US search | **off by default**; needs keys (their pricing and sign-up may need a card); short snippet only |
+
+Roles from feeds are stored with `source` set to the feed and no company board (`company_id` is null), so they age out after 72 hours like any other.
+Remotive, Arbeitnow and Working Nomads were checked and add almost nothing for product roles, so they are not used.
+To add another feed: write a `normalizeX` in `sources.ts`, add the name to `Feed`/`FEEDS`, call it in `scrape-jobs/index.ts` with `runFeed`, and add its name and link to `FEED_NAMES` in `src/components/jobs/parts.tsx`.
 
 ## The target list
 

@@ -1,0 +1,132 @@
+{
+ "comments": "Search results come 20 to a page. Pass ?page=2, ?page=3 and so on for more; there is no cursor on search. Cursor pagination (nextCursor) is only on /jobs/api, the browse feed. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+ "updatedAt": 1795935665,
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 5000,
+ "jobs": [
+  {
+   "title": "Lead Product Manager, Agentic Experiences",
+   "excerpt": "What You'll Do Aviator is Avalara\u2019s AI-native command center, shifting customers from navigating complex software menus to achieving complete tax and compliance outcomes through conversational, guided, and autonomous agent workflows.",
+   "companyName": "Avalara",
+   "companySlug": "avalara",
+   "companyLogo": "https://cdn-images.himalayas.app/i48z1nnj21ax5qzvo9v2czh1u83w",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "United States"
+   ],
+   "timezoneRestrictions": [
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    14
+   ],
+   "categories": [
+    "Product-Manager",
+    "Growth-Product-Manager"
+   ],
+   "parentCategories": [
+    "Product"
+   ],
+   "description": "<h3>What You'll Do</h3><p>Aviator is <a href=\"https://himalayas.app/companies/avalara\">Avalara</a>\u2019s AI-native command center, shifting customers from navigating complex software menus to achieving complete tax and compliance outcomes through conversational, guided, and autonomous agent workflows.</p><p>As the<strong> Principal Product Manager, Agentic Experiences Lead</strong>, you will be the growth architect, experimentation engine, and customer experience driver across <a href=\"https://himalayas.app/companies/avalara\">Avalara</a>\u2019s AI platform. You sit at the intersection of <strong>AI Cus",
+   "pubDate": 1795931203,
+   "expiryDate": 1801115203,
+   "applicationLink": "https://himalayas.app/companies/avalara/jobs/lead-product-manager-agentic-experiences?utm_source=api",
+   "guid": "https://himalayas.app/companies/avalara/jobs/lead-product-manager-agentic-experiences"
+  },
+  {
+   "title": "Technical Product Manager",
+   "excerpt": "About BJAK The original mission of BJAK is we believe people deserve smarter ways to plan, save and grow their money.",
+   "companyName": "Bjak",
+   "companySlug": "bjak",
+   "companyLogo": "https://cdn-images.himalayas.app/8ub8wtihrfrm3vfivlkcojai4np3",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level",
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Philippines"
+   ],
+   "timezoneRestrictions": [
+    8
+   ],
+   "categories": [
+    "Technical-Product-Manager",
+    "Technical-Product-Management",
+    "Technical-Product-Leader",
+    "Technical-Product-Lead",
+    "Tech-Product-Manager",
+    "Technical-Product-Manager-DevOps",
+    "Technical-Product-Owner",
+    "Product-Manager",
+    "Product",
+    "Product-Management"
+   ],
+   "parentCategories": [
+    "Product"
+   ],
+   "description": "<h3>About BJAK</h3><p>The original mission of BJAK is we believe people deserve smarter ways to plan, save and grow their money. This is the origin of our name.</p><p>Started in 2019, we built the first mobile-first, insurance platform, enabling insurance to be accessible online by millions in the region. Today, its the leading insurance platform in Southeast Asia.</p><p>Today, we are expanding ways to help people in the region \u2014 this includes spending, saving, investing, exchanging, travelling, and more. Our mission is help people get more from their money every day.</p><p>We have teams worki",
+   "pubDate": 1795921017,
+   "expiryDate": 1801105016,
+   "applicationLink": "https://himalayas.app/companies/bjak/jobs/technical-product-manager-2132605248?utm_source=api",
+   "guid": "https://himalayas.app/companies/bjak/jobs/technical-product-manager-2132605248"
+  },
+  {
+   "title": "Product Lead - AI Neobank App",
+   "excerpt": "About BJAK The original mission of BJAK is we believe people deserve smarter ways to plan, save and grow their money.",
+   "companyName": "Bjak",
+   "companySlug": "bjak",
+   "companyLogo": "https://cdn-images.himalayas.app/8ub8wtihrfrm3vfivlkcojai4np3",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Manager",
+    "Director"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "AI-Product-Lead",
+    "AI-Product-Manager-Lead",
+    "Banking-Product-Manager",
+    "Fintech-Product-Lead",
+    "Bank-Product-Manager",
+    "Head-Of-AI-Product",
+    "Team-Lead-AI-Products",
+    "Product-Lead",
+    "AI-Product-Manager",
+    "Product-Manager"
+   ],
+   "parentCategories": [
+    "Product"
+   ],
+   "description": "<h3>About BJAK</h3><p>The original mission of BJAK is we believe people deserve smarter ways to plan, save and grow their money. This is the origin of our name.<br><br>Started in 2019, we built the first mobile-first, insurance platform, enabling insurance to be accessible online by millions in the region. Today, its the leading insurance platform in Southeast Asia.<br><br>Today, we are expanding ways to help people in the region \u2014 this includes spending, saving, investing, exchanging, travelling, and more. Our mission is help people get more from their money every day.<br><br>We have teams wo",
+   "pubDate": 1795920248,
+   "expiryDate": 1801104248,
+   "applicationLink": "https://himalayas.app/companies/bjak/jobs/product-lead-ai-neobank-app-2334550346?utm_source=api",
+   "guid": "https://himalayas.app/companies/bjak/jobs/product-lead-ai-neobank-app-2334550346"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // @ts-nocheck - Deno runtime
 import { adminClient, safeEqual } from '../_shared/http.ts'
-import { ADZUNA_COUNTRIES, adzunaUrl, boardIds, enrich, fetchBoard, keepFor, needsDetail, normalize, normalizeAdzuna, toRow } from '../_shared/jobs/sources.ts'
+import { ADZUNA_COUNTRIES, adzunaUrl, boardIds, enrich, fetchBoard, himalayasUrl, keepFor, needsDetail, normalize, normalizeAdzuna, normalizeHimalayas, normalizeRemoteOk, REMOTEOK_URL, toRow } from '../_shared/jobs/sources.ts'
 
 // Daily job ingestion, started by pg_cron (see the migration that schedules it). It reads each tracked company's public
 // job board (Greenhouse, Lever or Ashby), keeps fresh product-manager roles in the US, India and remote-global markets,
@@ -74,22 +74,36 @@ Deno.serve(async (req) => {
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, work))
 
-  // Optional licensed source: Adzuna's job-search API, for the whole market beyond the boards above. Off until its keys are set.
+  // Job feeds that list many companies, for roles outside the boards above. Himalayas and Remote OK are free and need no key;
+  // Adzuna (a licensed search API) switches on only when its keys are set. Each feed is independent: one failing never stops the others.
+  const feeds: Record<string, { stored: number; error?: string }> = {}
+  const store = async (feed: string, token: string, raw: any[], now: Date) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const rows = raw.map((r) => toRow(r, { id: feed, ats: feed as any, token, name: r.company, archetype: null }, now, WINDOW_HOURS)).filter(Boolean)
+    if (rows.length) { const { error: e } = await admin.from('jobs').upsert(rows, { onConflict: 'id' }); if (e) throw new Error(e.message); feeds[feed].stored += rows.length }
+  }
+  const runFeed = async (feed: string, fn: (now: Date) => Promise<void>) => {
+    feeds[feed] = { stored: 0 }
+    try { await fn(new Date()) } catch (e) { feeds[feed].error = String(e?.message ?? e).slice(0, 160) }
+  }
+  await runFeed('himalayas', async (now) => {
+    for (let page = 1; page <= 3; page++) {
+      const json = await getJson(himalayasUrl(page))
+      await store('himalayas', 'feed', normalizeHimalayas(json, keepFor(now, WINDOW_HOURS)), now)
+      if ((json?.jobs?.length ?? 0) < 20) break
+    }
+  })
+  await runFeed('remoteok', async (now) => store('remoteok', 'feed', normalizeRemoteOk(await getJson(REMOTEOK_URL), keepFor(now, WINDOW_HOURS)), now))
   const azId = Deno.env.get('ADZUNA_APP_ID'), azKey = Deno.env.get('ADZUNA_APP_KEY')
-  let adzuna: { enabled: boolean; stored: number; error?: string } = { enabled: !!(azId && azKey), stored: 0 }
   if (azId && azKey) {
-    try {
-      const now = new Date()
+    await runFeed('adzuna', async (now) => {
       for (const country of ADZUNA_COUNTRIES) {
         for (let page = 1; page <= 4; page++) {
           const json = await getJson(adzunaUrl(country, page, azId, azKey))
-          const raw = normalizeAdzuna(json, keepFor(now, WINDOW_HOURS), country)
-          const rows = raw.map((r) => toRow(r, { id: 'adzuna', ats: 'adzuna', token: country, name: r.company, archetype: null }, now, WINDOW_HOURS)).filter(Boolean)
-          if (rows.length) { const { error: e } = await admin.from('jobs').upsert(rows, { onConflict: 'id' }); if (e) throw new Error(e.message); adzuna.stored += rows.length }
+          await store('adzuna', country, normalizeAdzuna(json, keepFor(now, WINDOW_HOURS), country), now)
           if ((json?.results?.length ?? 0) < 50) break
         }
       }
-    } catch (e) { adzuna.error = String(e?.message ?? e).slice(0, 160) }
+    })
   }
 
   // Close postings that disappeared from boards we read successfully, and clear anything past the window.
@@ -98,7 +112,7 @@ Deno.serve(async (req) => {
     companies_total: companies.length, companies_ok: ok.length, companies_failed: errors.length, jobs_seen: seen, jobs_stored: stored,
     deactivated: fin?.deactivated ?? 0, purged: fin?.purged ?? 0, partial,
   }
-  const extra = { adzuna }
+  const extra = { feeds }
   await admin.from('scrape_runs').insert({ started_at: started.toISOString(), finished_at: new Date().toISOString(), ...summary, errors: errors.slice(0, 40) })
   return new Response(JSON.stringify({ ...summary, ...extra, ms: Date.now() - started.getTime(), failed: errors.slice(0, 10) }), { headers: { 'content-type': 'application/json' } })
 })

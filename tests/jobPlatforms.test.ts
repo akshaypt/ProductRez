@@ -113,3 +113,44 @@ describe('Adzuna (licensed search API)', () => {
     expect(row).toMatchObject({ id: 'adzuna:in:in-5001', company: 'Acme Pay', company_id: null, source: 'adzuna', market: 'india' })
   })
 })
+
+describe('open job feeds (Himalayas, Remote OK)', () => {
+  it('Himalayas: reads the countries a role is open to, the full text and the epoch time', async () => {
+    const { normalizeHimalayas, himalayasUrl } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    const raw = normalizeHimalayas(fx('himalayas'), all)
+    expect(raw.length).toBeGreaterThan(0)
+    expect(raw[0].location).toMatch(/^Remote, /)
+    expect(raw[0].workplace).toBe('remote')
+    expect(raw[0].url).toContain('himalayas.app')
+    expect(raw[0].description.length).toBeGreaterThan(50)
+    expect(raw[0].postedAt).toMatch(/^2026-/)
+    expect(himalayasUrl(2)).toContain('page=2')
+  })
+  it('Remote OK: skips the legal notice and links to Remote OK', async () => {
+    const { normalizeRemoteOk } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    const raw = normalizeRemoteOk(fx('remoteok'), all)
+    expect(raw.length).toBeGreaterThan(0)
+    expect(raw[0].url.toLowerCase()).toContain('remoteok.com')
+    expect(raw[0].company).not.toBe('')
+  })
+  it('a feed role is stored with the feed as its source and no company board', () => {
+    const r = { sourceId: 'a-b-c', title: 'Product Manager', location: 'Remote, India', url: 'https://himalayas.app/x', postedAt: NOW.toISOString(), description: 'Own the roadmap. SQL.', department: '', compensation: '', workplace: 'remote' } as const
+    const row = toRow({ ...r }, { id: 'himalayas', ats: 'himalayas', token: 'feed', name: 'Bjak', archetype: null }, NOW, 9)
+    expect(row).toMatchObject({ id: 'himalayas:feed:a-b-c', company_id: null, source: 'himalayas', market: 'india', work_mode: 'remote' })
+  })
+})
+
+describe('remote roles are kept only when open to India, the US or anywhere', () => {
+  it('decides from the location text', async () => {
+    const { openToUsIndiaOrWorld } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    for (const ok of ['', 'Remote', 'Worldwide', 'US Only', 'USA', 'United States', 'India', 'Remote, India', 'Anywhere']) expect(openToUsIndiaOrWorld(ok), ok).toBe(true)
+    for (const no of ['Canada Only', 'UK Only', 'Europe', 'Remote, Philippines', 'Germany', 'LATAM']) expect(openToUsIndiaOrWorld(no), no).toBe(false)
+  })
+  it('Himalayas: a role open only to other countries is dropped; one open to India keeps just India and the US', async () => {
+    const { normalizeHimalayas } = await import('../supabase/functions/_shared/jobs/sources.ts')
+    const mk = (places: string[]) => ({ jobs: [{ title: 'Product Manager', companyName: 'X', guid: 'https://himalayas.app/companies/x/jobs/pm', applicationLink: 'https://himalayas.app/companies/x/jobs/pm', pubDate: '1795935665', locationRestrictions: places, description: '<p>hi</p>' }] })
+    expect(normalizeHimalayas(mk(['Philippines', 'Taiwan']), all)).toHaveLength(0)
+    expect(normalizeHimalayas(mk(['India', 'Philippines']), all)[0].location).toBe('Remote, India')
+    expect(normalizeHimalayas(mk([]), all)[0].location).toBe('Remote, Worldwide')
+  })
+})

@@ -6,7 +6,10 @@ import { classifyJob, FEED_WINDOW_HOURS, isProductManagerTitle } from '../../../
 export type Ats = 'greenhouse' | 'lever' | 'ashby' | 'workable' | 'smartrecruiters' | 'recruitee' | 'workday'
 export const PLATFORMS: Ats[] = ['greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee', 'workday']
 
-export type Source = Ats | 'adzuna'
+/** Where a stored role came from: a company board (Ats) or an open job feed that lists many companies. */
+export type Feed = 'adzuna' | 'himalayas' | 'remoteok'
+export type Source = Ats | Feed
+export const FEEDS: Feed[] = ['adzuna', 'himalayas', 'remoteok']
 /** What it takes to read a board: the platform and the company's token on it. */
 export type BoardCo = { ats: Ats; token: string }
 
@@ -310,6 +313,61 @@ export function normalizeAdzuna(json: J, keep?: Keep, country = 'in'): (RawJob &
   })).filter((r: { company: string }) => r.company)
 }
 
+/**
+ * Himalayas: a free, keyless feed of remote jobs from companies worldwide, with full descriptions and the countries each role is open to.
+ * We search it for product-manager roles, newest first. Roles link to their Himalayas page and are labelled "via Himalayas".
+ */
+export const himalayasUrl = (page: number): string => `https://himalayas.app/jobs/api/search?q=${encodeURIComponent('product manager')}&sort=recent&page=${page}`
+
+/** A remote role is only useful here when it is open to India, the US or anywhere. "Remote, Philippines" or "Canada Only" is not. */
+export const openToUsIndiaOrWorld = (text: string): boolean => {
+  const t = text.toLowerCase().replace(/^remote,?\s*/, '').trim()
+  return t === '' || /\b(worldwide|anywhere|global|international)\b/.test(t) || /\b(us|usa|u\.s\.|united states|america|india)\b/.test(t)
+}
+
+export function normalizeHimalayas(json: J, keep?: Keep): (RawJob & { company: string })[] {
+  const epoch = (v: unknown) => (v ? new Date(Number(v) * 1000).toISOString() : null)
+  const money = (j: J) => (j.minSalary && j.maxSalary && j.salaryPeriod === 'annual' ? `${j.currency ?? 'USD'} ${Math.round(Number(j.minSalary))} - ${Math.round(Number(j.maxSalary))}` : '')
+  return (json?.jobs ?? []).filter((j: J) => !keep || keep(String(j.title ?? ''), epoch(j.pubDate))).map((j: J) => {
+    const all: string[] = Array.isArray(j.locationRestrictions) ? j.locationRestrictions : []
+    const places = all.filter((p) => /^(india|united states)$/i.test(String(p).trim()))
+    if (all.length && !places.length) return null // open only to other countries
+    return {
+      sourceId: String(j.guid ?? j.applicationLink ?? '').split('/').slice(-3).join('-'),
+      title: String(j.title ?? ''),
+      company: String(j.companyName ?? ''),
+      location: places.length ? `Remote, ${places.join(', ')}` : 'Remote, Worldwide',
+      url: String(j.applicationLink ?? j.guid ?? ''),
+      postedAt: epoch(j.pubDate),
+      description: htmlToText(String(j.description ?? j.excerpt ?? '')),
+      department: '',
+      compensation: money(j),
+      workplace: 'remote' as const,
+    }
+  }).filter((r: { company: string; url: string } | null) => r && r.company && r.url)
+}
+
+/**
+ * Remote OK: a free, keyless feed of remote tech jobs. Its terms ask for a followed link back and a mention as the source:
+ * Apply goes to Remote OK's page and the role is labelled "via Remote OK". The first array element is a legal notice.
+ */
+export const REMOTEOK_URL = 'https://remoteok.com/api?tag=product'
+
+export function normalizeRemoteOk(json: J, keep?: Keep): (RawJob & { company: string })[] {
+  return (Array.isArray(json) ? json.slice(1) : []).filter((j: J) => openToUsIndiaOrWorld(String(j.location ?? '')) && (!keep || keep(String(j.position ?? ''), iso(j.date)))).map((j: J) => ({
+    sourceId: String(j.id ?? j.slug ?? ''),
+    title: String(j.position ?? ''),
+    company: String(j.company ?? ''),
+    location: `Remote${j.location ? `, ${j.location}` : ''}`,
+    url: String(j.apply_url ?? j.url ?? ''),
+    postedAt: iso(j.date),
+    description: htmlToText(String(j.description ?? '')),
+    department: '',
+    compensation: Number(j.salary_min) > 0 && Number(j.salary_max) > 0 ? `USD ${Math.round(Number(j.salary_min))} - ${Math.round(Number(j.salary_max))}` : '',
+    workplace: 'remote' as const,
+  })).filter((r: { company: string; url: string }) => r.company && r.url)
+}
+
 /** Ids of every posting currently open on a board, whatever its age. Used to tell which stored roles are still live. */
 export function boardIds(ats: Ats, json: unknown, token: string): string[] {
   const j = json as J
@@ -354,7 +412,7 @@ export function toRow(raw: RawJob, company: RowCompany, now: Date, windowHours =
     id: `${company.ats}:${company.token}:${raw.sourceId}`,
     title: raw.title.slice(0, 200),
     company: company.name,
-    company_id: company.ats === 'adzuna' ? null : company.id,
+    company_id: (PLATFORMS as string[]).includes(company.ats) ? company.id : null,
     location: raw.location.slice(0, 200),
     country: c.country,
     market: c.market,

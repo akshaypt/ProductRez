@@ -12,7 +12,13 @@ const posted = (j: Job) => {
 }
 const hue = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h }
 
-export const viaAdzuna = (j: Job) => j.id.startsWith('adzuna:')
+/** Roles from an open job feed (not a company's own board) carry the feed's name, which we must show and link to. */
+export const FEED_NAMES: Record<string, { name: string; url: string; short: boolean }> = {
+  adzuna: { name: 'Adzuna', url: 'https://www.adzuna.com', short: true },
+  himalayas: { name: 'Himalayas', url: 'https://himalayas.app', short: false },
+  remoteok: { name: 'Remote OK', url: 'https://remoteok.com', short: false },
+}
+export const feedOf = (j: Job) => FEED_NAMES[j.id.split(':')[0]] ?? null
 
 export function Logo({ company, big }: { company: string; big?: boolean }) {
   return <div className={`jc-logo ${big ? 'big' : ''}`} style={{ ['--h' as string]: hue(company) }} aria-hidden="true">{company.slice(0, 1).toUpperCase()}</div>
@@ -28,7 +34,7 @@ export function Facts({ job }: { job: Job }) {
       {job.level && <span className="chip">{LEVELS[job.level]}</span>}
       {money(job) && <span className="chip good">{money(job)}</span>}
       <span className="chip"><Icon name="clock" size={12} /> {posted(job)}</span>
-      {viaAdzuna(job) && <span className="chip" title="This role comes from Adzuna's job search">via Adzuna</span>}
+      {feedOf(job) && <span className="chip" title={`This role comes from ${feedOf(job)!.name}`}>via {feedOf(job)!.name}</span>}
       {job.sample && <span className="chip warn">sample</span>}
     </div>
   )
