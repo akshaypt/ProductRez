@@ -1,4 +1,6 @@
-// Finds company careers pages the collector can read (pages that list their jobs and publish schema.org JobPosting data).
+// Finds how to read a company's jobs from its own careers site. Two ways, both from pages the company publishes for visitors:
+//   1. the careers page links to a job board we already read (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Workday): we take the board name from the link;
+//   2. the careers page lists jobs and each job page carries schema.org JobPosting data (the 'careers' reader).
 //
 //   node scripts/careers-discover.mjs candidates.json [out.json]
 //
@@ -48,6 +50,24 @@ async function findSite(c) {
   return null
 }
 
+/** Job boards a careers page links to, read from its own links: [{ ats, token }], most-linked first. */
+export function boardLinks(html) {
+  const found = new Map()
+  const add = (ats, token) => { if (token && !/^(embed|v1|api|jobs|careers|static|assets)$/i.test(token)) found.set(`${ats}:${token}`, { ats, token, n: (found.get(`${ats}:${token}`)?.n ?? 0) + 1 }) }
+  const hrefs = [...html.matchAll(/(?:href|src)=["']([^"']+)["']/gi)].map((m) => m[1].replace(/&amp;/g, '&'))
+  for (const h of hrefs) {
+    let m
+    if ((m = h.match(/(?:job-)?boards(?:-api)?(?:\.eu)?\.greenhouse\.io\/(?:v1\/boards\/|embed\/job_board\?for=)?([\w-]+)/i))) add('greenhouse', m[1])
+    else if ((m = h.match(/jobs\.lever\.co\/([\w-]+)/i))) add('lever', m[1])
+    else if ((m = h.match(/jobs\.ashbyhq\.com\/([\w.%-]+)/i))) add('ashby', m[1])
+    else if ((m = h.match(/apply\.workable\.com\/([\w-]+)/i))) add('workable', m[1])
+    else if ((m = h.match(/\/\/([\w-]+)\.recruitee\.com/i)) && m[1] !== 'www') add('recruitee', m[1])
+    else if ((m = h.match(/jobs\.smartrecruiters\.com\/([\w-]+)/i))) add('smartrecruiters', m[1])
+    else if ((m = h.match(/\/\/([\w-]+)\.(wd\d+)\.myworkdayjobs\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?([\w-]+)/i))) add('workday', `${m[1]}/${m[2]}/${m[3]}`)
+  }
+  return [...found.values()].sort((a, b) => b.n - a.n)
+}
+
 async function careersFor(host) {
   const root = host.split('.').slice(-2).join('.')
   const starts = [`https://${host}/careers`, `https://${host}/careers/`, `https://${host}/jobs`, `https://${host}/careers/jobs`, `https://${host}/company/careers`, `https://${host}/about/careers`, `https://careers.${root}/`, `https://jobs.${root}/`, `https://${host}/sitemap.xml`]
@@ -55,6 +75,8 @@ async function careersFor(host) {
     if (!(await allowed(u))) continue
     const p = await page(u)
     if (!p || p.text.length < 500) continue
+    const boards = boardLinks(p.text)
+    if (boards.length) return { start: p.url, boards }
     const anyJob = careerLinks(p.text.replace(/product/gi, 'product'), p.url).length // product-ish links
     // job-like links of any kind (a listing page, not a product-only one), to test a sample detail page for JobPosting data
     const all = [...p.text.matchAll(/<a\b[^>]*?href=["']([^"'#][^"']*)["']/gi)].map((m) => { try { return new URL(m[1].replace(/&amp;/g, '&'), p.url) } catch { return null } })
@@ -91,5 +113,5 @@ await Promise.all(Array.from({ length: 10 }, async () => {
   }
 }))
 writeFileSync(outFile, JSON.stringify(found, null, 1))
-for (const f of found) console.log(`${f.name.padEnd(28)} ${f.start}  (${f.jobLinks} job links, ${f.productLinks} product)`)
-console.log(`\n${found.length} usable careers pages of ${cands.length}. Site not found: ${noSite.length}. Site found, careers page not readable (no job links with JobPosting data, JS-only, or robots.txt disallows): ${noCareers.length}.`)
+for (const f of found) console.log(f.boards ? `${f.name.padEnd(28)} BOARD ${f.boards.map((b) => `${b.ats}:${b.token}`).join(' ')}  (from ${f.start})` : `${f.name.padEnd(28)} CAREERS ${f.start}  (${f.jobLinks} job links, ${f.productLinks} product)`)
+console.log(`\n${found.length} companies with a readable source of ${cands.length} (a board they link to, or JobPosting pages). Site not found: ${noSite.length}. Site found, careers page not readable (no job links with JobPosting data, JS-only, or robots.txt disallows): ${noCareers.length}.`)
