@@ -10,6 +10,22 @@
    "active": true
   },
   {
+   "id": "ashby:afterquery",
+   "ats": "ashby",
+   "token": "afterquery",
+   "name": "AfterQuery",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:aios",
+   "ats": "ashby",
+   "token": "aios",
+   "name": "AIOS",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:airtable",
    "ats": "ashby",
    "token": "airtable",
@@ -34,6 +50,22 @@
    "active": true
   },
   {
+   "id": "ashby:apollo",
+   "ats": "ashby",
+   "token": "apollo",
+   "name": "Apollo",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:arq",
+   "ats": "ashby",
+   "token": "arq",
+   "name": "ARQ",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:ashby",
    "ats": "ashby",
    "token": "ashby",
@@ -46,6 +78,38 @@
    "ats": "ashby",
    "token": "atlan",
    "name": "Atlan",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:auctor",
+   "ats": "ashby",
+   "token": "auctor",
+   "name": "Auctor",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:aurelian",
+   "ats": "ashby",
+   "token": "aurelian",
+   "name": "Aurelian",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:avoca",
+   "ats": "ashby",
+   "token": "avoca",
+   "name": "Avoca",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:axle-health",
+   "ats": "ashby",
+   "token": "axle-health",
+   "name": "Axle Health",
    "archetype": "early_startup",
    "active": true
   },
@@ -66,6 +130,78 @@
    "active": true
   },
   {
+   "id": "ashby:bland",
+   "ats": "ashby",
+   "token": "bland",
+   "name": "Bland AI",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:bunkerhillhealth",
+   "ats": "ashby",
+   "token": "bunkerhillhealth",
+   "name": "Bunkerhill Health",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:cambio",
+   "ats": "ashby",
+   "token": "cambio",
+   "name": "Cambio",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:campfire",
+   "ats": "ashby",
+   "token": "campfire",
+   "name": "Campfire",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:candidhealth",
+   "ats": "ashby",
+   "token": "candidhealth",
+   "name": "Candid Health",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:captivateiq",
+   "ats": "ashby",
+   "token": "captivateiq",
+   "name": "CaptivateIQ",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:chariot",
+   "ats": "ashby",
+   "token": "chariot",
+   "name": "Chariot",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:cinder",
+   "ats": "ashby",
+   "token": "cinder",
+   "name": "Cinder",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:classdojo",
+   "ats": "ashby",
+   "token": "classdojo",
+   "name": "ClassDojo",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:clerk",
    "ats": "ashby",
    "token": "clerk",
@@ -74,10 +210,34 @@
    "active": true
   },
   {
+   "id": "ashby:clipboard",
+   "ats": "ashby",
+   "token": "clipboard",
+   "name": "Clipboard",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
    "id": "ashby:cohere",
    "ats": "ashby",
    "token": "cohere",
    "name": "Cohere",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:confido",
+   "ats": "ashby",
+   "token": "confido",
+   "name": "Confido",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:curri",
+   "ats": "ashby",
+   "token": "curri",
+   "name": "Curri",
    "archetype": "early_startup",
    "active": true
   },
@@ -106,11 +266,27 @@
    "active": true
   },
   {
+   "id": "ashby:deepgram",
+   "ats": "ashby",
+   "token": "deepgram",
+   "name": "Deepgram",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:docker",
    "ats": "ashby",
    "token": "docker",
    "name": "Docker",
    "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:double",
+   "ats": "ashby",
+   "token": "double",
+   "name": "Double",
+   "archetype": "early_startup",
    "active": true
   },
   {
@@ -122,11 +298,27 @@
    "active": true
   },
   {
+   "id": "ashby:duffel",
+   "ats": "ashby",
+   "token": "duffel",
+   "name": "Duffel",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:elevenlabs",
    "ats": "ashby",
    "token": "elevenlabs",
    "name": "ElevenLabs",
    "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:fieldguide",
+   "ats": "ashby",
+   "token": "fieldguide",
+   "name": "Fieldguide",
+   "archetype": "scaleup",
    "active": true
   },
   {
@@ -138,11 +330,83 @@
    "active": true
   },
   {
+   "id": "ashby:flint",
+   "ats": "ashby",
+   "token": "flint",
+   "name": "Flint",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:flutterflow",
+   "ats": "ashby",
+   "token": "flutterflow",
+   "name": "FlutterFlow",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:fours",
+   "ats": "ashby",
+   "token": "fours",
+   "name": "Fours",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:freshpaint",
+   "ats": "ashby",
+   "token": "freshpaint",
+   "name": "Freshpaint",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:fullstory",
    "ats": "ashby",
    "token": "fullstory",
    "name": "FullStory",
    "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:furtherai",
+   "ats": "ashby",
+   "token": "furtherai",
+   "name": "FurtherAI",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:gigs",
+   "ats": "ashby",
+   "token": "gigs",
+   "name": "Gigs",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:goveagle",
+   "ats": "ashby",
+   "token": "goveagle",
+   "name": "GovEagle",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:greatquestion",
+   "ats": "ashby",
+   "token": "greatquestion",
+   "name": "Great Question",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:harperinsure",
+   "ats": "ashby",
+   "token": "harperinsure",
+   "name": "Harper",
+   "archetype": "early_startup",
    "active": true
   },
   {
@@ -158,6 +422,54 @@
    "ats": "ashby",
    "token": "hex",
    "name": "Hex",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:homebase",
+   "ats": "ashby",
+   "token": "homebase",
+   "name": "Homebase",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:hud",
+   "ats": "ashby",
+   "token": "hud",
+   "name": "HUD",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:hyperbound",
+   "ats": "ashby",
+   "token": "hyperbound",
+   "name": "Hyperbound",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:infisical",
+   "ats": "ashby",
+   "token": "infisical",
+   "name": "Infisical",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:jiga",
+   "ats": "ashby",
+   "token": "jiga",
+   "name": "Jiga",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:juicebox",
+   "ats": "ashby",
+   "token": "juicebox",
+   "name": "Juicebox",
    "archetype": "early_startup",
    "active": true
   },
@@ -178,10 +490,26 @@
    "active": true
   },
   {
+   "id": "ashby:latent",
+   "ats": "ashby",
+   "token": "latent",
+   "name": "Latent",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:launchdarkly",
    "ats": "ashby",
    "token": "launchdarkly",
    "name": "LaunchDarkly",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:legora",
+   "ats": "ashby",
+   "token": "legora",
+   "name": "Legora",
    "archetype": "scaleup",
    "active": true
   },
@@ -202,6 +530,14 @@
    "active": true
   },
   {
+   "id": "ashby:luminai",
+   "ats": "ashby",
+   "token": "luminai",
+   "name": "Luminai",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:mercury",
    "ats": "ashby",
    "token": "mercury",
@@ -210,10 +546,26 @@
    "active": true
   },
   {
+   "id": "ashby:middesk",
+   "ats": "ashby",
+   "token": "middesk",
+   "name": "Middesk",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:modal",
    "ats": "ashby",
    "token": "modal",
    "name": "Modal",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:moderntreasury",
+   "ats": "ashby",
+   "token": "moderntreasury",
+   "name": "Modern Treasury",
    "archetype": "early_startup",
    "active": true
   },
@@ -234,11 +586,51 @@
    "active": true
   },
   {
+   "id": "ashby:novig",
+   "ats": "ashby",
+   "token": "novig",
+   "name": "Novig",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:nox-metals",
+   "ats": "ashby",
+   "token": "nox-metals",
+   "name": "Nox Metals",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:oneleet",
+   "ats": "ashby",
+   "token": "oneleet",
+   "name": "Oneleet",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:openai",
    "ats": "ashby",
    "token": "openai",
    "name": "OpenAI",
    "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:outset",
+   "ats": "ashby",
+   "token": "outset",
+   "name": "Outset",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:permitflow",
+   "ats": "ashby",
+   "token": "permitflow",
+   "name": "PermitFlow",
+   "archetype": "early_startup",
    "active": true
   },
   {
@@ -290,11 +682,35 @@
    "active": true
   },
   {
+   "id": "ashby:quindar",
+   "ats": "ashby",
+   "token": "quindar",
+   "name": "Quindar",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:radar",
+   "ats": "ashby",
+   "token": "radar",
+   "name": "RADAR",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:ramp",
    "ats": "ashby",
    "token": "ramp",
    "name": "Ramp",
    "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:reducto",
+   "ats": "ashby",
+   "token": "reducto",
+   "name": "Reducto",
+   "archetype": "early_startup",
    "active": true
   },
   {
@@ -306,10 +722,26 @@
    "active": true
   },
   {
+   "id": "ashby:revenuecat",
+   "ats": "ashby",
+   "token": "revenuecat",
+   "name": "RevenueCat",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:runway",
    "ats": "ashby",
    "token": "runway",
    "name": "Runway",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:salient",
+   "ats": "ashby",
+   "token": "salient",
+   "name": "Salient",
    "archetype": "early_startup",
    "active": true
   },
@@ -346,10 +778,34 @@
    "active": true
   },
   {
+   "id": "ashby:shepherd",
+   "ats": "ashby",
+   "token": "shepherd",
+   "name": "Shepherd",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:sierra",
    "ats": "ashby",
    "token": "sierra",
    "name": "Sierra",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:sieve",
+   "ats": "ashby",
+   "token": "sieve",
+   "name": "Sieve",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:signoz",
+   "ats": "ashby",
+   "token": "signoz",
+   "name": "SigNoz",
    "archetype": "early_startup",
    "active": true
   },
@@ -370,6 +826,30 @@
    "active": true
   },
   {
+   "id": "ashby:spade",
+   "ats": "ashby",
+   "token": "spade",
+   "name": "Spade",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:speak",
+   "ats": "ashby",
+   "token": "speak",
+   "name": "Speak",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:spruceid",
+   "ats": "ashby",
+   "token": "spruceid",
+   "name": "SpruceID",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:stytch",
    "ats": "ashby",
    "token": "stytch",
@@ -386,10 +866,50 @@
    "active": true
   },
   {
+   "id": "ashby:tailor",
+   "ats": "ashby",
+   "token": "tailor",
+   "name": "Tailor",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:taktile",
+   "ats": "ashby",
+   "token": "taktile",
+   "name": "Taktile",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:tavus",
+   "ats": "ashby",
+   "token": "tavus",
+   "name": "Tavus",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:tekion",
    "ats": "ashby",
    "token": "tekion",
    "name": "Tekion",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:tennr",
+   "ats": "ashby",
+   "token": "tennr",
+   "name": "Tennr",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:trm-labs",
+   "ats": "ashby",
+   "token": "trm-labs",
+   "name": "TRM Labs",
    "archetype": "scaleup",
    "active": true
   },
@@ -410,11 +930,35 @@
    "active": true
   },
   {
+   "id": "ashby:vapi",
+   "ats": "ashby",
+   "token": "vapi",
+   "name": "Vapi",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "ashby:vercel",
    "ats": "ashby",
    "token": "vercel",
    "name": "Vercel",
    "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:vetcove",
+   "ats": "ashby",
+   "token": "vetcove",
+   "name": "Vetcove",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:voize",
+   "ats": "ashby",
+   "token": "voize",
+   "name": "voize",
+   "archetype": "early_startup",
    "active": true
   },
   {
@@ -431,6 +975,14 @@
    "token": "weaviate",
    "name": "Weaviate",
    "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "ashby:webflow",
+   "ats": "ashby",
+   "token": "webflow",
+   "name": "Webflow",
+   "archetype": "scaleup",
    "active": true
   },
   {
@@ -454,6 +1006,14 @@
    "ats": "ashby",
    "token": "zapier",
    "name": "Zapier",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "ashby:zip",
+   "ats": "ashby",
+   "token": "zip",
+   "name": "Zip",
    "archetype": "scaleup",
    "active": true
   },
@@ -490,10 +1050,26 @@
    "active": true
   },
   {
+   "id": "greenhouse:alpaca",
+   "ats": "greenhouse",
+   "token": "alpaca",
+   "name": "Alpaca",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "greenhouse:anthropic",
    "ats": "greenhouse",
    "token": "anthropic",
    "name": "Anthropic",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:apolloio",
+   "ats": "greenhouse",
+   "token": "apolloio",
+   "name": "Apollo.io",
    "archetype": "scaleup",
    "active": true
   },
@@ -538,6 +1114,14 @@
    "active": true
   },
   {
+   "id": "greenhouse:checkr",
+   "ats": "greenhouse",
+   "token": "checkr",
+   "name": "Checkr",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
    "id": "greenhouse:chime",
    "ats": "greenhouse",
    "token": "chime",
@@ -551,6 +1135,14 @@
    "token": "cloudflare",
    "name": "Cloudflare",
    "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:coast",
+   "ats": "greenhouse",
+   "token": "coast",
+   "name": "Coast",
+   "archetype": "early_startup",
    "active": true
   },
   {
@@ -674,6 +1266,14 @@
    "active": true
   },
   {
+   "id": "greenhouse:givecampus",
+   "ats": "greenhouse",
+   "token": "givecampus",
+   "name": "GiveCampus",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "greenhouse:glance",
    "ats": "greenhouse",
    "token": "glance",
@@ -706,10 +1306,26 @@
    "active": true
   },
   {
+   "id": "greenhouse:hackerrank",
+   "ats": "greenhouse",
+   "token": "hackerrank",
+   "name": "HackerRank",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
    "id": "greenhouse:hubspotjobs",
    "ats": "greenhouse",
    "token": "hubspotjobs",
    "name": "HubSpot",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:humaninterest",
+   "ats": "greenhouse",
+   "token": "humaninterest",
+   "name": "Human Interest",
    "archetype": "scaleup",
    "active": true
   },
@@ -751,6 +1367,14 @@
    "token": "jfrog",
    "name": "JFrog",
    "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "greenhouse:kalshi",
+   "ats": "greenhouse",
+   "token": "kalshi",
+   "name": "Kalshi",
+   "archetype": "early_startup",
    "active": true
   },
   {
@@ -810,6 +1434,14 @@
    "active": true
   },
   {
+   "id": "greenhouse:novacredit",
+   "ats": "greenhouse",
+   "token": "novacredit",
+   "name": "Nova Credit",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "greenhouse:observeai",
    "ats": "greenhouse",
    "token": "observeai",
@@ -850,6 +1482,14 @@
    "active": true
   },
   {
+   "id": "greenhouse:prolific",
+   "ats": "greenhouse",
+   "token": "prolific",
+   "name": "Prolific",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "greenhouse:purestorage",
    "ats": "greenhouse",
    "token": "purestorage",
@@ -866,11 +1506,27 @@
    "active": true
   },
   {
+   "id": "greenhouse:qventus",
+   "ats": "greenhouse",
+   "token": "qventus",
+   "name": "Qventus",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
    "id": "greenhouse:razorpaysoftwareprivatelimited",
    "ats": "greenhouse",
    "token": "razorpaysoftwareprivatelimited",
    "name": "Razorpay",
    "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "greenhouse:recidiviz",
+   "ats": "greenhouse",
+   "token": "recidiviz",
+   "name": "Recidiviz",
+   "archetype": "early_startup",
    "active": true
   },
   {
@@ -922,6 +1578,14 @@
    "active": true
   },
   {
+   "id": "greenhouse:sendbird",
+   "ats": "greenhouse",
+   "token": "sendbird",
+   "name": "Sendbird",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
    "id": "greenhouse:slice",
    "ats": "greenhouse",
    "token": "slice",
@@ -951,6 +1615,14 @@
    "token": "stripe",
    "name": "Stripe",
    "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "greenhouse:swayable",
+   "ats": "greenhouse",
+   "token": "swayable",
+   "name": "Swayable",
+   "archetype": "early_startup",
    "active": true
   },
   {
@@ -1010,11 +1682,35 @@
    "active": true
   },
   {
+   "id": "greenhouse:xendit",
+   "ats": "greenhouse",
+   "token": "xendit",
+   "name": "Xendit",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
    "id": "greenhouse:zscaler",
    "ats": "greenhouse",
    "token": "zscaler",
    "name": "Zscaler",
    "archetype": "enterprise",
+   "active": true
+  },
+  {
+   "id": "lever:bolster",
+   "ats": "lever",
+   "token": "bolster",
+   "name": "Bolster",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "lever:canarytechnologies",
+   "ats": "lever",
+   "token": "canarytechnologies",
+   "name": "Canary Technologies",
+   "archetype": "early_startup",
    "active": true
   },
   {
@@ -1090,6 +1786,14 @@
    "active": true
   },
   {
+   "id": "lever:multiplylabs",
+   "ats": "lever",
+   "token": "multiplylabs",
+   "name": "Multiply Labs",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
    "id": "lever:outreach",
    "ats": "lever",
    "token": "outreach",
@@ -1114,10 +1818,26 @@
    "active": true
   },
   {
+   "id": "lever:people-ai",
+   "ats": "lever",
+   "token": "people-ai",
+   "name": "People.ai",
+   "archetype": "scaleup",
+   "active": true
+  },
+  {
    "id": "lever:pocketfm",
    "ats": "lever",
    "token": "pocketfm",
    "name": "Pocket FM",
+   "archetype": "early_startup",
+   "active": true
+  },
+  {
+   "id": "lever:prosper",
+   "ats": "lever",
+   "token": "prosper",
+   "name": "Prosper",
    "archetype": "early_startup",
    "active": true
   },
@@ -1127,6 +1847,14 @@
    "token": "spotify",
    "name": "Spotify",
    "archetype": "maang",
+   "active": true
+  },
+  {
+   "id": "lever:tovala",
+   "ats": "lever",
+   "token": "tovala",
+   "name": "Tovala",
+   "archetype": "scaleup",
    "active": true
   },
   {
@@ -1143,6 +1871,14 @@
    "token": "zeta",
    "name": "Zeta",
    "archetype": "scaleup",
+   "active": true
+  },
+  {
+   "id": "workable:riot",
+   "ats": "workable",
+   "token": "riot",
+   "name": "Riot",
+   "archetype": "early_startup",
    "active": true
   },
   {
