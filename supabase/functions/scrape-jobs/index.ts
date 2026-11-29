@@ -70,7 +70,11 @@ Deno.serve(async (req) => {
           const hours = gate.monday ? 72 : 24 // Monday's call also covers the weekend
           const json = await getJson(adzunaUrl('in', 1, azId, azKey, gate.monday ? 4 : 2))
           const raw = normalizeAdzuna(json, keepFor(now, hours), 'in')
-          const rows = raw.map((r) => toRow(r, { id: 'adzuna', ats: 'adzuna' as any, token: 'in', name: r.company, archetype: null }, now, hours)).filter(Boolean)
+          // Skip companies we already read straight from their own job board: that copy links to the employer, this one only to Adzuna.
+      const key = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, '')
+      const { data: own } = await admin.from('tracked_companies').select('name')
+      const ours = new Set((own ?? []).map((c: { name: string }) => key(c.name)))
+      const rows = raw.filter((r) => !ours.has(key(r.company))).map((r) => toRow(r, { id: 'adzuna', ats: 'adzuna' as any, token: 'in', name: r.company, archetype: null }, now, hours)).filter(Boolean)
           if (rows.length) { const { error: e } = await admin.from('jobs').upsert(rows, { onConflict: 'id' }); if (e) throw new Error(e.message); out.stored = rows.length }
         }
       } catch (e) { out.error = String(e?.message ?? e).slice(0, 160) }
@@ -125,7 +129,10 @@ Deno.serve(async (req) => {
   // Adzuna (a licensed search API) switches on only when its keys are set. Each feed is independent: one failing never stops the others.
   const feeds: Record<string, { stored: number; error?: string; skipped?: string }> = {}
   const store = async (feed: string, token: string, raw: any[], now: Date) => { // eslint-disable-line @typescript-eslint/no-explicit-any
-    const rows = raw.map((r) => toRow(r, { id: feed, ats: feed as any, token, name: r.company, archetype: null }, now, WINDOW_HOURS)).filter(Boolean)
+    // A company we already read from its own job board is skipped here: that copy links straight to the employer.
+    const key = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, '')
+    const ours = new Set((companies ?? []).map((c: { name: string }) => key(c.name)))
+    const rows = raw.filter((r) => !ours.has(key(r.company))).map((r) => toRow(r, { id: feed, ats: feed as any, token, name: r.company, archetype: null }, now, WINDOW_HOURS)).filter(Boolean)
     if (rows.length) { const { error: e } = await admin.from('jobs').upsert(rows, { onConflict: 'id' }); if (e) throw new Error(e.message); feeds[feed].stored += rows.length }
   }
   const runFeed = async (feed: string, fn: (now: Date) => Promise<void>) => {

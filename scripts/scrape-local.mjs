@@ -137,7 +137,10 @@ async function feed(name, run) {
   feeds[name] = { stored: 0 }
   try {
     const now = new Date()
-    const mine = (await run(now)).map((r) => toRow(r, { id: name, ats: name, token: 'feed', name: r.company, archetype: null }, now, WINDOW)).filter(Boolean)
+    // Skip companies we already read from their own job board: that copy links straight to the employer.
+    const key = (v) => v.toLowerCase().replace(/[^a-z0-9]/g, '')
+    const ours = new Set(companies.map((c) => key(c.name)))
+    const mine = (await run(now)).filter((r) => !ours.has(key(r.company))).map((r) => toRow(r, { id: name, ats: name, token: 'feed', name: r.company, archetype: null }, now, WINDOW)).filter(Boolean)
     for (const r of mine) rows.set(r.id, r)
     feeds[name].stored = mine.length
   } catch (e) { feeds[name].error = String(e?.message ?? e).slice(0, 160) }

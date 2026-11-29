@@ -8,7 +8,7 @@ import { Icon } from '../components/Icon'
 import { AuthPrompt, LockCard } from '../components/Paywall'
 import { postedLabel } from '../lib/util'
 import '../styles/jobs.css'
-import { Facts, Logo, Score, Skills, LEVELS, MODES } from '../components/jobs/parts'
+import { Facts, Logo, Score, Skills, LEVELS, MODES, feedOf } from '../components/jobs/parts'
 import { cachedJobs, loadJobs } from '../lib/jobsStore'
 
 const PAGE = 15
@@ -53,7 +53,7 @@ function JobCard({ job, idx = 0 }: { idx?: number; job: Job }) {
         </div>
         <Score job={job} />
       </Link>
-      <a className="btn sm dark jc-apply" href={job.url} target="_blank" rel="noopener noreferrer">Apply <Icon name="external" size={14} /></a>
+      <a className="btn sm dark jc-apply" href={job.url} target="_blank" rel="noopener noreferrer">{feedOf(job) ? `View on ${feedOf(job)!.name}` : 'Apply'} <Icon name="external" size={14} /></a>
     </article>
   )
 }
