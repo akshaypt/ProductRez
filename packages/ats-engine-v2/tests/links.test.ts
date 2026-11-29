@@ -20,3 +20,17 @@ describe('contact links', () => {
     expect(r.data.basics.website || r.data.basics.portfolio).toContain('akshay.design')
   })
 })
+
+import { marketFromLocation } from '../src/engine/jobs'
+describe('remote roles open only to another country are not "remote anywhere"', () => {
+  it('drops Canada-only and other single-country remote roles', () => {
+    for (const l of ['Toronto - Remote; Ontario - Remote', 'Remote - Canada', 'Remote, Philippines', 'Remote (Europe)', 'Vancouver, BC - Remote', 'Remote - Colombia'])
+      expect(marketFromLocation(l).market, l).toBe('other')
+  })
+  it('keeps US, India and worldwide remote roles', () => {
+    expect(marketFromLocation('Remote').market).toBe('remote_global')
+    expect(marketFromLocation('Remote - Worldwide').market).toBe('remote_global')
+    expect(marketFromLocation('New York - Remote; Toronto - Remote').market).toBe('us')
+    expect(marketFromLocation('Remote, India').market).toBe('india')
+  })
+})

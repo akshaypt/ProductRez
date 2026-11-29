@@ -7,7 +7,71 @@
    "token": "1password",
    "name": "1Password",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:9-mothers",
+   "ats": "ashby",
+   "token": "9-mothers",
+   "name": "9 Mothers",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:abacum",
+   "ats": "ashby",
+   "token": "abacum",
+   "name": "Abacum",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:abridge",
+   "ats": "ashby",
+   "token": "abridge",
+   "name": "Abridge",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:abundant",
+   "ats": "ashby",
+   "token": "abundant",
+   "name": "Abundant",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:acorns",
+   "ats": "ashby",
+   "token": "acorns",
+   "name": "Acorns",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:adaptyv",
+   "ats": "ashby",
+   "token": "adaptyv",
+   "name": "Adaptyv",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:adthena",
+   "ats": "ashby",
+   "token": "adthena",
+   "name": "Adthena",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "ashby:afterquery",
@@ -15,7 +79,17 @@
    "token": "afterquery",
    "name": "AfterQuery",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:agentmail",
+   "ats": "ashby",
+   "token": "agentmail",
+   "name": "AgentMail",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:aios",
@@ -23,7 +97,26 @@
    "token": "aios",
    "name": "AIOS",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:aiprise",
+   "ats": "ashby",
+   "token": "aiprise",
+   "name": "AiPrise",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:airbyte",
+   "ats": "ashby",
+   "token": "airbyte",
+   "name": "Airbyte",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:airtable",
@@ -31,7 +124,26 @@
    "token": "airtable",
    "name": "Airtable",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:airwallex",
+   "ats": "ashby",
+   "token": "airwallex",
+   "name": "Airwallex",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:alan",
+   "ats": "ashby",
+   "token": "alan",
+   "name": "Alan",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:alchemy",
@@ -39,7 +151,17 @@
    "token": "alchemy",
    "name": "Alchemy",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:aleph",
+   "ats": "ashby",
+   "token": "aleph",
+   "name": "Aleph",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:amplitude",
@@ -47,7 +169,35 @@
    "token": "amplitude",
    "name": "Amplitude",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:anima",
+   "ats": "ashby",
+   "token": "anima",
+   "name": "Anima",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:anthrogen",
+   "ats": "ashby",
+   "token": "anthrogen",
+   "name": "Anthrogen",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:apify",
+   "ats": "ashby",
+   "token": "apify",
+   "name": "Apify",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:apollo",
@@ -55,7 +205,26 @@
    "token": "apollo",
    "name": "Apollo",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:applied",
+   "ats": "ashby",
+   "token": "applied",
+   "name": "Applied",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:arketa",
+   "ats": "ashby",
+   "token": "arketa",
+   "name": "Arketa",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:arq",
@@ -63,7 +232,17 @@
    "token": "arq",
    "name": "ARQ",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:artsy",
+   "ats": "ashby",
+   "token": "artsy",
+   "name": "Artsy",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "ashby:ashby",
@@ -71,7 +250,35 @@
    "token": "ashby",
    "name": "Ashby",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:asimov",
+   "ats": "ashby",
+   "token": "asimov",
+   "name": "Asimov",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:aspora",
+   "ats": "ashby",
+   "token": "aspora",
+   "name": "Aspora",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:astro-mechanica",
+   "ats": "ashby",
+   "token": "astro-mechanica",
+   "name": "Astro Mechanica",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:atlan",
@@ -79,7 +286,17 @@
    "token": "atlan",
    "name": "Atlan",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:atlas",
+   "ats": "ashby",
+   "token": "atlas",
+   "name": "Atlas",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:auctor",
@@ -87,7 +304,8 @@
    "token": "auctor",
    "name": "Auctor",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:aurelian",
@@ -95,7 +313,8 @@
    "token": "aurelian",
    "name": "Aurelian",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:avoca",
@@ -103,7 +322,17 @@
    "token": "avoca",
    "name": "Avoca",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:away",
+   "ats": "ashby",
+   "token": "away",
+   "name": "Away",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:axle-health",
@@ -111,7 +340,26 @@
    "token": "axle-health",
    "name": "Axle Health",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:backmarket",
+   "ats": "ashby",
+   "token": "backmarket",
+   "name": "Back Market",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:bankjoy",
+   "ats": "ashby",
+   "token": "bankjoy",
+   "name": "Bankjoy",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:baseten",
@@ -119,7 +367,8 @@
    "token": "baseten",
    "name": "Baseten",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:benchling",
@@ -127,7 +376,35 @@
    "token": "benchling",
    "name": "Benchling",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:benevity",
+   "ats": "ashby",
+   "token": "benevity",
+   "name": "Benevity",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:beyondreachlabs",
+   "ats": "ashby",
+   "token": "beyondreachlabs",
+   "name": "Beyond Reach Labs",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:blacksmith",
+   "ats": "ashby",
+   "token": "blacksmith",
+   "name": "Blacksmith",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:bland",
@@ -135,7 +412,62 @@
    "token": "bland",
    "name": "Bland AI",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:blissway",
+   "ats": "ashby",
+   "token": "blissway",
+   "name": "Blissway",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:boom",
+   "ats": "ashby",
+   "token": "boom",
+   "name": "Boom",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:braintrust",
+   "ats": "ashby",
+   "token": "braintrust",
+   "name": "Braintrust",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "ashby:bree",
+   "ats": "ashby",
+   "token": "bree",
+   "name": "Bree",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:brighterway",
+   "ats": "ashby",
+   "token": "brighterway",
+   "name": "Brighterway",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:brightwheel",
+   "ats": "ashby",
+   "token": "brightwheel",
+   "name": "brightwheel",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "ashby:bunkerhillhealth",
@@ -143,7 +475,17 @@
    "token": "bunkerhillhealth",
    "name": "Bunkerhill Health",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:camber",
+   "ats": "ashby",
+   "token": "camber",
+   "name": "Camber",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:cambio",
@@ -151,7 +493,8 @@
    "token": "cambio",
    "name": "Cambio",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:campfire",
@@ -159,7 +502,8 @@
    "token": "campfire",
    "name": "Campfire",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:candidhealth",
@@ -167,7 +511,8 @@
    "token": "candidhealth",
    "name": "Candid Health",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:captivateiq",
@@ -175,7 +520,17 @@
    "token": "captivateiq",
    "name": "CaptivateIQ",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:charge-robotics",
+   "ats": "ashby",
+   "token": "charge-robotics",
+   "name": "Charge Robotics",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:chariot",
@@ -183,7 +538,17 @@
    "token": "chariot",
    "name": "Chariot",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:chestnut",
+   "ats": "ashby",
+   "token": "chestnut",
+   "name": "Chestnut",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:cinder",
@@ -191,7 +556,62 @@
    "token": "cinder",
    "name": "Cinder",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:circleback",
+   "ats": "ashby",
+   "token": "circleback",
+   "name": "Circleback",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:circuithub",
+   "ats": "ashby",
+   "token": "circuithub",
+   "name": "CircuitHub",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:claim-health",
+   "ats": "ashby",
+   "token": "claim-health",
+   "name": "Claim Health",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:claimsorted",
+   "ats": "ashby",
+   "token": "claimsorted",
+   "name": "ClaimSorted",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:clair",
+   "ats": "ashby",
+   "token": "clair",
+   "name": "Clair",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "ashby:clarion",
+   "ats": "ashby",
+   "token": "clarion",
+   "name": "Clarion",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:classdojo",
@@ -199,7 +619,8 @@
    "token": "classdojo",
    "name": "ClassDojo",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:clerk",
@@ -207,7 +628,26 @@
    "token": "clerk",
    "name": "Clerk",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:clickhouse",
+   "ats": "ashby",
+   "token": "clickhouse",
+   "name": "ClickHouse",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:clickup",
+   "ats": "ashby",
+   "token": "clickup",
+   "name": "clickup.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:clipboard",
@@ -215,7 +655,35 @@
    "token": "clipboard",
    "name": "Clipboard",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:cloudbees",
+   "ats": "ashby",
+   "token": "cloudbees",
+   "name": "CloudBees",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:coderabbit",
+   "ats": "ashby",
+   "token": "coderabbit",
+   "name": "coderabbit.ai",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "ashby:codes-health",
+   "ats": "ashby",
+   "token": "codes-health",
+   "name": "Codes Health",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:cohere",
@@ -223,7 +691,35 @@
    "token": "cohere",
    "name": "Cohere",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:comena",
+   "ats": "ashby",
+   "token": "comena",
+   "name": "Comena",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:commure",
+   "ats": "ashby",
+   "token": "commure",
+   "name": "Commure",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:composio",
+   "ats": "ashby",
+   "token": "composio",
+   "name": "Composio",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:confido",
@@ -231,7 +727,35 @@
    "token": "confido",
    "name": "Confido",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:conveo",
+   "ats": "ashby",
+   "token": "conveo",
+   "name": "Conveo",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:convex-dev",
+   "ats": "ashby",
+   "token": "convex-dev",
+   "name": "convex.dev",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "ashby:cube",
+   "ats": "ashby",
+   "token": "cube",
+   "name": "Cube",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:curri",
@@ -239,7 +763,8 @@
    "token": "curri",
    "name": "Curri",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:cursor",
@@ -247,7 +772,17 @@
    "token": "cursor",
    "name": "Cursor",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:david-ai",
+   "ats": "ashby",
+   "token": "david-ai",
+   "name": "David AI",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:decagon",
@@ -255,7 +790,8 @@
    "token": "decagon",
    "name": "Decagon",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:deel",
@@ -263,7 +799,8 @@
    "token": "deel",
    "name": "Deel",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:deepgram",
@@ -271,7 +808,26 @@
    "token": "deepgram",
    "name": "Deepgram",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:diligencesquared",
+   "ats": "ashby",
+   "token": "diligencesquared",
+   "name": "DiligenceSquared",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:ditto",
+   "ats": "ashby",
+   "token": "ditto",
+   "name": "Ditto",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:docker",
@@ -279,7 +835,26 @@
    "token": "docker",
    "name": "Docker",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:doctolib",
+   "ats": "ashby",
+   "token": "doctolib",
+   "name": "Doctolib",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:doppler",
+   "ats": "ashby",
+   "token": "doppler",
+   "name": "Doppler",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:double",
@@ -287,7 +862,8 @@
    "token": "double",
    "name": "Double",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:drata",
@@ -295,7 +871,8 @@
    "token": "drata",
    "name": "Drata",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:duffel",
@@ -303,7 +880,26 @@
    "token": "duffel",
    "name": "Duffel",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:eightsleep",
+   "ats": "ashby",
+   "token": "eightsleep",
+   "name": "Eight Sleep",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:ekarobotics",
+   "ats": "ashby",
+   "token": "ekarobotics",
+   "name": "Eka Robotics",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:elevenlabs",
@@ -311,7 +907,89 @@
    "token": "elevenlabs",
    "name": "ElevenLabs",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:eliseai",
+   "ats": "ashby",
+   "token": "eliseai",
+   "name": "EliseAI",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:ello",
+   "ats": "ashby",
+   "token": "ello",
+   "name": "Ello",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:eloquentai",
+   "ats": "ashby",
+   "token": "eloquentai",
+   "name": "Eloquent AI",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:elyos",
+   "ats": "ashby",
+   "token": "elyos",
+   "name": "Elyos AI",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:encord",
+   "ats": "ashby",
+   "token": "encord",
+   "name": "Encord",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:epidemic-sound",
+   "ats": "ashby",
+   "token": "epidemic-sound",
+   "name": "Epidemic Sound",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:etched",
+   "ats": "ashby",
+   "token": "etched",
+   "name": "Etched",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:exa",
+   "ats": "ashby",
+   "token": "exa",
+   "name": "Exa",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:feathery",
+   "ats": "ashby",
+   "token": "feathery",
+   "name": "Feathery",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:fieldguide",
@@ -319,7 +997,26 @@
    "token": "fieldguide",
    "name": "Fieldguide",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:finni-health",
+   "ats": "ashby",
+   "token": "finni-health",
+   "name": "Finni Health",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:firecrawl",
+   "ats": "ashby",
+   "token": "firecrawl",
+   "name": "Firecrawl",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:fireworks",
@@ -327,7 +1024,35 @@
    "token": "fireworks",
    "name": "Fireworks",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:firstwork",
+   "ats": "ashby",
+   "token": "firstwork",
+   "name": "FirstWork",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:flai",
+   "ats": "ashby",
+   "token": "flai",
+   "name": "Flai",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:fleek",
+   "ats": "ashby",
+   "token": "fleek",
+   "name": "Fleek",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:flint",
@@ -335,7 +1060,17 @@
    "token": "flint",
    "name": "Flint",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:flock",
+   "ats": "ashby",
+   "token": "flock",
+   "name": "flock.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:flutterflow",
@@ -343,7 +1078,35 @@
    "token": "flutterflow",
    "name": "FlutterFlow",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:fonoa",
+   "ats": "ashby",
+   "token": "fonoa",
+   "name": "Fonoa",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:formal",
+   "ats": "ashby",
+   "token": "formal",
+   "name": "Formal",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:forto",
+   "ats": "ashby",
+   "token": "forto",
+   "name": "Forto",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:fours",
@@ -351,7 +1114,8 @@
    "token": "fours",
    "name": "Fours",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:freshpaint",
@@ -359,7 +1123,8 @@
    "token": "freshpaint",
    "name": "Freshpaint",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:fullstory",
@@ -367,7 +1132,8 @@
    "token": "fullstory",
    "name": "FullStory",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:furtherai",
@@ -375,7 +1141,44 @@
    "token": "furtherai",
    "name": "FurtherAI",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:gamma",
+   "ats": "ashby",
+   "token": "gamma",
+   "name": "Gamma",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:garage",
+   "ats": "ashby",
+   "token": "garage",
+   "name": "Garage",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:gecko-robotics",
+   "ats": "ashby",
+   "token": "gecko-robotics",
+   "name": "Gecko Robotics",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:getyourguide",
+   "ats": "ashby",
+   "token": "getyourguide",
+   "name": "GetYourGuide",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:gigs",
@@ -383,7 +1186,26 @@
    "token": "gigs",
    "name": "Gigs",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:glide",
+   "ats": "ashby",
+   "token": "glide",
+   "name": "Glide",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:goteleport",
+   "ats": "ashby",
+   "token": "goteleport",
+   "name": "Teleport",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:goveagle",
@@ -391,7 +1213,17 @@
    "token": "goveagle",
    "name": "GovEagle",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:granola",
+   "ats": "ashby",
+   "token": "granola",
+   "name": "Granola",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:greatquestion",
@@ -399,7 +1231,26 @@
    "token": "greatquestion",
    "name": "Great Question",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:greptile",
+   "ats": "ashby",
+   "token": "greptile",
+   "name": "Greptile",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:gumloop",
+   "ats": "ashby",
+   "token": "gumloop",
+   "name": "Gumloop",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:harperinsure",
@@ -407,7 +1258,8 @@
    "token": "harperinsure",
    "name": "Harper",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:harvey",
@@ -415,7 +1267,26 @@
    "token": "harvey",
    "name": "Harvey",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:headway",
+   "ats": "ashby",
+   "token": "headway",
+   "name": "Headway",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:hedge",
+   "ats": "ashby",
+   "token": "hedge",
+   "name": "Hedge",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:hex",
@@ -423,7 +1294,26 @@
    "token": "hex",
    "name": "Hex",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:hinge-health",
+   "ats": "ashby",
+   "token": "hinge-health",
+   "name": "Hinge Health",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:hivemq",
+   "ats": "ashby",
+   "token": "hivemq",
+   "name": "HiveMQ",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:homebase",
@@ -431,7 +1321,26 @@
    "token": "homebase",
    "name": "Homebase",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:hopper",
+   "ats": "ashby",
+   "token": "hopper",
+   "name": "Hopper",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:hoxhunt",
+   "ats": "ashby",
+   "token": "hoxhunt",
+   "name": "HoxHunt",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "ashby:hud",
@@ -439,7 +1348,26 @@
    "token": "hud",
    "name": "HUD",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:humaans",
+   "ats": "ashby",
+   "token": "humaans",
+   "name": "Humaans",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:humanarchive",
+   "ats": "ashby",
+   "token": "humanarchive",
+   "name": "Human Archive",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:hyperbound",
@@ -447,7 +1375,17 @@
    "token": "hyperbound",
    "name": "Hyperbound",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:illumio",
+   "ats": "ashby",
+   "token": "illumio",
+   "name": "Illumio",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:infisical",
@@ -455,7 +1393,44 @@
    "token": "infisical",
    "name": "Infisical",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:influxdata",
+   "ats": "ashby",
+   "token": "influxdata",
+   "name": "InfluxData",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:injective",
+   "ats": "ashby",
+   "token": "injective",
+   "name": "Injective",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:interfere",
+   "ats": "ashby",
+   "token": "interfere",
+   "name": "Interfere",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:iterable",
+   "ats": "ashby",
+   "token": "iterable",
+   "name": "Iterable",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:jiga",
@@ -463,7 +1438,8 @@
    "token": "jiga",
    "name": "Jiga",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:juicebox",
@@ -471,7 +1447,80 @@
    "token": "juicebox",
    "name": "Juicebox",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:junction",
+   "ats": "ashby",
+   "token": "junction",
+   "name": "Junction",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:kalshi",
+   "ats": "ashby",
+   "token": "kalshi",
+   "name": "Kalshi",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:kastle",
+   "ats": "ashby",
+   "token": "kastle",
+   "name": "Kastle",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:kernel",
+   "ats": "ashby",
+   "token": "kernel",
+   "name": "KERNEL",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:kiwi-com",
+   "ats": "ashby",
+   "token": "kiwi-com",
+   "name": "Kiwi.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:klarify",
+   "ats": "ashby",
+   "token": "klarify",
+   "name": "Klarify",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:kombo",
+   "ats": "ashby",
+   "token": "kombo",
+   "name": "Kombo",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:kong",
+   "ats": "ashby",
+   "token": "kong",
+   "name": "Kong",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "ashby:kustomer",
@@ -479,7 +1528,35 @@
    "token": "kustomer",
    "name": "Kustomer",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:lambda",
+   "ats": "ashby",
+   "token": "lambda",
+   "name": "Lambda",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "ashby:lance",
+   "ats": "ashby",
+   "token": "lance",
+   "name": "Lance",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:lancedb",
+   "ats": "ashby",
+   "token": "lancedb",
+   "name": "LanceDB",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:langchain",
@@ -487,7 +1564,26 @@
    "token": "langchain",
    "name": "LangChain",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:langdock",
+   "ats": "ashby",
+   "token": "langdock",
+   "name": "Langdock",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:lapel",
+   "ats": "ashby",
+   "token": "lapel",
+   "name": "Lapel",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:latent",
@@ -495,7 +1591,8 @@
    "token": "latent",
    "name": "Latent",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:launchdarkly",
@@ -503,7 +1600,26 @@
    "token": "launchdarkly",
    "name": "LaunchDarkly",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:ledger",
+   "ats": "ashby",
+   "token": "ledger",
+   "name": "Ledger",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:legionhealth",
+   "ats": "ashby",
+   "token": "legionhealth",
+   "name": "Legion Health",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:legora",
@@ -511,7 +1627,17 @@
    "token": "legora",
    "name": "Legora",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:lemfi",
+   "ats": "ashby",
+   "token": "lemfi",
+   "name": "LemFi",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:linear",
@@ -519,7 +1645,26 @@
    "token": "linear",
    "name": "Linear",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:litellm",
+   "ats": "ashby",
+   "token": "litellm",
+   "name": "LiteLLM",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:litmus",
+   "ats": "ashby",
+   "token": "litmus",
+   "name": "Litmus",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "ashby:loom",
@@ -527,7 +1672,17 @@
    "token": "loom",
    "name": "Loom",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:lucis",
+   "ats": "ashby",
+   "token": "lucis",
+   "name": "Lucis",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:luminai",
@@ -535,7 +1690,71 @@
    "token": "luminai",
    "name": "Luminai",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:lunar",
+   "ats": "ashby",
+   "token": "lunar",
+   "name": "Lunar",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:mach9",
+   "ats": "ashby",
+   "token": "mach9",
+   "name": "Mach9",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:magic",
+   "ats": "ashby",
+   "token": "magic",
+   "name": "Magic",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:mapbox",
+   "ats": "ashby",
+   "token": "mapbox",
+   "name": "Mapbox",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:megazone",
+   "ats": "ashby",
+   "token": "megazone",
+   "name": "MEGAZONE",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:mercor",
+   "ats": "ashby",
+   "token": "mercor",
+   "name": "Mercor",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:mercura",
+   "ats": "ashby",
+   "token": "mercura",
+   "name": "Mercura",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:mercury",
@@ -543,7 +1762,17 @@
    "token": "mercury",
    "name": "Mercury",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:metriport",
+   "ats": "ashby",
+   "token": "metriport",
+   "name": "Metriport",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:middesk",
@@ -551,7 +1780,17 @@
    "token": "middesk",
    "name": "Middesk",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:miro",
+   "ats": "ashby",
+   "token": "miro",
+   "name": "Miro",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:modal",
@@ -559,7 +1798,8 @@
    "token": "modal",
    "name": "Modal",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:moderntreasury",
@@ -567,7 +1807,35 @@
    "token": "moderntreasury",
    "name": "Modern Treasury",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:mollie",
+   "ats": "ashby",
+   "token": "mollie",
+   "name": "Mollie",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:mural",
+   "ats": "ashby",
+   "token": "mural",
+   "name": "Mural",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:nash",
+   "ats": "ashby",
+   "token": "nash",
+   "name": "Nash",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:navi",
@@ -575,7 +1843,53 @@
    "token": "navi",
    "name": "Navi",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:nectar",
+   "ats": "ashby",
+   "token": "nectar",
+   "name": "Nectar",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:neofinancial",
+   "ats": "ashby",
+   "token": "neofinancial",
+   "name": "Neo Financial",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:nerdwallet",
+   "ats": "ashby",
+   "token": "nerdwallet",
+   "name": "NerdWallet",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:nord-security",
+   "ats": "ashby",
+   "token": "nord-security",
+   "name": "Nord Security",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:northwoodspace",
+   "ats": "ashby",
+   "token": "northwoodspace",
+   "name": "Northwood Space",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:notion",
@@ -583,7 +1897,17 @@
    "token": "notion",
    "name": "Notion",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:nousresearch",
+   "ats": "ashby",
+   "token": "nousresearch",
+   "name": "Nous Research",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:novig",
@@ -591,7 +1915,8 @@
    "token": "novig",
    "name": "Novig",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:nox-metals",
@@ -599,7 +1924,53 @@
    "token": "nox-metals",
    "name": "Nox Metals",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:nubank",
+   "ats": "ashby",
+   "token": "nubank",
+   "name": "Nubank",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:numeral",
+   "ats": "ashby",
+   "token": "numeral",
+   "name": "Numeral",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:oaknorth",
+   "ats": "ashby",
+   "token": "oaknorth",
+   "name": "OakNorth",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:odys-aviation",
+   "ats": "ashby",
+   "token": "odys-aviation",
+   "name": "Odys Aviation",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:onebrief",
+   "ats": "ashby",
+   "token": "onebrief",
+   "name": "Onebrief",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:oneleet",
@@ -607,7 +1978,8 @@
    "token": "oneleet",
    "name": "Oneleet",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:openai",
@@ -615,7 +1987,26 @@
    "token": "openai",
    "name": "OpenAI",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:openrouter",
+   "ats": "ashby",
+   "token": "openrouter",
+   "name": "OpenRouter",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "ashby:outschool",
+   "ats": "ashby",
+   "token": "outschool",
+   "name": "Outschool",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:outset",
@@ -623,7 +2014,53 @@
    "token": "outset",
    "name": "Outset",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:overview",
+   "ats": "ashby",
+   "token": "overview",
+   "name": "Overview",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:padlet",
+   "ats": "ashby",
+   "token": "padlet",
+   "name": "Padlet",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:pariveda",
+   "ats": "ashby",
+   "token": "pariveda",
+   "name": "Pariveda Solutions",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:patreon",
+   "ats": "ashby",
+   "token": "patreon",
+   "name": "Patreon",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:paxos",
+   "ats": "ashby",
+   "token": "paxos",
+   "name": "Paxos",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:permitflow",
@@ -631,7 +2068,8 @@
    "token": "permitflow",
    "name": "PermitFlow",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:perplexity",
@@ -639,7 +2077,8 @@
    "token": "perplexity",
    "name": "Perplexity",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:persona",
@@ -647,7 +2086,35 @@
    "token": "persona",
    "name": "Persona",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:phoenix",
+   "ats": "ashby",
+   "token": "phoenix",
+   "name": "Phoenix",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:phonely",
+   "ats": "ashby",
+   "token": "phonely",
+   "name": "Phonely",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:photoroom",
+   "ats": "ashby",
+   "token": "photoroom",
+   "name": "Photoroom",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:pinecone",
@@ -655,7 +2122,17 @@
    "token": "pinecone",
    "name": "Pinecone",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:pivotal",
+   "ats": "ashby",
+   "token": "pivotal",
+   "name": "Pivotal",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:plaid",
@@ -663,7 +2140,62 @@
    "token": "plaid",
    "name": "Plaid",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:plane",
+   "ats": "ashby",
+   "token": "plane",
+   "name": "Plane",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:pleo",
+   "ats": "ashby",
+   "token": "pleo",
+   "name": "Pleo",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:pocket",
+   "ats": "ashby",
+   "token": "pocket",
+   "name": "Pocket",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:pointone",
+   "ats": "ashby",
+   "token": "pointone",
+   "name": "PointOne",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:poki",
+   "ats": "ashby",
+   "token": "poki",
+   "name": "Poki",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:posh",
+   "ats": "ashby",
+   "token": "posh",
+   "name": "Posh",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:posthog",
@@ -671,7 +2203,26 @@
    "token": "posthog",
    "name": "PostHog",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:probablygenetic",
+   "ats": "ashby",
+   "token": "probablygenetic",
+   "name": "Probably Genetic",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:promise",
+   "ats": "ashby",
+   "token": "promise",
+   "name": "Promise",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:pylon",
@@ -679,7 +2230,17 @@
    "token": "pylon",
    "name": "Pylon",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:qonto",
+   "ats": "ashby",
+   "token": "qonto",
+   "name": "Qonto",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:quindar",
@@ -687,7 +2248,17 @@
    "token": "quindar",
    "name": "Quindar",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:quora",
+   "ats": "ashby",
+   "token": "quora",
+   "name": "Quora",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:radar",
@@ -695,7 +2266,17 @@
    "token": "radar",
    "name": "RADAR",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:raindrop",
+   "ats": "ashby",
+   "token": "raindrop",
+   "name": "Raindrop.io",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:ramp",
@@ -703,7 +2284,35 @@
    "token": "ramp",
    "name": "Ramp",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:reacher",
+   "ats": "ashby",
+   "token": "reacher",
+   "name": "Reacher",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:reaktor",
+   "ats": "ashby",
+   "token": "reaktor",
+   "name": "Reaktor",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:red-gate",
+   "ats": "ashby",
+   "token": "red-gate",
+   "name": "Redgate",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "ashby:reducto",
@@ -711,7 +2320,26 @@
    "token": "reducto",
    "name": "Reducto",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:relling",
+   "ats": "ashby",
+   "token": "relling",
+   "name": "Relling",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:render",
+   "ats": "ashby",
+   "token": "render",
+   "name": "Render",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:replit",
@@ -719,7 +2347,35 @@
    "token": "replit",
    "name": "Replit",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:rescale",
+   "ats": "ashby",
+   "token": "rescale",
+   "name": "Rescale",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:resend",
+   "ats": "ashby",
+   "token": "resend",
+   "name": "Resend",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:retell-ai",
+   "ats": "ashby",
+   "token": "retell-ai",
+   "name": "Retell AI",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:revenuecat",
@@ -727,7 +2383,53 @@
    "token": "revenuecat",
    "name": "RevenueCat",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:rivet",
+   "ats": "ashby",
+   "token": "rivet",
+   "name": "Rivet",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:rivia",
+   "ats": "ashby",
+   "token": "rivia",
+   "name": "Rivia.AI",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:roboflow",
+   "ats": "ashby",
+   "token": "roboflow",
+   "name": "Roboflow",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:rohlik",
+   "ats": "ashby",
+   "token": "rohlik",
+   "name": "Rohlik",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:runtrellis",
+   "ats": "ashby",
+   "token": "runtrellis",
+   "name": "Trellis AI",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:runway",
@@ -735,7 +2437,17 @@
    "token": "runway",
    "name": "Runway",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:safetykit",
+   "ats": "ashby",
+   "token": "safetykit",
+   "name": "SafetyKit",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:salient",
@@ -743,7 +2455,26 @@
    "token": "salient",
    "name": "Salient",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:sandboxaq",
+   "ats": "ashby",
+   "token": "sandboxaq",
+   "name": "SandboxAQ",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:sanity",
+   "ats": "ashby",
+   "token": "sanity",
+   "name": "Sanity.io",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "ashby:sardine",
@@ -751,7 +2482,8 @@
    "token": "sardine",
    "name": "Sardine",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:sarvam",
@@ -759,7 +2491,8 @@
    "token": "sarvam",
    "name": "Sarvam AI",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:scaler",
@@ -767,7 +2500,35 @@
    "token": "scaler",
    "name": "Scaler",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:searchapi",
+   "ats": "ashby",
+   "token": "searchapi",
+   "name": "SearchApi",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:semgrep",
+   "ats": "ashby",
+   "token": "semgrep",
+   "name": "semgrep",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "ashby:sensor-tower",
+   "ats": "ashby",
+   "token": "sensor-tower",
+   "name": "Sensor Tower",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "ashby:sentry",
@@ -775,7 +2536,8 @@
    "token": "sentry",
    "name": "Sentry",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:shepherd",
@@ -783,7 +2545,17 @@
    "token": "shepherd",
    "name": "Shepherd",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:shortstory",
+   "ats": "ashby",
+   "token": "shortstory",
+   "name": "Short Story",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:sierra",
@@ -791,7 +2563,8 @@
    "token": "sierra",
    "name": "Sierra",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:sieve",
@@ -799,7 +2572,8 @@
    "token": "sieve",
    "name": "Sieve",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:signoz",
@@ -807,7 +2581,44 @@
    "token": "signoz",
    "name": "SigNoz",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:simetrik",
+   "ats": "ashby",
+   "token": "simetrik",
+   "name": "Simetrik",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:simile",
+   "ats": "ashby",
+   "token": "simile",
+   "name": "Simile",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:simple-ai",
+   "ats": "ashby",
+   "token": "simple-ai",
+   "name": "Simple AI",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:skydropx",
+   "ats": "ashby",
+   "token": "skydropx",
+   "name": "SkydropX",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:snowflake",
@@ -815,7 +2626,8 @@
    "token": "snowflake",
    "name": "Snowflake",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:snyk",
@@ -823,7 +2635,62 @@
    "token": "snyk",
    "name": "Snyk",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:socket",
+   "ats": "ashby",
+   "token": "socket",
+   "name": "Socket",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:socure",
+   "ats": "ashby",
+   "token": "socure",
+   "name": "Socure",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:sola",
+   "ats": "ashby",
+   "token": "sola",
+   "name": "Sola",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:solidroad",
+   "ats": "ashby",
+   "token": "solidroad",
+   "name": "Solidroad",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:solstice",
+   "ats": "ashby",
+   "token": "solstice",
+   "name": "Solstice",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:solveintelligence",
+   "ats": "ashby",
+   "token": "solveintelligence",
+   "name": "Solve Intelligence",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:spade",
@@ -831,7 +2698,8 @@
    "token": "spade",
    "name": "Spade",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:speak",
@@ -839,7 +2707,35 @@
    "token": "speak",
    "name": "Speak",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:spellbrush",
+   "ats": "ashby",
+   "token": "spellbrush",
+   "name": "Spellbrush",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:sphere",
+   "ats": "ashby",
+   "token": "sphere",
+   "name": "Sphere",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:spoton",
+   "ats": "ashby",
+   "token": "spoton",
+   "name": "SpotOn",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:spruceid",
@@ -847,7 +2743,17 @@
    "token": "spruceid",
    "name": "SpruceID",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:stepful",
+   "ats": "ashby",
+   "token": "stepful",
+   "name": "Stepful",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:stytch",
@@ -855,7 +2761,26 @@
    "token": "stytch",
    "name": "Stytch",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:substack",
+   "ats": "ashby",
+   "token": "substack",
+   "name": "Substack",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:suno",
+   "ats": "ashby",
+   "token": "suno",
+   "name": "Suno",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:supabase",
@@ -863,7 +2788,53 @@
    "token": "supabase",
    "name": "Supabase",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:surveymonkey",
+   "ats": "ashby",
+   "token": "surveymonkey",
+   "name": "SurveyMonkey.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "ashby:svix",
+   "ats": "ashby",
+   "token": "svix",
+   "name": "Svix",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:switchboard",
+   "ats": "ashby",
+   "token": "switchboard",
+   "name": "Switchboard",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:sygaldry-technologies",
+   "ats": "ashby",
+   "token": "sygaldry-technologies",
+   "name": "Sygaldry Technologies",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:synthesia",
+   "ats": "ashby",
+   "token": "synthesia",
+   "name": "Synthesia",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:tailor",
@@ -871,7 +2842,8 @@
    "token": "tailor",
    "name": "Tailor",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:taktile",
@@ -879,7 +2851,8 @@
    "token": "taktile",
    "name": "Taktile",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:tavus",
@@ -887,7 +2860,8 @@
    "token": "tavus",
    "name": "Tavus",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:tekion",
@@ -895,7 +2869,17 @@
    "token": "tekion",
    "name": "Tekion",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:telli",
+   "ats": "ashby",
+   "token": "telli",
+   "name": "telli",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:tennr",
@@ -903,7 +2887,71 @@
    "token": "tennr",
    "name": "Tennr",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:thndr",
+   "ats": "ashby",
+   "token": "thndr",
+   "name": "Thndr",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:thumbtack",
+   "ats": "ashby",
+   "token": "thumbtack",
+   "name": "Thumbtack",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:toku",
+   "ats": "ashby",
+   "token": "toku",
+   "name": "Toku",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:top-hat",
+   "ats": "ashby",
+   "token": "top-hat",
+   "name": "Top Hat",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:town",
+   "ats": "ashby",
+   "token": "town",
+   "name": "Town",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:tremendous",
+   "ats": "ashby",
+   "token": "tremendous",
+   "name": "Tremendous",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:triomics",
+   "ats": "ashby",
+   "token": "triomics",
+   "name": "Triomics",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:trm-labs",
@@ -911,7 +2959,71 @@
    "token": "trm-labs",
    "name": "TRM Labs",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:truelinkfinancial",
+   "ats": "ashby",
+   "token": "truelinkfinancial",
+   "name": "True Link",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:trulioo",
+   "ats": "ashby",
+   "token": "trulioo",
+   "name": "Trulioo",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:trustly",
+   "ats": "ashby",
+   "token": "trustly",
+   "name": "Trustly",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:turion-space",
+   "ats": "ashby",
+   "token": "turion-space",
+   "name": "Turion Space",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:twenty",
+   "ats": "ashby",
+   "token": "twenty",
+   "name": "Twenty",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:uberall",
+   "ats": "ashby",
+   "token": "uberall",
+   "name": "uberall",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:uipath",
+   "ats": "ashby",
+   "token": "uipath",
+   "name": "UiPath",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:unit",
@@ -919,7 +3031,17 @@
    "token": "unit",
    "name": "Unit",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:uplane",
+   "ats": "ashby",
+   "token": "uplane",
+   "name": "Uplane",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:vanta",
@@ -927,7 +3049,8 @@
    "token": "vanta",
    "name": "Vanta",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:vapi",
@@ -935,7 +3058,26 @@
    "token": "vapi",
    "name": "Vapi",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:variance",
+   "ats": "ashby",
+   "token": "variance",
+   "name": "Variance",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:verahealth",
+   "ats": "ashby",
+   "token": "verahealth",
+   "name": "Vera Health",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:vercel",
@@ -943,7 +3085,17 @@
    "token": "vercel",
    "name": "Vercel",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:versemedical",
+   "ats": "ashby",
+   "token": "versemedical",
+   "name": "Verse Medical",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:vetcove",
@@ -951,7 +3103,26 @@
    "token": "vetcove",
    "name": "Vetcove",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:virtahealth",
+   "ats": "ashby",
+   "token": "virtahealth",
+   "name": "Virta Health",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:vitalize",
+   "ats": "ashby",
+   "token": "vitalize",
+   "name": "Vitalize",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:voize",
@@ -959,7 +3130,53 @@
    "token": "voize",
    "name": "voize",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:voodoo",
+   "ats": "ashby",
+   "token": "voodoo",
+   "name": "Voodoo",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:vooma",
+   "ats": "ashby",
+   "token": "vooma",
+   "name": "Vooma",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:vori",
+   "ats": "ashby",
+   "token": "vori",
+   "name": "Vori",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:wafer",
+   "ats": "ashby",
+   "token": "wafer",
+   "name": "Wafer",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:warp",
+   "ats": "ashby",
+   "token": "warp",
+   "name": "Warp",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:watershed",
@@ -967,7 +3184,35 @@
    "token": "watershed",
    "name": "Watershed",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:wayflyer",
+   "ats": "ashby",
+   "token": "wayflyer",
+   "name": "Wayflyer",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:wealthsimple",
+   "ats": "ashby",
+   "token": "wealthsimple",
+   "name": "Wealthsimple",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "ashby:weave",
+   "ats": "ashby",
+   "token": "weave",
+   "name": "Weave",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "ashby:weaviate",
@@ -975,7 +3220,8 @@
    "token": "weaviate",
    "name": "Weaviate",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:webflow",
@@ -983,7 +3229,17 @@
    "token": "webflow",
    "name": "Webflow",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:whoop",
+   "ats": "ashby",
+   "token": "whoop",
+   "name": "WHOOP",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:wiz",
@@ -991,7 +3247,35 @@
    "token": "wiz",
    "name": "Wiz",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:wonderful",
+   "ats": "ashby",
+   "token": "wonderful",
+   "name": "Wonderful",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:wonderly",
+   "ats": "ashby",
+   "token": "wonderly",
+   "name": "Wonderly",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:workhuman",
+   "ats": "ashby",
+   "token": "workhuman",
+   "name": "Workhuman",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:workos",
@@ -999,7 +3283,8 @@
    "token": "workos",
    "name": "WorkOS",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "ashby:zapier",
@@ -1007,7 +3292,44 @@
    "token": "zapier",
    "name": "Zapier",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "ashby:zego",
+   "ats": "ashby",
+   "token": "zego",
+   "name": "Zego",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "ashby:zeit-ai",
+   "ats": "ashby",
+   "token": "zeit-ai",
+   "name": "Zeit AI",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:ziina",
+   "ats": "ashby",
+   "token": "ziina",
+   "name": "Ziina",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "ashby:zilch",
+   "ats": "ashby",
+   "token": "zilch",
+   "name": "Zilch",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "ashby:zip",
@@ -1015,7 +3337,53 @@
    "token": "zip",
    "name": "Zip",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:6sense",
+   "ats": "greenhouse",
+   "token": "6sense",
+   "name": "6sense",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:abnormalsecurity",
+   "ats": "greenhouse",
+   "token": "abnormalsecurity",
+   "name": "Abnormal Security",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:aclu",
+   "ats": "greenhouse",
+   "token": "aclu",
+   "name": "ACLU",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:acumen",
+   "ats": "greenhouse",
+   "token": "acumen",
+   "name": "Acumen",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:adyen",
+   "ats": "greenhouse",
+   "token": "adyen",
+   "name": "Adyen",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:affirm",
@@ -1023,7 +3391,8 @@
    "token": "affirm",
    "name": "Affirm",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:agoda",
@@ -1031,7 +3400,8 @@
    "token": "agoda",
    "name": "Agoda",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:airbnb",
@@ -1039,7 +3409,8 @@
    "token": "airbnb",
    "name": "Airbnb",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:airtable",
@@ -1047,7 +3418,35 @@
    "token": "airtable",
    "name": "Airtable",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:akidolabs",
+   "ats": "greenhouse",
+   "token": "akidolabs",
+   "name": "Akido Labs",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:albedo",
+   "ats": "greenhouse",
+   "token": "albedo",
+   "name": "Albedo",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:algolia",
+   "ats": "greenhouse",
+   "token": "algolia",
+   "name": "Algolia",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:alpaca",
@@ -1055,7 +3454,53 @@
    "token": "alpaca",
    "name": "Alpaca",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:alphasense",
+   "ats": "greenhouse",
+   "token": "alphasense",
+   "name": "AlphaSense",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:alphasights",
+   "ats": "greenhouse",
+   "token": "alphasights",
+   "name": "AlphaSights",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:amwins",
+   "ats": "greenhouse",
+   "token": "amwins",
+   "name": "AmWINS Group",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:andurilindustries",
+   "ats": "greenhouse",
+   "token": "andurilindustries",
+   "name": "Anduril Industries",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:ansabiotechnologies",
+   "ats": "greenhouse",
+   "token": "ansabiotechnologies",
+   "name": "Ansa Biotechnologies",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:anthropic",
@@ -1063,7 +3508,17 @@
    "token": "anthropic",
    "name": "Anthropic",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:anydesk",
+   "ats": "greenhouse",
+   "token": "anydesk",
+   "name": "AnyDesk",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "greenhouse:apolloio",
@@ -1071,7 +3526,44 @@
    "token": "apolloio",
    "name": "Apollo.io",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:appdirect",
+   "ats": "greenhouse",
+   "token": "appdirect",
+   "name": "AppDirect",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:applovin",
+   "ats": "greenhouse",
+   "token": "applovin",
+   "name": "AppLovin",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:appsflyer",
+   "ats": "greenhouse",
+   "token": "appsflyer",
+   "name": "AppsFlyer",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:array",
+   "ats": "greenhouse",
+   "token": "array",
+   "name": "Array Labs",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:asana",
@@ -1079,7 +3571,134 @@
    "token": "asana",
    "name": "Asana",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:assemblyai",
+   "ats": "greenhouse",
+   "token": "assemblyai",
+   "name": "AssemblyAI",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:astranis",
+   "ats": "greenhouse",
+   "token": "astranis",
+   "name": "Astranis",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:attain",
+   "ats": "greenhouse",
+   "token": "attain",
+   "name": "Attain",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:autoscout24",
+   "ats": "greenhouse",
+   "token": "autoscout24",
+   "name": "AutoScout24",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:axiom",
+   "ats": "greenhouse",
+   "token": "axiom",
+   "name": "Axiom",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "greenhouse:axios",
+   "ats": "greenhouse",
+   "token": "axios",
+   "name": "Axios",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:axle",
+   "ats": "greenhouse",
+   "token": "axle",
+   "name": "Axle",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:axonius",
+   "ats": "greenhouse",
+   "token": "axonius",
+   "name": "Axonius",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:backblaze",
+   "ats": "greenhouse",
+   "token": "backblaze",
+   "name": "backblaze.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "greenhouse:bandwidth",
+   "ats": "greenhouse",
+   "token": "bandwidth",
+   "name": "Bandwidth",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "greenhouse:betterment",
+   "ats": "greenhouse",
+   "token": "betterment",
+   "name": "Betterment",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:bigid",
+   "ats": "greenhouse",
+   "token": "bigid",
+   "name": "BigID",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:bitmovin",
+   "ats": "greenhouse",
+   "token": "bitmovin",
+   "name": "Bitmovin",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:bitpanda",
+   "ats": "greenhouse",
+   "token": "bitpanda",
+   "name": "Bitpanda",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:block",
@@ -1087,7 +3706,8 @@
    "token": "block",
    "name": "Block",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:brex",
@@ -1095,7 +3715,53 @@
    "token": "brex",
    "name": "Brex",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:bugcrowd",
+   "ats": "greenhouse",
+   "token": "bugcrowd",
+   "name": "Bugcrowd",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:buildkite",
+   "ats": "greenhouse",
+   "token": "buildkite",
+   "name": "Buildkite",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:c6bank",
+   "ats": "greenhouse",
+   "token": "c6bank",
+   "name": "C6 Bank",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:cabify",
+   "ats": "greenhouse",
+   "token": "cabify",
+   "name": "Cabify",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:calendly",
+   "ats": "greenhouse",
+   "token": "calendly",
+   "name": "Calendly",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:canonical",
@@ -1103,7 +3769,26 @@
    "token": "canonical",
    "name": "Canonical",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:carbonchain",
+   "ats": "greenhouse",
+   "token": "carbonchain",
+   "name": "CarbonChain",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:careem",
+   "ats": "greenhouse",
+   "token": "careem",
+   "name": "Careem",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:carta",
@@ -1111,7 +3796,35 @@
    "token": "carta",
    "name": "Carta",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:catonetworks",
+   "ats": "greenhouse",
+   "token": "catonetworks",
+   "name": "Cato Networks",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:celonis",
+   "ats": "greenhouse",
+   "token": "celonis",
+   "name": "Celonis",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:chainguard",
+   "ats": "greenhouse",
+   "token": "chainguard",
+   "name": "Chainguard",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "greenhouse:checkr",
@@ -1119,7 +3832,8 @@
    "token": "checkr",
    "name": "Checkr",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:chime",
@@ -1127,7 +3841,44 @@
    "token": "chime",
    "name": "Chime",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:circleci",
+   "ats": "greenhouse",
+   "token": "circleci",
+   "name": "CircleCI",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:clara",
+   "ats": "greenhouse",
+   "token": "clara",
+   "name": "Clara",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:clear",
+   "ats": "greenhouse",
+   "token": "clear",
+   "name": "Clear",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:clever",
+   "ats": "greenhouse",
+   "token": "clever",
+   "name": "Clever Cloud",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "greenhouse:cloudflare",
@@ -1135,7 +3886,17 @@
    "token": "cloudflare",
    "name": "Cloudflare",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:coalition",
+   "ats": "greenhouse",
+   "token": "coalition",
+   "name": "Coalition",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:coast",
@@ -1143,7 +3904,26 @@
    "token": "coast",
    "name": "Coast",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:cockroachlabs",
+   "ats": "greenhouse",
+   "token": "cockroachlabs",
+   "name": "Cockroach Labs",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:cognite",
+   "ats": "greenhouse",
+   "token": "cognite",
+   "name": "Cognite",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:coinbase",
@@ -1151,7 +3931,35 @@
    "token": "coinbase",
    "name": "Coinbase",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:colabsoftware",
+   "ats": "greenhouse",
+   "token": "colabsoftware",
+   "name": "CoLab",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:collibra",
+   "ats": "greenhouse",
+   "token": "collibra",
+   "name": "Collibra",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:colossalbiosciences",
+   "ats": "greenhouse",
+   "token": "colossalbiosciences",
+   "name": "Colossal Biosciences",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:commerceiq",
@@ -1159,7 +3967,71 @@
    "token": "commerceiq",
    "name": "CommerceIQ",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:contentful",
+   "ats": "greenhouse",
+   "token": "contentful",
+   "name": "Contentful",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:coreweave",
+   "ats": "greenhouse",
+   "token": "coreweave",
+   "name": "Coreweave",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:corvusrobotics",
+   "ats": "greenhouse",
+   "token": "corvusrobotics",
+   "name": "Corvus Robotics",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:coupang",
+   "ats": "greenhouse",
+   "token": "coupang",
+   "name": "Coupang",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:coursera",
+   "ats": "greenhouse",
+   "token": "coursera",
+   "name": "Coursera",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:cresta",
+   "ats": "greenhouse",
+   "token": "cresta",
+   "name": "Cresta",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:cultureamp",
+   "ats": "greenhouse",
+   "token": "cultureamp",
+   "name": "Culture Amp",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:databricks",
@@ -1167,7 +4039,8 @@
    "token": "databricks",
    "name": "Databricks",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:datadog",
@@ -1175,7 +4048,44 @@
    "token": "datadog",
    "name": "Datadog",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:dataiku",
+   "ats": "greenhouse",
+   "token": "dataiku",
+   "name": "Dataiku",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:daybreakhealth",
+   "ats": "greenhouse",
+   "token": "daybreakhealth",
+   "name": "Daybreak Health",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:deliveroo",
+   "ats": "greenhouse",
+   "token": "deliveroo",
+   "name": "Deliveroo",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:didi",
+   "ats": "greenhouse",
+   "token": "didi",
+   "name": "DiDi",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:digit",
@@ -1183,7 +4093,17 @@
    "token": "digit",
    "name": "Digit",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:digitalservice",
+   "ats": "greenhouse",
+   "token": "digitalservice",
+   "name": "DigitalService",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "greenhouse:discord",
@@ -1191,7 +4111,35 @@
    "token": "discord",
    "name": "Discord",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:distrokid",
+   "ats": "greenhouse",
+   "token": "distrokid",
+   "name": "DistroKid",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:dragos",
+   "ats": "greenhouse",
+   "token": "dragos",
+   "name": "Dragos",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:drivewealth",
+   "ats": "greenhouse",
+   "token": "drivewealth",
+   "name": "DriveWealth",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:dropbox",
@@ -1199,7 +4147,8 @@
    "token": "dropbox",
    "name": "Dropbox",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:druva",
@@ -1207,7 +4156,8 @@
    "token": "druva",
    "name": "Druva",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:duolingo",
@@ -1215,7 +4165,17 @@
    "token": "duolingo",
    "name": "Duolingo",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:ebanx",
+   "ats": "greenhouse",
+   "token": "ebanx",
+   "name": "Ebanx",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:elastic",
@@ -1223,7 +4183,53 @@
    "token": "elastic",
    "name": "Elastic",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:emarketer",
+   "ats": "greenhouse",
+   "token": "emarketer",
+   "name": "eMarketer",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:emplifi",
+   "ats": "greenhouse",
+   "token": "emplifi",
+   "name": "Emplifi",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:epicgames",
+   "ats": "greenhouse",
+   "token": "epicgames",
+   "name": "Epic Games",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:equalexperts",
+   "ats": "greenhouse",
+   "token": "equalexperts",
+   "name": "Equal Experts",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:extend",
+   "ats": "greenhouse",
+   "token": "extend",
+   "name": "Extend",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "greenhouse:faire",
@@ -1231,7 +4237,17 @@
    "token": "faire",
    "name": "Faire",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:feedzai",
+   "ats": "greenhouse",
+   "token": "feedzai",
+   "name": "Feedzai",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:figma",
@@ -1239,7 +4255,17 @@
    "token": "figma",
    "name": "Figma",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:figureai",
+   "ats": "greenhouse",
+   "token": "figureai",
+   "name": "Figure AI",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:fivetran",
@@ -1247,7 +4273,17 @@
    "token": "fivetran",
    "name": "Fivetran",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:flex",
+   "ats": "greenhouse",
+   "token": "flex",
+   "name": "Flex",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:flexport",
@@ -1255,7 +4291,71 @@
    "token": "flexport",
    "name": "Flexport",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:flohealth",
+   "ats": "greenhouse",
+   "token": "flohealth",
+   "name": "Flo Health",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:focalsystems",
+   "ats": "greenhouse",
+   "token": "focalsystems",
+   "name": "Focal Systems",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:formlabs",
+   "ats": "greenhouse",
+   "token": "formlabs",
+   "name": "Formlabs",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:forter",
+   "ats": "greenhouse",
+   "token": "forter",
+   "name": "Forter",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:gemini",
+   "ats": "greenhouse",
+   "token": "gemini",
+   "name": "Gemini",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:generalproximity",
+   "ats": "greenhouse",
+   "token": "generalproximity",
+   "name": "General Proximity",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:ginkgobioworks",
+   "ats": "greenhouse",
+   "token": "ginkgobioworks",
+   "name": "Ginkgo Bioworks",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:gitlab",
@@ -1263,7 +4363,8 @@
    "token": "gitlab",
    "name": "GitLab",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:givecampus",
@@ -1271,7 +4372,8 @@
    "token": "givecampus",
    "name": "GiveCampus",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:glance",
@@ -1279,7 +4381,26 @@
    "token": "glance",
    "name": "Glance",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:goatgroup",
+   "ats": "greenhouse",
+   "token": "goatgroup",
+   "name": "GOAT Group",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:gocardless",
+   "ats": "greenhouse",
+   "token": "gocardless",
+   "name": "GoCardless",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "greenhouse:grafanalabs",
@@ -1287,7 +4408,26 @@
    "token": "grafanalabs",
    "name": "Grafana Labs",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:greatminds",
+   "ats": "greenhouse",
+   "token": "greatminds",
+   "name": "Great Minds, PBC",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:groupon",
+   "ats": "greenhouse",
+   "token": "groupon",
+   "name": "Groupon",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:groww",
@@ -1295,7 +4435,17 @@
    "token": "groww",
    "name": "Groww",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:guild",
+   "ats": "greenhouse",
+   "token": "guild",
+   "name": "GUILD",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:gusto",
@@ -1303,7 +4453,8 @@
    "token": "gusto",
    "name": "Gusto",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:hackerrank",
@@ -1311,7 +4462,80 @@
    "token": "hackerrank",
    "name": "HackerRank",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:hazel",
+   "ats": "greenhouse",
+   "token": "hazel",
+   "name": "Hazel",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:hellofresh",
+   "ats": "greenhouse",
+   "token": "hellofresh",
+   "name": "HelloFresh",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:helsing",
+   "ats": "greenhouse",
+   "token": "helsing",
+   "name": "Helsing",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:highradius",
+   "ats": "greenhouse",
+   "token": "highradius",
+   "name": "HighRadius",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:hive",
+   "ats": "greenhouse",
+   "token": "hive",
+   "name": "Hive",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:homechef",
+   "ats": "greenhouse",
+   "token": "homechef",
+   "name": "Home Chef",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:homelight",
+   "ats": "greenhouse",
+   "token": "homelight",
+   "name": "HomeLight",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:hubblenetwork",
+   "ats": "greenhouse",
+   "token": "hubblenetwork",
+   "name": "Hubble Network",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:hubspotjobs",
@@ -1319,7 +4543,8 @@
    "token": "hubspotjobs",
    "name": "HubSpot",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:humaninterest",
@@ -1327,7 +4552,35 @@
    "token": "humaninterest",
    "name": "Human Interest",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:icarus",
+   "ats": "greenhouse",
+   "token": "icarus",
+   "name": "Icarus",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:ideo",
+   "ats": "greenhouse",
+   "token": "ideo",
+   "name": "IDEO",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:incode",
+   "ats": "greenhouse",
+   "token": "incode",
+   "name": "Incode",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:indeed",
@@ -1335,7 +4588,17 @@
    "token": "indeed",
    "name": "Indeed",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:infosum",
+   "ats": "greenhouse",
+   "token": "infosum",
+   "name": "InfoSum",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "greenhouse:inmobi",
@@ -1343,7 +4606,8 @@
    "token": "inmobi",
    "name": "InMobi",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:instacart",
@@ -1351,7 +4615,17 @@
    "token": "instacart",
    "name": "Instacart",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:instawork",
+   "ats": "greenhouse",
+   "token": "instawork",
+   "name": "Instawork",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:intercom",
@@ -1359,7 +4633,35 @@
    "token": "intercom",
    "name": "Intercom",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:inversionspace",
+   "ats": "greenhouse",
+   "token": "inversionspace",
+   "name": "Inversion Space",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:ivalua",
+   "ats": "greenhouse",
+   "token": "ivalua",
+   "name": "Ivalua",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:jamf",
+   "ats": "greenhouse",
+   "token": "jamf",
+   "name": "jamf.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "greenhouse:jfrog",
@@ -1367,7 +4669,8 @@
    "token": "jfrog",
    "name": "JFrog",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:kalshi",
@@ -1375,7 +4678,35 @@
    "token": "kalshi",
    "name": "Kalshi",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:ketch",
+   "ats": "greenhouse",
+   "token": "ketch",
+   "name": "Ketch",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "greenhouse:krafton",
+   "ats": "greenhouse",
+   "token": "krafton",
+   "name": "Krafton",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:latitude",
+   "ats": "greenhouse",
+   "token": "latitude",
+   "name": "Latitude",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "greenhouse:lattice",
@@ -1383,7 +4714,53 @@
    "token": "lattice",
    "name": "Lattice",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:launchdarkly",
+   "ats": "greenhouse",
+   "token": "launchdarkly",
+   "name": "LaunchDarkly",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:lgelectronics",
+   "ats": "greenhouse",
+   "token": "lgelectronics",
+   "name": "LG Electronics",
+   "archetype": "enterprise",
+   "active": true,
+   "origin": "public-tech"
+  },
+  {
+   "id": "greenhouse:locusrobotics",
+   "ats": "greenhouse",
+   "token": "locusrobotics",
+   "name": "Locus Robotics",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:lovable",
+   "ats": "greenhouse",
+   "token": "lovable",
+   "name": "Lovable",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:lucidsoftware",
+   "ats": "greenhouse",
+   "token": "lucidsoftware",
+   "name": "Lucid Software",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:lyft",
@@ -1391,7 +4768,62 @@
    "token": "lyft",
    "name": "Lyft",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:make",
+   "ats": "greenhouse",
+   "token": "make",
+   "name": "Make",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "greenhouse:marqvision",
+   "ats": "greenhouse",
+   "token": "marqvision",
+   "name": "MarqVision",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:mattermost",
+   "ats": "greenhouse",
+   "token": "mattermost",
+   "name": "Mattermost",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:maymobility",
+   "ats": "greenhouse",
+   "token": "maymobility",
+   "name": "May Mobility",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:mesh",
+   "ats": "greenhouse",
+   "token": "mesh",
+   "name": "Mesh",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:mirakl",
+   "ats": "greenhouse",
+   "token": "mirakl",
+   "name": "Mirakl",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:mixpanel",
@@ -1399,7 +4831,26 @@
    "token": "mixpanel",
    "name": "Mixpanel",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:moloco",
+   "ats": "greenhouse",
+   "token": "moloco",
+   "name": "MOLOCO",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:momentic",
+   "ats": "greenhouse",
+   "token": "momentic",
+   "name": "Momentic",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:mongodb",
@@ -1407,7 +4858,44 @@
    "token": "mongodb",
    "name": "MongoDB",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:monzo",
+   "ats": "greenhouse",
+   "token": "monzo",
+   "name": "Monzo",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:mozilla",
+   "ats": "greenhouse",
+   "token": "mozilla",
+   "name": "Mozilla",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:n26",
+   "ats": "greenhouse",
+   "token": "n26",
+   "name": "N26",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:nabis",
+   "ats": "greenhouse",
+   "token": "nabis",
+   "name": "Nabis",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:naukri",
@@ -1415,7 +4903,26 @@
    "token": "naukri",
    "name": "Naukri",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:neo4j",
+   "ats": "greenhouse",
+   "token": "neo4j",
+   "name": "Neo4j Aura",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "greenhouse:netdocuments",
+   "ats": "greenhouse",
+   "token": "netdocuments",
+   "name": "NetDocuments",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:netradyne",
@@ -1423,7 +4930,17 @@
    "token": "netradyne",
    "name": "Netradyne",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:neuralink",
+   "ats": "greenhouse",
+   "token": "neuralink",
+   "name": "Neuralink",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:newrelic",
@@ -1431,7 +4948,26 @@
    "token": "newrelic",
    "name": "New Relic",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:nextiva",
+   "ats": "greenhouse",
+   "token": "nextiva",
+   "name": "Nextiva",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:ninjaone",
+   "ats": "greenhouse",
+   "token": "ninjaone",
+   "name": "NinjaOne",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:novacredit",
@@ -1439,7 +4975,17 @@
    "token": "novacredit",
    "name": "Nova Credit",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:nuro",
+   "ats": "greenhouse",
+   "token": "nuro",
+   "name": "Nuro",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:observeai",
@@ -1447,7 +4993,17 @@
    "token": "observeai",
    "name": "Observe.AI",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:odeko",
+   "ats": "greenhouse",
+   "token": "odeko",
+   "name": "Odeko",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:okta",
@@ -1455,7 +5011,71 @@
    "token": "okta",
    "name": "Okta",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:omadahealth",
+   "ats": "greenhouse",
+   "token": "omadahealth",
+   "name": "Omada Health",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:onemedical",
+   "ats": "greenhouse",
+   "token": "onemedical",
+   "name": "One Medical",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:onetrust",
+   "ats": "greenhouse",
+   "token": "onetrust",
+   "name": "OneTrust",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:openwork",
+   "ats": "greenhouse",
+   "token": "openwork",
+   "name": "OpenWork",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:ophelia",
+   "ats": "greenhouse",
+   "token": "ophelia",
+   "name": "Ophelia",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:orcasecurity",
+   "ats": "greenhouse",
+   "token": "orcasecurity",
+   "name": "Orca Security",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:osmosis",
+   "ats": "greenhouse",
+   "token": "osmosis",
+   "name": "Osmosis",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:pagerduty",
@@ -1463,7 +5083,53 @@
    "token": "pagerduty",
    "name": "PagerDuty",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:pandadoc",
+   "ats": "greenhouse",
+   "token": "pandadoc",
+   "name": "PandaDoc",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:pantheon",
+   "ats": "greenhouse",
+   "token": "pantheon",
+   "name": "Pantheon Systems",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:parallel",
+   "ats": "greenhouse",
+   "token": "parallel",
+   "name": "Parallel Bio",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:paxlabs",
+   "ats": "greenhouse",
+   "token": "paxlabs",
+   "name": "PAX Labs",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:pelago",
+   "ats": "greenhouse",
+   "token": "pelago",
+   "name": "Pelago",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:peloton",
@@ -1471,7 +5137,26 @@
    "token": "peloton",
    "name": "Peloton",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:pendo",
+   "ats": "greenhouse",
+   "token": "pendo",
+   "name": "Pendo",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:pieinsurance",
+   "ats": "greenhouse",
+   "token": "pieinsurance",
+   "name": "Pie Insurance",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "greenhouse:pinterest",
@@ -1479,7 +5164,17 @@
    "token": "pinterest",
    "name": "Pinterest",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:prodigal",
+   "ats": "greenhouse",
+   "token": "prodigal",
+   "name": "Prodigal",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:prolific",
@@ -1487,7 +5182,44 @@
    "token": "prolific",
    "name": "Prolific",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:pronto",
+   "ats": "greenhouse",
+   "token": "pronto",
+   "name": "Pronto",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:proton",
+   "ats": "greenhouse",
+   "token": "proton",
+   "name": "Proton Pass",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "greenhouse:psiquantum",
+   "ats": "greenhouse",
+   "token": "psiquantum",
+   "name": "PsiQuantum",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:pulse",
+   "ats": "greenhouse",
+   "token": "pulse",
+   "name": "Pulse",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:purestorage",
@@ -1495,7 +5227,8 @@
    "token": "purestorage",
    "name": "Pure Storage",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:qualtrics",
@@ -1503,7 +5236,26 @@
    "token": "qualtrics",
    "name": "Qualtrics",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:quince",
+   "ats": "greenhouse",
+   "token": "quince",
+   "name": "Quince",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:quintoandar",
+   "ats": "greenhouse",
+   "token": "quintoandar",
+   "name": "QuintoAndar",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:qventus",
@@ -1511,7 +5263,8 @@
    "token": "qventus",
    "name": "Qventus",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:razorpaysoftwareprivatelimited",
@@ -1519,7 +5272,8 @@
    "token": "razorpaysoftwareprivatelimited",
    "name": "Razorpay",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:recidiviz",
@@ -1527,7 +5281,17 @@
    "token": "recidiviz",
    "name": "Recidiviz",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:redbadger",
+   "ats": "greenhouse",
+   "token": "redbadger",
+   "name": "Red Badger",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "greenhouse:reddit",
@@ -1535,7 +5299,62 @@
    "token": "reddit",
    "name": "Reddit",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:regent",
+   "ats": "greenhouse",
+   "token": "regent",
+   "name": "REGENT",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:relex",
+   "ats": "greenhouse",
+   "token": "relex",
+   "name": "Relex",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:remoracarbon",
+   "ats": "greenhouse",
+   "token": "remoracarbon",
+   "name": "Remora",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:renttherunway",
+   "ats": "greenhouse",
+   "token": "renttherunway",
+   "name": "Rent the Runway",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:ripple",
+   "ats": "greenhouse",
+   "token": "ripple",
+   "name": "Ripple",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:riverai",
+   "ats": "greenhouse",
+   "token": "riverai",
+   "name": "River AI",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:robinhood",
@@ -1543,7 +5362,8 @@
    "token": "robinhood",
    "name": "Robinhood",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:roblox",
@@ -1551,7 +5371,35 @@
    "token": "roblox",
    "name": "Roblox",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:roivantsciences",
+   "ats": "greenhouse",
+   "token": "roivantsciences",
+   "name": "Roivant Sciences",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:roku",
+   "ats": "greenhouse",
+   "token": "roku",
+   "name": "Roku",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:roofr",
+   "ats": "greenhouse",
+   "token": "roofr",
+   "name": "Roofr",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:rubrik",
@@ -1559,7 +5407,35 @@
    "token": "rubrik",
    "name": "Rubrik",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:sahajsoftware",
+   "ats": "greenhouse",
+   "token": "sahajsoftware",
+   "name": "Sahaj Software",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:salesloft",
+   "ats": "greenhouse",
+   "token": "salesloft",
+   "name": "Salesloft",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:saltsecurity",
+   "ats": "greenhouse",
+   "token": "saltsecurity",
+   "name": "Salt Security",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:samsara",
@@ -1567,7 +5443,8 @@
    "token": "samsara",
    "name": "Samsara",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:scaleai",
@@ -1575,7 +5452,17 @@
    "token": "scaleai",
    "name": "Scale AI",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:scandit",
+   "ats": "greenhouse",
+   "token": "scandit",
+   "name": "Scandit",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:sendbird",
@@ -1583,7 +5470,26 @@
    "token": "sendbird",
    "name": "Sendbird",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:shifttechnology",
+   "ats": "greenhouse",
+   "token": "shifttechnology",
+   "name": "Shift Technology",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:singlestore",
+   "ats": "greenhouse",
+   "token": "singlestore",
+   "name": "SingleStore",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:slice",
@@ -1591,7 +5497,17 @@
    "token": "slice",
    "name": "Slice",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:smartlyio",
+   "ats": "greenhouse",
+   "token": "smartlyio",
+   "name": "Smartly.io",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "greenhouse:sofi",
@@ -1599,7 +5515,26 @@
    "token": "sofi",
    "name": "SoFi",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:spaceium",
+   "ats": "greenhouse",
+   "token": "spaceium",
+   "name": "Spaceium Inc",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "greenhouse:spacex",
+   "ats": "greenhouse",
+   "token": "spacex",
+   "name": "SpaceX",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:squarespace",
@@ -1607,7 +5542,44 @@
    "token": "squarespace",
    "name": "Squarespace",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:staffbase",
+   "ats": "greenhouse",
+   "token": "staffbase",
+   "name": "Staffbase",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:stitchfix",
+   "ats": "greenhouse",
+   "token": "stitchfix",
+   "name": "Stitch Fix",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:stockx",
+   "ats": "greenhouse",
+   "token": "stockx",
+   "name": "StockX",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:storyblok",
+   "ats": "greenhouse",
+   "token": "storyblok",
+   "name": "Storyblok",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "greenhouse:stripe",
@@ -1615,7 +5587,17 @@
    "token": "stripe",
    "name": "Stripe",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:sumup",
+   "ats": "greenhouse",
+   "token": "sumup",
+   "name": "SumUp",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "greenhouse:swayable",
@@ -1623,7 +5605,62 @@
    "token": "swayable",
    "name": "Swayable",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:symphony",
+   "ats": "greenhouse",
+   "token": "symphony",
+   "name": "Symphony",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:tailscale",
+   "ats": "greenhouse",
+   "token": "tailscale",
+   "name": "Tailscale",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "greenhouse:tanium",
+   "ats": "greenhouse",
+   "token": "tanium",
+   "name": "Tanium",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:tavily",
+   "ats": "greenhouse",
+   "token": "tavily",
+   "name": "Tavily AI",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "greenhouse:tenstorrent",
+   "ats": "greenhouse",
+   "token": "tenstorrent",
+   "name": "Tenstorrent",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:thatch",
+   "ats": "greenhouse",
+   "token": "thatch",
+   "name": "Thatch",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:toast",
@@ -1631,7 +5668,44 @@
    "token": "toast",
    "name": "Toast",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:togetherai",
+   "ats": "greenhouse",
+   "token": "togetherai",
+   "name": "Together AI",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:tomorrow",
+   "ats": "greenhouse",
+   "token": "tomorrow",
+   "name": "Tomorrow.io Weather API",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "greenhouse:transmitsecurity",
+   "ats": "greenhouse",
+   "token": "transmitsecurity",
+   "name": "Transmit Security",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:trivago",
+   "ats": "greenhouse",
+   "token": "trivago",
+   "name": "Trivago",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "greenhouse:truecaller",
@@ -1639,7 +5713,8 @@
    "token": "truecaller",
    "name": "Truecaller",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:turing",
@@ -1647,7 +5722,8 @@
    "token": "turing",
    "name": "Turing",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "greenhouse:twilio",
@@ -1655,7 +5731,17 @@
    "token": "twilio",
    "name": "Twilio",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:uniteus",
+   "ats": "greenhouse",
+   "token": "uniteus",
+   "name": "Unite Us",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:vercel",
@@ -1663,7 +5749,17 @@
    "token": "vercel",
    "name": "Vercel",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:veriff",
+   "ats": "greenhouse",
+   "token": "veriff",
+   "name": "Veriff",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "greenhouse:verkada",
@@ -1671,7 +5767,71 @@
    "token": "verkada",
    "name": "Verkada",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:verve",
+   "ats": "greenhouse",
+   "token": "verve",
+   "name": "Verve",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:vonage",
+   "ats": "greenhouse",
+   "token": "vonage",
+   "name": "Vonage",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:voxmedia",
+   "ats": "greenhouse",
+   "token": "voxmedia",
+   "name": "Vox Media",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:vtex",
+   "ats": "greenhouse",
+   "token": "vtex",
+   "name": "VTEX",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:vts",
+   "ats": "greenhouse",
+   "token": "vts",
+   "name": "VTS",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:wallapop",
+   "ats": "greenhouse",
+   "token": "wallapop",
+   "name": "Wallapop",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:waymark",
+   "ats": "greenhouse",
+   "token": "waymark",
+   "name": "Waymark",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "greenhouse:webflow",
@@ -1679,7 +5839,62 @@
    "token": "webflow",
    "name": "Webflow",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:weploy",
+   "ats": "greenhouse",
+   "token": "weploy",
+   "name": "Weploy",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:wheely",
+   "ats": "greenhouse",
+   "token": "wheely",
+   "name": "Wheely",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:wise",
+   "ats": "greenhouse",
+   "token": "wise",
+   "name": "Wise",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:wolt",
+   "ats": "greenhouse",
+   "token": "wolt",
+   "name": "Wolt",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:workatbackbase",
+   "ats": "greenhouse",
+   "token": "workatbackbase",
+   "name": "Backbase",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "greenhouse:workato",
+   "ats": "greenhouse",
+   "token": "workato",
+   "name": "Workato",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:xendit",
@@ -1687,7 +5902,44 @@
    "token": "xendit",
    "name": "Xendit",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "greenhouse:yotpo",
+   "ats": "greenhouse",
+   "token": "yotpo",
+   "name": "Yotpo",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:yugabyte",
+   "ats": "greenhouse",
+   "token": "yugabyte",
+   "name": "Yugabyte",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:zenoti",
+   "ats": "greenhouse",
+   "token": "zenoti",
+   "name": "Zenoti",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "greenhouse:zocdoc",
+   "ats": "greenhouse",
+   "token": "zocdoc",
+   "name": "Zocdoc",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "greenhouse:zscaler",
@@ -1695,7 +5947,53 @@
    "token": "zscaler",
    "name": "Zscaler",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:activecampaign",
+   "ats": "lever",
+   "token": "activecampaign",
+   "name": "ActiveCampaign",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:animocabrands",
+   "ats": "lever",
+   "token": "animocabrands",
+   "name": "Animoca Brands",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:ataccama",
+   "ats": "lever",
+   "token": "ataccama",
+   "name": "Ataccama",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "lever:blue",
+   "ats": "lever",
+   "token": "blue",
+   "name": "Blue",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:bluebottlecoffee",
+   "ats": "lever",
+   "token": "bluebottlecoffee",
+   "name": "Blue Bottle Coffee",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "lever:bolster",
@@ -1703,7 +6001,17 @@
    "token": "bolster",
    "name": "Bolster",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:brevo",
+   "ats": "lever",
+   "token": "brevo",
+   "name": "Brevo",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "lever:canarytechnologies",
@@ -1711,7 +6019,35 @@
    "token": "canarytechnologies",
    "name": "Canary Technologies",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:captivateiq",
+   "ats": "lever",
+   "token": "captivateiq",
+   "name": "CaptivateIQ",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:cloudinary",
+   "ats": "lever",
+   "token": "cloudinary",
+   "name": "cloudinary.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "lever:contentsquare",
+   "ats": "lever",
+   "token": "contentsquare",
+   "name": "Contentsquare",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "lever:coupa",
@@ -1719,7 +6055,8 @@
    "token": "coupa",
    "name": "Coupa",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "lever:cred",
@@ -1727,7 +6064,26 @@
    "token": "cred",
    "name": "CRED",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:dreamgames",
+   "ats": "lever",
+   "token": "dreamgames",
+   "name": "Dream Games",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:emilabs",
+   "ats": "lever",
+   "token": "emilabs",
+   "name": "Emi Labs",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "lever:epifi",
@@ -1735,7 +6091,26 @@
    "token": "epifi",
    "name": "Fi",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:epsilon3",
+   "ats": "lever",
+   "token": "epsilon3",
+   "name": "Epsilon3",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:esper",
+   "ats": "lever",
+   "token": "esper",
+   "name": "Esper",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "lever:fampay",
@@ -1743,7 +6118,35 @@
    "token": "fampay",
    "name": "FamPay",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:farfetch",
+   "ats": "lever",
+   "token": "farfetch",
+   "name": "Farfetch",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:finn",
+   "ats": "lever",
+   "token": "finn",
+   "name": "Finn",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:floqast",
+   "ats": "lever",
+   "token": "floqast",
+   "name": "FloQast",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "lever:freshworks",
@@ -1751,7 +6154,44 @@
    "token": "freshworks",
    "name": "Freshworks",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:goodleap",
+   "ats": "lever",
+   "token": "goodleap",
+   "name": "GoodLeap",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:gopuff",
+   "ats": "lever",
+   "token": "gopuff",
+   "name": "GoPuff",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:gridware",
+   "ats": "lever",
+   "token": "gridware",
+   "name": "Gridware",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:handoff",
+   "ats": "lever",
+   "token": "handoff",
+   "name": "Handoff",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "lever:highspot",
@@ -1759,7 +6199,17 @@
    "token": "highspot",
    "name": "Highspot",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:houzz",
+   "ats": "lever",
+   "token": "houzz",
+   "name": "Houzz",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "lever:ion",
@@ -1767,7 +6217,80 @@
    "token": "ion",
    "name": "ION Group",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:iqm",
+   "ats": "lever",
+   "token": "iqm",
+   "name": "IQM",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:kabam",
+   "ats": "lever",
+   "token": "kabam",
+   "name": "Kabam",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:lalamove",
+   "ats": "lever",
+   "token": "lalamove",
+   "name": "Lalamove",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:linkedin",
+   "ats": "lever",
+   "token": "linkedin",
+   "name": "LinkedIn",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:logrocket",
+   "ats": "lever",
+   "token": "logrocket",
+   "name": "LogRocket.com",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "lever:mashgin",
+   "ats": "lever",
+   "token": "mashgin",
+   "name": "Mashgin",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:matillion",
+   "ats": "lever",
+   "token": "matillion",
+   "name": "Matillion",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:maverickx",
+   "ats": "lever",
+   "token": "maverickx",
+   "name": "MaverickX",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "lever:meesho",
@@ -1775,7 +6298,17 @@
    "token": "meesho",
    "name": "Meesho",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:mendix",
+   "ats": "lever",
+   "token": "mendix",
+   "name": "Mendix",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
   },
   {
    "id": "lever:mindtickle",
@@ -1783,7 +6316,17 @@
    "token": "mindtickle",
    "name": "Mindtickle",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:moonpay",
+   "ats": "lever",
+   "token": "moonpay",
+   "name": "MoonPay",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "lever:multiplylabs",
@@ -1791,7 +6334,62 @@
    "token": "multiplylabs",
    "name": "Multiply Labs",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:mytos",
+   "ats": "lever",
+   "token": "mytos",
+   "name": "Mytos",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:neon",
+   "ats": "lever",
+   "token": "neon",
+   "name": "Neon",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "lever:netomi",
+   "ats": "lever",
+   "token": "netomi",
+   "name": "Netomi",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:ninjavan",
+   "ats": "lever",
+   "token": "ninjavan",
+   "name": "Ninja Van",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:nium",
+   "ats": "lever",
+   "token": "nium",
+   "name": "Nium",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:objective",
+   "ats": "lever",
+   "token": "objective",
+   "name": "Objective",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "lever:outreach",
@@ -1799,7 +6397,8 @@
    "token": "outreach",
    "name": "Outreach",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "lever:palantir",
@@ -1807,7 +6406,8 @@
    "token": "palantir",
    "name": "Palantir",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "lever:paytm",
@@ -1815,7 +6415,8 @@
    "token": "paytm",
    "name": "Paytm",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "lever:people-ai",
@@ -1823,7 +6424,8 @@
    "token": "people-ai",
    "name": "People.ai",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "lever:pocketfm",
@@ -1831,7 +6433,26 @@
    "token": "pocketfm",
    "name": "Pocket FM",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:pointclickcare",
+   "ats": "lever",
+   "token": "pointclickcare",
+   "name": "PointClickCare",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:porter",
+   "ats": "lever",
+   "token": "porter",
+   "name": "Porter",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "lever:prosper",
@@ -1839,7 +6460,35 @@
    "token": "prosper",
    "name": "Prosper",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:pyka",
+   "ats": "lever",
+   "token": "pyka",
+   "name": "Pyka",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:skyways",
+   "ats": "lever",
+   "token": "skyways",
+   "name": "Skyways",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:snappr",
+   "ats": "lever",
+   "token": "snappr",
+   "name": "Snappr",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "lever:spotify",
@@ -1847,7 +6496,35 @@
    "token": "spotify",
    "name": "Spotify",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:superside",
+   "ats": "lever",
+   "token": "superside",
+   "name": "Superside",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:swile",
+   "ats": "lever",
+   "token": "swile",
+   "name": "Swile",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:sysdig",
+   "ats": "lever",
+   "token": "sysdig",
+   "name": "Sysdig",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "lever:tovala",
@@ -1855,7 +6532,53 @@
    "token": "tovala",
    "name": "Tovala",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:tryjeeves",
+   "ats": "lever",
+   "token": "tryjeeves",
+   "name": "Jeeves",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:unusual",
+   "ats": "lever",
+   "token": "unusual",
+   "name": "Unusual",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "lever:veepee",
+   "ats": "lever",
+   "token": "veepee",
+   "name": "Veepee",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:vestiairecollective",
+   "ats": "lever",
+   "token": "vestiairecollective",
+   "name": "Vestiaire Collective",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:walkme",
+   "ats": "lever",
+   "token": "walkme",
+   "name": "WalkMe",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
   },
   {
    "id": "lever:wealthfront",
@@ -1863,7 +6586,26 @@
    "token": "wealthfront",
    "name": "Wealthfront",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:younited",
+   "ats": "lever",
+   "token": "younited",
+   "name": "YouniteD",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "lever:zensurance",
+   "ats": "lever",
+   "token": "zensurance",
+   "name": "Zensurance",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
   },
   {
    "id": "lever:zeta",
@@ -1871,7 +6613,323 @@
    "token": "zeta",
    "name": "Zeta",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "lever:zoox",
+   "ats": "lever",
+   "token": "zoox",
+   "name": "Zoox",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "recruitee:aikidosecurity",
+   "ats": "recruitee",
+   "token": "aikidosecurity",
+   "name": "Aikido Security",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "recruitee:bego",
+   "ats": "recruitee",
+   "token": "bego",
+   "name": "BeGo",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "recruitee:bright",
+   "ats": "recruitee",
+   "token": "bright",
+   "name": "Bright",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "recruitee:bunq",
+   "ats": "recruitee",
+   "token": "bunq",
+   "name": "Bunq",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "recruitee:easypost",
+   "ats": "recruitee",
+   "token": "easypost",
+   "name": "EasyPost",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "recruitee:ember",
+   "ats": "recruitee",
+   "token": "ember",
+   "name": "Ember",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "recruitee:emergentsoftware",
+   "ats": "recruitee",
+   "token": "emergentsoftware",
+   "name": "Emergent Software",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "recruitee:escape",
+   "ats": "recruitee",
+   "token": "escape",
+   "name": "Escape",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "recruitee:funda",
+   "ats": "recruitee",
+   "token": "funda",
+   "name": "Funda",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "recruitee:hostaway",
+   "ats": "recruitee",
+   "token": "hostaway",
+   "name": "Hostaway",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "recruitee:jobs",
+   "ats": "recruitee",
+   "token": "jobs",
+   "name": "DEV",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "recruitee:patsnap",
+   "ats": "recruitee",
+   "token": "patsnap",
+   "name": "PatSnap",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "recruitee:prismic",
+   "ats": "recruitee",
+   "token": "prismic",
+   "name": "Prismic",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "freefordev"
+  },
+  {
+   "id": "recruitee:tes",
+   "ats": "recruitee",
+   "token": "tes",
+   "name": "Tes",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "smartrecruiters:Asos",
+   "ats": "smartrecruiters",
+   "token": "Asos",
+   "name": "ASOS",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "smartrecruiters:Auto1",
+   "ats": "smartrecruiters",
+   "token": "Auto1",
+   "name": "Auto1",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "smartrecruiters:Canva",
+   "ats": "smartrecruiters",
+   "token": "Canva",
+   "name": "Canva",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "smartrecruiters:Ecovadis",
+   "ats": "smartrecruiters",
+   "token": "Ecovadis",
+   "name": "Ecovadis",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "smartrecruiters:Freshworks",
+   "ats": "smartrecruiters",
+   "token": "Freshworks",
+   "name": "Freshworks",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "smartrecruiters:Gcore",
+   "ats": "smartrecruiters",
+   "token": "Gcore",
+   "name": "Gcore",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "smartrecruiters:Grab",
+   "ats": "smartrecruiters",
+   "token": "Grab",
+   "name": "Grab",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "smartrecruiters:Hackerrank",
+   "ats": "smartrecruiters",
+   "token": "Hackerrank",
+   "name": "HackerRank",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "smartrecruiters:Iad",
+   "ats": "smartrecruiters",
+   "token": "Iad",
+   "name": "IAD",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "smartrecruiters:Kataai",
+   "ats": "smartrecruiters",
+   "token": "Kataai",
+   "name": "Kata.ai",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "smartrecruiters:Lokal",
+   "ats": "smartrecruiters",
+   "token": "Lokal",
+   "name": "Lokal",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "smartrecruiters:Mindtickle",
+   "ats": "smartrecruiters",
+   "token": "Mindtickle",
+   "name": "Mindtickle",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "smartrecruiters:Nexthink",
+   "ats": "smartrecruiters",
+   "token": "Nexthink",
+   "name": "Nexthink",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "smartrecruiters:Shaped",
+   "ats": "smartrecruiters",
+   "token": "Shaped",
+   "name": "Shaped",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "smartrecruiters:Sixt",
+   "ats": "smartrecruiters",
+   "token": "Sixt",
+   "name": "Sixt",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "smartrecruiters:Sportradar",
+   "ats": "smartrecruiters",
+   "token": "Sportradar",
+   "name": "Sportradar",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "smartrecruiters:Xplor",
+   "ats": "smartrecruiters",
+   "token": "Xplor",
+   "name": "Xplor",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "poteto"
+  },
+  {
+   "id": "workable:mercari",
+   "ats": "workable",
+   "token": "mercari",
+   "name": "Mercari",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "unicorn"
+  },
+  {
+   "id": "workable:panorama-education",
+   "ats": "workable",
+   "token": "panorama-education",
+   "name": "Panorama Education",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
+  },
+  {
+   "id": "workable:povio",
+   "ats": "workable",
+   "token": "povio",
+   "name": "Povio",
+   "archetype": "scaleup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "workable:riot",
@@ -1879,7 +6937,17 @@
    "token": "riot",
    "name": "Riot",
    "archetype": "early_startup",
-   "active": true
+   "active": true,
+   "origin": "curated"
+  },
+  {
+   "id": "workable:tetrascience",
+   "ats": "workable",
+   "token": "tetrascience",
+   "name": "TetraScience",
+   "archetype": "early_startup",
+   "active": true,
+   "origin": "yc"
   },
   {
    "id": "workday:adobe/wd5/external_experienced",
@@ -1887,7 +6955,8 @@
    "token": "adobe/wd5/external_experienced",
    "name": "Adobe",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:autodesk/wd1/Ext",
@@ -1895,7 +6964,8 @@
    "token": "autodesk/wd1/Ext",
    "name": "Autodesk",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:capitalone/wd12/Capital_One",
@@ -1903,7 +6973,8 @@
    "token": "capitalone/wd12/Capital_One",
    "name": "Capital One",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:cisco/wd5/Cisco_Careers",
@@ -1911,7 +6982,8 @@
    "token": "cisco/wd5/Cisco_Careers",
    "name": "Cisco",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:csgi/wd5/csgcareers",
@@ -1919,7 +6991,8 @@
    "token": "csgi/wd5/csgcareers",
    "name": "Citrix (Cloud Software Group)",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:ebay/wd5/apply",
@@ -1927,7 +7000,8 @@
    "token": "ebay/wd5/apply",
    "name": "eBay",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:expedia/wd108/search",
@@ -1935,7 +7009,8 @@
    "token": "expedia/wd108/search",
    "name": "Expedia Group",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:fmr/wd1/FidelityCareers",
@@ -1943,7 +7018,8 @@
    "token": "fmr/wd1/FidelityCareers",
    "name": "Fidelity Investments",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:lowes/wd5/LWS_External_CS",
@@ -1951,7 +7027,8 @@
    "token": "lowes/wd5/LWS_External_CS",
    "name": "Lowe's",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:lseg/wd3/Careers",
@@ -1959,7 +7036,8 @@
    "token": "lseg/wd3/Careers",
    "name": "LSEG",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:mastercard/wd1/CorporateCareers",
@@ -1967,7 +7045,8 @@
    "token": "mastercard/wd1/CorporateCareers",
    "name": "Mastercard",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:ms/wd5/External",
@@ -1975,7 +7054,8 @@
    "token": "ms/wd5/External",
    "name": "Morgan Stanley",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:nvidia/wd5/NVIDIAExternalCareerSite",
@@ -1983,7 +7063,8 @@
    "token": "nvidia/wd5/NVIDIAExternalCareerSite",
    "name": "NVIDIA",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:paloaltonetworks/wd5/panwexternalcareers",
@@ -1991,7 +7072,8 @@
    "token": "paloaltonetworks/wd5/panwexternalcareers",
    "name": "Palo Alto Networks",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:paypal/wd1/jobs",
@@ -1999,7 +7081,8 @@
    "token": "paypal/wd1/jobs",
    "name": "PayPal",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:ringcentral/wd1/RingCentral_Careers",
@@ -2007,7 +7090,8 @@
    "token": "ringcentral/wd1/RingCentral_Careers",
    "name": "RingCentral",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:salesforce/wd12/External_Career_Site",
@@ -2015,7 +7099,8 @@
    "token": "salesforce/wd12/External_Career_Site",
    "name": "Salesforce",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:sec/wd3/Samsung_Careers",
@@ -2023,7 +7108,8 @@
    "token": "sec/wd3/Samsung_Careers",
    "name": "Samsung R&D Bangalore",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:sprinklr/wd1/careers",
@@ -2031,7 +7117,8 @@
    "token": "sprinklr/wd1/careers",
    "name": "Sprinklr",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:target/wd5/targetcareers",
@@ -2039,7 +7126,8 @@
    "token": "target/wd5/targetcareers",
    "name": "Target",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:temenos/wd103/Temenoscareers",
@@ -2047,7 +7135,8 @@
    "token": "temenos/wd103/Temenoscareers",
    "name": "Temenos",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:thomsonreuters/wd5/External_Career_Site",
@@ -2055,7 +7144,8 @@
    "token": "thomsonreuters/wd5/External_Career_Site",
    "name": "Thomson Reuters",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:uniphore/wd503/Uniphore",
@@ -2063,7 +7153,8 @@
    "token": "uniphore/wd503/Uniphore",
    "name": "Uniphore",
    "archetype": "scaleup",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:visa/wd5/Visa",
@@ -2071,7 +7162,8 @@
    "token": "visa/wd5/Visa",
    "name": "Visa",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:wf/wd1/WellsFargoJobs",
@@ -2079,7 +7171,8 @@
    "token": "wf/wd1/WellsFargoJobs",
    "name": "Wells Fargo",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:workday/wd5/Workday",
@@ -2087,7 +7180,8 @@
    "token": "workday/wd5/Workday",
    "name": "Workday",
    "archetype": "maang",
-   "active": true
+   "active": true,
+   "origin": "curated"
   },
   {
    "id": "workday:zoom/wd5/Zoom",
@@ -2095,7 +7189,8 @@
    "token": "zoom/wd5/Zoom",
    "name": "Zoom",
    "archetype": "enterprise",
-   "active": true
+   "active": true,
+   "origin": "curated"
   }
  ]
 }

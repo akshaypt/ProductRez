@@ -99,7 +99,8 @@ if (!file) { console.error('usage: node scripts/careers-discover.mjs candidates.
 const cands = JSON.parse(readFileSync(file, 'utf8'))
 const found = [], noSite = [], noCareers = []
 let next = 0, done = 0
-await Promise.all(Array.from({ length: 10 }, async () => {
+const CONC = Number(process.env.CONC) || 10
+await Promise.all(Array.from({ length: CONC }, async () => {
   while (next < cands.length) {
     const c = cands[next++]
     const host = await findSite(c)
