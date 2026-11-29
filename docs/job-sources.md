@@ -7,7 +7,7 @@ The collector (`supabase/functions/scrape-jobs`) reads the public job boards of 
 
 | What | Rule |
 |---|---|
-| When it runs | 9:00 AM IST (job `scrape-jobs`, 03:30 UTC, looks back 15 hours) and 6:00 PM IST (job `scrape-jobs-evening`, 12:30 UTC, looks back 9 hours). A Claude scheduled task also runs at 5:45 PM IST |
+| When it runs | 9:00 AM IST (job `scrape-jobs`, 03:30 UTC, looks back 15 hours) and 6:00 PM IST (job `scrape-jobs-evening`, 12:30 UTC, looks back 9 hours). A Claude scheduled task also runs at 5:45 PM IST. Adzuna has its own job, `scrape-adzuna`, at 12:00 noon IST on weekdays |
 | What a run collects | Product-manager roles posted in the last 9 hours, in the US, India and remote-global markets |
 | How long a role stays | 72 hours after it was posted, then the database deletes it |
 | Closed roles | Dropped at the next run when they disappear from the company's board |
@@ -52,7 +52,7 @@ Each feed is independent: if one fails, the others still run (the run result sho
 |---|---|---|---|
 | Himalayas | none | remote roles worldwide with full descriptions, searched for "product manager" | kept only when open to India, the US or anywhere; labelled "via Himalayas" |
 | Remote OK | none | remote tech roles tagged product | its terms ask for a link back: Apply goes to its page, labelled "via Remote OK" |
-| Adzuna | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | India search, one call per weekday (the free trial allows 25 calls a month; calls are logged in `feed_calls` and capped at 22 a month) | **off until both secrets exist**; the 9:00 AM run asks for it; short snippet only |
+| Adzuna | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | India search, one call per weekday in its own job `scrape-adzuna` at noon IST (`{"adzunaOnly": true}`); the free trial allows 25 calls a month, so calls are logged in `feed_calls` and capped at 22 a month | **off until both secrets exist**; nothing else depends on it; short snippet only |
 
 Roles from feeds are stored with `source` set to the feed and no company board (`company_id` is null), so they age out after 72 hours like any other.
 Remotive, Arbeitnow and Working Nomads were checked and add almost nothing for product roles, so they are not used.

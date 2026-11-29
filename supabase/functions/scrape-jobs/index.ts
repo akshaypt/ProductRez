@@ -49,6 +49,34 @@ Deno.serve(async (req) => {
   const body = await req.json().catch(() => ({}))
   // A manual run can look further back (up to the 72-hour retention), e.g. to refill the list: {"windowHours": 72}
   const WINDOW_HOURS = Math.min(72, Math.max(1, Number(body.windowHours) || DEFAULT_WINDOW_HOURS))
+
+  // Adzuna runs as its own job ({"adzunaOnly": true}, noon IST on weekdays), apart from everything else: the boards and the open feeds
+  // never wait for it, and if Adzuna stops, nothing else changes. Its free trial allows 25 calls a month, so it makes at most one call a
+  // day, India only, and each call is logged first so a failure still counts.
+  if (body.adzunaOnly === true) {
+    const azId = Deno.env.get('ADZUNA_APP_ID'), azKey = Deno.env.get('ADZUNA_APP_KEY')
+    const out: { enabled: boolean; stored: number; skipped?: string; error?: string } = { enabled: !!(azId && azKey), stored: 0 }
+    if (azId && azKey) {
+      try {
+        const now = new Date()
+        const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString()
+        const { count } = await admin.from('feed_calls').select('*', { count: 'exact', head: true }).eq('feed', 'adzuna').gte('called_at', monthStart)
+        const { data: last } = await admin.from('feed_calls').select('called_at').eq('feed', 'adzuna').order('called_at', { ascending: false }).limit(1)
+        const since = last?.[0] ? (now.getTime() - new Date(last[0].called_at).getTime()) / 3_600_000 : null
+        const gate = adzunaAllowed(now, count ?? 0, since)
+        if (!gate.ok) out.skipped = gate.why
+        else {
+          await admin.from('feed_calls').insert({ feed: 'adzuna' })
+          const hours = gate.monday ? 72 : 24 // Monday's call also covers the weekend
+          const json = await getJson(adzunaUrl('in', 1, azId, azKey, gate.monday ? 4 : 2))
+          const raw = normalizeAdzuna(json, keepFor(now, hours), 'in')
+          const rows = raw.map((r) => toRow(r, { id: 'adzuna', ats: 'adzuna' as any, token: 'in', name: r.company, archetype: null }, now, hours)).filter(Boolean)
+          if (rows.length) { const { error: e } = await admin.from('jobs').upsert(rows, { onConflict: 'id' }); if (e) throw new Error(e.message); out.stored = rows.length }
+        }
+      } catch (e) { out.error = String(e?.message ?? e).slice(0, 160) }
+    }
+    return new Response(JSON.stringify({ adzuna: out }), { headers: { 'content-type': 'application/json' } })
+  }
   let q = admin.from('tracked_companies').select('id, ats, token, name, archetype').eq('active', true).order('last_run_at', { ascending: true, nullsFirst: true }) // least recently read first, so a run that stops early picks up where the last one left off
   if (Array.isArray(body.companies) && body.companies.length) q = q.in('id', body.companies)
   const { data: companies, error } = await q
@@ -112,26 +140,6 @@ Deno.serve(async (req) => {
     }
   })
   await runFeed('remoteok', async (now) => store('remoteok', 'feed', normalizeRemoteOk(await getJson(REMOTEOK_URL), keepFor(now, WINDOW_HOURS)), now))
-  // Adzuna (licensed search API): the free trial allows 25 calls a month, so it is called at most once a day, on weekdays, for India only,
-  // and only when the run asks for it ({"adzuna": true}, set on the 9:00 AM job). Each call is logged first so a failure still counts.
-  const azId = Deno.env.get('ADZUNA_APP_ID'), azKey = Deno.env.get('ADZUNA_APP_KEY')
-  if (azId && azKey && body.adzuna === true) {
-    await runFeed('adzuna', async (now) => {
-      const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString()
-      const { count } = await admin.from('feed_calls').select('*', { count: 'exact', head: true }).eq('feed', 'adzuna').gte('called_at', monthStart)
-      const { data: last } = await admin.from('feed_calls').select('called_at').eq('feed', 'adzuna').order('called_at', { ascending: false }).limit(1)
-      const since = last?.[0] ? (now.getTime() - new Date(last[0].called_at).getTime()) / 3_600_000 : null
-      const gate = adzunaAllowed(now, count ?? 0, since)
-      if (!gate.ok) { feeds.adzuna.skipped = gate.why; return }
-      await admin.from('feed_calls').insert({ feed: 'adzuna' })
-      const hours = gate.monday ? 72 : 15 // Monday's call also covers the weekend
-      const json = await getJson(adzunaUrl('in', 1, azId, azKey, gate.monday ? 4 : 2))
-      const raw = normalizeAdzuna(json, keepFor(now, hours), 'in')
-      const rows = raw.map((r) => toRow(r, { id: 'adzuna', ats: 'adzuna' as any, token: 'in', name: r.company, archetype: null }, now, hours)).filter(Boolean)
-      if (rows.length) { const { error: e } = await admin.from('jobs').upsert(rows, { onConflict: 'id' }); if (e) throw new Error(e.message); feeds.adzuna.stored += rows.length }
-    })
-  }
-
   // Close postings that disappeared from boards we read successfully, and clear anything past the window.
   const { data: fin, error: finErr } = await admin.rpc('finish_scrape', { ok_companies: ok, run_started: started.toISOString() })
   if (finErr) errors.push({ company: '_cleanup', error: `finish_scrape: ${finErr.message}`.slice(0, 200) }) // never let the clean-up fail silently again
