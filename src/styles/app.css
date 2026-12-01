@@ -138,7 +138,6 @@ button { font: inherit; color: inherit; }
 .shell-main { min-width: 0; }
 .rail { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; background: #000; border-right: 1px solid #1c1c1c; z-index: 30; }
 .rail .logo { margin-bottom: 14px; display: block; transition: transform 0.5s var(--ease); } .rail .logo:hover { transform: rotate(-8deg) scale(1.06); }
-.rail .logo svg rect { fill: #fff; } .rail .logo svg path { stroke: #000; } .rail .logo svg circle { fill: #000; }
 .rail-nav { position: relative; display: grid; gap: 4px; }
 .rail-ind { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 12px; background: #1c1c1c; transform: translateY(var(--y, 0)); transition: transform 0.55s var(--ease), opacity 0.3s; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
 .nav-link { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 0; background: none; color: #b4b4b4; cursor: pointer; text-decoration: none; transition: color 0.3s var(--ease), transform 0.3s var(--ease), background 0.3s; }

@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#000"/><path d="M11 8.5h6.2a4.6 4.6 0 010 9.2H14.2v5.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square"/><circle cx="23" cy="22.5" r="2.1" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="prObsidian" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181b" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <linearGradient id="prAccent" x1="56" y1="70" x2="96" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9233" />
+      <stop offset="100%" stop-color="#E26D0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian squircle container with subtle border -->
+  <rect width="128" height="128" rx="34" fill="url(#prObsidian)" />
+  <rect x="1" y="1" width="126" height="126" rx="33" stroke="#27272a" stroke-width="2" />
+
+  <!-- Architectural 'P' in crisp white -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M32 32C32 28.6863 34.6863 26 38 26H71C83.7025 26 94 36.2975 94 49C94 61.7025 83.7025 72 71 72H50V96C50 99.3137 47.3137 102 44 102H38C34.6863 102 32 99.3137 32 96V32ZM50 40H70C74.9706 40 79 44.0294 79 49C79 53.9706 74.9706 58 70 58H50V40Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Sculpted 'R' leg / forward launch wedge in signature ProductRez orange -->
+  <path
+    d="M57.5 76C56.3 76 55.6 77.3 56.3 78.3L72.6 100.3C73.3 101.4 74.6 102 75.9 102H92.8C94.9 102 96.1 99.6 94.9 97.9L78.4 77.5C77.6 76.5 76.5 76 75.2 76H57.5Z"
+    fill="url(#prAccent)"
+  />
+</svg>

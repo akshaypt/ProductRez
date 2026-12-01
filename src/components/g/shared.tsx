@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../../state/app'
+import { LogoMark } from '../Logo'
 import { GoogleG, Ico } from './icons'
 import { analysisStore } from '../../lib/g/store'
 import { useScanTimeline, type ScanStage } from '../../lib/g/scan'
@@ -103,7 +104,7 @@ export function GAuth({ open, title, onClose, onDone }: { open: boolean; title: 
       <div className="auth-card">
         <button type="button" className="auth-close" onClick={onClose} aria-label="Close"><Ico n="x" sm /></button>
         <div className="auth-head">
-          <div className="brand-mark">PR</div>
+          <div className="auth-mark"><LogoMark size={38} /></div>
           <h3>{step === 'email' ? title : 'Check your inbox'}</h3>
           {step === 'code' && <p>We sent a sign-in email to {email}.</p>}
         </div>

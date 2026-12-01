@@ -75,11 +75,6 @@
       text-decoration: none; color: var(--ink); font-weight: 800; font-size: 17px;
       letter-spacing: -0.02em;
     }
-.gd .brand-mark {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: linear-gradient(135deg, #fc8019, #e26d0b);
-      color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800;
-    }
 .gd .nav-links { display: flex; gap: 24px; align-items: center; }
 .gd .nav-links a {
       text-decoration: none; color: var(--ink-2); font-size: 14px; font-weight: 500;
@@ -942,7 +937,7 @@
     }
 .gd .auth-close:hover { color: var(--ink); }
 .gd .auth-head { text-align: center; margin-bottom: 20px; }
-.gd .auth-head .brand-mark { margin: 0 auto 12px; width: 38px; height: 38px; font-size: 15px; border-radius: 10px; }
+.gd .auth-head .auth-mark { margin: 0 auto 12px; width: 38px; height: 38px; }
 .gd .auth-head h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
 .gd .auth-head p { font-size: 13px; color: var(--muted); }
 .gd .google-btn {

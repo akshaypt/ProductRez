@@ -62,7 +62,7 @@ export function RzNav({ onHome = false }: { onHome?: boolean }) {
       <div className="rz-frame">
         <nav className="rz-nav-in" aria-label="Primary">
           <div className="rz-links">
-            <Link to="/" aria-label="ProductRez home" style={{ marginRight: '1.2rem' }}><Logo /></Link>
+            <Link to="/" aria-label="ProductRez home" style={{ marginRight: '1.2rem', color: '#fafafa' }}><Logo /></Link>
             <Dropdown label="Product" items={MENU} />
             <a className="rz-link" href={h('templates')}>Templates</a>
             <Dropdown label="Resources" items={RES} />
@@ -365,7 +365,7 @@ export function RzFooter() {
     <footer className="rz-sec dark">
       <div className="rz-frame">
         <div className="rz-foot">
-          <div><Logo /><p style={{ marginTop: 14, color: '#a0a0a0', maxWidth: '22em', fontSize: '0.92rem' }}>The career workspace for product managers and aspiring PMs in the US and India.</p></div>
+          <div><span style={{ color: '#fafafa', display: 'inline-block' }}><Logo /></span><p style={{ marginTop: 14, color: '#a0a0a0', maxWidth: '22em', fontSize: '0.92rem' }}>The career workspace for product managers and aspiring PMs in the US and India.</p></div>
           <div><h5>Product</h5><Link to="/score">Resume Score</Link><Link to="/writer">Resume Writer</Link><Link to="/jobs">Early Access Jobs</Link><Link to="/learn">Learn</Link></div>
           <div><h5>Resources</h5><Link to="/methodology">How scoring works</Link><a href="/#templates">Templates</a><a href="/#pricing">Pricing</a></div>
           <div><h5>Legal</h5><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>

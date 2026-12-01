@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Logo } from '../Logo'
 import { Link } from 'react-router-dom'
 import { Ico } from './icons'
 import { GAuth, GScan, GToast } from './shared'
@@ -47,7 +48,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
   return (
     <>
       <header className="m-nav">
-        <Link to="/" className="brand"><div className="brand-mark">PR</div>ProductRez</Link>
+        <Link to="/" className="brand" aria-label="ProductRez home"><Logo size={28} /></Link>
         <div className="nav-right">
           <button className="g-icon-btn" onClick={toggleTheme} aria-label="Toggle theme"><Ico n={theme === 'dark' ? 'sun' : 'moon'} /></button>
           {view === 'landing' && <button type="button" className="signin-link" onClick={openAuthFromNav} style={{ cursor: 'pointer' }}>{L.user ? 'Open app' : 'Sign In'}</button>}

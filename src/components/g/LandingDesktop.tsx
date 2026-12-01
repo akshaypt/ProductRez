@@ -6,6 +6,7 @@ import { COMPANIES, CURR, CURRENCIES, currencyLabel, LEVELS, REWRITE_STEPS, SAMP
 import { useLanding, type Theme } from '../../lib/g/useLanding'
 import { analysisStore } from '../../lib/g/store'
 import { ConsentNote } from '../ConsentNote'
+import { Logo } from '../Logo'
 import { WhyPicks } from '../WhyPicks'
 import { saveHandoffFromAnalysis } from '../../lib/g/handoff'
 import { ReportView } from './ReportView'
@@ -58,7 +59,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
     <>
       <nav className="nav">
         <div className="container nav-inner">
-          <Link to="/" className="brand"><div className="brand-mark">PR</div>ProductRez</Link>
+          <Link to="/" className="brand" aria-label="ProductRez home"><Logo size={30} /></Link>
           <div className="nav-links">
             <a href="#preview">How It Works</a>
             <a href="#jobs">Early Access Jobs</a>
