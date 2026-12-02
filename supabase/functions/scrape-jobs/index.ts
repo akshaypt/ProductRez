@@ -12,7 +12,7 @@ const CONCURRENCY = 8
 const FETCH_TIMEOUT_MS = 25_000
 const BUDGET_MS = 115_000 // stop starting new boards before the platform's wall-clock limit
 
-const HEADERS = { 'user-agent': 'ProductRezBot/1.0 (+https://productrez-app.vercel.app)', accept: 'application/json' }
+const HEADERS = { 'user-agent': 'ProductRezBot/1.0 (+https://productrez.com)', accept: 'application/json' }
 
 /** Company careers pages: plain GETs of public pages, as ProductRezBot, and only where the site's robots.txt allows it. */
 const robotsCache = new Map<string, Promise<string | null>>() // origin -> robots.txt text, '' when the site has none, null when it could not be read

@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const { jsonLdPostings, careerLinks, robotsAllows } = await import('../supabase/functions/_shared/jobs/sources.ts')
 
-const UA = 'ProductRezBot/1.0 (+https://productrez-app.vercel.app)'
+const UA = 'ProductRezBot/1.0 (+https://productrez.com)'
 const norm = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/\(.*?\)/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
 const SUFFIX = /\b(technologies|technology|group|inc|labs?|global tech|global|payments|solutions|financial|investments|worldwide|india|software|systems|consumer|r and d bangalore)\b/g
 

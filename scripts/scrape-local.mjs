@@ -27,7 +27,7 @@ const ONLY = (opt('only', '') || '').split(',').filter(Boolean)
 const WRITE_FILE = opt('write', null) // internal: step 2, which only writes a finished collection
 const REF = process.env.SUPABASE_PROJECT_REF || 'wsoahtpfjuihyyjorqwu'
 const TOKEN = process.env.SUPABASE_ACCESS_TOKEN || 'placeholder'
-const UA = 'ProductRezBot/1.0 (+https://productrez-app.vercel.app)'
+const UA = 'ProductRezBot/1.0 (+https://productrez.com)'
 const CONCURRENCY = 8, TIMEOUT = 25_000, BUDGET_MS = 20 * 60_000
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 

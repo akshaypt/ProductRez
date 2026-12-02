@@ -6,4 +6,4 @@ Disallow: /score
 Disallow: /jobs
 Disallow: /learn
 
-Sitemap: https://productrez.vercel.app/sitemap.xml
+Sitemap: https://productrez.com/sitemap.xml
