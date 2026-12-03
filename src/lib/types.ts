@@ -152,4 +152,6 @@ export interface Api {
   compileLatex(source: string): Promise<CompileResult>
   rewriteBullet(bullet: string, role: string, level: string): Promise<string[]>
   startCheckout(plan: PlanId): Promise<void>
+  /** After the customer returns from the payment page: asks the server to confirm the payment and unlock the plan. */
+  confirmCheckout(paymentId: string): Promise<boolean>
 }

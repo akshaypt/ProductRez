@@ -9,7 +9,7 @@ The all-in-one career platform for product managers and aspiring PMs, in the **U
 | **Fresh Jobs**: PM roles posted in the last 2 days, scraped every morning (07:00 AM IST) | Paid |
 | **Learn**: 65 verified resources + 5 guided paths with progress | Paid |
 
-**Pricing (INR, one-time, no auto-renew):** 1 month ₹299 · 6 months ₹599 · Lifetime ₹999. Payments via Razorpay.
+**Pricing (INR, one-time, no auto-renew):** 1 month ₹299 · 6 months ₹599 · Lifetime ₹999. Payments via Dodo Payments.
 
 ## Run it locally (no backend needed)
 
@@ -35,7 +35,7 @@ supabase/
   functions/_shared/latex    6 LaTeX templates + escaping (pure TS, shared)
   functions/score-resume     enforces "1 free score" atomically (consume_score)
   functions/export-resume    server-side LaTeX export (paid only)
-  functions/create-order | verify-payment | razorpay-webhook   Razorpay → grant_plan()
+  functions/create-checkout | confirm-payment | dodo-webhook   Dodo Payments → grant_plan()
   functions/rewrite-bullet   optional AI rewrites (paid; never invents numbers)
   seed.sql                   generated from src/data/resources.json
 functions/scrape-jobs      job collector: reads company job boards, categorises postings with the ATS engine (pg_cron, twice a day)
@@ -53,13 +53,13 @@ packages/ats-engine-v2     the scoring and matching engine shared by the app, th
 | Jobs older than 72 hours are hidden and deleted | RLS (`is_active` and posted within 72 hours) **and** `finish_scrape()` removes stale rows after every run |
 | Free accounts only preview matches | `get_matched_jobs()` returns three rows without links unless `has_access()` is true |
 | LaTeX export is paid | `export-resume` edge function checks the entitlement |
-| Payments can't be forged | HMAC signature verification + amount check in the webhook; `grant_plan()` is idempotent per payment id and not callable by clients |
+| Payments can't be forged | signed-webhook check plus a server-side payment lookup at Dodo before any plan is granted; `grant_plan()` is idempotent per payment id and not callable by clients |
 
 ## Go live checklist
 
 1. **Supabase**: create a project; `supabase db push`; run `supabase/seed.sql`; enable Email OTP (and Google, optional) auth.
-2. **Edge functions**: `supabase functions deploy score-resume export-resume create-order verify-payment razorpay-webhook rewrite-bullet`, then `supabase secrets set RAZORPAY_KEY_ID=… RAZORPAY_KEY_SECRET=… RAZORPAY_WEBHOOK_SECRET=…` (+ `ANTHROPIC_API_KEY` for AI rewrites).
-3. **Razorpay**: add a webhook to `…/functions/v1/razorpay-webhook` for `payment.captured`. For US customers, enable **international payments** on the Razorpay account (prices are INR).
+2. **Edge functions**: `supabase functions deploy score-resume export-resume create-checkout confirm-payment dodo-webhook rewrite-bullet`, then `supabase secrets set DODO_PAYMENTS_API_KEY=… DODO_PAYMENTS_WEBHOOK_KEY=… DODO_PRODUCT_MONTH=… DODO_PRODUCT_SIX_MONTHS=… DODO_PRODUCT_LIFETIME=…` (+ `ANTHROPIC_API_KEY` for AI rewrites).
+3. **Dodo Payments**: create three one-time products (1 month, 6 months, lifetime), add a webhook to `…/functions/v1/dodo-webhook` for `payment.succeeded`. A `dodo_test_` API key uses Dodo's test mode, a `dodo_live_` key live mode.
 4. **Hosting**: deploy `dist/` to any static host with SPA fallback (Vercel/Netlify/Cloudflare Pages) with the two `VITE_` env vars set.
 5. **Jobs**: deploy `scrape-jobs`, set the `CRON_SECRET` function secret, store the same value in the vault as `cron_secret`, then run `supabase/cron/scrape-jobs.sql` with your project ref. The collector runs at 01:30 and 13:30 UTC. Check `public.scrape_runs` after a run, and edit `public.tracked_companies` to add or pause companies.
 6. Update `ALLOWED_ORIGINS` for the edge functions to your domain.

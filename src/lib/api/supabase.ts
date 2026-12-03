@@ -3,23 +3,6 @@ import type { ResumeData, ScoreInput, ScoreReport } from '@scoring'
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../env'
 import { ApiError, type Api, type AppUser, type BuildOpts, type Entitlement, type Job, type LatestScan, type PlanId, type Progress, type StoredResume } from '../types'
 
-declare global {
-  interface Window {
-    Razorpay?: new (opts: Record<string, unknown>) => { open(): void; on(evt: string, cb: (r: unknown) => void): void }
-  }
-}
-
-function loadRazorpay(): Promise<void> {
-  if (window.Razorpay) return Promise.resolve()
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = 'https://checkout.razorpay.com/v1/checkout.js'
-    s.onload = () => resolve()
-    s.onerror = () => reject(new ApiError('unknown', 'Could not load the payment window. Check your connection and try again.'))
-    document.head.appendChild(s)
-  })
-}
-
 export function createSupabaseApi(): Api {
   const sb: SupabaseClient = createClient(SUPABASE_URL!, SUPABASE_ANON_KEY!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
   const toUser = (u: { id: string; email?: string | null } | null | undefined): AppUser | null => (u ? { id: u.id, email: u.email ?? '' } : null)
@@ -235,31 +218,14 @@ export function createSupabaseApi(): Api {
       return res.options
     },
     async startCheckout(plan) {
-      const order = await invoke<{ orderId: string; amount: number; currency: string; keyId: string; label: string }>('create-order', { plan })
-      await loadRazorpay()
-      const { data: u } = await sb.auth.getUser()
-      await new Promise<void>((resolve, reject) => {
-        const rz = new window.Razorpay!({
-          key: order.keyId,
-          order_id: order.orderId,
-          amount: order.amount,
-          currency: order.currency,
-          name: 'ProductRez',
-          description: `ProductRez · ${order.label}`,
-          prefill: { email: u.user?.email },
-          theme: { color: '#000000' },
-          modal: { ondismiss: () => reject(new ApiError('cancelled')) },
-          handler: async (resp: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
-            try {
-              await invoke('verify-payment', resp)
-              resolve()
-            } catch (e) {
-              reject(e)
-            }
-          },
-        })
-        rz.open()
-      })
+      // Dodo hosts the payment page: we get its address, send the browser there, and Dodo sends it back to /pricing?checkout=return.
+      const { url } = await invoke<{ url: string }>('create-checkout', { plan })
+      window.location.assign(url)
+      await new Promise<void>(() => { /* the page is leaving; never resolve, so no "payment confirmed" toast fires */ })
+    },
+    async confirmCheckout(paymentId) {
+      const out = await invoke<{ ok?: boolean }>('confirm-payment', { payment_id: paymentId })
+      return !!out?.ok
     },
   }
 }

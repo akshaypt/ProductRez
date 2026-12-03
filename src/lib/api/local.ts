@@ -189,13 +189,16 @@ export function createLocalApi(): Api {
       return localRewrite(bullet, role, level)
     },
     async startCheckout(plan) {
-      // Demo only: there is no payment. Production builds use Razorpay via Supabase edge functions.
+      // Demo only: there is no payment. Production builds use Dodo Payments via Supabase edge functions.
       const now = Date.now()
       const cur = entitlement()
       const base = cur.active && cur.expiresAt ? Math.max(now, new Date(cur.expiresAt).getTime()) : now
       const activatedAt = new Date(now).toISOString()
       if (plan === 'lifetime') write(K.ent, { plan, expiresAt: null, activatedAt })
       else write(K.ent, { plan, expiresAt: new Date(base + (plan === 'month' ? 30 : 182) * DAY).toISOString(), activatedAt })
+    },
+    async confirmCheckout() {
+      return false
     },
   }
 }

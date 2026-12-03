@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PAID_FEATURES, PLANS, rupees } from '../data/plans'
 import { Icon } from '../components/Icon'
 import { useApp } from '../state/app'
@@ -29,6 +29,31 @@ export default function Pricing() {
   const { user, ent, api, openAuth, refresh, toast } = useApp()
   const nav = useNavigate()
   const [busy, setBusy] = useState<PlanId | null>(null)
+
+  // Dodo sends the customer back here as /pricing?checkout=return&payment_id=…&status=succeeded. Ask the server to confirm and unlock.
+  const [params, setParams] = useSearchParams()
+  const returned = useRef(false)
+  useEffect(() => {
+    if (returned.current || params.get('checkout') !== 'return' || !api || !user) return
+    returned.current = true
+    const paymentId = params.get('payment_id')
+    const status = params.get('status')
+    setParams({}, { replace: true })
+    if (status && status !== 'succeeded') { toast('Payment was not completed. No charge was made.', 'err'); return }
+    if (!paymentId) { void refresh(); return }
+    setBusy('month') // keeps the cards from being clicked again while we confirm
+    ;(async () => {
+      let ok = false
+      for (let i = 0; i < 6 && !ok; i++) {
+        try { ok = await api.confirmCheckout(paymentId) } catch { /* retry */ }
+        if (!ok) await new Promise((r) => setTimeout(r, 2000))
+      }
+      await refresh()
+      setBusy(null)
+      if (ok) { toast('Payment confirmed. Everything is unlocked.'); setTimeout(() => nav('/writer'), 1600) }
+      else toast('We are still confirming your payment. If your plan does not appear in a few minutes, write to us and we will sort it out.', 'err')
+    })()
+  }, [api, user, params])
 
   const choose = async (id: PlanId) => {
     if (!api) return
@@ -64,7 +89,7 @@ export default function Pricing() {
       </div>
       <div className="card soft" style={{ marginTop: 24 }}>
         <b>Payments</b>
-        <p className="muted" style={{ marginTop: 4 }}>Secure checkout by Razorpay: UPI, cards, netbanking and wallets. Prices are in Indian rupees. Plans are one-time purchases and never auto-renew; buying again while active adds time.</p>
+        <p className="muted" style={{ marginTop: 4 }}>Secure checkout by Dodo Payments, our payment partner: cards, UPI and local payment methods. Plans are one-time purchases and never auto-renew; buying again while active adds time.</p>
       </div>
     </div>
   )

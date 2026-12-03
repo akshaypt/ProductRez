@@ -269,7 +269,7 @@ export function Pricing() {
             <Headline parts={[{ t: 'Choose from our' }, { t: 'simple plans' }]} />
             <p className="lead" style={{ margin: '1.4rem 0 1.8rem', maxWidth: '26em' }}>Pays for itself the first time it saves you a rejected application. Scoring is free. Everything else is a one-time payment that never auto-renews.</p>
             <Link className="btn ghost" to="/pricing">View all features</Link>
-            <p style={{ marginTop: '2.5rem', fontSize: '0.9rem', color: 'var(--text-3)', maxWidth: '26em' }}>Secure checkout by Razorpay: UPI, cards, netbanking and wallets. We never see your card details.</p>
+            <p style={{ marginTop: '2.5rem', fontSize: '0.9rem', color: 'var(--text-3)', maxWidth: '26em' }}>Secure checkout by Dodo Payments. We never see your card details.</p>
           </div>
           <div className="plans">
             <div className="plan pro"><h4>{life.name}</h4><div className="amt">{rupees(life.price)}<small>once</small></div><p className="d">{life.blurb}</p><button className="btn white block" onClick={go}>Get {life.name}</button><ul>{paid.map((f) => <li key={f}>{CHECK}{f}</li>)}</ul></div>
@@ -293,7 +293,7 @@ const FAQ: Record<string, [string, string][]> = {
   Pricing: [
     ['Do plans renew automatically?', 'No. Every plan is a one-time payment. If you buy again while active, the time is added.'],
     ['How long does each plan last?', '1 month is 30 days and 6 months is 182 days. Lifetime lasts for as long as ProductRez operates the service.'],
-    ['Which payment methods work?', 'UPI, cards, netbanking and wallets through Razorpay. Prices are in Indian rupees.'],
+    ['Which payment methods work?', 'Cards, UPI and local payment methods, through Dodo Payments.'],
   ],
   Privacy: [
     ['Is my resume private?', 'PDFs are read in your browser. To compute your score we send the extracted text to our scoring service and keep your latest report (including the parsed resume) so you can revisit it. It is visible only to your account, and we never sell or share it. See the privacy page for details.'],
