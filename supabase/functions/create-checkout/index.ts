@@ -46,6 +46,7 @@ Deno.serve(async (req) => {
       product_cart: [{ product_id: productId, quantity: 1 }],
       customer: { email: user.email },
       billing_address: { country: geo.country },
+      minimal_address: true, // no street/city form: Dodo only asks for what tax needs (country, plus a ZIP/PIN where required)
       feature_flags: {
         allow_currency_selection: false, // INR for India, USD elsewhere: decided here, not at checkout
         allow_discount_code: false,
