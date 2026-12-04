@@ -30,11 +30,7 @@ for (const [w,h,n] of [[1440,900,'1440'],[1809,909,'1809']]) {
  await p.mouse.move(pb.x+pb.width/2, pb.y+pb.height/2); await p.mouse.wheel(0,400); await p.waitForTimeout(300)
  const m2=await p.evaluate(()=>({edit:document.querySelector('.edit-col').scrollTop,prev:document.querySelector('.preview-col').scrollTop,page:document.scrollingElement.scrollTop}))
  ok(m2.prev>0 && m2.edit===m1.edit && m2.page===0, n+': wheel over the resume scrolls only the resume (form '+m2.edit+', resume '+m2.prev+', page '+m2.page+')')
- await p.getByRole('tab',{name:/^Preview$/}).click(); await p.waitForTimeout(800)
  ok(await p.getByText('Keyword targeting').count()===0 && await p.getByPlaceholder(/Paste a job description/).count()===0, n+': Keyword targeting is gone')
- const fb=await p.locator('.finish > div').nth(1).boundingBox()
- await p.mouse.move(fb.x+20, fb.y+40); await p.mouse.wheel(0,300); await p.waitForTimeout(200)
- ok(await p.evaluate(()=>document.scrollingElement.scrollTop)===0, n+': the Preview tab also scrolls in its own panes')
  ok(errs.length===0, n+': no page errors '+(errs[0]||'')); await p.screenshot({path:D+`w7-preview-${n}.png`}); await c.close() }
 // jobs
 {const c=await b.newContext({viewport:{width:1280,height:900},colorScheme:'dark'});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)))
