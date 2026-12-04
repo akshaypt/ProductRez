@@ -39,8 +39,7 @@ export const SAMPLE_JOBS = [
 ]
 
 export const REWRITE_STEPS = [
-  { ico: 'upload', t: 'Upload Existing Resume', d: 'Drop your current PDF or DOCX so we have your baseline score and history.' },
-  { ico: 'layout', t: 'Pick a Template', d: 'Choose a clean, recruiter-approved single-column PM layout.' },
-  { ico: 'tasks', t: 'Quick Questionnaire', d: 'Share target role context and any missing project metrics in 60 seconds.' },
-  { ico: 'send', t: 'Submit & Relax', d: 'We rewrite your resume to PM standards and run our score check within 24 hours.' },
+  { ico: 'upload', t: 'Score your resume', d: 'Upload once to see your baseline and the exact bullets to change.' },
+  { ico: 'tasks', t: 'Fix with the coach', d: 'Each weak bullet gets a prompt: verb, what you owned, the metric, the timeframe.' },
+  { ico: 'layout', t: 'Pick a template, download', d: 'Seven single-column layouts built for applicant tracking systems. Export a PDF.' },
 ]

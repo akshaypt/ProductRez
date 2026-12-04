@@ -71,7 +71,7 @@ export function ScoreDashboard({ report, scan, api, signedIn, onFix, fixLabel, o
     ['fix', 'Fix list', report.findings.length],
     ['bullets', 'Bullets', toFix || null],
     ['skills', 'Skills', null],
-    ['standing', 'Standing & career', null],
+    ['standing', 'Standing', null],
     ...(km ? [['match', `Job match ${km.percent}%`, null] as [Tab, string, number | null]] : []),
   ]
 

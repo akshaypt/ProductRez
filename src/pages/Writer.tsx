@@ -475,7 +475,7 @@ export default function Writer() {
     </div>
   )
   const finishBtn = tab === 'finish'
-    ? <button className="btn ghost wclose" onClick={() => setTab(lastTab.current)} aria-label="Close preview and go back to editing"><Icon name="x" size={15} /> Close preview</button>
+    ? <button className="btn ghost wclose" onClick={() => setTab(lastTab.current)} aria-label="Close preview and go back to editing"><Icon name="x" size={15} /> Edit</button>
     : <button className="btn ghost wfinish-top" onClick={() => { lastTab.current = tab; setTab('finish') }}>Preview <Icon name="arrow" size={15} /></button>
 
     return (
@@ -563,7 +563,7 @@ export default function Writer() {
           <Icon name={mobileView ? 'edit' : 'eye'} size={18} /> <span className="bl-fab">{mobileView ? 'Edit' : 'Preview'}</span>
         </button>
       )}
-      <style>{`#mobile-toggle{display:none}@media(max-width:900px){#mobile-toggle{display:inline-flex}}`}</style>
+      <style>{`#mobile-toggle{display:none}@media(min-width:641px) and (max-width:900px){#mobile-toggle{display:inline-flex}}`}</style>
       <TemplateModal open={tplOpen} onClose={() => setTplOpen(false)} data={cur.data} current={cur.template} stage={level} onPick={(id) => { setPendingOpt(true); patch((r) => ({ ...r, template: id, options: { ...r.options, accent: templateById(id).accentDefault, fontSize: templateById(id).fontSize } })) }} />
       {printing && createPortal(
         <div id="print-root">

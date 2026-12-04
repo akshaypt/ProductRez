@@ -635,3 +635,5 @@ button { font: inherit; color: inherit; }
 .seg button[aria-pressed='true'] { box-shadow: 0 0 0 1.5px var(--orange); }
 .chip.accent { background: var(--orange-soft); color: var(--orange-text); }
 }
+
+.field > .seg { align-self: flex-start; }

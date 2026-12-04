@@ -63,6 +63,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
           <div className="nav-links">
             <a href="#preview">How It Works</a>
             <a href="#jobs">Early Access Jobs</a>
+            <Link to="/pricing">Pricing</Link>
             <a href="#rewriter">Resume Rewrite</a>
           </div>
           <div className="nav-cta">
@@ -250,12 +251,12 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
       <section className="g-band" id="rewriter">
         <div className="container">
           <div className="section-head">
-            <div className="kicker">Score-Guaranteed Rewrite</div>
-            <h2>We Only Deliver Your New Resume If It Beats Your Original Score</h2>
-            <p>Rewritten to PM standards and sent to your inbox in up to 24 hours.</p>
+            <div className="kicker">The Writer</div>
+            <h2>Fix it line by line. Watch the score climb.</h2>
+            <p>Pick a template, apply the coach’s suggestions, and download a clean PDF. It takes minutes, not days.</p>
           </div>
           <div className="rw-shell">
-            <div className="rw-steps">
+            <div className="rw-steps" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
               {REWRITE_STEPS.map((s, i) => (
                 <div className="rw-step" key={s.t}>
                   <div className="rw-step-top"><span className="rw-ico"><Ico n={s.ico} /></span><span className="rw-num">STEP 0{i + 1}</span></div>
@@ -263,20 +264,8 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
                 </div>
               ))}
             </div>
-            <div className="rw-gate">
-              <div className="gate-meter">
-                <div className="gate-kicker"><Ico n="shield" sm /> Our Quality Promise (Up to 24h)</div>
-                <div className="score-jump">
-                  <div className="sj-box"><span>Your Upload</span><strong>Baseline</strong></div>
-                  <div className="sj-arrow"><Ico n="arrow" /><span>Must Beat</span></div>
-                  <div className="sj-box win"><span>Delivered</span><strong>Higher</strong></div>
-                </div>
-                <p style={{ fontSize: 12.5, color: 'var(--muted)' }}>We only deliver your rewritten resume if we can get a better score than your original.</p>
-              </div>
-              <div className="gate-outcomes">
-                <div className="outcome-row"><span className="out-ico g-ok"><Ico n="check" sm /></span><div><h4>Beats Original Score: Sent Within 24 Hours</h4><p>You receive your upgraded, ready-to-apply resume in your chosen template along with your new score breakdown.</p></div></div>
-                <div className="outcome-row"><span className="out-ico ask"><Ico n="chat" sm /></span><div><h4>Needs More Details? We Ask You First</h4><p>If your draft needs stronger project details or we have follow-up questions to lift your score, we reach out, gather your inputs, and deliver a higher-scoring final resume.</p></div></div>
-              </div>
+            <div style={{ textAlign: 'center', marginTop: 24 }}>
+              <Link to="/writer" className="g-btn btn-primary">Open the Writer <Ico n="arrow" /></Link>
             </div>
           </div>
         </div>
@@ -287,6 +276,8 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
         <div className="container footer-inner">
           <span>ProductRez · Built exclusively for Product Managers</span>
           <div className="footer-links">
+            <Link to="/pricing">Pricing</Link>
+            <Link to="/learn">Learn</Link>
             <a href="mailto:hello@productrez.com">Contact</a>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>

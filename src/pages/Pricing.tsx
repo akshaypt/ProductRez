@@ -78,7 +78,7 @@ export default function Pricing() {
       <div className="page-head" style={{ textAlign: 'center', justifyContent: 'center' }}>
         <div>
           <h1 style={{ fontSize: 'clamp(2rem,5vw,3.4rem)' }}>One price. <span className="hl">Zero subscriptions.</span></h1>
-          <p style={{ margin: '10px auto 0' }}>Resume scoring is free. Pay only when you want the Writer, daily jobs and the learning library.{ent.active && ' You already have access, but you can extend your plan.'}</p>
+          <p style={{ margin: '10px auto 0' }}>Resume scoring is free. Pay only when you want the Writer, daily jobs and the learning library.{ent.active && ent.plan !== 'lifetime' && ' You already have access, but you can extend your plan.'}</p>
         </div>
       </div>
       <PriceCards onChoose={choose} busy={busy} active={ent.active} lifetime={ent.active && ent.plan === 'lifetime'} />

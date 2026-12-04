@@ -58,7 +58,7 @@ export default function JobDetail() {
         <Logo company={job.company} big />
         <div className="jd-title">
           <h1>{job.title}</h1>
-          <div className="jc-sub">{job.company}<span aria-hidden="true"> · </span><Icon name="pin" size={12} /> {job.location || job.country}</div>
+          <div className="jc-sub">{job.company}<span aria-hidden="true"> · </span><span style={{ display: 'inline-block' }}><Icon name="pin" size={12} /> {job.location || job.country}</span></div>
           <Facts job={job} />
         </div>
         <a className="btn dark jd-apply" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => mark(job.id)}>Apply <Icon name="external" size={14} /></a>

@@ -39,7 +39,7 @@
 .sd-meter { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; } .sd-meter i { display: block; height: 100%; border-radius: 999px; transition: width 1s cubic-bezier(.2, .8, .2, 1); }
 
 /* ---------- hero ---------- */
-.sd-hero { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; align-items: stretch; }
+.sd-hero { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; align-items: start; }
 .sd-scorecard { display: grid; gap: 8px; align-content: start; background: linear-gradient(180deg, var(--surface), var(--bg-subtle)); }
 .sd-score-top { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .sd-score-txt { flex: 1; min-width: 180px; display: grid; gap: 10px; justify-items: start; }
@@ -278,3 +278,10 @@
 .up-go:disabled { background: var(--surface-3); border-color: var(--border-strong); color: var(--text-3); opacity: 1; cursor: not-allowed; }
 .up-legal a { color: var(--text-2); text-underline-offset: 3px; }
 .up-score strong { overflow-wrap: anywhere; }
+
+/* Phones: four tabs fit without clipping, stat tiles read as number + label, CTC inputs are easy to tap. */
+@media (max-width: 720px) {
+  .sd-tabs { gap: 0; } .sd-tabs button { padding: 12px 11px; font-size: 0.88rem; gap: 6px; }
+  .sd-tile-stat { flex-direction: column; align-items: flex-start; } .sd-tile-stat small { display: none; }
+  .sd-pay-inputs input { min-height: 44px; }
+}

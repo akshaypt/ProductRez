@@ -3,7 +3,7 @@ import { Logo } from '../Logo'
 import { Link } from 'react-router-dom'
 import { Ico } from './icons'
 import { GAuth, GScan, GToast } from './shared'
-import { COMPANIES, CURR, CURRENCIES, currencyLabel, LEVELS, SAMPLE_JOBS, TRACKS } from '../../lib/g/data'
+import { COMPANIES, CURR, CURRENCIES, currencyLabel, LEVELS, REWRITE_STEPS, SAMPLE_JOBS, TRACKS } from '../../lib/g/data'
 import { useLanding, type Theme } from '../../lib/g/useLanding'
 import { analysisStore } from '../../lib/g/store'
 import { ConsentNote } from '../ConsentNote'
@@ -185,27 +185,19 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
           </section>
 
           <section className="m-band" id="rewriter">
-            <div className="kicker">Score-Guaranteed Rewrite</div>
-            <h2>We Only Deliver If It Beats Your Original Score</h2>
+            <div className="kicker">The Writer</div>
+            <h2>Fix it line by line. Watch the score climb.</h2>
             <div className="timeline">
-              {[['1. Upload Existing Resume', 'Drop your current PDF or DOCX.'], ['2. Pick a Template', 'Choose a clean, single-column PM layout.'], ['3. Quick Questionnaire', 'Add any missing project metrics in 60s.'], ['4. Submit & Get It in 24h', 'If we need more project details to lift your score, we ask first.']].map(([t, d]) => (
-                <div className="tl-item" key={t}><span className="tl-dot" /><h3>{t}</h3><p>{d}</p></div>
+              {REWRITE_STEPS.map((x, i) => (
+                <div className="tl-item" key={x.t}><span className="tl-dot" /><h3>{i + 1}. {x.t}</h3><p>{x.d}</p></div>
               ))}
             </div>
-            <div className="gate-card">
-              <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--accent)', textTransform: 'uppercase' }}>Our Quality Promise</div>
-              <div className="gate-pair">
-                <div className="gp-box"><span>Your Upload</span><strong>Baseline</strong></div>
-                <Ico n="arrow" style={{ color: 'var(--accent)' }} />
-                <div className="gp-box win"><span>Delivered</span><strong>Higher</strong></div>
-              </div>
-              <p style={{ fontSize: 12, color: 'var(--muted)' }}>We only deliver your rewritten resume if we can get a better score than your original.</p>
-            </div>
+            <Link to="/writer" className="btn-main" style={{ marginTop: 18 }}>Open the Writer <Ico n="arrow" sm /></Link>
           </section>
           </main>
 
           <footer className="m-footer">
-            <div className="mf-links"><a href="mailto:hello@productrez.com">Contact</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
+            <div className="mf-links"><Link to="/pricing">Pricing</Link><Link to="/learn">Learn</Link><a href="mailto:hello@productrez.com">Contact</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
             <span>ProductRez · Built exclusively for Product Managers</span>
           </footer>
         </>

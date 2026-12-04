@@ -52,7 +52,7 @@ function JobCard({ job, idx = 0 }: { idx?: number; job: Job }) {
         <Logo company={job.company} />
         <div className="jc-body">
           <h3 className="jc-title">{job.title}</h3>
-          <div className="jc-sub">{job.company}<span aria-hidden="true"> · </span><Icon name="pin" size={12} /> {job.location || job.country}</div>
+          <div className="jc-sub">{job.company}<span aria-hidden="true"> · </span><span style={{ display: 'inline-block' }}><Icon name="pin" size={12} /> {job.location || job.country}</span></div>
           <Facts job={job} />
           <Skills job={job} />
         </div>
@@ -228,7 +228,7 @@ export default function Jobs() {
       {header}
       {jobs && !hasMatch && (
         <div className="callout" style={{ marginBottom: 14 }}>
-          <Icon name="score" size={18} /> <span>Score your resume to see how well each role matches you and what you are missing.</span>
+          <Icon name="score" size={18} /> <span>Score your resume to see how well each role fits you.</span>
           <Link className="btn sm" to="/score">Score my resume</Link>
         </div>
       )}

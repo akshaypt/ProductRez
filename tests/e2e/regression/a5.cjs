@@ -20,7 +20,7 @@ await p.getByRole('button',{name:/Review my resume/}).click();await p.waitForTim
 await p.waitForSelector('[data-testid=report]',{timeout:15000});await p.waitForTimeout(1500)
 const txt=await p.locator('main').innerText()
 ok(/\b93\b/.test(txt),n+': app score matches the landing page (93)')
-ok(await p.locator('.sd-paycard').count()===1&&txt.includes('What the market pays')&&txt.includes('Standing & career')&&await p.locator('.sd-radar').count()===1,n+': pay card, radar and standing tab shown')
+ok(await p.locator('.sd-paycard').count()===1&&txt.includes('What the market pays')&&txt.includes('Standing')&&await p.locator('.sd-radar').count()===1,n+': pay card, radar and standing tab shown')
 ok(!/free score used|your first score is on us/i.test(txt),n+': no "free score" metering language')
 await p.screenshot({path:`a5-${n}-3-dashboard.png`,fullPage:true})
 // salary check works

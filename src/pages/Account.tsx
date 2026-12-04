@@ -26,7 +26,7 @@ export default function Account() {
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 240 }} /></div>
   if (!user) return <div className="page"><AuthPrompt title="You’re not signed in" body="Sign in to see your plan and settings." onSignIn={() => openAuth()} /></div>
   return (
-    <div className="page" style={{ maxWidth: 760, marginLeft: 0 }}>
+    <div className="page" style={{ maxWidth: 760 }}>
       <div className="page-head"><div><h1 style={{ fontSize: 'clamp(2rem,4.5vw,3rem)' }}>Account</h1><p>{user.email}</p></div></div>
       <div className="stack">
         <div className="card stack plan-card">
