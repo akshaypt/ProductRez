@@ -1,6 +1,7 @@
 // deno-lint-ignore-file no-explicit-any
 // @ts-nocheck - Deno runtime
 import { adminClient } from './http.ts'
+import { capture } from './posthog.ts'
 
 // Dodo Payments (merchant of record): products are created and re-priced from public.plan_prices by this code, checkouts are
 // created per purchase, and every webhook re-reads the payment from Dodo so access always matches what Dodo says happened.
@@ -171,7 +172,7 @@ export async function settlePayment(paymentId: string, onlyUser?: string): Promi
   if (!plan || !(PLANS as readonly string[]).includes(plan)) return { ok: false, reason: 'no_plan' }
 
   const orderRef = (p?.checkout_session_id as string | undefined) ?? `pay_${paymentId}`
-  const { data: row } = await admin.from('payments').select('id,expected_amount,currency,country,status,paid_at').or(`order_ref.eq.${orderRef},provider_payment_id.eq.${paymentId}`).limit(1).maybeSingle()
+  const { data: row } = await admin.from('payments').select('id,expected_amount,currency,country,status,paid_at,refunded_amount').or(`order_ref.eq.${orderRef},provider_payment_id.eq.${paymentId}`).limit(1).maybeSingle()
   const st = paymentState(p)
   const total = Math.round(Number(p?.total_amount ?? 0))
   const currency = String(p?.currency ?? row?.currency ?? 'USD')
@@ -196,5 +197,13 @@ export async function settlePayment(paymentId: string, onlyUser?: string): Promi
   if (error) return { ok: false, reason: `store_failed: ${error.message}`.slice(0, 120), retry: !/foreign key/i.test(error.message) }
   const { error: e2 } = await admin.rpc('recompute_entitlement', { p_user: userId })
   if (e2) return { ok: false, reason: 'recompute_failed', retry: true }
+  // product analytics: one event when a payment becomes paid, one when more of it is refunded
+  const props = { plan, tier, amount: (total || expected || 0) / 100, currency, mode, country, flags }
+  if (st.status === 'paid' && row?.status !== 'paid') {
+    await capture('purchase_completed', userId, { ...props, first_record: !row }, { key: paymentId, timestamp: fields.paid_at })
+  }
+  if (st.refunded > 0 && st.refunded !== (row as { refunded_amount?: number } | null)?.refunded_amount) {
+    await capture('purchase_refunded', userId, { ...props, refunded: st.refunded / 100, full: st.status === 'refunded' }, { key: `${paymentId}:${st.refunded}` })
+  }
   return { ok: st.status === 'paid', status: st.status, plan }
 }

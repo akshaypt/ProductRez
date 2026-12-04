@@ -2,6 +2,7 @@ import { useFocusTrap } from '../lib/useFocusTrap'
 import { useState } from 'react'
 import { useApp, type Prefs } from '../state/app'
 import { LEVELS } from '../lib/g/data'
+import { track } from '../lib/analytics'
 
 const HINT: Record<Prefs['stage'], string> = {
   apm: 'Breaking in, or your first years in product',
@@ -46,10 +47,10 @@ export function Onboarding() {
             </div>
             <span className="faint" style={{ fontSize: '0.85rem' }}>Optional. If you skip it, we read it from your resume. Change it any time in Account.</span>
           </div>
-          <button className="btn lg block" onClick={() => setPrefs({ stage, currency, onboarded: true })}>
+          <button className="btn lg block" onClick={() => { track('onboarding_completed', { stage, currency }); setPrefs({ stage, currency, onboarded: true }) }}>
             Start
           </button>
-          <button className="btn ghost block" onClick={() => setPrefs({ onboarded: true })}>
+          <button className="btn ghost block" onClick={() => { track('onboarding_completed', { stage: 'skipped', currency: null }); setPrefs({ onboarded: true }) }}>
             Skip for now
           </button>
         </div>

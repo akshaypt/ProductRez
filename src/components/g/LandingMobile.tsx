@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Logo } from '../Logo'
 import { Link } from 'react-router-dom'
 import { Ico } from './icons'
+import { track, type Events } from '../../lib/analytics'
 import { GAuth, GScan, GToast } from './shared'
 import { COMPANIES, CURR, CURRENCIES, currencyLabel, LEVELS, REWRITE_STEPS, SAMPLE_JOBS, TRACKS } from '../../lib/g/data'
 import { useLanding, type Theme } from '../../lib/g/useLanding'
@@ -35,8 +36,9 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
   const score = Math.min(100, 85 + fixes.reduce((a, b) => a + b, 0))
   const C = CURR[cur]
   const [authNext, setAuthNext] = useState('/score')
-  const openAuthTo = (next: string) => { if (L.user) return L.go(next); saveHandoffFromAnalysis(); setAuthNext(next); setAuthOpen(true) }
-  const openAuthFromNav = () => openAuthTo('/score')
+  const openAuthTo = (next: string, source = 'nav') => { if (L.user) return L.go(next); saveHandoffFromAnalysis(); setAuthNext(next); setAuthOpen(true); track('auth_opened', { source: `landing_${source}` }) }
+  const openAuthFromNav = (source = 'nav') => openAuthTo('/score', source)
+  const cta = (name: Events['landing_cta_clicked']['cta'], placement: string) => track('landing_cta_clicked', { cta: name, placement })
   const [menu, setMenu] = useState(false)
   const jump = (id: string) => { setMenu(false); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60) }
 
@@ -51,7 +53,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
     io.observe(hero); io.observe(foot)
     return () => io.disconnect()
   }, [view, analysis])
-  const toTop = (e: React.MouseEvent) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(L.nudgeOnly, 300) }
+  const toTop = (e: React.MouseEvent) => { e.preventDefault(); cta('check_resume', 'sticky'); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(L.nudgeOnly, 300) }
 
   const pill = (id: 'level' | 'track' | 'company' | 'currency', placeholder: string) => {
     const val = id === 'currency' ? currencyLabel(L.picks.currency) : L.picks[id]
@@ -67,7 +69,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
         <Link to="/" className="brand" aria-label="ProductRez home"><Logo size={28} /></Link>
         <div className="nav-right">
           <button className="g-icon-btn" onClick={toggleTheme} aria-label="Toggle theme"><Ico n={theme === 'dark' ? 'sun' : 'moon'} /></button>
-          {view === 'landing' && !L.user && <button type="button" className="signin-link" onClick={openAuthFromNav} style={{ cursor: 'pointer' }}>Sign In</button>}
+          {view === 'landing' && !L.user && <button type="button" className="signin-link" onClick={() => { cta('sign_in', 'nav'); openAuthFromNav('nav') }} style={{ cursor: 'pointer' }}>Sign In</button>}
           {view === 'landing' && <button type="button" className="g-icon-btn m-menu-btn" onClick={() => setMenu(true)} aria-label="Open menu" aria-haspopup="dialog"><span className="m-burger" aria-hidden="true"><i /><i /><i /></span></button>}
         </div>
       </header>
@@ -192,14 +194,14 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
             <div className="jobs-head"><h2>Early Access PM Jobs.</h2><p>Swipe to explore roles matched to your resume. Sample listings shown.</p></div>
             <div className="ticket-carousel">
               {SAMPLE_JOBS.map((j) => (
-                <a key={j.role} href="/jobs" className="m-ticket" onClick={(e) => { e.preventDefault(); openAuthFromNav() }}>
+                <a key={j.role} href="/jobs" className="m-ticket" onClick={(e) => { e.preventDefault(); cta('job_ticket', 'jobs'); openAuthFromNav('job_ticket') }}>
                   <div className="mt-top"><span>{j.co}</span><span className="mt-time">{j.ago}</span></div>
                   <div><h3>{j.role}</h3><div className="mt-loc">{j.loc}</div></div>
                   <div className="mt-foot"><span>{j.match}% Match</span><Ico n="arrow" sm /></div>
                 </a>
               ))}
             </div>
-            <button type="button" className="btn-main m-jobs-cta" onClick={openAuthFromNav}>Unlock Your Matches <Ico n="arrow" sm /></button>
+            <button type="button" className="btn-main m-jobs-cta" onClick={() => { cta('unlock_matches', 'jobs'); openAuthFromNav('jobs') }}>Unlock Your Matches <Ico n="arrow" sm /></button>
           </section>
 
           <section className="m-band" id="rewriter">
@@ -212,7 +214,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
             </div>
             {L.user
               ? <Link to="/writer" className="btn-main" style={{ marginTop: 18 }}>Open the Writer <Ico n="arrow" sm /></Link>
-              : <button type="button" className="btn-main" style={{ marginTop: 18 }} onClick={() => openAuthTo('/writer')}>Start free, then open the Writer <Ico n="arrow" sm /></button>}
+              : <button type="button" className="btn-main" style={{ marginTop: 18 }} onClick={() => { cta('writer', 'writer'); openAuthTo('/writer', 'writer') }}>Start free, then open the Writer <Ico n="arrow" sm /></button>}
             <p className="m-rw-note">Your first resume score is free. The Writer is part of ProductRez Pro, a one-time payment with no subscription.</p>
           </section>
           </main>
@@ -249,7 +251,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
             <button type="button" className="sheet-opt" onClick={() => jump('jobs')}>Early Access Jobs</button>
             <button type="button" className="sheet-opt" onClick={() => jump('rewriter')}>The Writer</button>
             <Link className="sheet-opt" to="/methodology" onClick={() => setMenu(false)}>How scoring works</Link>
-            {!L.user && <button type="button" className="btn-main" style={{ marginTop: 8 }} onClick={() => { setMenu(false); openAuthFromNav() }}>Sign In</button>}
+            {!L.user && <button type="button" className="btn-main" style={{ marginTop: 8 }} onClick={() => { setMenu(false); cta('sign_in', 'menu'); openAuthFromNav('menu') }}>Sign In</button>}
           </nav>
         )}
       </div>

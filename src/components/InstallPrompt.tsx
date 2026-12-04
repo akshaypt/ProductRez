@@ -2,6 +2,15 @@ import { useEffect, useState } from 'react'
 import { Icon } from './Icon'
 import { LogoMark } from './Logo'
 import { store } from '../lib/util'
+import { track } from '../lib/analytics'
+
+// one listener for the whole app, however many components use useInstall
+let installListen = false
+function listenInstalled() {
+  if (installListen) return
+  installListen = true
+  window.addEventListener('appinstalled', () => track('app_installed'))
+}
 
 interface BIPEvent extends Event {
   prompt(): Promise<void>
@@ -24,6 +33,7 @@ export function useInstall() {
   const [evt, setEvt] = useState<BIPEvent | null>(null)
   const [installed, setInstalled] = useState(window.matchMedia('(display-mode: standalone)').matches)
   useEffect(() => {
+    listenInstalled()
     const h = (e: Event) => {
       e.preventDefault()
       setEvt(e as BIPEvent)
@@ -41,10 +51,11 @@ export function useInstall() {
     canInstall: !!evt && !installed,
     ios,
     installed,
-    install: async () => {
+    install: async (source = 'unknown') => {
       if (!evt) return
       await evt.prompt()
-      await evt.userChoice
+      const choice = await evt.userChoice
+      track('app_install_prompted', { source, outcome: choice?.outcome ?? 'unknown' })
       setEvt(null)
     },
   }
@@ -66,7 +77,7 @@ export function InstallPrompt() {
         <b>Install ProductRez</b>
         <div className="muted" style={{ fontSize: '0.85rem' }}>Faster, full-screen, works offline.</div>
       </div>
-      <button className="btn sm" onClick={install}>
+      <button className="btn sm" onClick={() => void install('banner')}>
         Install
       </button>
       <button

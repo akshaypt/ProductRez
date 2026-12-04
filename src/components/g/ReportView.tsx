@@ -6,6 +6,7 @@ import { analysisStore } from '../../lib/g/store'
 import type { Analysis } from '../../lib/g/analyze'
 import { Ico } from './icons'
 import { fmtGain, isWeakBullet } from '../../lib/bullets'
+import { track, trackOnce } from '../../lib/analytics'
 
 type V = 'd' | 'm'
 
@@ -133,7 +134,7 @@ function Unlocked({ v, a, go }: { v: V; a: Analysis; go: (p: string) => void }) 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
           {([['Current', cur, setCur], ['Expected', exp, setExp]] as const).map(([l, val, set]) => (
             <label key={l} style={{ fontSize: 11, fontWeight: 700, color: 'var(--muted)' }}>{l.toUpperCase()} ({unit === 'L' ? '₹ LPA' : '$k'})
-              <input type="number" inputMode="decimal" min={0} className="auth-input" style={{ marginTop: 4, marginBottom: 0 }} value={val} onChange={(e) => { const nc = l === 'Current' ? e.target.value : cur; const ne = l === 'Expected' ? e.target.value : exp; set(e.target.value); void run(nc, ne); persist(nc, ne) }} />
+              <input type="number" inputMode="decimal" min={0} className="auth-input" style={{ marginTop: 4, marginBottom: 0 }} value={val} onChange={(e) => { trackOnce(`pay:${l}`, 'pay_estimate_entered', { field: l === 'Current' ? 'current' : 'expected' }); const nc = l === 'Current' ? e.target.value : cur; const ne = l === 'Expected' ? e.target.value : exp; set(e.target.value); void run(nc, ne); persist(nc, ne) }} />
             </label>
           ))}
         </div>
@@ -144,7 +145,7 @@ function Unlocked({ v, a, go }: { v: V; a: Analysis; go: (p: string) => void }) 
 
       <Card v={v} title="Early Access PM Jobs" badge={<span className="g-tag t-ok">Signed in</span>}>
         <p style={{ fontSize: 13, color: 'var(--ink-2)', marginBottom: 12 }}>Early access PM roles matched to your profile are inside the app.</p>
-        <button type="button" className={v === 'd' ? 'g-btn btn-primary' : 'btn-main'} onClick={() => go('/jobs')}>See early access jobs <Ico n="arrow" sm /></button>
+        <button type="button" className={v === 'd' ? 'g-btn btn-primary' : 'btn-main'} onClick={() => { track('report_cta_clicked', { cta: 'jobs', signed_in: true }); go('/jobs') }}>See early access jobs <Ico n="arrow" sm /></button>
       </Card>
     </div>
   )
@@ -152,6 +153,7 @@ function Unlocked({ v, a, go }: { v: V; a: Analysis; go: (p: string) => void }) 
 
 export function ReportView({ v, a, signedIn, onSignIn, onBack, go }: { v: V; a: Analysis; signedIn: boolean; onSignIn: () => void; onBack: () => void; go: (p: string) => void }) {
   const r = a.report
+  useEffect(() => { trackOnce(`report:${r.overall}:${a.resume.name}`, 'report_viewed', { surface: 'landing', score: r.overall, signed_in: signedIn, restored: !a.resume.text }) }, [r, a.resume, signedIn])
   const dims = r.dimensions
   const tag = [a.picks.level, a.picks.track, a.picks.company].filter(Boolean).join(' · ')
   const ready = r.grade === 'ship'
@@ -170,11 +172,11 @@ export function ReportView({ v, a, signedIn, onSignIn, onBack, go }: { v: V; a: 
       <div className={v === 'd' ? 'container' : ''} style={v === 'm' ? { padding: 16 } : undefined}>
         {v === 'd' ? (
           <div className="rep-top">
-            <button type="button" className="rep-back" onClick={onBack}><Ico n="back" sm /> Back</button>
+            <button type="button" className="rep-back" onClick={() => { track('report_cta_clicked', { cta: 'back', signed_in: signedIn }); onBack() }}><Ico n="back" sm /> Back</button>
             <div className="rep-ctx"><span>{a.resume.name}</span><span className="rep-pill">{tag}</span></div>
           </div>
         ) : (
-          <button type="button" className="rep-back" onClick={onBack}><Ico n="back" sm /> Back</button>
+          <button type="button" className="rep-back" onClick={() => { track('report_cta_clicked', { cta: 'back', signed_in: signedIn }); onBack() }}><Ico n="back" sm /> Back</button>
         )}
 
         {v === 'd' ? (
@@ -207,7 +209,7 @@ export function ReportView({ v, a, signedIn, onSignIn, onBack, go }: { v: V; a: 
           <div style={{ marginTop: 16 }}>
             <Unlocked v={v} a={a} go={go} />
             <div style={{ marginTop: 16, display: 'flex', justifyContent: 'center' }}>
-              <button type="button" className={v === 'd' ? 'g-btn btn-primary' : 'btn-main'} style={v === 'm' ? { flex: 'initial' } : undefined} onClick={() => go('/score')}>Continue to ProductRez <Ico n="arrow" sm /></button>
+              <button type="button" className={v === 'd' ? 'g-btn btn-primary' : 'btn-main'} style={v === 'm' ? { flex: 'initial' } : undefined} onClick={() => { track('report_cta_clicked', { cta: 'continue', signed_in: signedIn }); go('/score') }}>Continue to ProductRez <Ico n="arrow" sm /></button>
             </div>
           </div>
         ) : (
@@ -217,7 +219,7 @@ export function ReportView({ v, a, signedIn, onSignIn, onBack, go }: { v: V; a: 
                 <div className="g-lock-ico"><Ico n="lock" /></div>
                 <h3>Sign in to unlock your full report</h3>
                 <p>See your line-by-line bullet fixes, market percentile, salary expectation check, and matching early-access PM jobs.</p>
-                <div className="lock-actions"><button type="button" className={v === 'd' ? 'g-btn btn-primary' : 'btn-main'} style={v === 'm' ? { width: '100%' } : undefined} onClick={onSignIn}>Sign In</button></div>
+                <div className="lock-actions"><button type="button" className={v === 'd' ? 'g-btn btn-primary' : 'btn-main'} style={v === 'm' ? { width: '100%' } : undefined} onClick={() => { track('report_cta_clicked', { cta: 'sign_in', signed_in: signedIn }); track('auth_opened', { source: 'report' }); onSignIn() }}>Sign In</button></div>
               </div>
             </div>
             <div className="locked-grid" aria-hidden="true">

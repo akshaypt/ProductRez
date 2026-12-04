@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useApp } from '../state/app'
+import { noteAuthMethod, track } from './analytics'
 
 export type SignInStep = 'email' | 'code' | 'done'
 export const CODE_LENGTH = 6
@@ -39,6 +40,11 @@ export function signInMessage(raw: string | undefined, kind: 'send' | 'verify'):
  * The email sign-in flow, shared by every sign-in sheet: ask for an email, send a 6-digit code (the email also has a button that does the same),
  * check it automatically as soon as the sixth digit is in, and notice a sign-in that happened some other way (the button, another tab).
  */
+const reasonOf = (m: string | undefined) => {
+  const t = (m ?? '').toLowerCase()
+  return /rate|too many|429/.test(t) ? 'rate_limited' : /time ?out|timed out/.test(t) ? 'timeout' : /expired/.test(t) ? 'expired' : /invalid|incorrect|wrong/.test(t) ? 'invalid' : /network|fetch/.test(t) ? 'network' : 'error'
+}
+
 export function useEmailSignIn({ open, onSignedIn }: { open: boolean; onSignedIn: () => void }) {
   const { api, user, resyncUser } = useApp()
   const demo = api?.mode === 'demo'
@@ -94,16 +100,20 @@ export function useEmailSignIn({ open, onSignedIn }: { open: boolean; onSignedIn
   const send = useCallback(async (isResend = false) => {
     if (!api) return
     setErr('')
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) { setErr('Enter a valid email address.'); return }
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) { setErr('Enter a valid email address.'); track('auth_email_failed', { reason: 'invalid_email' }); return }
     setBusy('sending')
+    noteAuthMethod('email')
+    if (!isResend) track('auth_method_chosen', { method: 'email' })
     try {
       if (demo) { await api.verifyCode(email, '000000'); succeed(); return }
       await withTimeout(api.sendCode(email.trim()), SEND_TIMEOUT_MS)
       setWait(30)
       setCodeState('')
       setStep('code')
+      track('auth_email_sent', { method: EMAIL_HAS_CODE ? 'code' : 'link' })
     } catch (e) {
       setErr(signInMessage((e as Error).message, 'send'))
+      track('auth_email_failed', { reason: reasonOf((e as Error).message) })
       if (isResend) setStep('code')
     } finally { setBusy(null) }
   }, [api, email, demo, succeed])
@@ -117,6 +127,7 @@ export function useEmailSignIn({ open, onSignedIn }: { open: boolean; onSignedIn
       succeed()
     } catch (e) {
       setErr(signInMessage((e as Error).message, 'verify'))
+      track('auth_code_failed', { reason: reasonOf((e as Error).message) })
       setCodeState('')
       setShake((n) => n + 1)
     } finally { setBusy(null) }

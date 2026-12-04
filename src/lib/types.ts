@@ -6,6 +6,8 @@ export type PlanId = 'month' | 'six_months' | 'lifetime'
 export interface AppUser {
   id: string
   email: string
+  /** When the account was created (ISO). Missing in the demo build. */
+  createdAt?: string
 }
 export interface Entitlement {
   active: boolean

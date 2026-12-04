@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { track, trackOnce } from '../lib/analytics'
 import { Icon } from './Icon'
 import { PAID_FEATURES } from '../data/plans'
 import { useApp } from '../state/app'
@@ -7,6 +9,9 @@ import { formatMoney, priceOf, usePricing } from '../lib/pricing'
 export function LockCard({ title, body, compact = false }: { title: string; body: string; compact?: boolean }) {
   const { api } = useApp()
   const p = usePricing(api)
+  const { pathname } = useLocation()
+  const feature = pathname.split('/')[1] || 'home'
+  useEffect(() => { trackOnce(`paywall:${pathname}`, 'paywall_viewed', { feature }) }, [pathname, feature])
   return (
     <div className="card lock-card" data-testid="paywall">
       <div className="lock-ico">
@@ -27,7 +32,7 @@ export function LockCard({ title, body, compact = false }: { title: string; body
         </ul>
       )}
       <div className="row" style={{ justifyContent: 'center' }}>
-        <Link className="btn lg" to="/pricing">
+        <Link className="btn lg" to="/pricing" onClick={() => track('paywall_cta_clicked', { feature })}>
           {p ? <>Unlock Pro from {formatMoney(p.prices.month, p.currency)}</> : 'See plans'} <Icon name="arrow" size={18} />
         </Link>
       </div>

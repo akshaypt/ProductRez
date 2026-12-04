@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { skillLabel } from '@ats'
 import { useApp } from '../state/app'
 import type { Job } from '../lib/types'
@@ -9,10 +9,12 @@ import { Facts, Logo, Posting, Score, feedOf } from '../components/jobs/parts'
 import { loadJobs } from '../lib/jobsStore'
 import { useViewed } from '../lib/viewedJobs'
 import '../styles/jobs.css'
+import { track, trackOnce } from '../lib/analytics'
 
 export default function JobDetail() {
   const { id = '' } = useParams()
   const nav = useNavigate()
+  const came = (useLocation().state ?? {}) as { from?: string; position?: number }
   const { user, ent, api, openAuth, ready } = useApp()
   const { mark } = useViewed(user?.id)
   const [job, setJob] = useState<Job | null | undefined>(undefined) // undefined: loading, null: not found
@@ -28,6 +30,8 @@ export default function JobDetail() {
     return () => { live = false }
   }, [api, user?.id, ent.active, id])
 
+  useEffect(() => { if (job) trackOnce(`job:${job.id}`, 'job_opened', { job_id: job.id, company: job.company, level: job.level ?? null, match: job.match?.score ?? null, position: came.position ?? null, source: came.from ?? 'direct' }) }, [job])
+  const apply = (j: Job, source: string) => { mark(j.id); track('job_apply_clicked', { job_id: j.id, company: j.company, level: j.level ?? null, match: j.match?.score ?? null, source }) }
   useEffect(() => { if (job) document.title = `${job.title}, ${job.company} | ProductRez` }, [job])
 
   const back = () => (window.history.length > 1 ? nav(-1) : nav('/jobs'))
@@ -61,7 +65,7 @@ export default function JobDetail() {
           <div className="jc-sub">{job.company}<span aria-hidden="true"> · </span><span style={{ display: 'inline-block' }}><Icon name="pin" size={12} /> {job.location || job.country}</span></div>
           <Facts job={job} />
         </div>
-        <a className="btn dark jd-apply" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => mark(job.id)}>Apply <Icon name="external" size={14} /></a>
+        <a className="btn dark jd-apply" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => apply(job, 'detail')}>Apply <Icon name="external" size={14} /></a>
       </header>
 
       <div className="jd-grid">
@@ -87,7 +91,7 @@ export default function JobDetail() {
         </aside>
       </div>
 
-      <div className="jd-bar"><a className="btn dark" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => mark(job.id)}>Apply <Icon name="external" size={14} /></a></div>
+      <div className="jd-bar"><a className="btn dark" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => apply(job, 'detail_bar')}>Apply <Icon name="external" size={14} /></a></div>
     </div>
   )
 }

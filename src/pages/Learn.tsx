@@ -3,6 +3,7 @@ import { useApp } from '../state/app'
 import type { LearningPath, Progress, Resource, ResourceKind } from '../lib/types'
 import { Icon, type IconName } from '../components/Icon'
 import { AuthPrompt, LockCard } from '../components/Paywall'
+import { track, trackOnce } from '../lib/analytics'
 
 const KIND: Record<ResourceKind, { icon: IconName; label: string }> = {
   video: { icon: 'video', label: 'Video' },
@@ -35,6 +36,8 @@ export default function Learn() {
 
   const byId = useMemo(() => new Map((data?.resources ?? []).map((r) => [r.id, r])), [data])
   const set = async (id: string, patch: { done?: boolean; bookmarked?: boolean }) => {
+    if (patch.done !== undefined) track('learn_resource_completed', { resource_id: id, done: patch.done })
+    if (patch.bookmarked !== undefined) track('learn_resource_bookmarked', { resource_id: id, bookmarked: patch.bookmarked })
     setProg((p) => ({ ...p, [id]: { ...p[id], ...patch } }))
     await api!.setProgress(id, patch)
   }
@@ -43,6 +46,10 @@ export default function Learn() {
     return ids.length ? Math.round((ids.filter((i) => prog[i]?.done).length / ids.length) * 100) : 0
   }
 
+  const filt = (filter: string, value: string) => track('learn_filtered', { filter, value })
+  const opened = (r: Resource) => track('learn_resource_opened', { resource_id: r.id, kind: r.kind, source: pathId ? `path:${pathId}` : 'library' })
+  const openPath = (id: string | null) => { if (id) track('learn_path_opened', { path_id: id }); setPathId(id) }
+  useEffect(() => { if (data) trackOnce('learn_viewed', 'learn_viewed', { resources: data.resources.length, paths: data.paths.length }) }, [data])
   const header = (
     <div className="page-head">
       <div>
@@ -65,7 +72,7 @@ export default function Learn() {
       <article className={`res ${p.done ? 'done' : ''}`} style={{ ['--i' as string]: Math.min(i, 12) }}>
         <div className="kind"><Icon name={KIND[r.kind].icon} /></div>
         <div>
-          <h3><a href={r.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>{r.title}</a></h3>
+          <h3><a href={r.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }} onClick={() => opened(r)}>{r.title}</a></h3>
           <div className="row" style={{ gap: 6, margin: '4px 0' }}>
             <span className="chip">{KIND[r.kind].label}</span>
             <span className="chip">{r.level}</span>
@@ -77,7 +84,7 @@ export default function Learn() {
         <div className="acts row" style={{ flexWrap: 'nowrap' }}>
           <button className="btn sm ghost" aria-pressed={!!p.bookmarked} onClick={() => set(r.id, { bookmarked: !p.bookmarked })} aria-label="Bookmark"><Icon name="bookmark" size={14} style={{ fill: p.bookmarked ? 'currentColor' : 'none' }} /></button>
           <button className={`btn sm ${p.done ? 'green' : 'ghost'}`} aria-pressed={!!p.done} onClick={() => set(r.id, { done: !p.done })}><Icon name="check" size={14} /> {p.done ? 'Done' : 'Mark done'}</button>
-          <a className="btn sm dark" href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${r.title}`}><Icon name="external" size={14} /> <span className="open-l">Open</span></a>
+          <a className="btn sm dark" href={r.url} target="_blank" rel="noopener noreferrer" onClick={() => opened(r)} aria-label={`Open ${r.title}`}><Icon name="external" size={14} /> <span className="open-l">Open</span></a>
         </div>
       </article>
     )
@@ -104,7 +111,7 @@ export default function Learn() {
       <h2 style={{ fontSize: '1.4rem', marginBottom: 12 }}>Guided paths</h2>
       <div className="paths">
         {data.paths.map((p) => (
-          <button key={p.id} className="card path" onClick={() => setPathId(p.id)}>
+          <button key={p.id} className="card path" onClick={() => openPath(p.id)}>
             <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
               <span className="chip">{p.weeks} {p.weeks === 1 ? 'week' : 'weeks'}</span>
               <div className="ring" style={{ ['--p' as string]: pathPct(p) }}><span>{pathPct(p)}%</span></div>
@@ -116,13 +123,13 @@ export default function Learn() {
       </div>
       <h2 style={{ fontSize: '1.4rem', margin: '1.6rem 0 12px' }}>The library ({list.length})</h2>
       <div className="filters">
-        <input className="input" style={{ flex: 1, minWidth: 200 }} placeholder="Search the library…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search resources" />
-        <select className="select" style={{ width: 'auto' }} value={kind} onChange={(e) => setKind(e.target.value as 'all' | ResourceKind)} aria-label="Type"><option value="all">All types</option>{Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select>
-        <select className="select" style={{ width: 'auto' }} value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Level"><option value="all">All levels</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
-        <button className={`chip btnish ${saved ? 'on' : ''}`} onClick={() => setSaved((s) => !s)} aria-pressed={saved}><Icon name="bookmark" size={12} /> Bookmarked</button>
+        <input className="input" style={{ flex: 1, minWidth: 200 }} placeholder="Search the library…" value={q} onChange={(e) => setQ(e.target.value)} onBlur={() => { if (q.trim()) filt('search', 'used') }} aria-label="Search resources" />
+        <select className="select" style={{ width: 'auto' }} value={kind} onChange={(e) => { filt('kind', e.target.value); setKind(e.target.value as 'all' | ResourceKind) }} aria-label="Type"><option value="all">All types</option>{Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select>
+        <select className="select" style={{ width: 'auto' }} value={level} onChange={(e) => { filt('level', e.target.value); setLevel(e.target.value) }} aria-label="Level"><option value="all">All levels</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+        <button className={`chip btnish ${saved ? 'on' : ''}`} onClick={() => { filt('bookmarked', String(!saved)); setSaved((s) => !s) }} aria-pressed={saved}><Icon name="bookmark" size={12} /> Bookmarked</button>
       </div>
       <div className="row" style={{ gap: 6, marginBottom: 16 }}>
-        {['all', ...Object.keys(TOPICS)].map((t) => <button key={t} className={`chip btnish ${topic === t ? 'on' : ''}`} onClick={() => setTopic(t)} aria-pressed={topic === t}>{t === 'all' ? 'All topics' : TOPICS[t]}</button>)}
+        {['all', ...Object.keys(TOPICS)].map((t) => <button key={t} className={`chip btnish ${topic === t ? 'on' : ''}`} onClick={() => { filt('topic', t); setTopic(t) }} aria-pressed={topic === t}>{t === 'all' ? 'All topics' : TOPICS[t]}</button>)}
       </div>
       {list.length === 0 ? <div className="card soft">Nothing matches. Try clearing a filter.</div> : list.map((r, i) => <Card key={r.id} r={r} i={i} />)}
     </div>

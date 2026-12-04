@@ -5,6 +5,7 @@ import { Icon } from './Icon'
 import { LogoMark } from './Logo'
 import { EMAIL_HAS_CODE, useEmailSignIn } from '../lib/useEmailSignIn'
 import { EmailCodeStep, SignInDone } from './auth/EmailCodeStep'
+import { noteAuthMethod, track } from '../lib/analytics'
 
 // Google is on in Supabase; set VITE_GOOGLE_AUTH=false on a host to hide the button.
 const GOOGLE_ON = import.meta.env.VITE_GOOGLE_AUTH !== 'false'
@@ -60,7 +61,7 @@ export function AuthModal() {
                     {sending ? <><span className="auth-spin" />{s.slow ? 'Still sending…' : 'Sending your code…'}</> : <>{demo ? 'Continue' : 'Email me a code'} <Icon name="arrow" size={18} /></>}
                   </button>
                   {!demo && GOOGLE_ON && (
-                    <button type="button" className="btn ghost block" onClick={() => api.signInWithGoogle().catch((e) => toast(/provider is not enabled|unsupported provider/i.test(e.message) ? 'Google sign-in is not available yet. Use your email instead.' : e.message, 'err'))}>
+                    <button type="button" className="btn ghost block" onClick={() => { noteAuthMethod('google'); track('auth_method_chosen', { method: 'google' }); return api.signInWithGoogle().catch((e) => toast(/provider is not enabled|unsupported provider/i.test(e.message) ? 'Google sign-in is not available yet. Use your email instead.' : e.message, 'err')) }}>
                       Continue with Google
                     </button>
                   )}

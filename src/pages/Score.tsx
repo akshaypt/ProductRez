@@ -15,6 +15,7 @@ import { AiLog } from '../components/g/AiLog'
 import '../styles/scan.css'
 import { mergePicks } from '../lib/g/autofill'
 import { readResume, ResumeReadError, runAnalysis, suggest, type LoadedResume, type Picks, type Why } from '../lib/g/analyze'
+import { captureError, fileTypeOf, track, trackOnce } from '../lib/analytics'
 
 
 export default function Score() {
@@ -47,7 +48,8 @@ export default function Score() {
     try {
       const r = await readResume(f)
       const s = await suggest(r)
-      if (s.message) { setErr(s.message); return }
+      if (s.message) { setErr(s.message); track('resume_upload_failed', { surface: 'score', file_type: fileTypeOf(f), reason: 'not_a_resume' }); return }
+      track('resume_uploaded', { surface: 'score', file_type: fileTypeOf(f), size_kb: Math.round(f.size / 1024), pages: r.pageCount, autofilled: !!(s.picks.level || s.picks.track || s.picks.company) })
       const fallback = LEVELS.find((l) => l.v === prefs.stage)?.label ?? 'Product Manager'
       setLoaded(r)
       // Take the previous auto-picks now: the updater below runs later, after the ref has been moved on to the new suggestion.
@@ -56,6 +58,7 @@ export default function Score() {
       autoRef.current = s.picks; setAuto(s.picks); setWhy(s.why ?? null)
     } catch (e) {
       setErr(e instanceof ResumeReadError ? e.message : 'We could not read that file. Export your resume as a text-based PDF or DOCX and try again.')
+      track('resume_upload_failed', { surface: 'score', file_type: fileTypeOf(f), reason: e instanceof ResumeReadError ? 'unreadable' : 'error' })
     } finally {
       setPhase('idle')
     }
@@ -63,12 +66,15 @@ export default function Score() {
 
   const run = useCallback(async () => {
     if (!loaded || !api) return
-    if (!picks.currency) { setErr('Choose the currency for pay, then run the check again.'); return }
+    if (!picks.currency) { setErr('Choose the currency for pay, then run the check again.'); track('resume_review_failed', { surface: 'score', reason: 'no_currency' }); return }
     setErr(''); setPhase('running'); setPlan(null)
+    const t0 = performance.now()
+    track('resume_review_started', { surface: 'score', has_job_description: !!jd.trim(), level: picks.level, track: picks.track, company: picks.company, currency: picks.currency })
     try {
       // The score is ready at once; the review plays for a full read so each stage can show what it found.
       const a = await runAnalysis(loaded, picks, jd)
       collectSubmission(api, a, 'app')
+      track('resume_scored', { surface: 'score', score: a.report.overall, level: picks.level, track: picks.track, company: picks.company, market: a.report.contextUsed?.market ?? null, has_job_description: !!jd.trim(), duration_ms: Math.round(performance.now() - t0) })
       setPlan(scanPlan(a.report))
       await new Promise((res) => setTimeout(res, SCAN_MS + 400))
       const scan = { fileName: loaded.name, picks, report: a.report }
@@ -76,12 +82,17 @@ export default function Score() {
       setSaved({ ...scan, updatedAt: new Date().toISOString() })
       store.set('pr.writer.import', a.report.parsed)
       setUploading(false); setLoaded(null); setJd(''); setShowJd(false)
-    } catch {
+    } catch (e) {
       setErr('Something went wrong while scoring. Please try another file.')
+      track('resume_review_failed', { surface: 'score', reason: 'analysis_error' })
+      captureError(e, { where: 'score_review' })
     } finally {
       setPhase('idle')
     }
   }, [loaded, api, picks, jd, toast])
+
+  // the saved report is the main thing on this page: one view per visit, with the score it shows
+  useEffect(() => { if (saved && !uploading) trackOnce(`score:${saved.updatedAt}`, 'report_viewed', { surface: 'score', score: saved.report.overall, signed_in: true, restored: true }) }, [saved, uploading])
 
   const goWriter = () => {
     if (saved) store.set('pr.writer.import', saved.report.parsed)
@@ -98,7 +109,7 @@ export default function Score() {
   const select = (id: 'level' | 'track' | 'company', label: string, opts: { label: string }[]) => (
     <label className="field">
       <span className="label">{label}</span>
-      <select className="select" value={picks[id] ?? ''} onChange={(e) => setPicks({ ...picks, [id]: e.target.value || null })}>
+      <select className="select" value={picks[id] ?? ''} onChange={(e) => { if (e.target.value) track('resume_pick_changed', { surface: 'score', field: id, value: e.target.value, was_autofilled: !!auto?.[id] && auto[id] === picks[id] }); setPicks({ ...picks, [id]: e.target.value || null }) }}>
         {id === 'level' && <option value="">Detect from my resume</option>}
         {opts.map((o) => <option key={o.label} value={o.label}>{o.label}</option>)}
       </select>
@@ -209,7 +220,7 @@ export default function Score() {
           {loaded && <WhyPicks why={why} auto={auto} picks={picks} />}
           {loaded && (
             <div className="field">
-              <button className="btn ghost" style={{ alignSelf: 'flex-start' }} onClick={() => setShowJd((s) => !s)} aria-expanded={showJd}>
+              <button className="btn ghost" style={{ alignSelf: 'flex-start' }} onClick={() => { track('job_description_toggled', { surface: 'score', open: !showJd }); setShowJd((s) => !s) }} aria-expanded={showJd}>
                 <Icon name="target" size={18} /> {showJd ? 'Hide job description' : 'Targeting a specific job? Add its description'}
               </button>
               {showJd && <textarea className="textarea" placeholder="Paste the job description here for a keyword match" value={jd} onChange={(e) => setJd(e.target.value)} aria-label="Job description" />}

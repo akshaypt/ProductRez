@@ -4,6 +4,7 @@ import type { Api, AppUser, Entitlement } from '../lib/types'
 import { currencyForMarket, store, type Currency } from '../lib/util'
 import { stageFor, takeHandoff } from '../lib/g/handoff'
 import { anonId } from '../lib/g/collect'
+import { identify, resetAnalytics, setPerson, takeAuthMethod, track } from '../lib/analytics'
 
 export interface Prefs {
   /** Chosen by the person, or read from their resume. Null until one of those happens; never guessed. */
@@ -50,6 +51,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   })
 
   const setPrefs = useCallback((p: Partial<Prefs>) => {
+    if (!('onboarded' in p)) {
+      const cur = store.get<Partial<Prefs>>('pr.prefs', {})
+      for (const k of ['theme', 'currency', 'stage'] as const) if (k in p && p[k] !== cur[k]) track('setting_changed', { setting: k, value: String(p[k]) })
+    }
     setPrefsState((cur) => {
       const next = { ...cur, ...p }
       store.set('pr.prefs', next)
@@ -81,7 +86,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [setPrefs])
 
   const loadEnt = useCallback(async (a: Api, u: AppUser | null) => {
-    setEnt(u ? await a.getEntitlement().catch(() => NONE) : NONE)
+    const e = u ? await a.getEntitlement().catch(() => NONE) : NONE
+    setEnt(e)
+    // the plan lives on the person, so every chart can split paying and free accounts
+    if (u) setPerson({ plan: e.active ? e.plan : 'free', is_paying: e.active, plan_expires_at: e.expiresAt })
   }, [])
 
   useEffect(() => {
@@ -92,6 +100,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setApi(a)
       const u = await a.getUser()
       if (u) applyHandoff(a)
+      // already signed in when the page loaded: tie this visit to the account, no sign-in event
+      if (u) identify(u.id, { email: u.email, created_at: u.createdAt })
       setUser(u)
       await loadEnt(a, u)
       setReady(true)
@@ -100,7 +110,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
         // Supabase repeats the sign-in event when the tab regains focus or the token refreshes. Same person: change nothing,
         // otherwise every page that depends on the user reloads (the Jobs feed flashed its loading state on each tab switch).
         if ((nu?.id ?? null) === current) return
+        const was = current
         current = nu?.id ?? null
+        if (nu) {
+          identify(nu.id, { email: nu.email, created_at: nu.createdAt })
+          // an account made in the last few minutes is a sign-up; anything older is a returning sign-in
+          const fresh = nu.createdAt ? Date.now() - Date.parse(nu.createdAt) < 10 * 60_000 : false
+          track(fresh ? 'signed_up' : 'signed_in', { method: takeAuthMethod() })
+        } else if (was) {
+          track('signed_out')
+          resetAnalytics()
+        }
         if (nu) applyHandoff(a)
         setUser(nu)
         await loadEnt(a, nu)
@@ -142,6 +162,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       authOpen,
       authReason,
       openAuth: (reason = '') => {
+        track('auth_opened', { source: `app_${window.location.pathname.split('/')[1] || 'home'}` })
         setAuthReason(reason)
         setAuthOpen(true)
       },

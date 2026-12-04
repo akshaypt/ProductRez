@@ -20,6 +20,7 @@ import { StartScreen, type StartKind } from '../components/writer/StartScreen'
 import { FileMenu } from '../components/writer/FileMenu'
 import { recommendedFor } from '../components/writer/TemplateGallery'
 import '../styles/writer-start.css'
+import { track } from '../lib/analytics'
 
 const FLAGS: Record<string, string> = { 'no-metric': 'claims a result, add the number', 'no-baseline-delta': 'add a starting point', 'missing-guardrail': 'add a guardrail', 'activity-only': 'activity, not outcome', 'no-verb': 'start with a verb', 'weak-verb': 'weak opener', 'too-long': 'too long', 'too-short': 'too short', 'first-person': 'drop I/we', passive: 'passive', buzzword: 'buzzword' }
 const METRIC_CHIPS = ['[X%] lift', 'from [A] to [B]', 'for [N] users', 'in [N] weeks', 'saving $[X]']
@@ -56,9 +57,13 @@ function BulletEditor({ value, role, level, onChange, onRemove, onMove, first, l
   const rewrite = async () => {
     if (!api || value.trim().length < 8) return toast('Write a rough bullet first, then rewrite it.', 'err')
     setBusy(true)
+    const t0 = performance.now()
     try {
-      setOpts(await api.rewriteBullet(value, role, level))
+      const out = await api.rewriteBullet(value, role, level)
+      setOpts(out)
+      track('writer_rewrite_requested', { ok: true, suggestions: out.length, duration_ms: Math.round(performance.now() - t0) })
     } catch (e) {
+      track('writer_rewrite_requested', { ok: false, suggestions: 0, duration_ms: Math.round(performance.now() - t0) })
       if (e instanceof ApiError && e.code === 'ai_not_configured') {
         const { localRewrite } = await import('../lib/rewrite')
         setOpts(localRewrite(value, role, level))
@@ -82,7 +87,7 @@ function BulletEditor({ value, role, level, onChange, onRemove, onMove, first, l
         {rev && <span className={`meter l${rev.impact}`} title={`Impact ${rev.impact}/3`}><i /><i /><i /></span>}
         {rev?.flags.slice(0, 3).map((f) => <span key={f} className="chip warn">{FLAGS[f]}</span>)}
         <span style={{ flex: 1 }} />
-        <button className="btn sm ghost" onClick={() => setCoach((c) => !c)} aria-expanded={coach}><Icon name="edit" size={14} /> Coach</button>
+        <button className="btn sm ghost" onClick={() => { if (!coach) track('writer_bullet_coach_opened'); setCoach((c) => !c) }} aria-expanded={coach}><Icon name="edit" size={14} /> Coach</button>
         <button className="btn sm ghost" onClick={onRemove} aria-label="Remove bullet"><Icon name="trash" size={14} /></button>
       </div>
       {coach && (
@@ -90,7 +95,7 @@ function BulletEditor({ value, role, level, onChange, onRemove, onMove, first, l
           <b>Impact formula: Verb + what you owned + metric change + timeframe</b>
           <div className="row" style={{ gap: 6 }}>
             {METRIC_CHIPS.map((c) => (
-              <button key={c} className="chip btnish" onClick={() => onChange(`${value.replace(/\s+$/, '')}${value.trim() ? ', ' : ''}${c}`)}>+ {c}</button>
+              <button key={c} className="chip btnish" onClick={() => { track('writer_skill_chip_added'); onChange(`${value.replace(/\s+$/, '')}${value.trim() ? ', ' : ''}${c}`) }}>+ {c}</button>
             ))}
           </div>
           <div>
@@ -100,7 +105,7 @@ function BulletEditor({ value, role, level, onChange, onRemove, onMove, first, l
           {opts && (
             <div style={{ display: 'grid', gap: 6 }}>
               {opts.map((o, i) => (
-                <button key={i} className="opt" onClick={() => { onChange(o); setOpts(null) }}><Placeholders text={o} /></button>
+                <button key={i} className="opt" onClick={() => { track('writer_rewrite_applied', { position: i }); onChange(o); setOpts(null) }}><Placeholders text={o} /></button>
               ))}
             </div>
           )}
@@ -295,13 +300,14 @@ export default function Writer() {
     setTitleDraft(null)
     setTab(kind === 'blank' ? 'contact' : 'experience')
     if (kind === 'profile') toast('Loaded your saved resume. Review each section, parsing isn’t perfect.')
+    track('writer_started', { start: kind, template })
   }
   if (!cur || starting) {
     return <StartScreen stage={stage} profileName={parsedProfile ? (parsedProfile.basics?.name?.trim() || savedScan?.fileName || 'my saved resume') : null} onCreate={create} onCancel={cur ? () => setStarting(false) : undefined} />
   }
 
   const meta = templateById(cur.template)
-  const setOpt = (o: Partial<BuildOpts>) => { setPendingOpt(true); patch((r) => ({ ...r, options: { ...r.options, ...o } })) }
+  const setOpt = (o: Partial<BuildOpts>) => { for (const [k, v] of Object.entries(o)) track('writer_option_changed', { option: k, value: String(v) }); setPendingOpt(true); patch((r) => ({ ...r, options: { ...r.options, ...o } })) }
   const ph = placeholderCount(cur.data)
   const guard = () => {
     if (ph > 0 && !window.confirm(`${ph} [placeholder] ${ph > 1 ? 'blanks are' : 'blank is'} still in your resume. Export anyway?`)) return false
@@ -309,7 +315,8 @@ export default function Writer() {
   }
   const fname = slug(cur.data.basics.name || displayTitle(cur))
 
-  const printPdf = () => {
+  const printPdf = (t0 = performance.now()) => {
+    track('resume_pdf_downloaded', { template: cur.template, paper: cur.options.paper, method: 'print', duration_ms: Math.round(performance.now() - t0) })
     setPrinting(true)
     const done = () => { setPrinting(false); window.removeEventListener('afterprint', done) }
     window.addEventListener('afterprint', done)
@@ -320,6 +327,7 @@ export default function Writer() {
   const downloadPdf = async () => {
     if (!api || pdfBusy || !guard()) return
     setPdfBusy(true)
+    const t0 = performance.now()
     try {
       const tex = buildLatex(cur.data, cur.template, { paper: cur.options.paper, fontSize: cur.options.fontSize, accent: cur.options.accent, boldMetrics: cur.options.boldMetrics })
       const slow = new Promise<null>((res) => setTimeout(() => res(null), 25000))
@@ -334,8 +342,10 @@ export default function Writer() {
         a.remove()
         setTimeout(() => URL.revokeObjectURL(url), 2000)
         toast('PDF downloaded')
+        track('resume_pdf_downloaded', { template: cur.template, paper: cur.options.paper, method: 'compiled', duration_ms: Math.round(performance.now() - t0) })
       } else {
-        printPdf()
+        track('resume_pdf_failed', { template: cur.template, reason: r ? 'compile_error' : 'timeout' })
+        printPdf(t0)
       }
     } finally {
       setPdfBusy(false)
@@ -407,7 +417,7 @@ export default function Writer() {
                 <div style={{ marginTop: 14 }}><Bullets items={x.bullets} role={x.title} level={level} onChange={(b) => data((d) => (d.experience[xi].bullets = b))} /></div>
               </div>
             ))}
-            <button className="btn ghost" style={{ justifySelf: 'start' }} onClick={() => data((d) => d.experience.push({ id: uid(), company: '', title: '', location: '', start: '', end: '', bullets: ['', '', ''] }))}><Icon name="plus" size={16} /> Add role</button>
+            <button className="btn ghost" style={{ justifySelf: 'start' }} onClick={() => { track('writer_section_added', { section: 'experience' }); data((d) => d.experience.push({ id: uid(), company: '', title: '', location: '', start: '', end: '', bullets: ['', '', ''] })) }}><Icon name="plus" size={16} /> Add role</button>
           </div>
         )
       case 'projects':
@@ -425,7 +435,7 @@ export default function Writer() {
                 <div style={{ marginTop: 14 }}><Bullets items={p.bullets} role={p.name} level={level} onChange={(b) => data((d) => (d.projects[pi].bullets = b))} /></div>
               </div>
             ))}
-            <button className="btn ghost" style={{ justifySelf: 'start' }} onClick={() => data((d) => d.projects.push({ id: uid(), name: '', tag: '', link: '', bullets: ['', ''] }))}><Icon name="plus" size={16} /> Add project</button>
+            <button className="btn ghost" style={{ justifySelf: 'start' }} onClick={() => { track('writer_section_added', { section: 'projects' }); data((d) => d.projects.push({ id: uid(), name: '', tag: '', link: '', bullets: ['', ''] })) }}><Icon name="plus" size={16} /> Add project</button>
           </div>
         )
       case 'education':
@@ -442,7 +452,7 @@ export default function Writer() {
                 </div>
               </div>
             ))}
-            <button className="btn ghost" style={{ justifySelf: 'start' }} onClick={() => data((d) => d.education.push({ id: uid(), school: '', degree: '', location: '', start: '', end: '', details: '' }))}><Icon name="plus" size={16} /> Add education</button>
+            <button className="btn ghost" style={{ justifySelf: 'start' }} onClick={() => { track('writer_section_added', { section: 'education' }); data((d) => d.education.push({ id: uid(), school: '', degree: '', location: '', start: '', end: '', details: '' })) }}><Icon name="plus" size={16} /> Add education</button>
           </div>
         )
       case 'skills':
@@ -455,7 +465,7 @@ export default function Writer() {
                   <F label="Items" value={sk.items} onChange={(v) => data((d) => (d.skills[si].items = v))} />
                 </div>
               ))}
-              <button className="btn ghost" style={{ justifySelf: 'start' }} onClick={() => data((d) => d.skills.push({ id: uid(), label: '', items: '' }))}><Icon name="plus" size={16} /> Add group</button>
+              <button className="btn ghost" style={{ justifySelf: 'start' }} onClick={() => { track('writer_section_added', { section: 'skills' }); data((d) => d.skills.push({ id: uid(), label: '', items: '' })) }}><Icon name="plus" size={16} /> Add group</button>
             </div>
           </div>
         )
@@ -564,7 +574,7 @@ export default function Writer() {
         </button>
       )}
       <style>{`#mobile-toggle{display:none}@media(min-width:641px) and (max-width:900px){#mobile-toggle{display:inline-flex}}`}</style>
-      <TemplateModal open={tplOpen} onClose={() => setTplOpen(false)} data={cur.data} current={cur.template} stage={level} onPick={(id) => { setPendingOpt(true); patch((r) => ({ ...r, template: id, options: { ...r.options, accent: templateById(id).accentDefault, fontSize: templateById(id).fontSize } })) }} />
+      <TemplateModal open={tplOpen} onClose={() => setTplOpen(false)} data={cur.data} current={cur.template} stage={level} onPick={(id) => { if (id !== cur.template) track('writer_template_changed', { from: cur.template, to: id }); setPendingOpt(true); patch((r) => ({ ...r, template: id, options: { ...r.options, accent: templateById(id).accentDefault, fontSize: templateById(id).fontSize } })) }} />
       {printing && createPortal(
         <div id="print-root">
           <style>{`@page{size:${cur.options.paper === 'a4' ? 'A4' : 'letter'};margin:0}`}</style>

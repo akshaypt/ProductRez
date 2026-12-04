@@ -43,12 +43,16 @@ export function preloadCheckout(testMode: boolean) {
   }
 }
 
+let onShown: ((mode: 'overlay' | 'hosted') => void) | undefined
 function goHosted(url: string): CheckoutOutcome {
+  onShown?.('hosted')
   window.location.assign(url)
   return { kind: 'navigated' }
 }
 
-export async function openCheckout(url: string, testMode: boolean, status?: () => Promise<CheckoutStatus>): Promise<CheckoutOutcome> {
+export async function openCheckout(url: string, testMode: boolean, status?: () => Promise<CheckoutStatus>, shown?: (mode: 'overlay' | 'hosted') => void): Promise<CheckoutOutcome> {
+  let told = false
+  onShown = (m) => { if (!told) { told = true; shown?.(m) } }
   let sdk: typeof import('dodopayments-checkout')
   try {
     sdk = await loadSdk()
@@ -78,6 +82,7 @@ export async function openCheckout(url: string, testMode: boolean, status?: () =
             case 'checkout.opened':
             case 'checkout.form_ready':
               opened = true
+              onShown?.('overlay')
               break
             case 'checkout.pay_button_clicked':
             case 'checkout.status':

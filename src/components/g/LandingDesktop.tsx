@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { Ico } from './icons'
+import { track, type Events } from '../../lib/analytics'
 import { GAuth, GScan, GToast } from './shared'
 import { COMPANIES, CURR, CURRENCIES, currencyLabel, LEVELS, REWRITE_STEPS, SAMPLE_JOBS, TRACKS } from '../../lib/g/data'
 import { useLanding, type Theme } from '../../lib/g/useLanding'
@@ -33,10 +34,11 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
 
   const score = Math.min(100, 85 + fixes.reduce((a, b) => a + b, 0))
   const C = CURR[cur]
-  const toDrop = (e: React.MouseEvent) => { e.preventDefault(); document.getElementById('drop')?.scrollIntoView({ behavior: 'smooth' }); setTimeout(L.nudgeOnly, 250) }
+  const toDrop = (e: React.MouseEvent) => { e.preventDefault(); cta('check_resume', 'nav'); document.getElementById('drop')?.scrollIntoView({ behavior: 'smooth' }); setTimeout(L.nudgeOnly, 250) }
   const [authNext, setAuthNext] = useState('/score')
-  const openAuthTo = (next: string) => { if (L.user) return L.go(next); saveHandoffFromAnalysis(); setAuthNext(next); setAuthOpen(true) }
-  const openAuthFromNav = () => openAuthTo('/score')
+  const openAuthTo = (next: string, source = 'nav') => { if (L.user) return L.go(next); saveHandoffFromAnalysis(); setAuthNext(next); setAuthOpen(true); track('auth_opened', { source: `landing_${source}` }) }
+  const openAuthFromNav = (source = 'nav') => openAuthTo('/score', source)
+  const cta = (name: Events['landing_cta_clicked']['cta'], placement: string) => track('landing_cta_clicked', { cta: name, placement })
 
   const pill = (id: 'level' | 'track' | 'company' | 'currency', placeholder: string, opts: { label: string }[]) => {
     const val = id === 'currency' ? currencyLabel(L.picks.currency) : L.picks[id]
@@ -69,7 +71,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
           </div>
           <div className="nav-cta">
             <button className="g-btn btn-ghost" onClick={toggleTheme} aria-label="Toggle theme" title={theme === 'dark' ? 'Switch to light' : 'Switch to dark'} style={{ padding: '8px 10px' }}><Ico n={theme === 'dark' ? 'sun' : 'moon'} /></button>
-            {!L.user && <button type="button" className="g-btn btn-ghost" onClick={openAuthFromNav}>Sign In</button>}
+            {!L.user && <button type="button" className="g-btn btn-ghost" onClick={() => { cta('sign_in', 'nav'); openAuthFromNav('nav') }}>Sign In</button>}
             <a href="#drop" className="g-btn btn-primary" onClick={toDrop}>Check My Resume</a>
           </div>
         </div>
@@ -234,11 +236,11 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
         <div className="container">
           <div className="jobs-top">
             <div><h2>Early Access PM Jobs.</h2><p>Roles from company career pages, matched to your resume and pay band. Updated twice a day, and old listings are removed automatically.</p></div>
-            <button type="button" className="jobs-cta" onClick={openAuthFromNav} style={{ border: 'none', cursor: 'pointer' }}>Unlock Your Matches <Ico n="arrow" sm /></button>
+            <button type="button" className="jobs-cta" onClick={() => { cta('unlock_matches', 'jobs'); openAuthFromNav('jobs') }} style={{ border: 'none', cursor: 'pointer' }}>Unlock Your Matches <Ico n="arrow" sm /></button>
           </div>
           <div className="ticket-grid">
             {SAMPLE_JOBS.map((j) => (
-              <a key={j.role} href="/jobs" className="g-ticket" onClick={(e) => { e.preventDefault(); openAuthFromNav() }}>
+              <a key={j.role} href="/jobs" className="g-ticket" onClick={(e) => { e.preventDefault(); cta('job_ticket', 'jobs'); openAuthFromNav('job_ticket') }}>
                 <div className="ticket-top"><span>{j.co}</span><span className="ticket-time">{j.ago}</span></div>
                 <div><h3>{j.role}</h3><div className="ticket-loc">{j.loc}</div></div>
                 <div className="ticket-foot"><span className="ticket-match">{j.match}% Match</span><Ico n="arrow" sm /></div>
@@ -268,7 +270,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
             <div style={{ textAlign: 'center', marginTop: 24 }}>
               {L.user
                 ? <Link to="/writer" className="g-btn btn-primary">Open the Writer <Ico n="arrow" /></Link>
-                : <button type="button" className="g-btn btn-primary" onClick={() => openAuthTo('/writer')}>Start free, then open the Writer <Ico n="arrow" /></button>}
+                : <button type="button" className="g-btn btn-primary" onClick={() => { cta('writer', 'writer'); openAuthTo('/writer', 'writer') }}>Start free, then open the Writer <Ico n="arrow" /></button>}
               <p className="rw-note">Your first resume score is free. The Writer is part of ProductRez Pro, a one-time payment with no subscription.</p>
             </div>
           </div>

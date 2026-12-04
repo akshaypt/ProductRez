@@ -13,7 +13,7 @@ const pageTheme = (): 'light' | 'dark' => {
 
 export function createSupabaseApi(): Api {
   const sb: SupabaseClient = createClient(SUPABASE_URL!, SUPABASE_ANON_KEY!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
-  const toUser = (u: { id: string; email?: string | null } | null | undefined): AppUser | null => (u ? { id: u.id, email: u.email ?? '' } : null)
+  const toUser = (u: { id: string; email?: string | null; created_at?: string } | null | undefined): AppUser | null => (u ? { id: u.id, email: u.email ?? '', createdAt: u.created_at } : null)
 
   async function uid(): Promise<string> {
     const { data } = await sb.auth.getUser()

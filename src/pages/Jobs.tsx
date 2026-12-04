@@ -13,6 +13,7 @@ import { cachedJobs, loadJobs } from '../lib/jobsStore'
 import { citiesOf } from '../lib/cities'
 import { LEVELS as LEVEL_OPTIONS } from '../lib/g/data'
 import { useViewed } from '../lib/viewedJobs'
+import { track as trackEvent, trackOnce } from '../lib/analytics'
 
 const PAGE = 15
 const LEVEL_ORDER = ['apm', 'pm', 'senior', 'lead']
@@ -43,12 +44,12 @@ function MatchLine({ job }: { job: Job }) {
   )
 }
 
-function JobCard({ job, idx = 0 }: { idx?: number; job: Job }) {
+function JobCard({ job, idx = 0, position }: { idx?: number; job: Job; position: number }) {
   const { user } = useApp()
   const { isViewed, mark } = useViewed(user?.id)
   return (
     <article className={`jc ${isViewed(job.id) ? 'is-viewed' : ''}`} style={{ ['--i' as string]: Math.min(idx, 12) }}>
-      <Link to={`/jobs/${encodeURIComponent(job.id)}`} className="jc-main" aria-label={`${job.title}, ${job.company}`}>
+      <Link to={`/jobs/${encodeURIComponent(job.id)}`} className="jc-main" aria-label={`${job.title}, ${job.company}`} state={{ from: 'list', position }}>
         <Logo company={job.company} />
         <div className="jc-body">
           <h3 className="jc-title">{job.title}</h3>
@@ -58,7 +59,7 @@ function JobCard({ job, idx = 0 }: { idx?: number; job: Job }) {
         </div>
         <Score job={job} />
       </Link>
-      <a className="btn sm dark jc-apply" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => mark(job.id)}>Apply <Icon name="external" size={14} /></a>
+      <a className="btn sm dark jc-apply" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => { mark(job.id); trackEvent('job_apply_clicked', { job_id: job.id, company: job.company, level: job.level ?? null, match: job.match?.score ?? null, source: 'list' }) }}>Apply <Icon name="external" size={14} /></a>
     </article>
   )
 }
@@ -74,7 +75,7 @@ export default function Jobs() {
   const [country, setCountry] = useState<Market>(home)
   const [countryTouched, setCountryTouched] = useState(false)
   useEffect(() => { if (!countryTouched) setCountry(home) }, [home, countryTouched])
-  const pickMarket = (m: Market) => { setCountryTouched(true); setCountry(m); try { localStorage.setItem(KEY_MARKET, m) } catch { /* private mode */ } }
+  const pickMarket = (m: Market) => { trackEvent('jobs_filtered', { filter: 'market', value: m }); setCountryTouched(true); setCountry(m); try { localStorage.setItem(KEY_MARKET, m) } catch { /* private mode */ } }
   const [page, setPage] = useState(Number(((): string => { try { return JSON.parse(sessionStorage.getItem('pr.jobs.view') || '{}').page ?? '1' } catch { return '1' } })()) || 1)
   const top = useRef<HTMLDivElement>(null)
   const saved = useRef<Record<string, any>>((() => { try { return JSON.parse(sessionStorage.getItem('pr.jobs.view') || '{}') } catch { return {} } })())
@@ -134,6 +135,7 @@ export default function Jobs() {
   }, [api, user?.id, ent.active])
 
   const clearFilters = () => {
+    trackEvent('jobs_filtered', { filter: 'clear', value: 'all' })
     chosen.current = true
     setLevelFromResume(false)
     pickMarket('all')
@@ -166,7 +168,13 @@ export default function Jobs() {
   const pages = Math.max(1, Math.ceil(shown.length / PAGE))
   const cur = Math.min(page, pages)
   const visible = shown.slice((cur - 1) * PAGE, cur * PAGE)
-  const go = (n: number) => { setPage(n); top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+  const filtered = (filter: string, value: string) => trackEvent('jobs_filtered', { filter, value })
+  useEffect(() => {
+    if (!user || !ready) return
+    if (!ent.active) { trackOnce('jobs_viewed:locked', 'jobs_viewed', { count: counts?.total ?? 0, matched: peek.length > 0, locked: true }); return }
+    if (jobs) trackOnce('jobs_viewed', 'jobs_viewed', { count: jobs.length, matched: hasMatch, locked: false })
+  }, [user, ready, ent.active, jobs, hasMatch])
+  const go = (n: number) => { trackEvent('jobs_filtered', { filter: 'page', value: String(n) }); setPage(n); top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
   const open = (j: Job) => j.market === 'remote_global'
   const inCount = (jobs ?? []).filter((j) => j.country === 'IN' || open(j)).length
   const usCount = (jobs ?? []).filter((j) => j.country === 'US' || open(j)).length
@@ -240,28 +248,28 @@ export default function Jobs() {
               <option value="US">United States ({usCount})</option>
               <option value="all">All markets ({(jobs ?? []).length})</option>
             </select>
-            <button type="button" className={`jf-btn ${activeFilters ? 'on' : ''}`} aria-expanded={fopen} aria-controls="jf-panel" onClick={() => setFopen((v) => !v)}>
+            <button type="button" className={`jf-btn ${activeFilters ? 'on' : ''}`} aria-expanded={fopen} aria-controls="jf-panel" onClick={() => { if (!fopen) filtered('panel', 'opened'); setFopen((v) => !v) }}>
               <Icon name="filter" size={15} /> Filters{activeFilters > 0 && <b>{activeFilters}</b>}
             </button>
             <div className={`jf-panel ${fopen ? 'open' : ''}`} id="jf-panel">
-              <select className="select" value={level} onChange={(e) => { chosen.current = true; setLevelFromResume(false); setLevel(e.target.value) }} aria-label="Level">
+              <select className="select" value={level} onChange={(e) => { chosen.current = true; filtered('level', e.target.value); setLevelFromResume(false); setLevel(e.target.value) }} aria-label="Level">
                 <option value="all">Any level</option>
                 {Object.entries(LEVELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
-              <select className="select" value={city} onChange={(e) => { chosen.current = true; setCity(e.target.value) }} aria-label="City">
+              <select className="select" value={city} onChange={(e) => { chosen.current = true; filtered('city', e.target.value); setCity(e.target.value) }} aria-label="City">
                 <option value="all">Any city</option>
                 {cityOptions.map(([c, n]) => <option key={c} value={c}>{c} ({n})</option>)}
               </select>
-              <select className="select" value={track} onChange={(e) => { chosen.current = true; setTrack(e.target.value) }} aria-label="PM focus">
+              <select className="select" value={track} onChange={(e) => { chosen.current = true; filtered('focus', e.target.value); setTrack(e.target.value) }} aria-label="PM focus">
                 <option value="all">Any focus</option>
                 {TRACKS.map((t) => <option key={t.v} value={t.v}>{t.label}</option>)}
               </select>
-              <select className="select" value={mode} onChange={(e) => { chosen.current = true; setMode(e.target.value) }} aria-label="Work mode">
+              <select className="select" value={mode} onChange={(e) => { chosen.current = true; filtered('work_mode', e.target.value); setMode(e.target.value) }} aria-label="Work mode">
                 <option value="all">Any work mode</option>
                 {Object.entries(MODES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </div>
-            <input className="input jf-q" placeholder="Search title, company, city…" value={q} onChange={(e) => { chosen.current = true; setQ(e.target.value) }} aria-label="Search jobs" />
+            <input className="input jf-q" placeholder="Search title, company, city…" value={q} onChange={(e) => { chosen.current = true; setQ(e.target.value) }} aria-label="Search jobs" onBlur={() => { if (q.trim()) filtered('search', 'used') }} />
           </div>
           {!jobs && !loadError ? (
             <div className="skeleton" style={{ height: 260 }} />
@@ -286,7 +294,7 @@ export default function Jobs() {
             )
           ) : <>
             <div className="jc-count" ref={top}>{shown.length} {shown.length === 1 ? 'role' : 'roles'}{shown.length > PAGE ? ` · showing ${(cur - 1) * PAGE + 1}–${Math.min(cur * PAGE, shown.length)}` : ''}{fromResume && (level !== 'all' || track !== 'all') ? ' · level and focus are set from your resume' : ''}</div>
-            <div className="jc-list">{visible.map((j, i) => <JobCard key={j.id} idx={i} job={j} />)}</div>
+            <div className="jc-list">{visible.map((j, i) => <JobCard key={j.id} idx={i} job={j} position={(cur - 1) * PAGE + i + 1} />)}</div>
             {pages > 1 && (
               <nav className="jc-pager" aria-label="Pages">
                 <button className="btn sm ghost" disabled={cur === 1} onClick={() => go(cur - 1)}>Previous</button>

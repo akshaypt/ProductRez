@@ -7,6 +7,7 @@ import { useScanTimeline, type ScanStage } from '../../lib/g/scan'
 import { AiLog } from './AiLog'
 import { EMAIL_HAS_CODE, useEmailSignIn } from '../../lib/useEmailSignIn'
 import { EmailCodeStep, SignInDone } from '../auth/EmailCodeStep'
+import { noteAuthMethod, track } from '../../lib/analytics'
 
 export function GToast({ msg }: { msg: string }) {
   return (
@@ -85,7 +86,7 @@ export function GAuth({ open, title, onClose, onDone }: { open: boolean; title: 
               <form onSubmit={(e) => { e.preventDefault(); setGErr(''); void s.send() }}>
                 {!demo && GOOGLE_ON && (
                   <>
-                    <button type="button" className="google-btn" onClick={() => api?.signInWithGoogle().catch((e) => setGErr(friendly(e.message, 'Google sign-in is not available right now.')))}><GoogleG /> Continue with Google</button>
+                    <button type="button" className="google-btn" onClick={() => { noteAuthMethod('google'); track('auth_method_chosen', { method: 'google' }); api?.signInWithGoogle().catch((e) => setGErr(friendly(e.message, 'Google sign-in is not available right now.'))) }}><GoogleG /> Continue with Google</button>
                     <div className="auth-div">or continue with email</div>
                   </>
                 )}

@@ -1,4 +1,5 @@
 import { registerSW } from 'virtual:pwa-register'
+import { track } from './analytics'
 
 /**
  * A new build is downloaded in the background but never swapped in by itself: a forced reload a few seconds after the page loads
@@ -16,6 +17,6 @@ export function startPwa() {
   apply = () => { void update(true) }
 }
 export const updateReady = () => ready
-export const applyUpdate = () => apply?.()
+export const applyUpdate = () => { track('app_update_applied'); apply?.() }
 export const dismissUpdate = () => set(false)
 export function onUpdate(l: Listener) { listeners.add(l); return () => { listeners.delete(l) } }

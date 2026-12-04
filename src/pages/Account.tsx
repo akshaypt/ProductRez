@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { track } from '../lib/analytics'
 import type { LastPayment, LatestScan } from '../lib/types'
 import { Link, useNavigate } from 'react-router-dom'
 import { CONTACT_EMAIL } from '../data/site'
@@ -28,7 +29,7 @@ export default function Account() {
   if (!user) return <div className="page"><AuthPrompt title="You’re not signed in" body="Sign in to see your plan and settings." onSignIn={() => openAuth()} /></div>
   return (
     <div className="page" style={{ maxWidth: 760 }}>
-      <div className="page-head"><div><h1 style={{ fontSize: 'clamp(2rem,4.5vw,3rem)' }}>Account</h1><p>{user.email}</p></div></div>
+      <div className="page-head"><div><h1 style={{ fontSize: 'clamp(2rem,4.5vw,3rem)' }}>Account</h1><p className="ph-mask">{user.email}</p></div></div>
       <div className="stack">
         <div className="card stack plan-card">
           <h3>Your plan</h3>
@@ -70,7 +71,7 @@ export default function Account() {
               <p className="faint" style={{ fontSize: '0.88rem' }}>We keep one resume check: the parsed resume and its score, never the file. A new upload replaces it.</p>
               <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}>
                 <Link className="btn ghost" to="/score">View report</Link>
-                <button className="btn ghost" style={{ color: 'var(--red)', borderColor: 'var(--red)' }} onClick={async () => { try { await api?.deleteLatestScan(); setScan(null); toast('Saved resume deleted') } catch { toast('Could not delete it. Try again.', 'err') } }}>Delete saved resume</button>
+                <button className="btn ghost" style={{ color: 'var(--red)', borderColor: 'var(--red)' }} onClick={async () => { try { await api?.deleteLatestScan(); track('saved_resume_deleted'); setScan(null); toast('Saved resume deleted') } catch { toast('Could not delete it. Try again.', 'err') } }}>Delete saved resume</button>
               </div>
             </>
           ) : (
@@ -82,7 +83,7 @@ export default function Account() {
           {installed ? <p className="row" style={{ gap: 8 }}><Icon name="check" size={16} /> ProductRez is installed on this device.</p> : (
             <>
               <p className="muted">Opens full screen like an app, loads faster and keeps working with a weak connection.</p>
-              <button className="btn" style={{ alignSelf: 'flex-start' }} onClick={() => (canInstall ? void install() : setSteps(true))}><Icon name="download" size={18} /> Install ProductRez</button>
+              <button className="btn" style={{ alignSelf: 'flex-start' }} onClick={() => (canInstall ? void install('account') : setSteps(true))}><Icon name="download" size={18} /> Install ProductRez</button>
               {steps && !canInstall && (() => { const h = installSteps(); return <div className="install-steps" role="note"><b>Install on {h.browser}</b><ol>{h.steps.map((t) => <li key={t}>{t}</li>)}</ol></div> })()}
             </>
           )}
@@ -103,7 +104,7 @@ export default function Account() {
               <label className="field"><span className="label">Type DELETE to confirm</span><input className="input" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" /></label>
               <div className="row" style={{ gap: 10 }}>
                 <button className="btn ghost" onClick={() => { setDel(false); setConfirm('') }}>Cancel</button>
-                <button className="btn" style={{ background: 'var(--red)', color: '#fff' }} disabled={confirm !== 'DELETE' || busy} onClick={async () => { setBusy(true); try { await api?.deleteAccount(); toast('Your account was deleted') } catch (e) { toast(e instanceof Error ? e.message : 'Could not delete the account', 'err') } finally { setBusy(false) } }}>{busy ? 'Deleting…' : 'Delete permanently'}</button>
+                <button className="btn" style={{ background: 'var(--red)', color: '#fff' }} disabled={confirm !== 'DELETE' || busy} onClick={async () => { setBusy(true); try { await api?.deleteAccount(); track('account_deleted'); toast('Your account was deleted') } catch (e) { toast(e instanceof Error ? e.message : 'Could not delete the account', 'err') } finally { setBusy(false) } }}>{busy ? 'Deleting…' : 'Delete permanently'}</button>
               </div>
             </div>
           )}

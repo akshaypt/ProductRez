@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { useApp } from '../state/app'
 import { Icon, type IconName } from './Icon'
 import { useInstall } from './InstallPrompt'
+import { track } from '../lib/analytics'
 
 interface Cmd {
   id: string
@@ -35,7 +36,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       { id: 'account', group: 'Go to', label: 'Account & settings', icon: 'user', run: go('/account') },
       { id: 'theme', group: 'Actions', label: `Theme: ${prefs.theme === 'dark' ? 'switch to light' : 'switch to dark'}`, icon: prefs.theme === 'dark' ? 'sun' : 'moon', run: () => setPrefs({ theme: prefs.theme === 'dark' ? 'light' : 'dark' }) },
     ]
-    if (canInstall) list.push({ id: 'install', group: 'Actions', label: 'Install ProductRez', icon: 'download', run: install })
+    if (canInstall) list.push({ id: 'install', group: 'Actions', label: 'Install ProductRez', icon: 'download', run: () => void install('command_palette') })
     if (user) list.push({ id: 'out', group: 'Actions', label: 'Sign out', icon: 'x', run: () => api?.signOut().then(() => toast('Signed out')) })
     else list.push({ id: 'in', group: 'Actions', label: 'Sign in', icon: 'user', run: () => openAuth() })
     return list
@@ -44,6 +45,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const shown = cmds.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()))
   useEffect(() => {
     if (open) {
+      track('command_palette_opened')
       setQ('')
       setSel(0)
       setTimeout(() => input.current?.focus(), 30)
@@ -55,6 +57,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const run = (c?: Cmd) => {
     if (!c) return
     onClose()
+    track('command_palette_used', { command: c.id })
     c.run()
   }
   const onKey = (e: React.KeyboardEvent) => {

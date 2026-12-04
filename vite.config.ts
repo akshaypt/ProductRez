@@ -4,6 +4,12 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 
+const INGEST = {
+  '/ingest/static': { target: 'https://us-assets.i.posthog.com', changeOrigin: true, rewrite: (p: string) => p.replace(/^\/ingest/, '') },
+  '/ingest/array': { target: 'https://us-assets.i.posthog.com', changeOrigin: true, rewrite: (p: string) => p.replace(/^\/ingest/, '') },
+  '/ingest': { target: 'https://us.i.posthog.com', changeOrigin: true, rewrite: (p: string) => p.replace(/^\/ingest/, '') },
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   const demo = !(env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY)
@@ -41,7 +47,7 @@ export default defineConfig(({ mode }) => {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,mjs}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // Never cache API traffic: jobs/resources are paywalled and must stay fresh.
-        navigateFallbackDenylist: [/^\/functions\//, /^\/auth\//, /^\/api\//],
+        navigateFallbackDenylist: [/^\/functions\//, /^\/auth\//, /^\/api\//, /^\/ingest\//],
         runtimeCaching: [],
       },
     }),
@@ -55,6 +61,9 @@ export default defineConfig(({ mode }) => {
     },
   },
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
+  // Same PostHog proxy as vercel.json, so local runs can send analytics too (only builds with a backend do; see analytics.ts).
+  server: { proxy: INGEST },
+  preview: { proxy: INGEST },
   // Several tests run a real pdfLaTeX or Tectonic compile, which can take a few seconds on a busy machine.
   test: { include: ['tests/**/*.test.ts'], testTimeout: 30000 },
 }

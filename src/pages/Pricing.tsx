@@ -7,6 +7,7 @@ import { useApp } from '../state/app'
 import { ApiError, type CheckoutStatus, type PlanId } from '../lib/types'
 import { formatMoney, loadPricing, priceOf, sixMonthSaving, usePricing, type Pricing as PricingT } from '../lib/pricing'
 import { openCheckout, preloadCheckout } from '../lib/checkout'
+import { track, trackOnce } from '../lib/analytics'
 
 // The pricing page says three things and gets out of the way: what Pro gives you, what each length costs, and that you
 // pay once. Copy is kept to what helps someone choose; the legal detail lives in the Terms.
@@ -86,6 +87,12 @@ export default function Pricing() {
 
   // get the slow parts out of the way while the visitor reads: wake the checkout function, fetch Dodo's script, open the connection
   const warmed = useRef(false)
+  // the checkout in progress, for analytics: which plan and when it started
+  const attempt = useRef<{ plan: PlanId; t0: number; shownAt: number } | null>(null)
+  useEffect(() => {
+    if (!p) return
+    trackOnce('pricing_viewed', 'pricing_viewed', { currency: p.currency, launch_active: p.launch.active, launch_remaining: p.launch.remaining, has_plan: ent.active, plan: ent.active ? ent.plan ?? null : null })
+  }, [p, ent.active, ent.plan])
   useEffect(() => {
     if (!p || !api || !user || warmed.current || !p.paymentsEnabled) return
     warmed.current = true
@@ -99,6 +106,9 @@ export default function Pricing() {
     await refresh()
     void loadPricing(api, true)
     const last = await api.getLastPayment().catch(() => null)
+    const a = attempt.current
+    track('payment_succeeded', { plan: last?.plan ?? a?.plan ?? 'unknown', amount: last ? last.amountPaise / 100 : null, currency: last?.currency ?? null, seconds_to_confirm: a ? Math.round((Date.now() - a.t0) / 1000) : null, is_extension: ent.active })
+    attempt.current = null
     setResult({ phase: 'success', extended: ent.active, planLabel: last ? planName(last.plan) : undefined, amount: last ? formatMoney(last.amountPaise, last.currency) : null })
   }
 
@@ -108,15 +118,22 @@ export default function Pricing() {
    */
   const confirmUntilDone = async (check: () => Promise<CheckoutStatus>) => {
     setResult({ phase: 'confirming' })
+    track('payment_confirming', { plan: attempt.current?.plan ?? 'unknown' })
     const until = Date.now() + 90_000
     while (Date.now() < until) {
       let s: CheckoutStatus = 'pending'
       try { s = await check() } catch { /* network blip: try again */ }
       if (s === 'paid') return celebrate()
-      if (s === 'failed') { setResult(null); toast(NOT_CHARGED, 'err'); return }
+      if (s === 'failed') { setResult(null); failed('declined'); return }
       await new Promise((r) => setTimeout(r, 2500))
     }
+    track('payment_delayed', { plan: attempt.current?.plan ?? 'unknown' })
     setResult({ phase: 'delayed', retry: () => void confirmUntilDone(check) })
+  }
+  const failed = (reason: string) => {
+    track('payment_failed', { plan: attempt.current?.plan ?? 'unknown', reason })
+    attempt.current = null
+    toast(NOT_CHARGED, 'err')
   }
   const byPayment = (paymentId: string) => async (): Promise<CheckoutStatus> => ((await api!.confirmCheckout(paymentId)) ? 'paid' : 'pending')
 
@@ -130,8 +147,8 @@ export default function Pricing() {
     const paymentId = params.get('payment_id')
     const status = params.get('status')
     setParams({}, { replace: true })
-    if (c === 'cancel') return // they chose to leave checkout: nothing to say
-    if (status && status !== 'succeeded' && status !== 'processing') { toast(NOT_CHARGED, 'err'); return }
+    if (c === 'cancel') { track('checkout_closed', { plan: 'unknown', attempted: false, seconds_open: 0 }); return } // they chose to leave checkout: nothing to say
+    if (status && status !== 'succeeded' && status !== 'processing') { failed(status); return }
     if (!paymentId) { void refresh(); return }
     void confirmUntilDone(byPayment(paymentId))
   }, [api, user, params])
@@ -140,26 +157,36 @@ export default function Pricing() {
     if (!api || !p) return
     if (!user) return openAuth('Sign in to choose a plan. Resume scoring stays free.')
     setBusy(id)
+    const t0 = Date.now()
+    attempt.current = { plan: id, t0, shownAt: t0 }
+    track('plan_selected', { plan: id, tier: ent.active ? 'extension' : 'new', amount: priceOf(p, id) / 100, currency: p.currency, is_extension: ent.active })
     try {
       const session = await api.startCheckout(id, p.geoToken, { amount: priceOf(p, id), currency: p.currency })
       if (!session) { // demo build: no payment step
         return void (await celebrate())
       }
-      const out = await openCheckout(session.url, session.testMode, () => api.confirmSession(session.sessionId))
+      const out = await openCheckout(session.url, session.testMode, () => api.confirmSession(session.sessionId), (mode) => {
+        if (attempt.current) attempt.current.shownAt = Date.now()
+        track('checkout_opened', { plan: id, amount: priceOf(p, id) / 100, currency: p.currency, open_ms: Date.now() - t0, mode })
+      })
       if (out.kind === 'navigated') return
       if (out.kind === 'paid') return void (await celebrate())
       if (out.kind === 'returned') {
-        if (out.status && out.status !== 'succeeded' && out.status !== 'processing') { toast(NOT_CHARGED, 'err'); return }
+        if (out.status && out.status !== 'succeeded' && out.status !== 'processing') { failed(out.status); return }
         return void (await confirmUntilDone(out.paymentId ? byPayment(out.paymentId) : () => api.confirmSession(session.sessionId)))
       }
       // closed: Dodo sometimes closes its window right after a successful payment, so ask before deciding anything
       const now = await api.confirmSession(session.sessionId).catch(() => 'pending' as CheckoutStatus)
       if (now === 'paid') return void (await celebrate())
-      if (now === 'failed') { toast(NOT_CHARGED, 'err'); return }
+      if (now === 'failed') { failed('declined'); return }
       if (out.attempted || now === 'pending') return void (await confirmUntilDone(() => api.confirmSession(session.sessionId)))
       // closed before paying: that was their choice, so the page simply stays as it was
+      track('checkout_closed', { plan: id, attempted: false, seconds_open: Math.round((Date.now() - (attempt.current?.shownAt ?? t0)) / 1000) })
+      attempt.current = null
     } catch (e) {
       const code = e instanceof ApiError ? e.code : null
+      track('checkout_failed', { plan: id, reason: code ?? 'error' })
+      attempt.current = null
       if (code === 'price_changed') {
         const np = await loadPricing(api, true)
         toast(p.launch.active && !np.launch.active
@@ -198,8 +225,8 @@ export default function Pricing() {
           amount={result.amount}
           email={user?.email}
           unlocked={UNLOCKED}
-          onPrimary={() => { setResult(null); nav('/writer') }}
-          onSecondary={() => { setResult(null); nav('/account') }}
+          onPrimary={() => { track('payment_success_cta_clicked', { cta: 'writer' }); setResult(null); nav('/writer') }}
+          onSecondary={() => { track('payment_success_cta_clicked', { cta: 'plan' }); setResult(null); nav('/account') }}
           onRetry={() => result.retry?.()}
           onClose={() => setResult(null)}
         />
