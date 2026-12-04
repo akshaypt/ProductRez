@@ -6,6 +6,29 @@ import { dodo, dodoMode, ensureProduct, loadPricing, PLANS, tierFor, verifyGeo }
 // (from plan_prices, launch price while seats last) and the product. The browser only says which plan, and what price it
 // showed, so the customer is never charged something other than what they saw.
 const SITE = 'https://productrez.com'
+
+// Dodo's checkout in ProductRez colours. Inputs get a border that is clearly visible on the background, readable
+// placeholders, and our orange for the focus ring and the pay button (dark text on orange, as on the site).
+const THEME = {
+  radius: '10px',
+  font_weight: 'medium',
+  dark: {
+    bg_primary: '#0e0e0e', bg_secondary: '#1a1a1a',
+    border_primary: '#4a4a4a', border_secondary: '#333333',
+    text_primary: '#ffffff', text_secondary: '#cfcfcf', text_placeholder: '#9a9a9a', text_error: '#ff7a7a', text_success: '#3ddc97',
+    input_focus_border: '#fc8019',
+    button_primary: '#fc8019', button_primary_hover: '#ff9a45', button_text_primary: '#1a0f05',
+    button_secondary: '#1e1e1e', button_secondary_hover: '#2a2a2a', button_text_secondary: '#ffffff',
+  },
+  light: {
+    bg_primary: '#ffffff', bg_secondary: '#f5f5f5',
+    border_primary: '#bdbdbd', border_secondary: '#e0e0e0',
+    text_primary: '#0a0a0a', text_secondary: '#484848', text_placeholder: '#6b6b6b', text_error: '#c0262d', text_success: '#0b7a4f',
+    input_focus_border: '#e26d0b',
+    button_primary: '#fc8019', button_primary_hover: '#e26d0b', button_text_primary: '#1a0f05',
+    button_secondary: '#f0f0f0', button_secondary_hover: '#e6e6e6', button_text_secondary: '#0a0a0a',
+  },
+}
 const okOrigin = (o: string) => /^https:\/\/(www\.)?productrez\.com$|^https:\/\/productrez(-app)?(-[a-z0-9-]+)?\.vercel\.app$|^http:\/\/localhost:\d+$/.test(o)
 
 Deno.serve(async (req) => {
@@ -40,25 +63,30 @@ Deno.serve(async (req) => {
 
   const origin = req.headers.get('origin') ?? ''
   const base = okOrigin(origin) ? origin : SITE
-  const r = await dodo('/checkouts', {
-    method: 'POST',
-    body: {
-      product_cart: [{ product_id: productId, quantity: 1 }],
-      customer: { email: user.email },
-      billing_address: { country: geo.country },
-      minimal_address: true, // no street/city form: Dodo only asks for what tax needs (country, plus a ZIP/PIN where required)
-      feature_flags: {
-        allow_currency_selection: false, // INR for India, USD elsewhere: decided here, not at checkout
-        allow_discount_code: false,
-        allow_customer_editing_country: false,
-        allow_customer_editing_email: false,
-        allow_phone_number_collection: false,
-      },
-      return_url: `${base}/pricing?checkout=return`,
-      cancel_url: `${base}/pricing?checkout=cancel`,
-      metadata: { user_id: user.id, plan, tier, currency: geo.currency, country: geo.country, expected_amount: amount, app: 'productrez' },
+  const checkout = {
+    product_cart: [{ product_id: productId, quantity: 1 }],
+    customer: { email: user.email },
+    billing_address: { country: geo.country },
+    minimal_address: true, // no street/city form: Dodo only asks for what tax needs (country, plus a ZIP/PIN where required)
+    feature_flags: {
+      allow_currency_selection: false, // INR for India, USD elsewhere: decided here, not at checkout
+      allow_discount_code: false,
+      allow_customer_editing_country: false,
+      allow_customer_editing_email: false,
+      allow_phone_number_collection: false,
     },
-  })
+    customization: { theme: body?.theme === 'light' ? 'light' : 'dark', theme_config: THEME },
+    return_url: `${base}/pricing?checkout=return`,
+    cancel_url: `${base}/pricing?checkout=cancel`,
+    metadata: { user_id: user.id, plan, tier, currency: geo.currency, country: geo.country, expected_amount: amount, app: 'productrez' },
+  }
+  let r = await dodo('/checkouts', { method: 'POST', body: checkout })
+  // the colours are cosmetic: if Dodo ever rejects them, open the checkout in its default look rather than not at all
+  if (r.status === 400 || r.status === 422) {
+    console.log(JSON.stringify({ checkout_retry_without_theme: r.text?.slice(0, 300) }))
+    const { customization: _drop, ...plain } = checkout
+    r = await dodo('/checkouts', { method: 'POST', body: plain })
+  }
   if (!r.ok || !r.data?.checkout_url) return json(req, { error: 'dodo_error', detail: r.text?.slice(0, 300) }, 502)
 
   await admin.from('payments').insert({

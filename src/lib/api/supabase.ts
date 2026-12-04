@@ -4,6 +4,13 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../env'
 import type { PricingFeed } from '../pricing'
 import { ApiError, type Api, type AppUser, type BuildOpts, type Entitlement, type Job, type LatestScan, type PlanId, type Progress, type StoredResume } from '../types'
 
+/** The colour mode the page is showing, so the checkout opens in the same one. */
+const pageTheme = (): 'light' | 'dark' => {
+  const t = document.documentElement.getAttribute('data-theme')
+  if (t === 'light' || t === 'dark') return t
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+}
+
 export function createSupabaseApi(): Api {
   const sb: SupabaseClient = createClient(SUPABASE_URL!, SUPABASE_ANON_KEY!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
   const toUser = (u: { id: string; email?: string | null } | null | undefined): AppUser | null => (u ? { id: u.id, email: u.email ?? '' } : null)
@@ -223,7 +230,7 @@ export function createSupabaseApi(): Api {
       return await invoke<PricingFeed>('pricing', {})
     },
     async startCheckout(plan, geo, expect) {
-      const out = await invoke<{ url: string; session_id: string; test_mode?: boolean }>('create-checkout', { plan, geo, expect })
+      const out = await invoke<{ url: string; session_id: string; test_mode?: boolean }>('create-checkout', { plan, geo, expect, theme: pageTheme() })
       return { url: out.url, sessionId: out.session_id, testMode: !!out.test_mode }
     },
     async checkoutStatus(sessionId) {
