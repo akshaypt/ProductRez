@@ -18,9 +18,14 @@ ok(p.url().includes('/report')&&await p.locator('.gauge-num').count()>0,n+': ref
 // Score page opens straight onto the saved result
 await p.goto('http://localhost:4173/score');await p.waitForTimeout(2200)
 ok(await p.locator('[data-testid=report]').count()===1,n+': Score page opens on the saved result')
-// a second upload replaces the first
+// signed in, the marketing page sends you back into the app
 await p.goto('http://localhost:4173/');await p.waitForTimeout(1500)
+ok(new URL(p.url()).pathname==='/score',n+': signed-in visit to / opens the app ('+new URL(p.url()).pathname+')')
+// a second upload (from the Score page) replaces the first
 await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('pr.demo.latestScan'));s.fileName='older.pdf';localStorage.setItem('pr.demo.latestScan',JSON.stringify(s))})
-await p.setInputFiles('input[type=file]',PDF);await p.waitForTimeout(2500);await p.getByRole('button',{name:/Review My Resume/}).click();await p.waitForURL('**/report',{timeout:25000});await p.waitForTimeout(500)
+await p.locator('.btn.ghost',{hasText:/new|another|upload/i}).first().click();await p.waitForTimeout(500)
+await p.setInputFiles('[data-testid=file-input]',PDF);await p.waitForTimeout(2500);await p.getByRole('button',{name:/Review my resume/i}).click();await p.waitForTimeout(4000)
+const again=await p.evaluate(()=>JSON.parse(localStorage.getItem('pr.demo.latestScan')||'null'))
+ok(again&&/Teli/.test(again.fileName),n+': a new upload replaces the saved check ('+(again&&again.fileName)+')')
 ok(errs.length===0,n+': no errors '+JSON.stringify(errs.slice(0,2)));await c.close()}
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED')})()
