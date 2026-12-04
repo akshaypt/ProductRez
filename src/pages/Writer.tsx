@@ -273,7 +273,7 @@ export default function Writer() {
       <div className="page">
         <div className="page-head"><div><h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)' }}>PM Resume Writer</h1><p>{TEMPLATES.length} ATS-safe templates, a bullet coach and a one-click PDF download.</p></div></div>
         <div className="stack">
-          <LockCard title="The Writer is part of ProductRez Pro" body="Build your resume once, then tailor it to every job. Download a clean PDF that parses perfectly in applicant tracking systems." compact />
+          <LockCard feature="writer" />
           <div className="row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap', overflowX: 'auto', paddingBottom: 12 }}>
             {TEMPLATES.map((t) => (
               <div key={t.id} style={{ flex: 'none', width: 190 }}>

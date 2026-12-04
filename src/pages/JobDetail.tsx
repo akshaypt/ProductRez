@@ -39,7 +39,7 @@ export default function JobDetail() {
 
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
   if (!user) return <div className="page">{backBtn}<AuthPrompt title="Sign in to see this role" body="Sign in and we show how well it fits your resume." onSignIn={() => openAuth('Sign in to see this role.')} /></div>
-  if (!ent.active) return <div className="page">{backBtn}<LockCard title="Unlock Early Access Jobs" body="See every early access PM role with the full description, your match and the apply link." /></div>
+  if (!ent.active) return <div className="page">{backBtn}<LockCard feature="job" /></div>
   if (error) return <div className="page">{backBtn}<div className="card" style={{ textAlign: 'center', padding: '2rem' }}><p className="muted">Could not load this role. Please try again.</p></div></div>
   if (job === undefined) return <div className="page">{backBtn}<div className="skeleton" style={{ height: 360 }} /></div>
   if (job === null)

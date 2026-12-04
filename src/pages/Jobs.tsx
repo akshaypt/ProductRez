@@ -191,45 +191,7 @@ export default function Jobs() {
   )
 
   if (!user) return <div className="page">{header}<AuthPrompt title="Sign in to see Early Access Jobs" body="Sign in, score your resume, and we rank every role by how well it fits you." onSignIn={() => openAuth('Sign in to see Early Access Jobs.')} /></div>
-  if (!ent.active)
-    return (
-      <div className="page">
-        {header}
-        <div className="stack">
-          {counts && counts.total > 0 && (
-            <div className="row">
-              <span className="chip good">{counts.total} PM roles live right now</span>
-              <span className="chip">{counts.US} United States</span>
-              <span className="chip">{counts.IN} India</span>
-            </div>
-          )}
-          {peek.length > 0 ? (
-            <div className="stack" style={{ gap: 10 }}>
-              <h3 style={{ fontSize: '1.2rem' }}>Your top matches right now</h3>
-              <div className="rows">
-                {peek.map((j) => (
-                  <article className="job" key={j.id}>
-                    <div>
-                      <div className="t">{j.title}</div>
-                      <div className="muted">{j.company}</div>
-                      <MatchLine job={j} />
-                    </div>
-                    <div className="acts"><span className="chip"><Icon name="lock" size={12} /> Unlock to apply</span></div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="blur" aria-hidden="true">
-              {[0, 1, 2].map((i) => (
-                <div className="job" key={i}><div><div className="t">Senior Product Manager</div><div className="muted">Company name</div></div></div>
-              ))}
-            </div>
-          )}
-          <LockCard title="Unlock your matched jobs" body="See every early access PM role from company job boards across the US, India and remote, ranked by how well it matches your resume, with apply links." />
-        </div>
-      </div>
-    )
+  if (!ent.active) return <div className="page">{header}<LockCard feature="jobs" /></div>
 
   return (
     <div className="page">

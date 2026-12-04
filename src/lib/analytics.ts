@@ -62,7 +62,7 @@ export interface Events {
   learn_resource_bookmarked: { resource_id: string; bookmarked: boolean }
   learn_filtered: { filter: string; value: string }
   paywall_viewed: { feature: string }
-  paywall_cta_clicked: { feature: string }
+  paywall_cta_clicked: { feature: string; plan: string }
   command_palette_opened: Record<string, never>
   command_palette_used: { command: string }
   setting_changed: { setting: string; value: string }
@@ -74,7 +74,7 @@ export interface Events {
 
   // ---- money (amounts are in major units: rupees or dollars)
   pricing_viewed: { currency: string; launch_active: boolean; launch_remaining: number; has_plan: boolean; plan: string | null }
-  plan_selected: { plan: string; tier: string; amount: number; currency: string; is_extension: boolean }
+  plan_selected: { plan: string; tier: string; amount: number; currency: string; is_extension: boolean; surface: string }
   checkout_opened: { plan: string; amount: number; currency: string; open_ms: number; mode: 'overlay' | 'hosted' }
   checkout_closed: { plan: string; attempted: boolean; seconds_open: number }
   checkout_failed: { plan: string; reason: string }

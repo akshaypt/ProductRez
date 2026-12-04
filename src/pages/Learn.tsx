@@ -60,7 +60,7 @@ export default function Learn() {
   )
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
   if (!user) return <div className="page">{header}<AuthPrompt title="Sign in to explore the library" body="A free account is the first step." onSignIn={() => openAuth('Sign in to see the PM learning library.')} /></div>
-  if (!ent.active) return <div className="page">{header}<LockCard title="Unlock the learning library" body="Guided paths, the best YouTube videos, newsletters, books and tools for aspiring and working PMs, all verified and curated." /></div>
+  if (!ent.active) return <div className="page">{header}<LockCard feature="learn" /></div>
   if (!data) return <div className="page">{header}<div className="skeleton" style={{ height: 320 }} /></div>
 
   const path = data.paths.find((p) => p.id === pathId)
