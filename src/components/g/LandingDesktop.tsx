@@ -63,7 +63,6 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
           <div className="nav-links">
             <a href="#preview">How It Works</a>
             <a href="#jobs">Early Access Jobs</a>
-            <Link to="/pricing">Pricing</Link>
             <a href="#rewriter">Resume Rewrite</a>
           </div>
           <div className="nav-cta">
@@ -276,7 +275,6 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
         <div className="container footer-inner">
           <span>ProductRez · Built exclusively for Product Managers</span>
           <div className="footer-links">
-            <Link to="/pricing">Pricing</Link>
             <Link to="/learn">Learn</Link>
             <a href="mailto:contact@productrez.com">Contact</a>
             <Link to="/privacy">Privacy</Link>

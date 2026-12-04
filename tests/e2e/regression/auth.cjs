@@ -47,11 +47,11 @@ async function mock(ctx, o = {}) {
     ok(errs.length === 0, n + ': no page errors ' + (errs[0] || ''))
     await c.close()
   }
-  // app sheet (pricing) + rate limit + slow send
+  // rate limit + slow send (plans are signed-in only, so sign-in starts from the home page)
   {
     const c = await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }); await mock(c, { rate: true })
-    const p = await c.newPage(); await p.goto(B + '/pricing'); await p.waitForTimeout(1200)
-    await p.getByRole('button', { name: /Get Lifetime/ }).click(); await p.waitForTimeout(500)
+    const p = await c.newPage(); await p.goto(B + '/'); await p.waitForTimeout(1200)
+    await p.getByRole('button', { name: /^Sign In$/ }).first().click(); await p.waitForTimeout(400)
     await p.fill('input[type=email]', 'qa@example.com'); await p.getByRole('button', { name: /Email me a code/ }).click(); await p.waitForTimeout(800)
     ok(/lot of sign-in emails/.test(await p.getByRole('dialog', { name: 'Sign in' }).innerText()), 'rate limit: says so in plain words and stays on the email step')
     ok(await p.locator('.otp6').count() === 0, 'rate limit: does not pretend a code was sent')
@@ -59,12 +59,12 @@ async function mock(ctx, o = {}) {
   }
   {
     const c = await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }); await mock(c, { delay: 6500 })
-    const p = await c.newPage(); await p.goto(B + '/pricing'); await p.waitForTimeout(1200)
-    await p.getByRole('button', { name: /Get Lifetime/ }).click(); await p.waitForTimeout(500)
+    const p = await c.newPage(); await p.goto(B + '/'); await p.waitForTimeout(1200)
+    await p.getByRole('button', { name: /^Sign In$/ }).first().click(); await p.waitForTimeout(400)
     await p.fill('input[type=email]', 'qa@example.com'); await p.getByRole('button', { name: /Email me a code/ }).click(); await p.waitForTimeout(1000)
-    ok(/Sending your code/.test(await p.getByRole('dialog', { name: 'Sign in' }).locator('.btn.lg').innerText()), 'slow send: shows "Sending your code…" at first')
+    ok(/Sending your code/.test(await p.getByRole('dialog', { name: 'Sign in' }).locator('button[type=submit], .btn.lg').first().innerText()), 'slow send: shows "Sending your code…" at first')
     await p.waitForTimeout(5200)
-    ok(/Still sending/.test(await p.getByRole('dialog', { name: 'Sign in' }).locator('.btn.lg').innerText()), 'slow send: says "Still sending…" after a few seconds')
+    ok(/Still sending/.test(await p.getByRole('dialog', { name: 'Sign in' }).locator('button[type=submit], .btn.lg').first().innerText()), 'slow send: says "Still sending…" after a few seconds')
     await p.waitForSelector('.otp6', { timeout: 5000 })
     ok(true, 'slow send: moves on to the code step once the email is sent')
     await p.screenshot({ path: D + 'auth-app-code.png' })

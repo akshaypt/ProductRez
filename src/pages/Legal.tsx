@@ -88,7 +88,7 @@ export function Terms() {
       <h2>Plans</h2>
       <ul>
         <li>Checking your resume and seeing your score is <b>free</b>. Paid plans unlock the full report, the Writer and the job feed.</li>
-        <li>Paid plans are <b>one-time payments</b> with no automatic renewal: 1 month (30 days), 6 months (182 days) and Lifetime. Buying again while a plan is active adds time. Current prices are on the <Link to="/pricing">pricing page</Link>.</li>
+        <li>Paid plans are <b>one-time payments</b> with no automatic renewal: 1 month (30 days), 6 months (182 days) and Lifetime. Buying again while a plan is active adds time. Current prices are shown in the app once you sign in.</li>
         <li><b>Currency.</b> Visitors in India pay in Indian rupees; everyone else pays in US dollars. The currency is set by the country you visit from and can’t be changed at checkout. Prices include applicable taxes (GST, VAT or sales tax).</li>
         <li><b>Launch price.</b> Lifetime is offered at a lower launch price to a limited number of early buyers. The pricing page shows how many launch spots are left. When they run out, or if we end the offer, Lifetime returns to its regular price. Buying at either price gives exactly the same access.</li>
         <li>“Lifetime” means for as long as ProductRez operates the service.</li>

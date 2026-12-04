@@ -65,7 +65,6 @@ export function RzNav({ onHome = false }: { onHome?: boolean }) {
             <Dropdown label="Product" items={MENU} />
             <a className="rz-link" href={h('templates')}>Templates</a>
             <Dropdown label="Resources" items={RES} />
-            <a className="rz-link" href={h('pricing')}>Pricing</a>
           </div>
           <div className="row" style={{ gap: '0.4rem', flexWrap: 'nowrap' }}>
             {ready && user ? <Link className="btn" to="/score">Open app</Link> : (
@@ -84,7 +83,6 @@ export function RzNav({ onHome = false }: { onHome?: boolean }) {
               {MENU.map((m) => <Link key={m.to} to={m.to} onClick={() => setSheet(false)}><span className="ic"><Icon name={m.icon} size={20} /></span><span><b>{m.t}</b><small>{m.d}</small></span></Link>)}
               <p className="rz-sheet-h">Explore</p>
               <a href={h('templates')} onClick={() => setSheet(false)}><span className="ic"><Icon name="layout" size={20} /></span><span><b>Templates</b><small>Six ATS-safe LaTeX designs</small></span></a>
-              <a href={h('pricing')} onClick={() => setSheet(false)}><span className="ic"><Icon name="zap" size={20} /></span><span><b>Pricing</b><small>One-time plans, no subscription</small></span></a>
               {RES.map((m) => <Link key={m.to} to={m.to} onClick={() => setSheet(false)}><span className="ic"><Icon name={m.icon} size={20} /></span><span><b>{m.t}</b><small>{m.d}</small></span></Link>)}
               {!(ready && user) && (
                 <div className="rz-sheet-cta">
@@ -336,9 +334,9 @@ export function RzFooter() {
         <div className="rz-foot">
           <div><span style={{ color: '#fafafa', display: 'inline-block' }}><Logo /></span><p style={{ marginTop: 14, color: '#a0a0a0', maxWidth: '22em', fontSize: '0.92rem' }}>The career workspace for product managers and aspiring PMs in the US and India.</p></div>
           <div><h5>Product</h5><Link to="/score">Resume Score</Link><Link to="/writer">Resume Writer</Link><Link to="/jobs">Early Access Jobs</Link><Link to="/learn">Learn</Link></div>
-          <div><h5>Resources</h5><Link to="/methodology">How scoring works</Link><a href="/#templates">Templates</a><a href="/#pricing">Pricing</a></div>
+          <div><h5>Resources</h5><Link to="/methodology">How scoring works</Link><a href="/#templates">Templates</a></div>
           <div><h5>Legal</h5><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
-          <div><h5>Account</h5><Link to="/account">Account</Link><Link to="/pricing">Plans</Link></div>
+          <div><h5>Account</h5><Link to="/account">Account</Link></div>
         </div>
         <div className="rz-legal"><span>© 2026 ProductRez. Not affiliated with LinkedIn; job listings link to their original postings.</span><span>Made for product managers.</span></div>
       </div>

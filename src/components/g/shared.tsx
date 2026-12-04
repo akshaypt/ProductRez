@@ -17,8 +17,8 @@ export function GToast({ msg }: { msg: string }) {
   )
 }
 
-// Google sign-in is shown only once the provider is enabled in Supabase and VITE_GOOGLE_AUTH=true is set in the host's env.
-const GOOGLE_ON = import.meta.env.VITE_GOOGLE_AUTH === 'true'
+// Google is on in Supabase; set VITE_GOOGLE_AUTH=false on a host to hide the button.
+const GOOGLE_ON = import.meta.env.VITE_GOOGLE_AUTH !== 'false'
 const friendly = (m: string | undefined, fallback: string) => (/provider is not enabled|unsupported provider/i.test(m ?? '') ? 'Google sign-in is not available yet. Use your email instead.' : !m || /fetch|network|load failed|timeout/i.test(m) ? 'We could not reach the sign-in service. Please try again in a moment.' : m || fallback)
 
 export function GScan({ open, plan, sub }: { open: boolean; plan: ScanStage[] | null; sub: string }) {

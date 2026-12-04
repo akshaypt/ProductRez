@@ -15,6 +15,5 @@ await p.goto(B+'/pricing');await p.waitForTimeout(900);ok((await p.locator('main
 await p.locator('.topbar a[aria-label="ProductRez home"]').click();await p.waitForTimeout(800);ok(new URL(p.url()).pathname==='/score','logo goes to the app, not the marketing page')
 // signed-out gate
 const c2=await b.newContext({viewport:{width:1280,height:800}});const q=await c2.newPage()
-for(const r of ['/writer','/jobs','/learn','/account']){await q.goto(B+r);await q.waitForTimeout(1200);ok(new URL(q.url()).pathname==='/',r+' signed out goes to the home page')}
-await q.goto(B+'/pricing');await q.waitForTimeout(1000);ok(new URL(q.url()).pathname==='/pricing','pricing stays public')
+for(const r of ['/writer','/jobs','/learn','/account','/pricing']){await q.goto(B+r);await q.waitForTimeout(1200);ok(new URL(q.url()).pathname==='/',r+' signed out goes to the home page')}
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED')})()

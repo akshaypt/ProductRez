@@ -6,7 +6,8 @@ import { LogoMark } from './Logo'
 import { EMAIL_HAS_CODE, useEmailSignIn } from '../lib/useEmailSignIn'
 import { EmailCodeStep, SignInDone } from './auth/EmailCodeStep'
 
-const GOOGLE_ON = import.meta.env.VITE_GOOGLE_AUTH === 'true'
+// Google is on in Supabase; set VITE_GOOGLE_AUTH=false on a host to hide the button.
+const GOOGLE_ON = import.meta.env.VITE_GOOGLE_AUTH !== 'false'
 
 export function AuthModal() {
   const { authOpen, closeAuth, api, authReason, toast, user } = useApp()

@@ -54,8 +54,8 @@ export function Shell() {
     return () => window.removeEventListener('keydown', k)
   }, [])
   const idx = NAV.findIndex((n) => loc.pathname.startsWith(n.to))
-  // The app is for signed-in people. Scoring starts on the home page, and Plans stay public so anyone can see the price.
-  const signedOutGate = ready && !user && loc.pathname !== '/pricing'
+  // The app, plans included, is for signed-in people. Scoring starts on the home page.
+  const signedOutGate = ready && !user
   const planLabel = ent.active ? (ent.plan === 'lifetime' ? 'Lifetime' : `Pro until ${formatDate(ent.expiresAt)}`) : 'Free plan'
   if (signedOutGate) return <Navigate to="/" replace />
   return (
