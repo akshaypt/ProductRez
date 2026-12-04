@@ -278,7 +278,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
           <div className="footer-links">
             <Link to="/pricing">Pricing</Link>
             <Link to="/learn">Learn</Link>
-            <a href="mailto:hello@productrez.com">Contact</a>
+            <a href="mailto:contact@productrez.com">Contact</a>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
           </div>

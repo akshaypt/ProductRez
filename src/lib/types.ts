@@ -1,5 +1,6 @@
 import type { ResumeData, ScoreInput, ScoreReport } from '@scoring'
 import type { ScoreReport as ScoreReportV2 } from '@ats'
+import type { PricingFeed } from './pricing'
 
 export type PlanId = 'month' | 'six_months' | 'lifetime'
 export interface AppUser {
@@ -13,6 +14,7 @@ export interface Entitlement {
   /** When the plan was last set (bought, extended or granted). */
   activatedAt?: string | null
 }
+export interface CheckoutSession { url: string; sessionId: string; testMode: boolean }
 /** The latest completed payment, shown on the Account page. */
 export interface LastPayment { plan: string; amountPaise: number; currency: string; paidAt: string }
 export interface Job {
@@ -91,6 +93,7 @@ export interface StoredResume {
 }
 
 export type ApiErrorCode = 'free_score_used' | 'paywall' | 'unauthenticated' | 'ai_not_configured' | 'payments_not_configured' | 'unknown' | 'cancelled'
+  | 'geo_required' | 'price_changed' | 'already_lifetime'
 export class ApiError extends Error {
   constructor(
     public code: ApiErrorCode,
@@ -151,7 +154,14 @@ export interface Api {
   /** Compiles LaTeX to a real PDF on the compiler service. `unavailable` means no compiler is set up here. */
   compileLatex(source: string): Promise<CompileResult>
   rewriteBullet(bullet: string, role: string, level: string): Promise<string[]>
-  startCheckout(plan: PlanId): Promise<void>
-  /** After the customer returns from the payment page: asks the server to confirm the payment and unlock the plan. */
+  /** Public price list and launch seats (see src/lib/pricing.ts). */
+  getPricing(): Promise<PricingFeed>
+  /**
+   * Creates a checkout for a plan. `geo` is the signed visitor country from /api/geo and `expect` the price the page showed:
+   * the server refuses with `price_changed` if it would charge anything else. Returns null when there is nothing to pay
+   * (the demo build grants the plan straight away).
+   */
+  startCheckout(plan: PlanId, geo: string | null, expect: { amount: number; currency: string }): Promise<CheckoutSession | null>
+  /** After checkout: asks the server to read the payment from Dodo and update access. */
   confirmCheckout(paymentId: string): Promise<boolean>
 }

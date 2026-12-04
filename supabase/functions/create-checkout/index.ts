@@ -1,22 +1,42 @@
 // @ts-nocheck - Deno runtime
-import { adminClient, cors, json, PLANS, requireUser } from '../_shared/http.ts'
-import { dodo, dodoBase, productFor } from '../_shared/dodo.ts'
+import { adminClient, cors, json, requireUser } from '../_shared/http.ts'
+import { dodo, dodoMode, ensureProduct, loadPricing, PLANS, tierFor, verifyGeo } from '../_shared/dodo.ts'
 
-// Creates a Dodo hosted-checkout session for a plan and returns its URL. The browser then goes to that page to pay.
+// Starts a purchase. The server decides everything that matters: the currency (from the signed visitor country), the price
+// (from plan_prices, launch price while seats last) and the product. The browser only says which plan, and what price it
+// showed, so the customer is never charged something other than what they saw.
 const SITE = 'https://productrez.com'
-const okOrigin = (o: string) => /^https:\/\/(www\.)?productrez\.com$|^https:\/\/productrez(-app)?\.vercel\.app$|^http:\/\/localhost:\d+$/.test(o)
+const okOrigin = (o: string) => /^https:\/\/(www\.)?productrez\.com$|^https:\/\/productrez(-app)?(-[a-z0-9-]+)?\.vercel\.app$|^http:\/\/localhost:\d+$/.test(o)
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(req) })
   const { user } = await requireUser(req)
   if (!user) return json(req, { error: 'unauthenticated' }, 401)
 
-  const { plan } = await req.json().catch(() => ({}))
-  const p = PLANS[plan]
-  if (!p) return json(req, { error: 'unknown_plan' }, 400)
+  const body = await req.json().catch(() => ({}))
+  const plan = body?.plan
+  if (!PLANS.includes(plan)) return json(req, { error: 'unknown_plan' }, 400)
+  const mode = dodoMode()
+  if (!mode) return json(req, { error: 'payments_not_configured' }, 503)
+  const geo = await verifyGeo(body?.geo)
+  if (!geo) return json(req, { error: 'geo_required' }, 400)
 
-  const productId = productFor(plan)
-  if (!dodoBase() || !productId) return json(req, { error: 'payments_not_configured' }, 503)
+  const admin = adminClient()
+  const { data: ent } = await admin.from('entitlements').select('lifetime').eq('user_id', user.id).maybeSingle()
+  if (ent?.lifetime) return json(req, { error: 'already_lifetime' }, 409)
+
+  const { prices, launch } = await loadPricing(mode)
+  const tier = tierFor(plan, !!launch?.active)
+  const amount = prices[geo.currency]?.[tier]
+  if (!amount) return json(req, { error: 'price_missing' }, 500)
+  // the page showed a different price (launch seats ran out, or a price changed): stop and let it show the new one
+  if (body?.expect && (body.expect.amount !== amount || body.expect.currency !== geo.currency)) {
+    return json(req, { error: 'price_changed', amount, currency: geo.currency, tier }, 409)
+  }
+
+  let productId: string
+  try { productId = await ensureProduct(mode, tier, geo.currency, amount) }
+  catch (e) { return json(req, { error: 'dodo_error', detail: String(e).slice(0, 300) }, 502) }
 
   const origin = req.headers.get('origin') ?? ''
   const base = okOrigin(origin) ? origin : SITE
@@ -25,17 +45,24 @@ Deno.serve(async (req) => {
     body: {
       product_cart: [{ product_id: productId, quantity: 1 }],
       customer: { email: user.email },
+      billing_address: { country: geo.country },
+      feature_flags: {
+        allow_currency_selection: false, // INR for India, USD elsewhere: decided here, not at checkout
+        allow_discount_code: false,
+        allow_customer_editing_country: false,
+        allow_customer_editing_email: false,
+        allow_phone_number_collection: false,
+      },
       return_url: `${base}/pricing?checkout=return`,
-      metadata: { user_id: user.id, plan },
+      cancel_url: `${base}/pricing?checkout=cancel`,
+      metadata: { user_id: user.id, plan, tier, currency: geo.currency, country: geo.country, expected_amount: amount, app: 'productrez' },
     },
   })
   if (!r.ok || !r.data?.checkout_url) return json(req, { error: 'dodo_error', detail: r.text?.slice(0, 300) }, 502)
 
-  await adminClient().from('payments').insert({
-    user_id: user.id,
-    plan,
-    amount_paise: p.amountPaise,
-    order_ref: r.data.session_id,
+  await admin.from('payments').insert({
+    user_id: user.id, plan, price_tier: tier, amount_paise: amount, expected_amount: amount, currency: geo.currency,
+    order_ref: r.data.session_id, mode, product_id: productId, country: geo.country,
   })
-  return json(req, { url: r.data.checkout_url, plan, label: p.label })
+  return json(req, { url: r.data.checkout_url, session_id: r.data.session_id, plan, tier, amount, currency: geo.currency, test_mode: mode === 'test' })
 })

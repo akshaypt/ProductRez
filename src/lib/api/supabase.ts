@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { ResumeData, ScoreInput, ScoreReport } from '@scoring'
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../env'
+import type { PricingFeed } from '../pricing'
 import { ApiError, type Api, type AppUser, type BuildOpts, type Entitlement, type Job, type LatestScan, type PlanId, type Progress, type StoredResume } from '../types'
 
 export function createSupabaseApi(): Api {
@@ -24,7 +25,8 @@ export function createSupabaseApi(): Api {
       }
       const code = payload.error
       if (code === 'not_a_resume') throw new ApiError('unknown', payload.message ?? 'That does not look like a resume.')
-      if (code === 'free_score_used' || code === 'paywall' || code === 'ai_not_configured' || code === 'payments_not_configured' || code === 'unauthenticated') throw new ApiError(code)
+      if (code === 'free_score_used' || code === 'paywall' || code === 'ai_not_configured' || code === 'payments_not_configured' || code === 'unauthenticated'
+        || code === 'geo_required' || code === 'price_changed' || code === 'already_lifetime') throw new ApiError(code)
       throw new ApiError('unknown', code ?? error.message)
     }
     return data as T
@@ -217,11 +219,12 @@ export function createSupabaseApi(): Api {
       const res = await invoke<{ options: string[] }>('rewrite-bullet', { bullet, role, level })
       return res.options
     },
-    async startCheckout(plan) {
-      // Dodo hosts the payment page: we get its address, send the browser there, and Dodo sends it back to /pricing?checkout=return.
-      const { url } = await invoke<{ url: string }>('create-checkout', { plan })
-      window.location.assign(url)
-      await new Promise<void>(() => { /* the page is leaving; never resolve, so no "payment confirmed" toast fires */ })
+    async getPricing() {
+      return await invoke<PricingFeed>('pricing', {})
+    },
+    async startCheckout(plan, geo, expect) {
+      const out = await invoke<{ url: string; session_id: string; test_mode?: boolean }>('create-checkout', { plan, geo, expect })
+      return { url: out.url, sessionId: out.session_id, testMode: !!out.test_mode }
     },
     async confirmCheckout(paymentId) {
       const out = await invoke<{ ok?: boolean }>('confirm-payment', { payment_id: paymentId })

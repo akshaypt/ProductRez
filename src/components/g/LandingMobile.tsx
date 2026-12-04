@@ -197,7 +197,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
           </main>
 
           <footer className="m-footer">
-            <div className="mf-links"><Link to="/pricing">Pricing</Link><Link to="/learn">Learn</Link><a href="mailto:hello@productrez.com">Contact</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
+            <div className="mf-links"><Link to="/pricing">Pricing</Link><Link to="/learn">Learn</Link><a href="mailto:contact@productrez.com">Contact</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
             <span>ProductRez · Built exclusively for Product Managers</span>
           </footer>
         </>

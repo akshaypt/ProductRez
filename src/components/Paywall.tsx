@@ -1,8 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Icon } from './Icon'
-import { PAID_FEATURES, PLANS, rupees } from '../data/plans'
+import { PAID_FEATURES } from '../data/plans'
+import { useApp } from '../state/app'
+import { formatMoney, priceOf, usePricing } from '../lib/pricing'
 
 export function LockCard({ title, body, compact = false }: { title: string; body: string; compact?: boolean }) {
+  const { api } = useApp()
+  const p = usePricing(api)
   return (
     <div className="card lock-card" data-testid="paywall">
       <div className="lock-ico">
@@ -24,11 +28,15 @@ export function LockCard({ title, body, compact = false }: { title: string; body
       )}
       <div className="row" style={{ justifyContent: 'center' }}>
         <Link className="btn lg" to="/pricing">
-          Unlock everything from {rupees(PLANS[0].price)} <Icon name="arrow" size={18} />
+          {p ? <>Unlock everything from {formatMoney(p.prices.month, p.currency)}</> : 'See plans'} <Icon name="arrow" size={18} />
         </Link>
       </div>
       <p className="faint" style={{ fontSize: '0.85rem' }}>
-        Lifetime access is just {rupees(PLANS[2].price)}. One payment, no subscription.
+        {p
+          ? p.launch.active
+            ? <>Launch price: lifetime for {formatMoney(priceOf(p, 'lifetime'), p.currency)}, for the first {p.launch.seats} members. One payment, no subscription.</>
+            : <>Lifetime access is {formatMoney(priceOf(p, 'lifetime'), p.currency)}. One payment, no subscription.</>
+          : 'One payment, no subscription.'}
       </p>
     </div>
   )

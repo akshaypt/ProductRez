@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,mjs}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // Never cache API traffic: jobs/resources are paywalled and must stay fresh.
-        navigateFallbackDenylist: [/^\/functions\//, /^\/auth\//],
+        navigateFallbackDenylist: [/^\/functions\//, /^\/auth\//, /^\/api\//],
         runtimeCaching: [],
       },
     }),

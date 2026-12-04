@@ -39,12 +39,6 @@ export async function hasAccess(sb: any, uid: string): Promise<boolean> {
   return data.lifetime || (data.expires_at && new Date(data.expires_at) > new Date())
 }
 
-export const PLANS: Record<string, { amountPaise: number; label: string }> = {
-  month: { amountPaise: 29900, label: '1 month' },
-  six_months: { amountPaise: 59900, label: '6 months' },
-  lifetime: { amountPaise: 99900, label: 'Lifetime' },
-}
-
 export async function hmacSha256Hex(secret: string, message: string): Promise<string> {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
   const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(message))

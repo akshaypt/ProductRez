@@ -5,7 +5,8 @@ import { CONTACT_EMAIL } from '../data/site'
 import { useApp } from '../state/app'
 import { AuthPrompt } from '../components/Paywall'
 import { installSteps, useInstall } from '../components/InstallPrompt'
-import { PLANS } from '../data/plans'
+import { planName } from '../data/plans'
+import { formatMoney } from '../lib/pricing'
 import { LEVELS } from '../lib/g/data'
 import '../styles/account.css'
 import { formatDate } from '../lib/util'
@@ -32,14 +33,13 @@ export default function Account() {
         <div className="card stack plan-card">
           <h3>Your plan</h3>
           {ent.active ? (() => {
-            const plan = PLANS.find((p) => p.id === ent.plan)
             const lifetime = ent.plan === 'lifetime'
             const left = ent.expiresAt ? Math.max(0, Math.ceil((new Date(ent.expiresAt).getTime() - Date.now()) / 86_400_000)) : null
             const bought = pay?.paidAt ?? ent.activatedAt ?? null
-            const money = pay ? `${pay.currency === 'INR' ? '₹' : pay.currency + ' '}${(pay.amountPaise / 100).toLocaleString('en-IN')}` : null
+            const money = pay ? formatMoney(pay.amountPaise, pay.currency) : null
             return (
               <>
-                <div className="row" style={{ gap: 10 }}><span className="chip good">{plan?.name ?? 'Pro'}</span><span className="muted">Current plan · active</span></div>
+                <div className="row" style={{ gap: 10 }}><span className="chip good">{planName(ent.plan)}</span><span className="muted">Current plan · active</span></div>
                 <dl className="plan-facts">
                   <div><dt>{pay ? 'Purchased on' : 'Started on'}</dt><dd>{bought ? formatDate(bought) : 'Not recorded'}</dd></div>
                   {money && <div><dt>Amount paid</dt><dd>{money}</dd></div>}

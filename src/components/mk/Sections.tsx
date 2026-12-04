@@ -9,7 +9,6 @@ import { SemiGauge } from '../SemiGauge'
 import { useApp } from '../../state/app'
 import { sampleResume } from '../../lib/resume'
 import { reducedMotion, useInView, useScrollDirection, useScrollVar } from '../../lib/motion'
-import { PLANS, rupees } from '../../data/plans'
 import counts from '../../data/topicCounts.json'
 import { Headline, LabelRow } from './primitives'
 import { JobsList, PathList, Tickets, useDemoReport } from './parts'
@@ -85,7 +84,7 @@ export function RzNav({ onHome = false }: { onHome?: boolean }) {
               {MENU.map((m) => <Link key={m.to} to={m.to} onClick={() => setSheet(false)}><span className="ic"><Icon name={m.icon} size={20} /></span><span><b>{m.t}</b><small>{m.d}</small></span></Link>)}
               <p className="rz-sheet-h">Explore</p>
               <a href={h('templates')} onClick={() => setSheet(false)}><span className="ic"><Icon name="layout" size={20} /></span><span><b>Templates</b><small>Six ATS-safe LaTeX designs</small></span></a>
-              <a href={h('pricing')} onClick={() => setSheet(false)}><span className="ic"><Icon name="zap" size={20} /></span><span><b>Pricing</b><small>From ₹299, or ₹999 for life</small></span></a>
+              <a href={h('pricing')} onClick={() => setSheet(false)}><span className="ic"><Icon name="zap" size={20} /></span><span><b>Pricing</b><small>One-time plans, no subscription</small></span></a>
               {RES.map((m) => <Link key={m.to} to={m.to} onClick={() => setSheet(false)}><span className="ic"><Icon name={m.icon} size={20} /></span><span><b>{m.t}</b><small>{m.d}</small></span></Link>)}
               {!(ready && user) && (
                 <div className="rz-sheet-cta">
@@ -250,36 +249,6 @@ export function Bands() {
         </div>
       </Band>
     </div>
-  )
-}
-
-/* ------------------------------------------------------------------ pricing */
-const CHECK = <i><Icon name="check" size={12} strokeWidth={3} /></i>
-export function Pricing() {
-  const nav = useNavigate()
-  const go = () => nav('/pricing')
-  const [life, six, one] = [PLANS[2], PLANS[1], PLANS[0]]
-  const paid = ['PM Resume Writer, 7 LaTeX templates', 'Unlimited resume scores + JD match', 'Early Access PM jobs, updated twice a day', 'Learning paths and library']
-  return (
-    <section className="rz-sec" id="pricing">
-      <div className="rz-frame">
-        <LabelRow tone="teal">One-time payments, no subscriptions</LabelRow>
-        <div className="rz-pad rz-price" style={{ paddingTop: '2.5rem' }}>
-          <div>
-            <Headline parts={[{ t: 'Choose from our' }, { t: 'simple plans' }]} />
-            <p className="lead" style={{ margin: '1.4rem 0 1.8rem', maxWidth: '26em' }}>Pays for itself the first time it saves you a rejected application. Scoring is free. Everything else is a one-time payment that never auto-renews.</p>
-            <Link className="btn ghost" to="/pricing">View all features</Link>
-            <p style={{ marginTop: '2.5rem', fontSize: '0.9rem', color: 'var(--text-3)', maxWidth: '26em' }}>Secure checkout by Dodo Payments. We never see your card details.</p>
-          </div>
-          <div className="plans">
-            <div className="plan pro"><h4>{life.name}</h4><div className="amt">{rupees(life.price)}<small>once</small></div><p className="d">{life.blurb}</p><button className="btn white block" onClick={go}>Get {life.name}</button><ul>{paid.map((f) => <li key={f}>{CHECK}{f}</li>)}</ul></div>
-            <div className="plan"><h4>Free</h4><div className="amt">₹0</div><p className="d">See how it works. No payment required.</p><button className="btn block" onClick={go}>Get started</button><ul>{['1 resume score', 'Full fix backlog', 'Bullet X-ray'].map((f) => <li key={f}>{CHECK}{f}</li>)}</ul></div>
-            <div className="plan"><h4>{six.name}</h4><div className="amt">{rupees(six.price)}<small>≈ ₹100/mo</small></div><p className="d">{six.blurb}</p><button className="btn block" onClick={go}>Get {six.name}</button><ul>{paid.slice(0, 2).map((f) => <li key={f}>{CHECK}{f}</li>)}<li>{CHECK}Everything in Lifetime</li></ul></div>
-            <div className="plan"><h4>{one.name}</h4><div className="amt">{rupees(one.price)}<small>once</small></div><p className="d">{one.blurb}</p><button className="btn block" onClick={go}>Get {one.name}</button><ul>{paid.slice(0, 2).map((f) => <li key={f}>{CHECK}{f}</li>)}<li>{CHECK}Everything in Lifetime</li></ul></div>
-          </div>
-        </div>
-      </div>
-    </section>
   )
 }
 

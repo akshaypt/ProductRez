@@ -8,3 +8,6 @@ verify_jwt = false   # started by pg_cron, authenticated by the CRON_SECRET head
 
 [functions.collect-resume]
 verify_jwt = false
+
+[functions.pricing]
+verify_jwt = false   # public price list; no user data

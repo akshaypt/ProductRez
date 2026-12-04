@@ -1,20 +1,19 @@
 import type { PlanId } from '../lib/types'
 
+// What each plan is. What it costs lives in the database (public.plan_prices) and reaches the page through src/lib/pricing.ts.
 export interface Plan {
   id: PlanId
   name: string
-  price: number
-  per: string
   blurb: string
-  perMonth?: string
-  badge?: string
 }
 
 export const PLANS: Plan[] = [
-  { id: 'month', name: '1 month', price: 299, per: 'one-time, no auto-renew', blurb: 'Sprint through a job hunt.' },
-  { id: 'six_months', name: '6 months', price: 599, per: 'one-time, no auto-renew', blurb: 'A full search cycle, interviews included.', perMonth: '≈ ₹100/month', badge: 'Save 67%' },
-  { id: 'lifetime', name: 'Lifetime', price: 999, per: 'pay once, use forever', blurb: 'Every future job search, every new feature.', badge: 'Best value' },
+  { id: 'month', name: '1 month', blurb: 'Sprint through a job hunt.' },
+  { id: 'six_months', name: '6 months', blurb: 'A full search cycle, interviews included.' },
+  { id: 'lifetime', name: 'Lifetime', blurb: 'Every future job search, every new feature.' },
 ]
+
+export const planName = (id: string) => PLANS.find((p) => p.id === id)?.name ?? 'Pro'
 
 export const PAID_FEATURES = [
   'PM Resume Writer with 7 ATS-safe LaTeX templates',
@@ -23,5 +22,3 @@ export const PAID_FEATURES = [
   'Curated videos, articles, books & learning paths',
   'Bullet coach with AI rewrites that never invent metrics',
 ]
-
-export const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`

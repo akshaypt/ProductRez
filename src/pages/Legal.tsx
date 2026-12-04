@@ -66,7 +66,7 @@ export function Privacy() {
       <ul>
         <li><b>Account:</b> your email address, used for passwordless sign-in.</li>
         <li><b>Pay you tell us:</b> if you enter your current and expected pay on your score page, we save it to your account so it is there next time. Only you can see it. It never changes your resume score, we don’t share it with employers or recruiters, and deleting your account deletes it.</li>
-        <li><b>Payments:</b> handled by Dodo Payments, our payment partner and merchant of record. We never see or store card or UPI details; we store the plan, amount and payment id.</li>
+        <li><b>Payments:</b> handled by Dodo Payments, our payment partner and merchant of record. We never see or store card or UPI details. We store the plan, amount, currency, payment id and status, the country you visited from (it sets your currency), and the billing and card countries Dodo reports, to prevent fraud and handle refunds.</li>
         <li><b>Preferences</b> (currency, level, theme) and learning progress are stored to personalise your experience.</li>
       </ul>
       <h2>What we don’t do</h2>
@@ -88,8 +88,18 @@ export function Terms() {
       <h2>Plans</h2>
       <ul>
         <li>Checking your resume and seeing your score is <b>free</b>. Paid plans unlock the full report, the Writer and the job feed.</li>
-        <li>Paid plans are <b>one-time payments</b> in INR with no automatic renewal: 1 month (30 days) for ₹299, 6 months (182 days) for ₹599, and Lifetime for ₹999. Buying again while a plan is active adds time.</li>
+        <li>Paid plans are <b>one-time payments</b> with no automatic renewal: 1 month (30 days), 6 months (182 days) and Lifetime. Buying again while a plan is active adds time. Current prices are on the <Link to="/pricing">pricing page</Link>.</li>
+        <li><b>Currency.</b> Visitors in India pay in Indian rupees; everyone else pays in US dollars. The currency is set by the country you visit from and can’t be changed at checkout. Prices include applicable taxes (GST, VAT or sales tax).</li>
+        <li><b>Launch price.</b> Lifetime is offered at a lower launch price to a limited number of early buyers. The pricing page shows how many launch spots are left. When they run out, or if we end the offer, Lifetime returns to its regular price. Buying at either price gives exactly the same access.</li>
         <li>“Lifetime” means for as long as ProductRez operates the service.</li>
+        <li>Dodo Payments is the merchant of record and seller for these purchases, issues your invoice and handles taxes. Their terms also apply to the payment.</li>
+      </ul>
+      <h2>Refunds</h2>
+      <ul>
+        <li>If ProductRez isn’t right for you, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> within <b>7 days</b> of your purchase from the email you signed in with, and we’ll refund the full amount. No questions asked.</li>
+        <li>Refunds go back to the original payment method. Banks usually take 5–10 business days to show them.</li>
+        <li>Your plan ends when the refund is issued. If a payment is disputed or charged back with your bank, access is paused while the dispute is open and ends if the payment is reversed.</li>
+        <li>After 7 days, purchases aren’t refundable except where the law requires it, or if we stop operating the service.</li>
       </ul>
       <h2>Job listings</h2>
       <p>Listings come from public postings and link to the original source. We don’t verify employers and aren’t affiliated with the platforms they appear on. Apply at your own discretion.</p>

@@ -1,5 +1,6 @@
 import { scoreResume, checkResume, type ScoreInput, type ScoreReport } from '@scoring'
 import { buildLatex } from '@latex'
+import { FALLBACK_FEED } from '../pricing'
 import { ApiError, type Api, type AppUser, type Entitlement, type Job, type LatestScan, type PlanId, type Progress, type StoredResume, type UserPay } from '../types'
 import { demoJobs } from './demoJobs'
 import { profileFromReport, scoreMatch, type ResumeProfile } from '@ats'
@@ -86,8 +87,11 @@ export function createLocalApi(): Api {
     },
     async getLastPayment() {
       const e = entitlement()
-      const price = ({ month: 299, six_months: 599, lifetime: 999 } as Record<string, number>)[e.plan]
-      return e.active && e.activatedAt && price ? { plan: e.plan, amountPaise: price * 100, currency: 'INR', paidAt: e.activatedAt } : null
+      const price = e.plan === 'none' ? undefined : FALLBACK_FEED.prices.INR[e.plan]
+      return e.active && e.activatedAt && price ? { plan: e.plan, amountPaise: price, currency: 'INR', paidAt: e.activatedAt } : null
+    },
+    async getPricing() {
+      return FALLBACK_FEED
     },
     async getEntitlement() {
       return entitlement()
@@ -189,6 +193,7 @@ export function createLocalApi(): Api {
       return localRewrite(bullet, role, level)
     },
     async startCheckout(plan) {
+      if (entitlement().plan === 'lifetime') throw new ApiError('already_lifetime')
       // Demo only: there is no payment. Production builds use Dodo Payments via Supabase edge functions.
       const now = Date.now()
       const cur = entitlement()
@@ -196,6 +201,7 @@ export function createLocalApi(): Api {
       const activatedAt = new Date(now).toISOString()
       if (plan === 'lifetime') write(K.ent, { plan, expiresAt: null, activatedAt })
       else write(K.ent, { plan, expiresAt: new Date(base + (plan === 'month' ? 30 : 182) * DAY).toISOString(), activatedAt })
+      return null
     },
     async confirmCheckout() {
       return false
