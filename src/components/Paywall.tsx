@@ -142,7 +142,7 @@ function useProofs(feature: PaywallFeature, p: Pricing | null): Proof[] {
 export function LockCard({ feature, compact = false }: { feature: PaywallFeature; compact?: boolean }) {
   const { api } = useApp()
   const p = usePricing(api)
-  const { choose, intent, busy, resultView } = useCheckout(p, { surface: `paywall_${feature}` })
+  const { choose, intent, busy } = useCheckout(p, { surface: `paywall_${feature}` })
   const proofs = useProofs(feature, p)
   const [counts, setCounts] = useState<number | null>(null)
   useEffect(() => { if (feature === 'jobs' && api) api.jobCounts().then((c) => setCounts(c.total)).catch(() => {}) }, [api, feature])
@@ -162,7 +162,6 @@ export function LockCard({ feature, compact = false }: { feature: PaywallFeature
 
   return (
     <section className={`pw ${compact ? 'compact' : ''}`} data-testid="paywall" aria-labelledby="pw-title">
-      {resultView}
       <div className="pw-side l" aria-hidden="true">{left.map((x, i) => <div key={x.key} className="pf" style={{ ['--d' as string]: `${i * 1.7}s`, ['--r' as string]: `${i % 2 ? 1.2 : -1.4}deg` }}>{x.node}</div>)}</div>
       <div className="pw-side r" aria-hidden="true">{right.map((x, i) => <div key={x.key} className="pf" style={{ ['--d' as string]: `${0.8 + i * 1.9}s`, ['--r' as string]: `${i % 2 ? -1.1 : 1.5}deg` }}>{x.node}</div>)}</div>
 

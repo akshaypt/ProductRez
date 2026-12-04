@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { planName } from '../data/plans'
 import { PaymentResult, type PaymentPhase } from '../components/PaymentResult'
@@ -17,11 +17,39 @@ const NOT_CHARGED = 'The payment didn’t go through. You haven’t been charged
 
 type Result = { phase: PaymentPhase; extended?: boolean; planLabel?: string; amount?: string | null; retry?: () => void }
 
+// The confirmation screen lives above the page, not inside it: a paywall that just sold Pro disappears the moment the
+// account unlocks, and the "you're in" moment must not disappear with it. CheckoutResultHost (in the app shell) shows it.
+let current: Result | null = null
+const listeners = new Set<() => void>()
+const setResult = (r: Result | null) => { current = r; listeners.forEach((l) => l()) }
+const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l) } }
+const useResult = () => useSyncExternalStore(subscribe, () => current, () => current)
+
+export function CheckoutResultHost() {
+  const { user } = useApp()
+  const nav = useNavigate()
+  const result = useResult()
+  if (!result) return null
+  return (
+    <PaymentResult
+      phase={result.phase}
+      extended={result.extended}
+      planLabel={result.planLabel}
+      amount={result.amount}
+      email={user?.email}
+      unlocked={UNLOCKED}
+      onPrimary={() => { track('payment_success_cta_clicked', { cta: 'writer' }); setResult(null); nav('/writer') }}
+      onSecondary={() => { track('payment_success_cta_clicked', { cta: 'plan' }); setResult(null); nav('/account') }}
+      onRetry={() => result.retry?.()}
+      onClose={() => setResult(null)}
+    />
+  )
+}
+
 export function useCheckout(p: Pricing | null, opts: { surface: string; handleReturn?: boolean } = { surface: 'pricing' }) {
   const { user, ent, api, openAuth, refresh, toast } = useApp()
-  const nav = useNavigate()
   const [busy, setBusy] = useState<PlanId | null>(null)
-  const [result, setResult] = useState<Result | null>(null)
+  const result = useResult()
   const lifetime = ent.active && ent.plan === 'lifetime'
 
   // A checkout session is created as soon as someone points at, focuses or touches a plan, so the slow part (our server
@@ -157,20 +185,6 @@ export function useCheckout(p: Pricing | null, opts: { surface: string; handleRe
     }
   }
 
-  const resultView: ReactNode = result ? (
-    <PaymentResult
-      phase={result.phase}
-      extended={result.extended}
-      planLabel={result.planLabel}
-      amount={result.amount}
-      email={user?.email}
-      unlocked={UNLOCKED}
-      onPrimary={() => { track('payment_success_cta_clicked', { cta: 'writer' }); setResult(null); nav('/writer') }}
-      onSecondary={() => { track('payment_success_cta_clicked', { cta: 'plan' }); setResult(null); nav('/account') }}
-      onRetry={() => result.retry?.()}
-      onClose={() => setResult(null)}
-    />
-  ) : null
 
-  return { choose, intent, busy: result?.phase === 'confirming' ? (attempt.current?.plan ?? busy ?? 'month') : busy, resultView, lifetime }
+  return { choose, intent, busy: result?.phase === 'confirming' ? (attempt.current?.plan ?? busy ?? 'month') : busy, lifetime }
 }

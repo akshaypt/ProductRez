@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { CheckoutResultHost } from '../lib/useCheckout'
 import { NavLink, Navigate, Outlet, Link, useLocation } from 'react-router-dom'
 import { useApp } from '../state/app'
 import { Icon, type IconName } from './Icon'
@@ -108,6 +109,7 @@ export function Shell() {
       <CommandPalette open={cmd} onClose={() => setCmd(false)} />
       <Onboarding />
       <InstallPrompt />
+      <CheckoutResultHost />
       <div className="toasts" role="status" aria-live="polite">
         {toasts.map((t) => <div key={t.id} className={`toast ${t.kind === 'err' ? 'err' : ''}`}>{t.msg}</div>)}
       </div>

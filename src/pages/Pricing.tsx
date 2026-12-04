@@ -75,7 +75,7 @@ export function PriceCards({ p, onChoose, onIntent, busy, active = false, lifeti
 export default function Pricing() {
   const { ent, api } = useApp()
   const p = usePricing(api)
-  const { choose, intent, busy, resultView } = useCheckout(p, { surface: 'pricing', handleReturn: true })
+  const { choose, intent, busy } = useCheckout(p, { surface: 'pricing', handleReturn: true })
   useEffect(() => {
     if (!p) return
     trackOnce('pricing_viewed', 'pricing_viewed', { currency: p.currency, launch_active: p.launch.active, launch_remaining: p.launch.remaining, has_plan: ent.active, plan: ent.active ? ent.plan ?? null : null })
@@ -96,7 +96,6 @@ export default function Pricing() {
         <p className="pricing-sub">{sub}</p>
       </header>
 
-      {resultView}
 
       <PriceCards p={p} onChoose={choose} onIntent={intent} busy={busy} active={ent.active} lifetime={lifetime} />
 
