@@ -14,6 +14,8 @@ export interface Entitlement {
   /** When the plan was last set (bought, extended or granted). */
   activatedAt?: string | null
 }
+/** 'none' = nothing paid yet (still on the form), 'pending' = the bank is still working on it. */
+export type CheckoutStatus = 'paid' | 'pending' | 'failed' | 'none'
 export interface CheckoutSession { url: string; sessionId: string; testMode: boolean }
 /** The latest completed payment, shown on the Account page. */
 export interface LastPayment { plan: string; amountPaise: number; currency: string; paidAt: string }
@@ -164,6 +166,6 @@ export interface Api {
   startCheckout(plan: PlanId, geo: string | null, expect: { amount: number; currency: string }): Promise<CheckoutSession | null>
   /** After checkout: asks the server to read the payment from Dodo and update access. */
   confirmCheckout(paymentId: string): Promise<boolean>
-  /** Status of the purchase started by a checkout session, as recorded by our server ('created' until Dodo reports back). */
-  checkoutStatus(sessionId: string): Promise<string | null>
+  /** Asks the server to look up the payment for a checkout this user started (straight from Dodo) and unlock it if paid. */
+  confirmSession(sessionId: string): Promise<CheckoutStatus>
 }

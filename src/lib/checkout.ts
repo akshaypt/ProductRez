@@ -1,12 +1,18 @@
 // Opens Dodo's checkout as an overlay on our page, so the customer never leaves ProductRez. If the overlay can't load
 // (script blocked, old browser, network), it falls back to Dodo's hosted page, which sends the customer back to
-// /pricing?checkout=return with the payment id. Either way the server confirms the payment with Dodo before unlocking.
+// /pricing?checkout=return with the payment id. Either way the server confirms the payment with Dodo before unlocking:
+// overlay events are only hints (Dodo's own docs say not to rely on them), so while the overlay is open we also ask the
+// server every few seconds, and the server asks Dodo.
+
+import type { CheckoutStatus } from './types'
 
 export type CheckoutOutcome =
+  /** Dodo handed back its return URL (card payments usually do this). */
   | { kind: 'returned'; paymentId: string | null; status: string | null }
-  | { kind: 'closed' }
-  /** Our server recorded the payment as paid while the overlay was still open (some methods, like UPI QR, never send the overlay's redirect). */
+  /** The server saw the payment succeed while the overlay was open. */
   | { kind: 'paid' }
+  /** The overlay closed. `attempted` = the customer pressed Pay (or a payment status came back), so a charge may exist. */
+  | { kind: 'closed'; attempted: boolean }
   | { kind: 'navigated' }
 
 /** Reads payment_id and status from the return URL Dodo hands back. */
@@ -24,11 +30,7 @@ function goHosted(url: string): CheckoutOutcome {
   return { kind: 'navigated' }
 }
 
-/**
- * `status` is polled while the overlay is open: as soon as the webhook has recorded the payment as paid we close the
- * overlay ourselves instead of waiting for an event that a payment method may never send.
- */
-export async function openCheckout(url: string, testMode: boolean, status?: () => Promise<string | null>): Promise<CheckoutOutcome> {
+export async function openCheckout(url: string, testMode: boolean, status?: () => Promise<CheckoutStatus>): Promise<CheckoutOutcome> {
   let sdk: typeof import('dodopayments-checkout')
   try {
     sdk = await import('dodopayments-checkout')
@@ -40,6 +42,7 @@ export async function openCheckout(url: string, testMode: boolean, status?: () =
   return new Promise<CheckoutOutcome>((resolve) => {
     let settled = false
     let opened = false
+    let attempted = false
     let poll = 0
     const done = (o: CheckoutOutcome) => { if (!settled) { settled = true; clearTimeout(timer); clearInterval(poll); resolve(o) } }
     const close = () => { try { if (DodoPayments.Checkout.isOpen()) DodoPayments.Checkout.close() } catch { /* already gone */ } }
@@ -58,6 +61,10 @@ export async function openCheckout(url: string, testMode: boolean, status?: () =
             case 'checkout.form_ready':
               opened = true
               break
+            case 'checkout.pay_button_clicked':
+            case 'checkout.status':
+              attempted = true
+              break
             case 'checkout.redirect_requested': {
               // payment finished (or failed) inside the overlay: we stay on our page and confirm it ourselves
               const to = data.message?.redirect_to ?? data.redirect_to ?? ''
@@ -65,18 +72,18 @@ export async function openCheckout(url: string, testMode: boolean, status?: () =
               close()
               if (r.paymentId) done({ kind: 'returned', ...r })
               else if (to) done(goHosted(to))
-              else done({ kind: 'closed' })
+              else done({ kind: 'closed', attempted: true })
               break
             }
             case 'checkout.link_expired':
               close()
-              done({ kind: 'closed' })
+              done({ kind: 'closed', attempted })
               break
             case 'checkout.error':
               if (!opened) { close(); done(goHosted(url)) }
               break
             case 'checkout.closed':
-              done({ kind: 'closed' })
+              done({ kind: 'closed', attempted })
               break
           }
         },
@@ -88,9 +95,11 @@ export async function openCheckout(url: string, testMode: boolean, status?: () =
           if (busy || settled) return
           busy = true
           try {
-            if ((await status()) === 'paid') { close(); done({ kind: 'paid' }) }
+            const s = await status()
+            if (s === 'paid') { close(); done({ kind: 'paid' }) }
+            else if (s === 'pending') attempted = true
           } catch { /* keep waiting */ } finally { busy = false }
-        }, 3000)
+        }, 2500)
       }
     } catch {
       done(goHosted(url))

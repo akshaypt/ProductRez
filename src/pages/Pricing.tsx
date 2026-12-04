@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { PAID_FEATURES, PLANS } from '../data/plans'
+import { PAID_FEATURES, PLANS, planName } from '../data/plans'
+import { PaymentResult, type PaymentPhase } from '../components/PaymentResult'
 import { Icon } from '../components/Icon'
 import { useApp } from '../state/app'
-import { ApiError, type PlanId } from '../lib/types'
+import { ApiError, type CheckoutStatus, type PlanId } from '../lib/types'
+
+const UNLOCKED = ['The Writer, with 7 ATS-safe templates and the bullet coach', 'Early Access PM jobs, matched to your resume', 'The full learning library and paths']
 import { formatMoney, loadPricing, priceOf, sixMonthSaving, usePricing, type Pricing as PricingT } from '../lib/pricing'
 import { openCheckout } from '../lib/checkout'
 
@@ -64,23 +67,35 @@ export default function Pricing() {
   const nav = useNavigate()
   const p = usePricing(api)
   const [busy, setBusy] = useState<PlanId | null>(null)
-  const [confirming, setConfirming] = useState(false)
+  const [result, setResult] = useState<{ phase: PaymentPhase; extended?: boolean; planLabel?: string; amount?: string | null; retry?: () => void } | null>(null)
+  const confirming = result?.phase === 'confirming'
 
-  /** Asks the server to read the payment from Dodo; retries for a short while because the bank can take a moment. */
-  const confirm = async (paymentId: string, wasActive: boolean) => {
+  /** Shows the celebration with what was actually recorded (plan and amount come from our database, not the page). */
+  const celebrate = async () => {
     if (!api) return
-    setConfirming(true)
-    let ok = false
-    for (let i = 0; i < 8 && !ok; i++) {
-      try { ok = await api.confirmCheckout(paymentId) } catch { /* retry */ }
-      if (!ok) await new Promise((r) => setTimeout(r, 2500))
-    }
     await refresh()
-    setConfirming(false)
     void loadPricing(api, true)
-    if (ok) { toast(wasActive ? 'Payment confirmed. Your plan is extended.' : 'Payment confirmed. Everything is unlocked.'); setTimeout(() => nav(wasActive ? '/account' : '/writer'), 1600) }
-    else toast('We are still confirming your payment with the bank. Your plan will appear here once it clears; if it doesn’t within an hour, email us.', 'err')
+    const last = await api.getLastPayment().catch(() => null)
+    setResult({ phase: 'success', extended: ent.active, planLabel: last ? planName(last.plan) : undefined, amount: last ? formatMoney(last.amountPaise, last.currency) : null })
   }
+
+  /**
+   * Keeps asking the server (which asks Dodo) until the payment is paid or clearly failed. UPI and some banks take
+   * a little while; after ~90s we stop spinning and say so honestly, and the webhook finishes the job in the background.
+   */
+  const confirmUntilDone = async (check: () => Promise<CheckoutStatus>) => {
+    setResult({ phase: 'confirming' })
+    const until = Date.now() + 90_000
+    while (Date.now() < until) {
+      let s: CheckoutStatus = 'pending'
+      try { s = await check() } catch { /* network blip: try again */ }
+      if (s === 'paid') return celebrate()
+      if (s === 'failed') { setResult(null); toast('The payment didn’t go through, so nothing was charged. You can try again.', 'err'); return }
+      await new Promise((r) => setTimeout(r, 2500))
+    }
+    setResult({ phase: 'delayed', retry: () => void confirmUntilDone(check) })
+  }
+  const byPayment = (paymentId: string) => async (): Promise<CheckoutStatus> => ((await api!.confirmCheckout(paymentId)) ? 'paid' : 'pending')
 
   // The hosted-page fallback sends the customer back as /pricing?checkout=return&payment_id=…&status=…
   const [params, setParams] = useSearchParams()
@@ -95,33 +110,31 @@ export default function Pricing() {
     if (c === 'cancel') { toast('Checkout closed. No charge was made.'); return }
     if (status && status !== 'succeeded' && status !== 'processing') { toast('The payment didn’t go through, so nothing was charged. You can try again.', 'err'); return }
     if (!paymentId) { void refresh(); return }
-    void confirm(paymentId, ent.active)
+    void confirmUntilDone(byPayment(paymentId))
   }, [api, user, params])
 
   const choose = async (id: PlanId) => {
     if (!api || !p) return
     if (!user) return openAuth('Sign in first, then pick a plan. Resume scoring is always free.')
-    const wasActive = ent.active
     setBusy(id)
     try {
       const session = await api.startCheckout(id, p.geoToken, { amount: priceOf(p, id), currency: p.currency })
       if (!session) { // demo build: no payment step
-        await refresh()
-        toast(wasActive ? 'Plan extended (demo).' : 'Everything is unlocked (demo).')
-        return
+        return void (await celebrate())
       }
-      const out = await openCheckout(session.url, session.testMode, () => api.checkoutStatus(session.sessionId))
+      const out = await openCheckout(session.url, session.testMode, () => api.confirmSession(session.sessionId))
       if (out.kind === 'navigated') return
-      if (out.kind === 'paid') {
-        await refresh()
-        void loadPricing(api, true)
-        toast(wasActive ? 'Payment confirmed. Your plan is extended.' : 'Payment confirmed. Everything is unlocked.')
-        setTimeout(() => nav(wasActive ? '/account' : '/writer'), 1600)
-        return
+      if (out.kind === 'paid') return void (await celebrate())
+      if (out.kind === 'returned') {
+        if (out.status && out.status !== 'succeeded' && out.status !== 'processing') { toast('The payment didn’t go through, so nothing was charged. You can try again.', 'err'); return }
+        return void (await confirmUntilDone(out.paymentId ? byPayment(out.paymentId) : () => api.confirmSession(session.sessionId)))
       }
-      if (out.kind === 'closed') { toast('Checkout closed. No charge was made.'); return }
-      if (out.status && out.status !== 'succeeded' && out.status !== 'processing') { toast('The payment didn’t go through, so nothing was charged. You can try again.', 'err'); return }
-      if (out.paymentId) await confirm(out.paymentId, wasActive)
+      // closed: Dodo sometimes closes its window right after a successful payment, so ask before saying anything
+      const now = await api.confirmSession(session.sessionId).catch(() => 'pending' as CheckoutStatus)
+      if (now === 'paid') return void (await celebrate())
+      if (now === 'failed') { toast('The payment didn’t go through, so nothing was charged. You can try again.', 'err'); return }
+      if (out.attempted || now === 'pending') return void (await confirmUntilDone(() => api.confirmSession(session.sessionId)))
+      toast('Checkout closed. No charge was made.')
     } catch (e) {
       const code = e instanceof ApiError ? e.code : null
       if (code === 'price_changed') {
@@ -149,7 +162,20 @@ export default function Pricing() {
       </div>
       {p?.testMode && <p className="test-banner" role="note">Test mode: use Dodo test cards. No real money moves.</p>}
       {p && !lifetime && <LaunchBar p={p} />}
-      {confirming && <p className="card soft" role="status" style={{ marginBottom: 16 }}>Confirming your payment with the bank…</p>}
+      {result && (
+        <PaymentResult
+          phase={result.phase}
+          extended={result.extended}
+          planLabel={result.planLabel}
+          amount={result.amount}
+          email={user?.email}
+          unlocked={UNLOCKED}
+          onPrimary={() => { setResult(null); nav('/writer') }}
+          onSecondary={() => { setResult(null); nav('/account') }}
+          onRetry={() => result.retry?.()}
+          onClose={() => setResult(null)}
+        />
+      )}
       <PriceCards p={p} onChoose={choose} busy={confirming ? 'month' : busy} active={ent.active} lifetime={lifetime} />
       {p && (
         <ul className="price-facts" data-testid="price-facts">
