@@ -38,7 +38,7 @@ await p.getByRole('button',{name:/^Cancel$/}).click().catch(()=>{});await p.wait
 // account
 await p.goto(B+'/account');await p.waitForTimeout(1200)
 ok((await p.locator('main').innerText()).includes('Saved resume')&&(await p.locator('main').innerText()).includes('Teli'),n+': Account shows the saved resume')
-ok((await p.locator('main').innerText()).includes('hello@productrez.com'),n+': support email is not the placeholder')
+ok((await p.locator('main').innerText()).includes('contact@productrez.com'),n+': support email is not the placeholder')
 await p.getByRole('button',{name:/Delete saved resume/}).click();await p.waitForTimeout(800)
 ok((await p.locator('main').innerText()).includes('Nothing saved yet'),n+': saved resume can be deleted')
 await p.goto(B+'/score');await p.waitForTimeout(1500);ok(await p.locator('[data-testid=file-input]').count()===1,n+': after deleting, Score asks for a new upload')

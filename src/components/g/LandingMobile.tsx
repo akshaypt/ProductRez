@@ -67,7 +67,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
         <Link to="/" className="brand" aria-label="ProductRez home"><Logo size={28} /></Link>
         <div className="nav-right">
           <button className="g-icon-btn" onClick={toggleTheme} aria-label="Toggle theme"><Ico n={theme === 'dark' ? 'sun' : 'moon'} /></button>
-          {view === 'landing' && <button type="button" className="signin-link" onClick={openAuthFromNav} style={{ cursor: 'pointer' }}>{L.user ? 'Open app' : 'Sign In'}</button>}
+          {view === 'landing' && !L.user && <button type="button" className="signin-link" onClick={openAuthFromNav} style={{ cursor: 'pointer' }}>Sign In</button>}
           {view === 'landing' && <button type="button" className="g-icon-btn m-menu-btn" onClick={() => setMenu(true)} aria-label="Open menu" aria-haspopup="dialog"><span className="m-burger" aria-hidden="true"><i /><i /><i /></span></button>}
         </div>
       </header>
@@ -249,7 +249,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
             <button type="button" className="sheet-opt" onClick={() => jump('jobs')}>Early Access Jobs</button>
             <button type="button" className="sheet-opt" onClick={() => jump('rewriter')}>The Writer</button>
             <Link className="sheet-opt" to="/methodology" onClick={() => setMenu(false)}>How scoring works</Link>
-            <button type="button" className="btn-main" style={{ marginTop: 8 }} onClick={() => { setMenu(false); openAuthFromNav() }}>{L.user ? 'Open app' : 'Sign In'}</button>
+            {!L.user && <button type="button" className="btn-main" style={{ marginTop: 8 }} onClick={() => { setMenu(false); openAuthFromNav() }}>Sign In</button>}
           </nav>
         )}
       </div>

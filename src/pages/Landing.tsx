@@ -1,5 +1,5 @@
-import { useEffect, useSyncExternalStore } from 'react'
-import { currencyForMarket } from '../lib/util'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { currencyForMarket, hasStoredSession } from '../lib/util'
 import { useNavigate } from 'react-router-dom'
 import '@fontsource-variable/inter'
 import '../styles/gd.css'
@@ -43,7 +43,18 @@ function Page({ view }: { view: 'landing' | 'report' }) {
     document.body.style.background = theme === 'dark' ? '#09090b' : '#fafaf9'
     return () => { document.body.style.background = prev }
   }, [theme])
+  // The marketing page is for people who haven't signed in. Someone who arrives already signed in (a bookmark, the logo
+  // on Terms, a typed URL) goes straight to the app. Checked once, when the session is known, so signing in from this
+  // page still lands wherever the sign-in was headed (e.g. the Writer).
+  const checked = useRef(false)
+  useEffect(() => {
+    if (view !== 'landing' || !ready || checked.current) return
+    checked.current = true
+    if (user) go('/score', { replace: true })
+  }, [view, ready, user, go])
   const cls = (mobile ? 'gm' : 'gd') + (view === 'report' ? ' is-report' : '')
+  // a saved session is still loading: show the page background, not a flash of the signed-out page
+  if (view === 'landing' && (!ready ? hasStoredSession() : !!user && !checked.current) ) return <div className={cls} data-theme={theme} style={{ minHeight: '100vh' }} />
   return (
     <div className={cls} data-theme={theme}>
       {mobile ? <LandingMobile theme={theme} toggleTheme={toggle} view={view} /> : <LandingDesktop theme={theme} toggleTheme={toggle} view={view} />}

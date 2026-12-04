@@ -105,3 +105,17 @@ export function safeStorage() {
   }
 }
 export const store = safeStorage()
+
+/**
+ * True when this browser holds a saved sign-in (Supabase session or the demo user). Synchronous, so a page can decide
+ * before the first paint whether to wait for the session instead of flashing the signed-out view.
+ */
+export function hasStoredSession(): boolean {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) ?? ''
+      if (k === 'pr.demo.user' || /^sb-.+-auth-token$/.test(k)) return true
+    }
+  } catch { /* storage blocked */ }
+  return false
+}

@@ -4,9 +4,28 @@ import { Logo } from './Logo'
 import { useEffect } from 'react'
 import { useSmoothScroll } from '../lib/motion'
 import { CONTACT_EMAIL } from '../data/site'
+import { useApp } from '../state/app'
 
-/** Same links as the landing page, so Privacy/Terms/How scoring works don't feel like a different site. */
+/**
+ * Signed out: the landing page's links, so Privacy/Terms/How scoring works don't feel like a different site.
+ * Signed in: the app's own sections, so nothing on these pages leads back to the marketing site.
+ */
 function LegalNav() {
+  const { user } = useApp()
+  if (user) return (
+    <header className="lg-nav">
+      <div className="lg-wrap lg-nav-in">
+        <Link to="/score" aria-label="ProductRez" className="lg-brand"><Logo /></Link>
+        <nav className="lg-links" aria-label="Primary">
+          <Link to="/score">Resume Score</Link>
+          <Link to="/writer">Writer</Link>
+          <Link to="/jobs">Jobs</Link>
+          <Link to="/learn">Learn</Link>
+        </nav>
+        <Link className="btn ghost lg-cta" to="/account">Account</Link>
+      </div>
+    </header>
+  )
   return (
     <header className="lg-nav">
       <div className="lg-wrap lg-nav-in">

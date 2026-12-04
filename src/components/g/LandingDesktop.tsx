@@ -69,7 +69,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
           </div>
           <div className="nav-cta">
             <button className="g-btn btn-ghost" onClick={toggleTheme} aria-label="Toggle theme" title={theme === 'dark' ? 'Switch to light' : 'Switch to dark'} style={{ padding: '8px 10px' }}><Ico n={theme === 'dark' ? 'sun' : 'moon'} /></button>
-            <button type="button" className="g-btn btn-ghost" onClick={openAuthFromNav}>{L.user ? 'Open app' : 'Sign In'}</button>
+            {!L.user && <button type="button" className="g-btn btn-ghost" onClick={openAuthFromNav}>Sign In</button>}
             <a href="#drop" className="g-btn btn-primary" onClick={toDrop}>Check My Resume</a>
           </div>
         </div>
