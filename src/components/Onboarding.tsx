@@ -49,6 +49,9 @@ export function Onboarding() {
           <button className="btn lg block" onClick={() => setPrefs({ stage, currency, onboarded: true })}>
             Start
           </button>
+          <button className="btn ghost block" onClick={() => setPrefs({ onboarded: true })}>
+            Skip for now
+          </button>
         </div>
       </div>
     </div>

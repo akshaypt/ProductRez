@@ -67,8 +67,9 @@ export function Skills({ job }: { job: Job }) {
   const { matched, missing } = job.match
   const total = matched.length + missing.length
   if (total === 0) return null
-  const m = matched.slice(0, 4)
-  const x = missing.slice(0, 3)
+  // three signals at most (two skills the person has and one they lack, or three of one kind) so cards stay quick to scan
+  const m = matched.slice(0, missing.length ? 2 : 3)
+  const x = missing.slice(0, 3 - m.length)
   return (
     <div className="jc-skills" aria-label="Skills this role asks for">
       {m.map((k) => <span key={k} className="sk have"><Icon name="check" size={11} /> {skillLabel(k)}</span>)}

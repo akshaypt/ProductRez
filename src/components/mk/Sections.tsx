@@ -259,7 +259,7 @@ export function Pricing() {
   const nav = useNavigate()
   const go = () => nav('/pricing')
   const [life, six, one] = [PLANS[2], PLANS[1], PLANS[0]]
-  const paid = ['PM Resume Writer, 6 LaTeX templates', 'Unlimited resume scores + JD match', 'Early Access PM jobs, updated twice a day', 'Learning paths and library']
+  const paid = ['PM Resume Writer, 7 LaTeX templates', 'Unlimited resume scores + JD match', 'Early Access PM jobs, updated twice a day', 'Learning paths and library']
   return (
     <section className="rz-sec" id="pricing">
       <div className="rz-frame">

@@ -89,8 +89,8 @@ export default function Account() {
         </div>
         <div className="card stack">
           <h3>Help &amp; legal</h3>
-          <p className="muted">Questions or something broken? Email <a href={`mailto:${CONTACT_EMAIL}`} style={{ display: 'inline-flex', minHeight: 40, alignItems: 'center' }}><b>{CONTACT_EMAIL}</b></a>.</p>
-          <div className="row" style={{ gap: 4, flexWrap: 'wrap' }}>{[['/methodology', 'How scoring works'], ['/privacy', 'Privacy'], ['/terms', 'Terms']].map(([to, t]) => <Link key={to} to={to} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 40, padding: '0 10px 0 0' }}>{t}</Link>)}</div>
+          <p className="muted">Questions or something broken? Email <a href={`mailto:${CONTACT_EMAIL}`} style={{ display: 'inline-flex', minHeight: 44, alignItems: 'center' }}><b>{CONTACT_EMAIL}</b></a>.</p>
+          <div className="row" style={{ gap: 4, flexWrap: 'wrap' }}>{[['/methodology', 'How scoring works'], ['/privacy', 'Privacy'], ['/terms', 'Terms']].map(([to, t]) => <Link key={to} to={to} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 10px 0 0' }}>{t}</Link>)}</div>
         </div>
         <button className="btn ghost" onClick={async () => { await api?.signOut(); toast('Signed out'); nav('/') }}>Sign out</button>
         <div className="card stack">

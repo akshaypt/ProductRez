@@ -5,7 +5,7 @@ The all-in-one career platform for product managers and aspiring PMs, in the **U
 | Feature | Access |
 |---|---|
 | **PM Resume Scorer**: impact, ownership, 8 PM competencies, clarity, ATS safety; findings as a P0/P1/P2 ticket backlog | **Free: 1 score per account**, unlimited on any paid plan |
-| **PM Resume Writer**: 6 ATS-safe LaTeX templates, bullet coach, live score, `.tex` / Overleaf / print-PDF export | Paid |
+| **PM Resume Writer**: 7 ATS-safe LaTeX templates, bullet coach, live score, `.tex` / Overleaf / print-PDF export | Paid |
 | **Fresh Jobs**: PM roles posted in the last 2 days, scraped every morning (07:00 AM IST) | Paid |
 | **Learn**: 65 verified resources + 5 guided paths with progress | Paid |
 

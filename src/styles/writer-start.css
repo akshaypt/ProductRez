@@ -83,7 +83,8 @@
 .wtabs { display: block; position: sticky; top: 0; z-index: 5; margin: 0 0 12px; padding: 2px 0 8px; background: var(--bg); }
 .wtabs-in { display: flex; width: 100%; overflow-x: auto; scrollbar-width: none; padding: 4px; gap: 2px; }
 .wtabs-in::-webkit-scrollbar { display: none; }
-.wtab { flex: none; padding: 0 0.85rem; white-space: nowrap; }
+.wtab { flex: 1 0 auto; padding: 0 0.5rem; font-size: 0.7rem; letter-spacing: 0.04em; white-space: nowrap; } /* six tabs fit the editor column (about 440px and up); narrower, the strip scrolls */
+@media (max-width: 480px) { .wtabs-in { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent); } .wtab { flex: none; padding: 0 0.85rem; font-size: 0.75rem; letter-spacing: 0.07em; } }
 .wtab-ind { display: none; }
 .wtab[aria-selected='true'] { background: var(--accent-soft); }
 .wfinish-row { display: none; }
@@ -93,3 +94,4 @@
   .wfinish-row { display: flex; width: 100%; justify-content: center; margin-top: 8px; }
   .wtabs { position: static; }
 }
+@media (pointer: coarse) { .wtab { height: 44px; } }

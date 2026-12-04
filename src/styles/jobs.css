@@ -54,11 +54,11 @@
   .jd-side { position: static; order: -1; }
 }
 @media (max-width: 640px) {
-  .jc-main { grid-template-columns: 40px 1fr; padding: 14px 14px 56px; gap: 12px; }
+  .jc-main { grid-template-columns: 40px 1fr; padding: 14px 14px 62px; gap: 12px; }
   .jc-main .jc-score { position: static; grid-column: 1 / -1; display: flex; gap: 6px; align-items: baseline; min-width: 0; width: fit-content; padding: 4px 10px; }
   .jc-main .jc-score b { font-size: 0.95rem; } .jc-main .jc-score span { font-size: 0.72rem; }
   .jc-logo { width: 40px; height: 40px; }
-  .jc-apply { left: 14px; right: 14px; bottom: 12px; justify-content: center; min-height: 40px; }
+  .jc-apply { left: 14px; right: 14px; bottom: 12px; justify-content: center; min-height: 44px; }
   .jc-count { margin-top: 10px; }
   .jf { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
   .jf-q { grid-column: 1 / -1; order: -1; min-width: 0; }
