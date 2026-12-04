@@ -16,3 +16,4 @@ tests/e2e/regression/out/
 # Built on Vercel by scripts/fetch-tectonic.mjs
 /tectonic-runtime
 *.tsbuildinfo
+deno.lock
