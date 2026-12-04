@@ -233,6 +233,9 @@ export function createSupabaseApi(): Api {
       const out = await invoke<{ url: string; session_id: string; test_mode?: boolean }>('create-checkout', { plan, geo, expect, theme: pageTheme() })
       return { url: out.url, sessionId: out.session_id, testMode: !!out.test_mode }
     },
+    warmCheckout() {
+      void sb.functions.invoke('create-checkout?warm=1', { body: {} }).catch(() => {})
+    },
     async confirmSession(sessionId) {
       const out = await invoke<{ status?: string }>('confirm-payment', { session_id: sessionId })
       const s = out?.status

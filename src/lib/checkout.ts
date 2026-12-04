@@ -25,6 +25,24 @@ export function parseReturn(url: string): { paymentId: string | null; status: st
   }
 }
 
+let sdkPromise: Promise<typeof import('dodopayments-checkout')> | null = null
+const loadSdk = () => (sdkPromise ??= import('dodopayments-checkout').catch((e) => { sdkPromise = null; throw e }))
+
+/**
+ * Called when the pricing page opens: fetches the checkout script and opens the connection to Dodo's checkout ahead of
+ * time, so a click only waits for the checkout session itself.
+ */
+export function preloadCheckout(testMode: boolean) {
+  void loadSdk().catch(() => { /* the click will fall back to the hosted page */ })
+  const origin = testMode ? 'https://test.checkout.dodopayments.com' : 'https://checkout.dodopayments.com'
+  if (typeof document === 'undefined' || document.querySelector(`link[rel=preconnect][href="${origin}"]`)) return
+  for (const rel of ['preconnect', 'dns-prefetch']) {
+    const l = document.createElement('link')
+    l.rel = rel; l.href = origin; l.crossOrigin = 'anonymous'
+    document.head.appendChild(l)
+  }
+}
+
 function goHosted(url: string): CheckoutOutcome {
   window.location.assign(url)
   return { kind: 'navigated' }
@@ -33,7 +51,7 @@ function goHosted(url: string): CheckoutOutcome {
 export async function openCheckout(url: string, testMode: boolean, status?: () => Promise<CheckoutStatus>): Promise<CheckoutOutcome> {
   let sdk: typeof import('dodopayments-checkout')
   try {
-    sdk = await import('dodopayments-checkout')
+    sdk = await loadSdk()
   } catch {
     return goHosted(url)
   }

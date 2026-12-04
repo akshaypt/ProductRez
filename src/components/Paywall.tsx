@@ -28,15 +28,15 @@ export function LockCard({ title, body, compact = false }: { title: string; body
       )}
       <div className="row" style={{ justifyContent: 'center' }}>
         <Link className="btn lg" to="/pricing">
-          {p ? <>Unlock everything from {formatMoney(p.prices.month, p.currency)}</> : 'See plans'} <Icon name="arrow" size={18} />
+          {p ? <>Unlock Pro from {formatMoney(p.prices.month, p.currency)}</> : 'See plans'} <Icon name="arrow" size={18} />
         </Link>
       </div>
       <p className="faint" style={{ fontSize: '0.85rem' }}>
         {p
           ? p.launch.active
-            ? <>Launch price: lifetime for {formatMoney(priceOf(p, 'lifetime'), p.currency)}, for the first {p.launch.seats} members. One payment, no subscription.</>
-            : <>Lifetime access is {formatMoney(priceOf(p, 'lifetime'), p.currency)}. One payment, no subscription.</>
-          : 'One payment, no subscription.'}
+            ? <>Lifetime at the {formatMoney(priceOf(p, 'lifetime'), p.currency)} launch price · {p.launch.remaining.toLocaleString()} spots left</>
+            : <>Lifetime for {formatMoney(priceOf(p, 'lifetime'), p.currency)} · pay once</>
+          : 'Pay once. No subscription.'}
       </p>
     </div>
   )

@@ -10,7 +10,7 @@ await p.goto(B+'/account');await p.waitForTimeout(900)
 const small=await p.evaluate(()=>[...document.querySelectorAll('main a,main button')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<38).map(e=>(e.innerText||'').trim().slice(0,20)+'('+Math.round(e.getBoundingClientRect().height)+')'))
 ok(small.length===0,'account tap targets all >=38px on phone '+JSON.stringify(small))
 await p.keyboard.press('Tab');ok(await p.locator('.skip-link:focus').count()===1,'skip link is the first tab stop')
-await p.goto(B+'/pricing');await p.waitForTimeout(900);ok((await p.locator('main').innerText()).includes('Get Lifetime'),'pricing for a free user still says Get')
+await p.goto(B+'/pricing');await p.waitForTimeout(900);ok((await p.locator('main').innerText()).includes('Choose lifetime'),'pricing for a free user still says Get')
 // logo goes to the app
 await p.locator('.topbar a[aria-label="ProductRez home"]').click();await p.waitForTimeout(800);ok(new URL(p.url()).pathname==='/score','logo goes to the app, not the marketing page')
 // signed-out gate

@@ -1,61 +1,75 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
-import { PAID_FEATURES, PLANS, planName } from '../data/plans'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { PLANS, planName } from '../data/plans'
 import { PaymentResult, type PaymentPhase } from '../components/PaymentResult'
 import { Icon } from '../components/Icon'
 import { useApp } from '../state/app'
 import { ApiError, type CheckoutStatus, type PlanId } from '../lib/types'
-
-const UNLOCKED = ['The Writer, with 7 ATS-safe templates and the bullet coach', 'Early Access PM jobs, matched to your resume', 'The full learning library and paths']
 import { formatMoney, loadPricing, priceOf, sixMonthSaving, usePricing, type Pricing as PricingT } from '../lib/pricing'
-import { openCheckout } from '../lib/checkout'
+import { openCheckout, preloadCheckout } from '../lib/checkout'
 
-/** Honest launch offer: a real seat count from the server, no timers, and the regular price it returns to. */
-function LaunchBar({ p }: { p: PricingT }) {
-  if (!p.launch.active) return null
-  const { seats, remaining } = p.launch
-  const taken = Math.max(0, seats - remaining)
-  return (
-    <div className="launch-bar" data-testid="launch-bar">
-      <div className="launch-copy">
-        <b>Launch price: Lifetime for {formatMoney(p.prices.lifetime_launch, p.currency)}</b>
-        <span className="muted"> for the first {seats.toLocaleString()} members. After that it is {formatMoney(p.prices.lifetime, p.currency)}.</span>
-      </div>
-      <div className="launch-meter" role="meter" aria-valuemin={0} aria-valuemax={seats} aria-valuenow={taken} aria-label="Launch spots taken">
-        <span style={{ width: `${seats ? Math.min(100, (taken / seats) * 100) : 0}%` }} />
-      </div>
-      <span className="launch-left">{remaining.toLocaleString()} of {seats.toLocaleString()} left</span>
-    </div>
-  )
+// The pricing page says three things and gets out of the way: what Pro gives you, what each length costs, and that you
+// pay once. Copy is kept to what helps someone choose; the legal detail lives in the Terms.
+
+const INCLUDED: { icon: string; title: string; line: string }[] = [
+  { icon: 'pen', title: 'Resume Writer', line: '7 ATS-safe templates and a one-click PDF' },
+  { icon: 'sparkle', title: 'Bullet coach', line: 'Sharper bullets that never invent metrics' },
+  { icon: 'briefcase', title: 'Matched jobs', line: 'Early PM roles, ranked against your resume' },
+  { icon: 'book', title: 'Learning library', line: 'Hand-picked videos, books and paths' },
+]
+
+const UNLOCKED = ['The Resume Writer and bullet coach', 'Matched PM jobs, ranked against your resume', 'The full learning library']
+
+const NOT_CHARGED = 'The payment didn’t go through. You haven’t been charged.'
+
+const longDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
+
+function Spinner() {
+  return <svg className="btn-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
 }
 
 export function PriceCards({ p, onChoose, busy, active = false, lifetime = false }: { p: PricingT | null; onChoose: (id: PlanId) => void; busy: PlanId | null; active?: boolean; lifetime?: boolean }) {
   return (
-    <div className="price-grid">
+    <div className="plans" role="list">
       {PLANS.map((plan) => {
         const amount = p ? priceOf(p, plan.id) : null
-        const launch = plan.id === 'lifetime' && !!p?.launch.active
-        const badge = plan.id === 'lifetime' ? (launch ? 'Launch price' : 'Best value') : plan.id === 'six_months' && p ? `Save ${sixMonthSaving(p)}%` : null
-        const sub = plan.id === 'lifetime'
-          ? 'Pay once, use forever'
-          : plan.id === 'six_months' && p
-            ? `One-time · about ${formatMoney(Math.round(p.prices.six_months / 6 / 100) * 100, p.currency)}/month`
-            : 'One-time · 30 days'
+        const best = plan.id === 'lifetime'
+        const launch = best && !!p?.launch.active
+        const chip = best ? (launch ? 'Launch price' : 'Best value') : plan.id === 'six_months' && p ? `Save ${sixMonthSaving(p)}%` : null
+        const caption = plan.id === 'month'
+          ? '30 days of Pro'
+          : plan.id === 'six_months'
+            ? (p ? `About ${formatMoney(Math.round(p.prices.six_months / 6 / 10) * 10, p.currency)} a month` : ' ')
+            : 'Pay once, keep it for good'
+        const label = lifetime
+          ? (best ? 'You have lifetime access' : 'Included in lifetime')
+          : active
+            ? (best ? 'Upgrade to lifetime' : `Add ${plan.name}`)
+            : `Choose ${plan.name.toLowerCase()}`
+        const taken = launch && p ? Math.max(0, p.launch.seats - p.launch.remaining) : 0
         return (
-          <div key={plan.id} className={`card price ${plan.id === 'lifetime' ? 'best' : ''}`} data-testid={`plan-${plan.id}`}>
-            {badge && <span className="chip accent tag">{badge}</span>}
-            <h3>{plan.name}</h3>
-            <div className="amt-row">
-              {amount !== null ? <span className="amt" data-testid={`price-${plan.id}`}>{formatMoney(amount, p!.currency)}</span> : <span className="amt skeleton-text">&nbsp;</span>}
-              {launch && p && <span className="was" aria-label={`Regular price ${formatMoney(p.prices.lifetime, p.currency)}`}>{formatMoney(p.prices.lifetime, p.currency)}</span>}
+          <article key={plan.id} role="listitem" className={`tier-card ${best ? 'is-best' : ''}`} data-testid={`plan-${plan.id}`}>
+            <header className="plan-top">
+              <h3>{plan.name}</h3>
+              {chip && <span className={`plan-chip ${best ? 'hot' : ''}`}>{chip}</span>}
+            </header>
+            <div className="plan-price">
+              {amount !== null ? <span className="plan-amt" data-testid={`price-${plan.id}`}>{formatMoney(amount, p!.currency)}</span> : <span className="plan-amt skel">&nbsp;</span>}
+              {launch && p && <s className="plan-was" aria-label={`Regular price ${formatMoney(p.prices.lifetime, p.currency)}`}>{formatMoney(p.prices.lifetime, p.currency)}</s>}
             </div>
-            <p className="faint" style={{ fontSize: '0.85rem', marginTop: -6 }}>{sub}{launch && p ? ` · ${formatMoney(p.prices.lifetime, p.currency)} after launch` : ''}</p>
-            <p className="muted">{plan.blurb}</p>
-            <div style={{ flex: 1 }} />
-            <button className={`btn lg block ${plan.id === 'lifetime' ? '' : 'ghost'}`} onClick={() => onChoose(plan.id)} disabled={!p || busy !== null || lifetime} data-testid={`buy-${plan.id}`}>
-              {busy === plan.id ? 'Opening checkout…' : lifetime ? 'You have lifetime access' : active ? `Extend with ${plan.name}` : `Get ${plan.name}`}
+            <p className="plan-cap">{caption}</p>
+            {launch && p && (
+              <div className="plan-seats" data-testid="launch-bar">
+                <div className="plan-meter" role="meter" aria-valuemin={0} aria-valuemax={p.launch.seats} aria-valuenow={taken} aria-label="Launch spots taken">
+                  <span style={{ width: `${p.launch.seats ? Math.max(2, Math.min(100, (taken / p.launch.seats) * 100)) : 0}%` }} />
+                </div>
+                <span>{p.launch.remaining.toLocaleString()} of {p.launch.seats.toLocaleString()} launch spots left</span>
+              </div>
+            )}
+            <button className={`btn lg block ${best ? '' : 'ghost'}`} onClick={() => onChoose(plan.id)} disabled={!p || busy !== null || lifetime} aria-busy={busy === plan.id} data-testid={`buy-${plan.id}`}>
+              {busy === plan.id ? <><Spinner />Opening checkout</> : label}
             </button>
-          </div>
+          </article>
         )
       })}
     </div>
@@ -69,6 +83,15 @@ export default function Pricing() {
   const [busy, setBusy] = useState<PlanId | null>(null)
   const [result, setResult] = useState<{ phase: PaymentPhase; extended?: boolean; planLabel?: string; amount?: string | null; retry?: () => void } | null>(null)
   const confirming = result?.phase === 'confirming'
+
+  // get the slow parts out of the way while the visitor reads: wake the checkout function, fetch Dodo's script, open the connection
+  const warmed = useRef(false)
+  useEffect(() => {
+    if (!p || !api || !user || warmed.current || !p.paymentsEnabled) return
+    warmed.current = true
+    api.warmCheckout()
+    preloadCheckout(p.testMode)
+  }, [p, api, user])
 
   /** Shows the celebration with what was actually recorded (plan and amount come from our database, not the page). */
   const celebrate = async () => {
@@ -90,7 +113,7 @@ export default function Pricing() {
       let s: CheckoutStatus = 'pending'
       try { s = await check() } catch { /* network blip: try again */ }
       if (s === 'paid') return celebrate()
-      if (s === 'failed') { setResult(null); toast('The payment didn’t go through, so nothing was charged. You can try again.', 'err'); return }
+      if (s === 'failed') { setResult(null); toast(NOT_CHARGED, 'err'); return }
       await new Promise((r) => setTimeout(r, 2500))
     }
     setResult({ phase: 'delayed', retry: () => void confirmUntilDone(check) })
@@ -107,15 +130,15 @@ export default function Pricing() {
     const paymentId = params.get('payment_id')
     const status = params.get('status')
     setParams({}, { replace: true })
-    if (c === 'cancel') { toast('Checkout closed. No charge was made.'); return }
-    if (status && status !== 'succeeded' && status !== 'processing') { toast('The payment didn’t go through, so nothing was charged. You can try again.', 'err'); return }
+    if (c === 'cancel') return // they chose to leave checkout: nothing to say
+    if (status && status !== 'succeeded' && status !== 'processing') { toast(NOT_CHARGED, 'err'); return }
     if (!paymentId) { void refresh(); return }
     void confirmUntilDone(byPayment(paymentId))
   }, [api, user, params])
 
   const choose = async (id: PlanId) => {
     if (!api || !p) return
-    if (!user) return openAuth('Sign in first, then pick a plan. Resume scoring is always free.')
+    if (!user) return openAuth('Sign in to choose a plan. Resume scoring stays free.')
     setBusy(id)
     try {
       const session = await api.startCheckout(id, p.geoToken, { amount: priceOf(p, id), currency: p.currency })
@@ -126,42 +149,47 @@ export default function Pricing() {
       if (out.kind === 'navigated') return
       if (out.kind === 'paid') return void (await celebrate())
       if (out.kind === 'returned') {
-        if (out.status && out.status !== 'succeeded' && out.status !== 'processing') { toast('The payment didn’t go through, so nothing was charged. You can try again.', 'err'); return }
+        if (out.status && out.status !== 'succeeded' && out.status !== 'processing') { toast(NOT_CHARGED, 'err'); return }
         return void (await confirmUntilDone(out.paymentId ? byPayment(out.paymentId) : () => api.confirmSession(session.sessionId)))
       }
-      // closed: Dodo sometimes closes its window right after a successful payment, so ask before saying anything
+      // closed: Dodo sometimes closes its window right after a successful payment, so ask before deciding anything
       const now = await api.confirmSession(session.sessionId).catch(() => 'pending' as CheckoutStatus)
       if (now === 'paid') return void (await celebrate())
-      if (now === 'failed') { toast('The payment didn’t go through, so nothing was charged. You can try again.', 'err'); return }
+      if (now === 'failed') { toast(NOT_CHARGED, 'err'); return }
       if (out.attempted || now === 'pending') return void (await confirmUntilDone(() => api.confirmSession(session.sessionId)))
-      toast('Checkout closed. No charge was made.')
+      // closed before paying: that was their choice, so the page simply stays as it was
     } catch (e) {
       const code = e instanceof ApiError ? e.code : null
       if (code === 'price_changed') {
         const np = await loadPricing(api, true)
         toast(p.launch.active && !np.launch.active
-          ? `The launch spots just ran out. Lifetime is now ${formatMoney(np.prices.lifetime, np.currency)}. Nothing was charged.`
-          : 'Prices were just updated. Please check the new price and try again.', 'err')
+          ? `Launch spots just sold out. Lifetime is now ${formatMoney(np.prices.lifetime, np.currency)}. You haven’t been charged.`
+          : 'Prices were just updated. Please review them and try again.', 'err')
       } else if (code === 'already_lifetime') { toast('You already have lifetime access.'); await refresh() }
-      else if (code === 'payments_not_configured') toast('Payments aren’t switched on yet. Please check back soon.', 'err')
-      else if (code === 'geo_required') toast('We couldn’t confirm your region. Please reload the page and try again.', 'err')
-      else toast('Checkout couldn’t start. Please try again in a moment.', 'err')
+      else if (code === 'payments_not_configured') toast('Checkout is paused for a moment. Please try again shortly.', 'err')
+      else if (code === 'geo_required') toast('We couldn’t confirm your region. Refresh the page and try again.', 'err')
+      else toast('Checkout couldn’t open. Please try again.', 'err')
     } finally {
       setBusy(null)
     }
   }
 
   const lifetime = ent.active && ent.plan === 'lifetime'
+  const sub = lifetime
+    ? 'You have lifetime access. Everything in Pro is yours, including what we build next.'
+    : ent.active && ent.expiresAt
+      ? `Your Pro plan runs until ${longDate(ent.expiresAt)}. Any plan you add starts after that.`
+      : 'Pay for as long as you need it. No subscription, no renewals.'
+
   return (
-    <div className="page">
-      <div className="page-head" style={{ textAlign: 'center', justifyContent: 'center' }}>
-        <div>
-          <h1 style={{ fontSize: 'clamp(2rem,5vw,3.4rem)' }}>Pay once. <span className="hl">No subscription.</span></h1>
-          <p style={{ margin: '10px auto 0' }}>Resume scoring is free. Pay when you want the Writer, matched jobs and the learning library.{ent.active && !lifetime && ' You already have access; buying again adds time.'}</p>
-        </div>
-      </div>
-      {p?.testMode && <p className="test-banner" role="note">Test mode: use Dodo test cards. No real money moves.</p>}
-      {p && !lifetime && <LaunchBar p={p} />}
+    <div className="page pricing">
+      <header className="pricing-hero">
+        <p className="pricing-eyebrow">ProductRez Pro</p>
+        <h1>One payment.<br /><span>Your whole job search.</span></h1>
+        <p className="pricing-sub">{sub}</p>
+        {p?.testMode && <p className="pricing-test" role="note">Test mode · no real charges</p>}
+      </header>
+
       {result && (
         <PaymentResult
           phase={result.phase}
@@ -176,28 +204,31 @@ export default function Pricing() {
           onClose={() => setResult(null)}
         />
       )}
+
       <PriceCards p={p} onChoose={choose} busy={confirming ? 'month' : busy} active={ent.active} lifetime={lifetime} />
-      {p && (
-        <ul className="price-facts" data-testid="price-facts">
-          <li><Icon name="check" size={15} strokeWidth={3} />{p.currency === 'INR' ? 'Prices in rupees, GST included' : 'Prices in US dollars, taxes included'}</li>
-          <li><Icon name="check" size={15} strokeWidth={3} />{p.refundDays}-day money-back guarantee</li>
-          <li><Icon name="check" size={15} strokeWidth={3} />One-time payment, never auto-renews</li>
+
+      <ul className="pricing-trust" data-testid="price-facts">
+        <li>{p?.currency === 'INR' ? 'GST included' : 'Taxes included'}</li>
+        <li>{p?.refundDays ?? 7}-day money-back guarantee</li>
+        <li>Never auto-renews</li>
+      </ul>
+
+      <section className="pricing-incl" aria-labelledby="incl-h">
+        <h2 id="incl-h">Every plan includes</h2>
+        <ul>
+          {INCLUDED.map((f) => (
+            <li key={f.title}>
+              <span className="incl-ico"><Icon name={f.icon} size={18} /></span>
+              <b>{f.title}</b>
+              <span>{f.line}</span>
+            </li>
+          ))}
         </ul>
-      )}
-      <div className="card" style={{ marginTop: 24 }}>
-        <b>Every plan includes everything</b>
-        <p className="muted" style={{ marginTop: 4 }}>Plans differ only in how long they last.</p>
-        <ul className="incl">{PAID_FEATURES.map((f) => <li key={f}><Icon name="check" size={16} strokeWidth={3} />{f}</li>)}</ul>
-      </div>
-      <div className="card soft" style={{ marginTop: 24 }}>
-        <b>Payments and refunds</b>
-        <p className="muted" style={{ marginTop: 4 }}>
-          Checkout is run by Dodo Payments, our merchant of record, who handles the payment and the tax invoice.
-          {p?.currency === 'INR' ? ' Pay with UPI or cards.' : ' Pay with cards and local payment methods.'}
-          {' '}Not for you? Email us within {p?.refundDays ?? 7} days of buying for a full refund. Your plan ends when the refund is issued.
-          {' '}Prices are set by the region you’re visiting from.
-        </p>
-      </div>
+      </section>
+
+      <p className="pricing-fine">
+        Payments are handled by Dodo Payments, our merchant of record. Prices are set by your region. <Link to="/terms">Terms</Link>
+      </p>
     </div>
   )
 }

@@ -33,22 +33,30 @@ const okOrigin = (o: string) => /^https:\/\/(www\.)?productrez\.com$|^https:\/\/
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(req) })
-  const { user } = await requireUser(req)
-  if (!user) return json(req, { error: 'unauthenticated' }, 401)
+  // the pricing page pings this when it opens, so the function is already running when someone clicks a plan
+  if (new URL(req.url).searchParams.has('warm')) return new Response(null, { status: 204, headers: cors(req) })
+  const t0 = Date.now()
+  const mark: Record<string, number> = {}
+  const lap = (k: string) => { mark[k] = Date.now() - t0 }
 
-  const body = await req.json().catch(() => ({}))
+  // independent lookups run together: the customer waits for the slowest one, not the sum
+  const [{ user }, body] = await Promise.all([requireUser(req), req.json().catch(() => ({}))])
+  if (!user) return json(req, { error: 'unauthenticated' }, 401)
   const plan = body?.plan
   if (!PLANS.includes(plan)) return json(req, { error: 'unknown_plan' }, 400)
   const mode = dodoMode()
   if (!mode) return json(req, { error: 'payments_not_configured' }, 503)
-  const geo = await verifyGeo(body?.geo)
-  if (!geo) return json(req, { error: 'geo_required' }, 400)
 
   const admin = adminClient()
-  const { data: ent } = await admin.from('entitlements').select('lifetime').eq('user_id', user.id).maybeSingle()
+  const [geo, { data: ent }, { prices, launch }] = await Promise.all([
+    verifyGeo(body?.geo),
+    admin.from('entitlements').select('lifetime').eq('user_id', user.id).maybeSingle(),
+    loadPricing(mode),
+  ])
+  lap('checks')
+  if (!geo) return json(req, { error: 'geo_required' }, 400)
   if (ent?.lifetime) return json(req, { error: 'already_lifetime' }, 409)
 
-  const { prices, launch } = await loadPricing(mode)
   const tier = tierFor(plan, !!launch?.active)
   const amount = prices[geo.currency]?.[tier]
   if (!amount) return json(req, { error: 'price_missing' }, 500)
@@ -60,6 +68,7 @@ Deno.serve(async (req) => {
   let productId: string
   try { productId = await ensureProduct(mode, tier, geo.currency, amount) }
   catch (e) { return json(req, { error: 'dodo_error', detail: String(e).slice(0, 300) }, 502) }
+  lap('product')
 
   const origin = req.headers.get('origin') ?? ''
   const base = okOrigin(origin) ? origin : SITE
@@ -87,11 +96,14 @@ Deno.serve(async (req) => {
     const { customization: _drop, ...plain } = checkout
     r = await dodo('/checkouts', { method: 'POST', body: plain })
   }
+  lap('dodo')
   if (!r.ok || !r.data?.checkout_url) return json(req, { error: 'dodo_error', detail: r.text?.slice(0, 300) }, 502)
 
   await admin.from('payments').insert({
     user_id: user.id, plan, price_tier: tier, amount_paise: amount, expected_amount: amount, currency: geo.currency,
     order_ref: r.data.session_id, mode, product_id: productId, country: geo.country,
   })
-  return json(req, { url: r.data.checkout_url, session_id: r.data.session_id, plan, tier, amount, currency: geo.currency, test_mode: mode === 'test' })
+  lap('saved')
+  console.log(JSON.stringify({ checkout_timing_ms: mark }))
+  return json(req, { ms: mark, url: r.data.checkout_url, session_id: r.data.session_id, plan, tier, amount, currency: geo.currency, test_mode: mode === 'test' })
 })

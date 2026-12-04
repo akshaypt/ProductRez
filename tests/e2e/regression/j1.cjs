@@ -21,7 +21,7 @@ ok((await p.locator('main').innerText()).includes('Unlock to apply')&&await p.lo
 log(n,'preview text:',(await p.locator('article.job').first().innerText()).replace(/\s+/g,' ').slice(0,200))
 await p.screenshot({path:`j1-${n}-free.png`})
 // buy lifetime
-await p.goto(B+'/pricing');await p.waitForTimeout(800);await p.getByRole('button',{name:/Get Lifetime/}).click();await p.waitForTimeout(2300)
+await p.goto(B+'/pricing');await p.waitForTimeout(800);await p.getByRole('button',{name:/Choose lifetime/}).click();await p.waitForTimeout(2300)
 await p.goto(B+'/jobs');await p.waitForTimeout(2000)
 await p.waitForTimeout(800)
 const lv0=await p.getByLabel('Level').inputValue(),tr0=await p.getByLabel('PM focus').inputValue()

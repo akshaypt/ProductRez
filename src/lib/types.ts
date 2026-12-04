@@ -168,4 +168,6 @@ export interface Api {
   confirmCheckout(paymentId: string): Promise<boolean>
   /** Asks the server to look up the payment for a checkout this user started (straight from Dodo) and unlock it if paid. */
   confirmSession(sessionId: string): Promise<CheckoutStatus>
+  /** Wakes the checkout function so the first click doesn't pay for its cold start. Never throws. */
+  warmCheckout(): void
 }

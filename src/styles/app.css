@@ -687,3 +687,66 @@ button { font: inherit; color: inherit; }
   .pr-spin { animation-duration: 2.4s; }
   .pr-unlocked li, .pay-result.success .pr-actions { animation: none; opacity: 1; transform: none; }
 }
+
+/* ---------- Pricing (v2): quiet, typographic, one clear choice ---------- */
+.pricing { max-width: 1120px; margin: 0 auto; }
+.pricing-hero { text-align: center; max-width: 680px; margin: 8px auto 40px; }
+.pricing-eyebrow { margin: 0 0 14px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-text); }
+.pricing-hero h1 { margin: 0; font-size: clamp(2.3rem, 5.4vw, 3.8rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
+.pricing-hero h1 span { color: var(--text-3); }
+.pricing-sub { margin: 18px auto 0; max-width: 52ch; text-wrap: balance; font-size: 1.05rem; line-height: 1.55; color: var(--text-2); }
+.pricing-test { display: inline-block; margin: 18px 0 0; padding: 4px 12px; border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--amber) 60%, transparent); color: var(--amber); font-size: 0.78rem; font-weight: 500; }
+
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.tier-card { position: relative; display: flex; flex-direction: column; padding: 28px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); transition: border-color .3s var(--ease), transform .3s var(--ease); }
+.tier-card:hover { border-color: var(--border-strong); }
+.tier-card.is-best { border-color: color-mix(in srgb, var(--orange) 55%, var(--border)); background: radial-gradient(120% 70% at 50% -10%, color-mix(in srgb, var(--orange) 13%, transparent), transparent 60%), var(--surface); box-shadow: 0 30px 80px -40px color-mix(in srgb, var(--orange) 55%, transparent); }
+.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; }
+.plan-top h3 { margin: 0; font-size: 0.98rem; font-weight: 500; color: var(--text-2); letter-spacing: -0.01em; }
+.plan-chip { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-strong); font-size: 0.72rem; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.plan-chip.hot { border-color: transparent; background: var(--orange-soft); color: var(--orange-text); }
+.plan-price { display: flex; align-items: baseline; gap: 10px; margin-top: 22px; }
+.plan-amt { font-size: clamp(2.6rem, 4.4vw, 3.3rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.plan-amt.skel { width: 3.2ch; border-radius: 10px; background: var(--surface-3); }
+.plan-was { font-size: 1.1rem; color: var(--text-3); text-decoration-thickness: 1.5px; }
+.plan-cap { margin: 10px 0 0; font-size: 0.9rem; color: var(--text-3); }
+.plan-seats { display: grid; gap: 8px; margin-top: 18px; font-size: 0.8rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.plan-meter { height: 4px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.plan-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--orange); }
+.tier-card .btn { margin-top: auto; }
+.plan-cap, .plan-seats { margin-bottom: 28px; }
+.plan-seats + .btn, .plan-cap:has(+ .plan-seats) { margin-bottom: 0; }
+.btn-spin { width: 16px; height: 16px; animation: pr-rot .8s linear infinite; }
+.btn-spin circle { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 40 20; }
+
+.pricing-trust { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; margin: 22px 0 0; padding: 0; font-size: 0.85rem; color: var(--text-3); }
+.pricing-trust li + li::before { content: '·'; margin: 0 12px; color: var(--border-strong); }
+
+.pricing-incl { margin-top: 72px; }
+.pricing-incl h2 { margin: 0 0 22px; text-align: center; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); }
+.pricing-incl ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; border-radius: 18px; overflow: hidden; background: var(--border); border: 1px solid var(--border); }
+.pricing-incl li { display: grid; gap: 4px; align-content: start; padding: 22px; background: var(--surface); }
+.pricing-incl li b { margin-top: 12px; font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+.pricing-incl li > span:last-child { font-size: 0.86rem; line-height: 1.45; color: var(--text-3); }
+.incl-ico { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--orange-soft); color: var(--orange-text); }
+.pricing-fine { margin: 40px auto 8px; text-align: center; font-size: 0.8rem; color: var(--text-3); }
+.pricing-fine a { color: var(--text-2); text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .plans { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .tier-card.is-best { order: -1; }
+  .pricing-incl ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .pricing-hero { margin-bottom: 28px; }
+  .tier-card { padding: 22px; }
+  .pricing-incl { margin-top: 48px; }
+  .pricing-trust { gap: 6px 16px; }
+  .pricing-trust li + li::before { content: none; }
+  .pricing-hero h1 { font-size: 2.15rem; }
+  .pricing-incl ul { grid-template-columns: 1fr; }
+  .pricing-incl li { grid-template-columns: 36px 1fr; column-gap: 14px; padding: 16px 18px; }
+  .pricing-incl li .incl-ico { grid-row: span 2; }
+  .pricing-incl li b { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .btn-spin { animation-duration: 2.4s; } }

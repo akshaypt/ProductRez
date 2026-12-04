@@ -7,7 +7,7 @@ await p.goto(B+'/');await p.waitForTimeout(1000)
 await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.fill('input[type=email]','qa@test.dev');await p.getByRole('button',{name:/Continue/}).first().click();await p.waitForTimeout(1500)
 if(await p.getByRole('button',{name:/^Start$/}).count())await p.getByRole('button',{name:/^Start$/}).click()
 // pricing: 1 month then extend
-await p.goto(B+'/pricing');await p.waitForTimeout(800);await p.getByRole('button',{name:/Get 1 month/}).click();await p.waitForTimeout(2200)
+await p.goto(B+'/pricing');await p.waitForTimeout(800);await p.getByRole('button',{name:/Choose 1 month/}).click();await p.waitForTimeout(2200)
 await p.goto(B+'/account');await p.waitForTimeout(800);log(n,'plan card:',(await p.locator('main .card').first().innerText()).replace(/\s+/g,' '))
 await p.goto(B+'/pricing');await p.waitForTimeout(800);log(n,'pricing after buying 1 month buttons:',(await p.locator('main button').allInnerTexts()).filter(Boolean).slice(0,5))
 // JOBS
