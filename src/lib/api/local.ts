@@ -87,7 +87,7 @@ export function createLocalApi(): Api {
     },
     async getLastPayment() {
       const e = entitlement()
-      const price = e.plan === 'none' ? undefined : FALLBACK_FEED.prices.INR[e.plan]
+      const price = e.plan === 'none' ? undefined : FALLBACK_FEED.prices.INR[e.plan === 'lifetime' && FALLBACK_FEED.launch.active ? 'lifetime_launch' : e.plan]
       return e.active && e.activatedAt && price ? { plan: e.plan, amountPaise: price, currency: 'INR', paidAt: e.activatedAt } : null
     },
     async getPricing() {
