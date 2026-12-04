@@ -164,4 +164,6 @@ export interface Api {
   startCheckout(plan: PlanId, geo: string | null, expect: { amount: number; currency: string }): Promise<CheckoutSession | null>
   /** After checkout: asks the server to read the payment from Dodo and update access. */
   confirmCheckout(paymentId: string): Promise<boolean>
+  /** Status of the purchase started by a checkout session, as recorded by our server ('created' until Dodo reports back). */
+  checkoutStatus(sessionId: string): Promise<string | null>
 }

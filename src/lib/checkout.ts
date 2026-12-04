@@ -5,6 +5,8 @@
 export type CheckoutOutcome =
   | { kind: 'returned'; paymentId: string | null; status: string | null }
   | { kind: 'closed' }
+  /** Our server recorded the payment as paid while the overlay was still open (some methods, like UPI QR, never send the overlay's redirect). */
+  | { kind: 'paid' }
   | { kind: 'navigated' }
 
 /** Reads payment_id and status from the return URL Dodo hands back. */
@@ -22,7 +24,11 @@ function goHosted(url: string): CheckoutOutcome {
   return { kind: 'navigated' }
 }
 
-export async function openCheckout(url: string, testMode: boolean): Promise<CheckoutOutcome> {
+/**
+ * `status` is polled while the overlay is open: as soon as the webhook has recorded the payment as paid we close the
+ * overlay ourselves instead of waiting for an event that a payment method may never send.
+ */
+export async function openCheckout(url: string, testMode: boolean, status?: () => Promise<string | null>): Promise<CheckoutOutcome> {
   let sdk: typeof import('dodopayments-checkout')
   try {
     sdk = await import('dodopayments-checkout')
@@ -34,7 +40,8 @@ export async function openCheckout(url: string, testMode: boolean): Promise<Chec
   return new Promise<CheckoutOutcome>((resolve) => {
     let settled = false
     let opened = false
-    const done = (o: CheckoutOutcome) => { if (!settled) { settled = true; clearTimeout(timer); resolve(o) } }
+    let poll = 0
+    const done = (o: CheckoutOutcome) => { if (!settled) { settled = true; clearTimeout(timer); clearInterval(poll); resolve(o) } }
     const close = () => { try { if (DodoPayments.Checkout.isOpen()) DodoPayments.Checkout.close() } catch { /* already gone */ } }
 
     // the overlay should report itself within a few seconds; if it doesn't, use the hosted page instead
@@ -75,6 +82,16 @@ export async function openCheckout(url: string, testMode: boolean): Promise<Chec
         },
       })
       DodoPayments.Checkout.open({ checkoutUrl: url, options: { manualRedirect: true, showTimer: false } })
+      if (status) {
+        let busy = false
+        poll = window.setInterval(async () => {
+          if (busy || settled) return
+          busy = true
+          try {
+            if ((await status()) === 'paid') { close(); done({ kind: 'paid' }) }
+          } catch { /* keep waiting */ } finally { busy = false }
+        }, 3000)
+      }
     } catch {
       done(goHosted(url))
     }

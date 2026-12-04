@@ -110,8 +110,15 @@ export default function Pricing() {
         toast(wasActive ? 'Plan extended (demo).' : 'Everything is unlocked (demo).')
         return
       }
-      const out = await openCheckout(session.url, session.testMode)
+      const out = await openCheckout(session.url, session.testMode, () => api.checkoutStatus(session.sessionId))
       if (out.kind === 'navigated') return
+      if (out.kind === 'paid') {
+        await refresh()
+        void loadPricing(api, true)
+        toast(wasActive ? 'Payment confirmed. Your plan is extended.' : 'Payment confirmed. Everything is unlocked.')
+        setTimeout(() => nav(wasActive ? '/account' : '/writer'), 1600)
+        return
+      }
       if (out.kind === 'closed') { toast('Checkout closed. No charge was made.'); return }
       if (out.status && out.status !== 'succeeded' && out.status !== 'processing') { toast('The payment didn’t go through, so nothing was charged. You can try again.', 'err'); return }
       if (out.paymentId) await confirm(out.paymentId, wasActive)

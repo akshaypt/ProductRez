@@ -226,6 +226,10 @@ export function createSupabaseApi(): Api {
       const out = await invoke<{ url: string; session_id: string; test_mode?: boolean }>('create-checkout', { plan, geo, expect })
       return { url: out.url, sessionId: out.session_id, testMode: !!out.test_mode }
     },
+    async checkoutStatus(sessionId) {
+      const { data } = await sb.from('payments').select('status').eq('order_ref', sessionId).maybeSingle()
+      return (data?.status as string | undefined) ?? null
+    },
     async confirmCheckout(paymentId) {
       const out = await invoke<{ ok?: boolean }>('confirm-payment', { payment_id: paymentId })
       return !!out?.ok

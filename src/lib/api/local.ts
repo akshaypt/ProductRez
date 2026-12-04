@@ -203,6 +203,9 @@ export function createLocalApi(): Api {
       else write(K.ent, { plan, expiresAt: new Date(base + (plan === 'month' ? 30 : 182) * DAY).toISOString(), activatedAt })
       return null
     },
+    async checkoutStatus() {
+      return null
+    },
     async confirmCheckout() {
       return false
     },
