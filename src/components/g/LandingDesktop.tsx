@@ -34,7 +34,9 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
   const score = Math.min(100, 85 + fixes.reduce((a, b) => a + b, 0))
   const C = CURR[cur]
   const toDrop = (e: React.MouseEvent) => { e.preventDefault(); document.getElementById('drop')?.scrollIntoView({ behavior: 'smooth' }); setTimeout(L.nudgeOnly, 250) }
-  const openAuthFromNav = () => { if (L.user) return L.go('/score'); saveHandoffFromAnalysis(); setAuthOpen(true) }
+  const [authNext, setAuthNext] = useState('/score')
+  const openAuthTo = (next: string) => { if (L.user) return L.go(next); saveHandoffFromAnalysis(); setAuthNext(next); setAuthOpen(true) }
+  const openAuthFromNav = () => openAuthTo('/score')
 
   const pill = (id: 'level' | 'track' | 'company' | 'currency', placeholder: string, opts: { label: string }[]) => {
     const val = id === 'currency' ? currencyLabel(L.picks.currency) : L.picks[id]
@@ -63,7 +65,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
           <div className="nav-links">
             <a href="#preview">How It Works</a>
             <a href="#jobs">Early Access Jobs</a>
-            <a href="#rewriter">Resume Rewrite</a>
+            <a href="#rewriter">The Writer</a>
           </div>
           <div className="nav-cta">
             <button className="g-btn btn-ghost" onClick={toggleTheme} aria-label="Toggle theme" title={theme === 'dark' ? 'Switch to light' : 'Switch to dark'} style={{ padding: '8px 10px' }}><Ico n={theme === 'dark' ? 'sun' : 'moon'} /></button>
@@ -144,7 +146,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
           <div className="section-head">
             <div className="kicker">What You Get in 30 Seconds</div>
             <h2>Your Entire PM Profile, Decoded in One View</h2>
-            <p>Try the interactive score fixes and salary slider below to see how your report works. This is a sample, your report uses your own resume.</p>
+            <p>Tap the suggested fixes below to watch the score climb, and switch the pay view between rupees and dollars. This is a sample; your report uses your own resume.</p>
           </div>
           <div className="bento-shell">
             <div className={'bento-collapse' + (expanded ? ' expanded' : '')}>
@@ -154,7 +156,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
                   <div className="gauge-wrap">
                     <div className="gauge-svg">
                       <svg viewBox="0 0 120 120"><circle className="gauge-bg" cx="60" cy="60" r="50" /><circle className="gauge-fg" cx="60" cy="60" r="50" style={{ strokeDashoffset: ARC - (ARC * score) / 100, stroke: score >= 90 ? 'var(--emerald)' : 'var(--accent)' }} /></svg>
-                      <div className="gauge-center"><span className="gauge-val">{score}</span><span className="gauge-sub">{score >= 90 ? 'Interview Ready' : 'Strong'}</span></div>
+                      <div className="gauge-center"><span className="gauge-val">{score}</span><span className="gauge-sub">{score >= 90 ? <>Interview<br />Ready</> : 'Strong'}</span></div>
                     </div>
                     <div className="mini-dims">
                       {[['Impact', 92], ['PM Craft', 96], ['Ownership', 91], ['Readability', 96], ['Experience', 85], ['Clarity', 88]].map(([n, v]) => (
@@ -264,7 +266,10 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
               ))}
             </div>
             <div style={{ textAlign: 'center', marginTop: 24 }}>
-              <Link to="/writer" className="g-btn btn-primary">Open the Writer <Ico n="arrow" /></Link>
+              {L.user
+                ? <Link to="/writer" className="g-btn btn-primary">Open the Writer <Ico n="arrow" /></Link>
+                : <button type="button" className="g-btn btn-primary" onClick={() => openAuthTo('/writer')}>Start free, then open the Writer <Ico n="arrow" /></button>}
+              <p className="rw-note">Your first resume score is free. The Writer is part of ProductRez Pro, a one-time payment with no subscription.</p>
             </div>
           </div>
         </div>
@@ -275,7 +280,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
         <div className="container footer-inner">
           <span>ProductRez · Built exclusively for Product Managers</span>
           <div className="footer-links">
-            <Link to="/learn">Learn</Link>
+            <Link to="/methodology">How scoring works</Link>
             <a href="mailto:contact@productrez.com">Contact</a>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
@@ -287,7 +292,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
 
       <GToast msg={L.toast} />
       <GScan open={L.scan.open} plan={L.scan.plan} sub={`Calibrating to ${L.picks.level ?? 'your'} ${L.picks.track ?? 'PM'} roles...`} />
-      <GAuth open={authOpen} title={view === 'report' ? 'Sign in to unlock your full report' : 'Sign in to ProductRez'} onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); if (view !== 'report') L.go('/score') }} />
+      <GAuth open={authOpen} title={view === 'report' ? 'Sign in to unlock your full report' : 'Sign in to ProductRez'} onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); if (view !== 'report') L.go(authNext) }} />
     </>
   )
 }

@@ -34,7 +34,23 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
 
   const score = Math.min(100, 85 + fixes.reduce((a, b) => a + b, 0))
   const C = CURR[cur]
-  const openAuthFromNav = () => { if (L.user) return L.go('/score'); saveHandoffFromAnalysis(); setAuthOpen(true) }
+  const [authNext, setAuthNext] = useState('/score')
+  const openAuthTo = (next: string) => { if (L.user) return L.go(next); saveHandoffFromAnalysis(); setAuthNext(next); setAuthOpen(true) }
+  const openAuthFromNav = () => openAuthTo('/score')
+  const [menu, setMenu] = useState(false)
+  const jump = (id: string) => { setMenu(false); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60) }
+
+  // The floating "Check My Resume" button is only useful once the upload card has scrolled away, and must not sit on the footer links.
+  const [ctaVisible, setCtaVisible] = useState(false)
+  useEffect(() => {
+    if (view !== 'landing') return
+    const hero = document.querySelector('.gm .drop-card'), foot = document.querySelector('.gm .m-footer')
+    if (!hero || !foot || typeof IntersectionObserver === 'undefined') { setCtaVisible(true); return }
+    const seen = new Map<Element, boolean>()
+    const io = new IntersectionObserver((es) => { es.forEach((e) => seen.set(e.target, e.isIntersecting)); setCtaVisible(!seen.get(hero) && !seen.get(foot)) })
+    io.observe(hero); io.observe(foot)
+    return () => io.disconnect()
+  }, [view, analysis])
   const toTop = (e: React.MouseEvent) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(L.nudgeOnly, 300) }
 
   const pill = (id: 'level' | 'track' | 'company' | 'currency', placeholder: string) => {
@@ -52,6 +68,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
         <div className="nav-right">
           <button className="g-icon-btn" onClick={toggleTheme} aria-label="Toggle theme"><Ico n={theme === 'dark' ? 'sun' : 'moon'} /></button>
           {view === 'landing' && <button type="button" className="signin-link" onClick={openAuthFromNav} style={{ cursor: 'pointer' }}>{L.user ? 'Open app' : 'Sign In'}</button>}
+          {view === 'landing' && <button type="button" className="g-icon-btn m-menu-btn" onClick={() => setMenu(true)} aria-label="Open menu" aria-haspopup="dialog"><span className="m-burger" aria-hidden="true"><i /><i /><i /></span></button>}
         </div>
       </header>
 
@@ -182,6 +199,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
                 </a>
               ))}
             </div>
+            <button type="button" className="btn-main m-jobs-cta" onClick={openAuthFromNav}>Unlock Your Matches <Ico n="arrow" sm /></button>
           </section>
 
           <section className="m-band" id="rewriter">
@@ -192,19 +210,22 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
                 <div className="tl-item" key={x.t}><span className="tl-dot" /><h3>{i + 1}. {x.t}</h3><p>{x.d}</p></div>
               ))}
             </div>
-            <Link to="/writer" className="btn-main" style={{ marginTop: 18 }}>Open the Writer <Ico n="arrow" sm /></Link>
+            {L.user
+              ? <Link to="/writer" className="btn-main" style={{ marginTop: 18 }}>Open the Writer <Ico n="arrow" sm /></Link>
+              : <button type="button" className="btn-main" style={{ marginTop: 18 }} onClick={() => openAuthTo('/writer')}>Start free, then open the Writer <Ico n="arrow" sm /></button>}
+            <p className="m-rw-note">Your first resume score is free. The Writer is part of ProductRez Pro, a one-time payment with no subscription.</p>
           </section>
           </main>
 
           <footer className="m-footer">
-            <div className="mf-links"><Link to="/learn">Learn</Link><a href="mailto:contact@productrez.com">Contact</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
+            <div className="mf-links"><Link to="/methodology">How scoring works</Link><a href="mailto:contact@productrez.com">Contact</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
             <span>ProductRez · Built exclusively for Product Managers</span>
           </footer>
         </>
       )}
 
       {view === 'landing' && (
-        <div className="sticky-cta"><a href="#top" className="btn-main" onClick={toTop}>Check My Resume <Ico n="arrow" sm /></a></div>
+        <div className={'sticky-cta' + (ctaVisible ? '' : ' cta-hidden')} aria-hidden={!ctaVisible}><a href="#top" className="btn-main" onClick={toTop} tabIndex={ctaVisible ? 0 : -1}>Check My Resume <Ico n="arrow" sm /></a></div>
       )}
 
       <GToast msg={L.toast} />
@@ -220,7 +241,19 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
           </div>
         )}
       </div>
-      <GAuth open={authOpen} title={view === 'report' ? 'Sign in to unlock your full report' : 'Sign in to ProductRez'} onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); if (view !== 'report') L.go('/score') }} />
+      <div className={'sheet-backdrop' + (menu ? ' g-open' : '')} onClick={() => setMenu(false)} role="presentation">
+        {menu && (
+          <nav className="sheet m-menu" role="dialog" aria-modal="true" aria-label="Menu" onClick={(e) => e.stopPropagation()}>
+            <div className="sheet-handle" />
+            <button type="button" className="sheet-opt" onClick={() => jump('preview')}>How It Works</button>
+            <button type="button" className="sheet-opt" onClick={() => jump('jobs')}>Early Access Jobs</button>
+            <button type="button" className="sheet-opt" onClick={() => jump('rewriter')}>The Writer</button>
+            <Link className="sheet-opt" to="/methodology" onClick={() => setMenu(false)}>How scoring works</Link>
+            <button type="button" className="btn-main" style={{ marginTop: 8 }} onClick={() => { setMenu(false); openAuthFromNav() }}>{L.user ? 'Open app' : 'Sign In'}</button>
+          </nav>
+        )}
+      </div>
+      <GAuth open={authOpen} title={view === 'report' ? 'Sign in to unlock your full report' : 'Sign in to ProductRez'} onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); if (view !== 'report') L.go(authNext) }} />
     </>
   )
 }

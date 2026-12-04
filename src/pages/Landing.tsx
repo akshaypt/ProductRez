@@ -31,7 +31,11 @@ function Page({ view }: { view: 'landing' | 'report' }) {
   }, [view, analysis, ready, user, api, go])
   useEffect(() => {
     document.title = view === 'report' ? 'Your PM resume report | ProductRez' : 'ProductRez | Built Exclusively for Product Managers'
-    window.scrollTo(0, 0)
+    // links like /#jobs from the legal pages land on that section; everything else starts at the top
+    const id = view === 'landing' ? window.location.hash.slice(1) : ''
+    const el = id ? document.getElementById(id) : null
+    if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 50)
+    else window.scrollTo(0, 0)
   }, [view])
   useEffect(() => {
     // The marketing pages own the whole viewport colour, so keep the browser chrome and overscroll in sync.

@@ -487,3 +487,19 @@
       font-size: 13.5px; margin-bottom: 10px; font-family: inherit;
     }
 .gm .auth-foot { text-align: center; font-size: 11px; color: var(--muted); margin-top: 12px; }
+
+/* ---- landing review fixes */
+.gm .sticky-cta { transition: transform 0.28s ease, opacity 0.2s ease; }
+.gm .sticky-cta.cta-hidden { transform: translateY(110%); opacity: 0; pointer-events: none; }
+.gm .m-burger { display: grid; gap: 4px; width: 18px; }
+.gm .m-burger i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+.gm .m-menu .sheet-opt { display: flex; align-items: center; min-height: 48px; text-decoration: none; color: inherit; text-align: left; }
+.gm .m-jobs-cta { display: flex; justify-content: center; margin: 16px 16px 0; width: calc(100% - 32px); min-height: 48px; }
+.gm .m-rw-note { margin-top: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+/* sentence pills keep their look but get a 44px tall tap area */
+.gm .pick-btn { position: relative; }
+.gm .pick-btn::before { content: ''; position: absolute; left: -2px; right: -2px; top: 50%; height: 44px; transform: translateY(-50%); }
+.gm .bento-toggle { min-height: 44px; padding: 10px 18px; }
+.gm .mf-links { gap: 4px 18px; }
+.gm .mf-links a { min-height: 44px; }
+.gm .gauge-num { line-height: 1; }

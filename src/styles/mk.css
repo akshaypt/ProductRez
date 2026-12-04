@@ -289,3 +289,20 @@ html, body { overflow-x: clip; }
 @media (max-width: 560px) { .phones { height: 380px !important; overflow: hidden; } }
 
 }
+
+/* ---- legal pages: header and footer that match the landing page */
+.lg-nav { position: sticky; top: 0; z-index: 30; background: rgba(0,0,0,.78); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.lg-nav-in { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
+.lg-brand { display: inline-flex; align-items: center; min-height: 44px; color: #fafafa; }
+.lg-links { display: flex; gap: 1.6rem; margin-left: auto; }
+.lg-links a { color: var(--text-2); text-decoration: none; font-size: 0.92rem; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+.lg-links a:hover { color: var(--text); }
+.lg-cta { min-height: 44px; }
+@media (max-width: 760px) { .lg-links { display: none; } .lg-cta { margin-left: auto; } }
+.lg-foot { border-top: 1px solid var(--border); padding: 1.5rem 0 2rem; color: var(--text-3); font-size: 0.85rem; }
+.lg-foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; }
+.lg-foot-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.lg-foot-links a { color: var(--text-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.lg-foot-links a:hover { color: var(--text); }
+.lg-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 600px) { .lg-wrap { padding: 0 16px; } }
