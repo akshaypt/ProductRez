@@ -24,7 +24,8 @@ ok(new URL(p.url()).pathname==='/score',n+': signed-in visit to / opens the app 
 // a second upload (from the Score page) replaces the first
 await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('pr.demo.latestScan'));s.fileName='older.pdf';localStorage.setItem('pr.demo.latestScan',JSON.stringify(s))})
 await p.locator('.btn.ghost',{hasText:/new|another|upload/i}).first().click();await p.waitForTimeout(500)
-await p.setInputFiles('[data-testid=file-input]',PDF);await p.waitForTimeout(2500);await p.getByRole('button',{name:/Review my resume/i}).click();await p.waitForTimeout(4000)
+await p.setInputFiles('[data-testid=file-input]',PDF);await p.waitForTimeout(2500);await p.getByRole('button',{name:/Review my resume/i}).click()
+await p.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('pr.demo.latestScan')||'null');return s&&s.fileName!=='older.pdf'},null,{timeout:30000}).catch(()=>{})
 const again=await p.evaluate(()=>JSON.parse(localStorage.getItem('pr.demo.latestScan')||'null'))
 ok(again&&/Teli/.test(again.fileName),n+': a new upload replaces the saved check ('+(again&&again.fileName)+')')
 ok(errs.length===0,n+': no errors '+JSON.stringify(errs.slice(0,2)));await c.close()}

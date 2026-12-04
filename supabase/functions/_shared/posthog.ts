@@ -5,7 +5,7 @@
 // report the same payment and PostHog keeps one. Analytics never fails a payment: every error is swallowed.
 
 // A project token is public (it ships in the web app); the env var lets another project be used without a code change.
-const TOKEN = Deno.env.get('POSTHOG_PROJECT_TOKEN') ?? 'phc_rLXYtDRftTPoHBP6ZwfKzCW9fWbxFzN3KTJHzEaC9G3s'
+const TOKEN = Deno.env.get('POSTHOG_PROJECT_TOKEN') ?? 'phc_xXwEazZYFXpqvG2gjwNNFwbojwNcHzCWqUP7C8SDcKzJ'
 const HOST = Deno.env.get('POSTHOG_HOST') ?? 'https://us.i.posthog.com'
 
 /** A stable UUID (v5-style layout) from any key, so repeats of the same fact share one event id. */
