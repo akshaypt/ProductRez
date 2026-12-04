@@ -695,7 +695,6 @@ button { font: inherit; color: inherit; }
 .pricing-hero h1 { margin: 0; font-size: clamp(2.3rem, 5.4vw, 3.8rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
 .pricing-hero h1 span { color: var(--text-3); }
 .pricing-sub { margin: 18px auto 0; max-width: 52ch; text-wrap: balance; font-size: 1.05rem; line-height: 1.55; color: var(--text-2); }
-.pricing-test { display: inline-block; margin: 18px 0 0; padding: 4px 12px; border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--amber) 60%, transparent); color: var(--amber); font-size: 0.78rem; font-weight: 500; }
 
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .tier-card { position: relative; display: flex; flex-direction: column; padding: 28px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); transition: border-color .3s var(--ease), transform .3s var(--ease); }

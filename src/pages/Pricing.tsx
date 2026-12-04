@@ -4,7 +4,7 @@ import { PLANS, planName } from '../data/plans'
 import { PaymentResult, type PaymentPhase } from '../components/PaymentResult'
 import { Icon } from '../components/Icon'
 import { useApp } from '../state/app'
-import { ApiError, type CheckoutStatus, type PlanId } from '../lib/types'
+import { ApiError, type CheckoutSession, type CheckoutStatus, type PlanId } from '../lib/types'
 import { formatMoney, loadPricing, priceOf, sixMonthSaving, usePricing, type Pricing as PricingT } from '../lib/pricing'
 import { openCheckout, preloadCheckout } from '../lib/checkout'
 import { track, trackOnce } from '../lib/analytics'
@@ -29,7 +29,7 @@ function Spinner() {
   return <svg className="btn-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
 }
 
-export function PriceCards({ p, onChoose, busy, active = false, lifetime = false }: { p: PricingT | null; onChoose: (id: PlanId) => void; busy: PlanId | null; active?: boolean; lifetime?: boolean }) {
+export function PriceCards({ p, onChoose, onIntent, busy, active = false, lifetime = false }: { p: PricingT | null; onChoose: (id: PlanId) => void; onIntent?: (id: PlanId) => void; busy: PlanId | null; active?: boolean; lifetime?: boolean }) {
   return (
     <div className="plans" role="list">
       {PLANS.map((plan) => {
@@ -67,7 +67,7 @@ export function PriceCards({ p, onChoose, busy, active = false, lifetime = false
                 <span>{p.launch.remaining.toLocaleString()} of {p.launch.seats.toLocaleString()} launch spots left</span>
               </div>
             )}
-            <button className={`btn lg block ${best ? '' : 'ghost'}`} onClick={() => onChoose(plan.id)} disabled={!p || busy !== null || lifetime} aria-busy={busy === plan.id} data-testid={`buy-${plan.id}`}>
+            <button className={`btn lg block ${best ? '' : 'ghost'}`} onClick={() => onChoose(plan.id)} onPointerEnter={() => onIntent?.(plan.id)} onPointerDown={() => onIntent?.(plan.id)} onFocus={() => onIntent?.(plan.id)} disabled={!p || busy !== null || lifetime} aria-busy={busy === plan.id} data-testid={`buy-${plan.id}`}>
               {busy === plan.id ? <><Spinner />Opening checkout</> : label}
             </button>
           </article>
@@ -87,6 +87,23 @@ export default function Pricing() {
 
   // get the slow parts out of the way while the visitor reads: wake the checkout function, fetch Dodo's script, open the connection
   const warmed = useRef(false)
+  // A checkout session is created as soon as someone points at, focuses or touches a plan, so the slow part (our server
+  // asking Dodo for a session) is mostly done by the time they click. Each session is used once and kept for 10 minutes.
+  const primed = useRef(new Map<PlanId, { at: number; session: Promise<CheckoutSession | null> }>())
+  const sessionFor = (id: PlanId): Promise<CheckoutSession | null> => {
+    const hit = primed.current.get(id)
+    if (hit && Date.now() - hit.at < 10 * 60_000) return hit.session
+    const session = api!.startCheckout(id, p!.geoToken, { amount: priceOf(p!, id), currency: p!.currency })
+    session.catch(() => primed.current.delete(id))
+    primed.current.set(id, { at: Date.now(), session })
+    return session
+  }
+  const intent = (id: PlanId) => {
+    if (!api || !p || !user || busy || !p.paymentsEnabled || (ent.active && ent.plan === 'lifetime')) return
+    void sessionFor(id).catch(() => {})
+  }
+  useEffect(() => { primed.current.clear() }, [p?.currency, p?.prices.lifetime, p?.launch.active, user?.id])
+
   // the checkout in progress, for analytics: which plan and when it started
   const attempt = useRef<{ plan: PlanId; t0: number; shownAt: number } | null>(null)
   useEffect(() => {
@@ -161,7 +178,8 @@ export default function Pricing() {
     attempt.current = { plan: id, t0, shownAt: t0 }
     track('plan_selected', { plan: id, tier: ent.active ? 'extension' : 'new', amount: priceOf(p, id) / 100, currency: p.currency, is_extension: ent.active })
     try {
-      const session = await api.startCheckout(id, p.geoToken, { amount: priceOf(p, id), currency: p.currency })
+      const session = await sessionFor(id)
+      primed.current.delete(id) // a session is opened once; the next click gets a fresh one
       if (!session) { // demo build: no payment step
         return void (await celebrate())
       }
@@ -214,7 +232,6 @@ export default function Pricing() {
         <p className="pricing-eyebrow">ProductRez Pro</p>
         <h1>One payment.<br /><span>Your whole job search.</span></h1>
         <p className="pricing-sub">{sub}</p>
-        {p?.testMode && <p className="pricing-test" role="note">Test mode · no real charges</p>}
       </header>
 
       {result && (
@@ -232,7 +249,7 @@ export default function Pricing() {
         />
       )}
 
-      <PriceCards p={p} onChoose={choose} busy={confirming ? 'month' : busy} active={ent.active} lifetime={lifetime} />
+      <PriceCards p={p} onChoose={choose} onIntent={intent} busy={confirming ? 'month' : busy} active={ent.active} lifetime={lifetime} />
 
       <ul className="pricing-trust" data-testid="price-facts">
         <li>{p?.currency === 'INR' ? 'GST included' : 'Taxes included'}</li>
