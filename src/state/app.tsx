@@ -19,6 +19,8 @@ interface Ctx {
   user: AppUser | null
   ent: Entitlement
   refresh: () => Promise<void>
+  /** Reads the saved session again and updates the signed-in person: used when a sign-in finished somewhere this tab was not told about. */
+  resyncUser: () => Promise<void>
   prefs: Prefs
   setPrefs: (p: Partial<Prefs>) => void
   authOpen: boolean
@@ -114,6 +116,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (api) await loadEnt(api, await api.getUser())
   }, [api, loadEnt])
 
+  const resyncUser = useCallback(async () => {
+    if (!api) return
+    const u = await api.getUser()
+    setUser(u)
+    await loadEnt(api, u)
+  }, [api, loadEnt])
+
   const toast = useCallback((msg: string, kind: 'ok' | 'err' = 'ok') => {
     const id = Date.now() + Math.random()
     setToasts((t) => [...t, { id, msg, kind }])
@@ -127,6 +136,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       user,
       ent,
       refresh,
+      resyncUser,
       prefs,
       setPrefs,
       authOpen,
@@ -139,7 +149,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toast,
       toasts,
     }),
-    [api, ready, user, ent, refresh, prefs, setPrefs, authOpen, authReason, toast, toasts],
+    [api, ready, user, ent, refresh, resyncUser, prefs, setPrefs, authOpen, authReason, toast, toasts],
   )
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>
 }

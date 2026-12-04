@@ -74,7 +74,7 @@ export function createSupabaseApi(): Api {
     },
     async sendCode(email) {
       const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: window.location.origin } })
-      if (error) throw new ApiError('unknown', /rate limit|after \d+ seconds/i.test(error.message) ? 'We just sent you an email. Please wait about 30 seconds before asking for another, and check your spam folder.' : error.message)
+      if (error) throw new ApiError('unknown', error.message) // the sign-in sheets turn this into plain words (useEmailSignIn)
     },
     async verifyCode(email, code) {
       const { error } = await sb.auth.verifyOtp({ email, token: code, type: 'email' })

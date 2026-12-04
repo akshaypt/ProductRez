@@ -1,0 +1,23 @@
+/* Sign-in code boxes and the small status pieces of the sign-in sheets. Colours come from the surrounding text so it fits the app and the landing page. */
+.otp6 { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 4px 0 2px; cursor: text; }
+.otp6 .otp6-box { display: grid; place-items: center; height: 54px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent); background: color-mix(in srgb, currentColor 5%, transparent); font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums; transition: border-color 0.15s, background 0.15s, transform 0.15s; }
+.otp6 .otp6-box.full { border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.otp6 .otp6-box.on { border-color: var(--orange, #f97316); background: color-mix(in srgb, var(--orange, #f97316) 9%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange, #f97316) 22%, transparent); }
+.otp6.bad .otp6-box { border-color: #e5484d; background: color-mix(in srgb, #e5484d 9%, transparent); }
+.otp6.busy .otp6-box { opacity: 0.6; }
+.otp6[data-shake='y'] { animation: otpShake 0.4s; }
+.otp6 .otp6-in { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; font-size: 16px; cursor: text; caret-color: transparent; }
+@keyframes otpShake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+p.auth-status { min-height: 1.4em; margin: 8px 0 0; font-size: 0.9rem; text-align: center; opacity: 0.85; }
+p.auth-status.err { color: #e5484d; opacity: 1; }
+span.auth-spin { display: inline-block; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: authSpin 0.7s linear infinite; vertical-align: -0.15em; margin-right: 0.5em; }
+@keyframes authSpin { to { transform: rotate(360deg); } }
+.auth-done { display: grid; justify-items: center; gap: 10px; padding: 18px 0 8px; text-align: center; }
+.auth-done span.ok { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, #30a46c 18%, transparent); color: #30a46c; animation: authPop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.auth-done b { font-size: 1.15rem; }
+@keyframes authPop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.auth-links { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin-top: 12px; font-size: 0.88rem; }
+.auth-links button, .auth-links a { background: none; border: 0; padding: 8px 2px; color: inherit; opacity: 0.8; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; }
+.auth-links button:disabled { opacity: 0.45; cursor: default; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .otp6[data-shake='y'], .auth-done span.ok { animation: none; } }
+@media (max-width: 380px) { .otp6 { gap: 6px; } .otp6 .otp6-box { height: 48px; font-size: 1.35rem; } }
