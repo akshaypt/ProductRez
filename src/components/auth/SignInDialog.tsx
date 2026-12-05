@@ -60,7 +60,8 @@ export function SignInDialog({ open, onClose, onDone, theme, title = 'Sign in to
   const verifying = s.busy === 'verifying'
   const busy = sending || verifying || google === 'busy'
 
-  useEffect(() => { if (open) { setTouched(false); setGoogle('idle'); setGErr(''); setTimeout(() => emailRef.current?.focus(), 60) } }, [open])
+  // Focus the dialog, not the email field: the keyboard should only open once someone chooses email.
+  useEffect(() => { if (open) { setTouched(false); setGoogle('idle'); setGErr(''); setTimeout(() => trap.current?.focus(), 0) } }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!open) return
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !busy) onClose() }
@@ -181,7 +182,7 @@ export function SignInDialog({ open, onClose, onDone, theme, title = 'Sign in to
   // Rendered at the top of the page so the styles of whatever opened it never leak in.
   return createPortal(
     <div className="si-overlay" data-theme={th} role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose() }}>
-      <div className="si-card" ref={trap} role="dialog" aria-modal="true" aria-label="Sign in">
+      <div className="si-card" ref={trap} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Sign in">
         {s.step !== 'done' && <button type="button" className="si-close" onClick={onClose} disabled={busy} aria-label="Close"><Ico d={P.x} s={16} /></button>}
         {body}
       </div>

@@ -96,3 +96,4 @@
 }
 @keyframes siSheet { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .si-overlay, .si-card, .si-done-ico { animation: none; } }
+.si-card:focus { outline: none; }
