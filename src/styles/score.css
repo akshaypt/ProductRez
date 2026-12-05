@@ -393,3 +393,23 @@
   .up-extras .why-picks[open] ~ .up-jd-btn { display: none; }
   .up-extras:has(.why-picks[open]) { flex-wrap: wrap; }
 }
+/* the file name never runs under Replace */
+.drop.up-drop.has .up-drop-text { justify-items: stretch; }
+.drop.up-drop.has .big { display: block; max-width: 100%; }
+
+/* ---------- reviewing ---------- */
+.run .up-head h1 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.run-card { padding: clamp(18px, 3vw, 28px); margin-top: 14px; }
+.run-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.run-top h2 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 600; letter-spacing: -0.02em; }
+.run-top span { font-variant-numeric: tabular-nums; color: var(--text-3); font-size: 0.9rem; }
+.run-bar { height: 6px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin: 12px 0 18px; }
+.run-bar i { display: block; height: 100%; border-radius: inherit; background: var(--orange); transition: width 0.4s var(--ease); }
+.run .scan { grid-template-columns: 220px 1fr; gap: clamp(18px, 3vw, 32px); margin: 0; max-width: none; align-items: start; }
+.run .scan-doc { padding: 16px 18px; }
+.run .scan-doc i { margin: 7px 0; height: 5px; }
+.run .pipe-step { padding: 0.55rem 0.9rem; }
+@media (max-width: 760px) {
+  .run .scan { grid-template-columns: 1fr; }
+  .run .scan-doc { display: none; }
+}

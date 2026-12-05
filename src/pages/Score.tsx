@@ -44,7 +44,7 @@ export default function Score() {
 
   const pick = useCallback(async (f: File | undefined | null) => {
     if (!f) return
-    setErr(''); setLoaded(null); setPhase('reading')
+    setErr(''); setLoaded(null); setPhase('reading'); setUploading(true)
     try {
       const r = await readResume(f)
       const s = await suggest(r)
@@ -105,7 +105,6 @@ export default function Score() {
   if (saved === undefined) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
 
   const showUpload = uploading || !saved
-  const when = saved ? new Date(saved.updatedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : ''
   // A pick as a compact tile: label, value, and the native picker laid over it (so phones get their own picker).
   const tile = (id: 'level' | 'track' | 'company', label: string, opts: { label: string }[]) => (
     <label className={'up-tile' + (auto?.[id] && auto[id] === picks[id] ? ' auto' : '')}>
@@ -120,46 +119,38 @@ export default function Score() {
 
   return (
     <div className="page">
-      {!(saved && !showUpload) && !(showUpload && phase !== 'running') && (
-      <div className="page-head">
-        <div>
-          <span className="chip good">{ent.active ? 'Pro' : 'Free · scoring is always free'}</span>
-          <h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)', marginTop: 10 }}>PM Resume Score</h1>
-          {saved && !showUpload ? (
-            <p style={{ overflowWrap: 'anywhere' }}>{saved.fileName} · {[saved.picks.level, saved.picks.track].filter(Boolean).join(' · ')} · saved {when}</p>
-          ) : (
-            <p>Rated the way a PM hiring manager reads: impact, ownership, product craft, clarity and ATS safety. Your file is read in your browser.</p>
-          )}
-        </div>
-        {saved && !showUpload && (
-          <button className="btn ghost" onClick={() => { setUploading(true); setErr('') }}>
-            <Icon name="upload" size={18} /> Upload a new resume
-          </button>
-        )}
-      </div>
-      )}
-
+      {/* One file input for the page, so "Upload a new resume" on the report opens the picker straight away. */}
+      <input ref={input} type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden data-testid="file-input" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = '' }} />
       {phase === 'running' ? (
-        <div className="card" aria-live="polite" style={{ padding: 'clamp(1.25rem, 4vw, 2.5rem)' }}>
-          <h2 style={{ textAlign: 'center', fontSize: '1.7rem' }}>{plan && view.stage >= 0 ? plan[view.stage].title + '…' : 'Reviewing like a hiring manager…'}</h2>
-          <div className="scan">
-            <div className="scan-doc" aria-hidden="true">
-              {Array.from({ length: 19 }, (_, i) => (
-                <i key={i} className={`${i === 0 ? 'h' : i === 3 || i === 10 ? 's' : ''} ${i / 19 <= view.pct / 100 ? 'on' : ''}`} style={{ width: i === 0 || i === 3 || i === 10 ? undefined : `${70 + ((i * 37) % 30)}%` }} />
-              ))}
-              <span className="scan-beam" />
+        <div className="up-solo compact run">
+          <header className="up-head">
+            <h1>Reviewing your resume</h1>
+            {loaded && <p className="up-replaces"><b>{loaded.name}</b></p>}
+          </header>
+          <div className="card run-card" aria-live="polite">
+            <div className="run-top">
+              <h2>{plan && view.stage >= 0 ? plan[view.stage].title + '…' : 'Starting…'}</h2>
+              <span>{view.pct}%</span>
             </div>
-            <div>
-              <div className="ai-meta"><span>Step {Math.max(1, view.stage + 1)} of {plan?.length ?? 6}</span><span>{view.pct}%</span></div>
-              <div className="pipeline" style={{ margin: '0.4rem auto 0' }}>
-                {(plan ?? []).map((st, i) => (
-                  <div key={st.title} className={`pipe-step ${i < view.stage ? 'done' : i === view.stage ? 'run' : ''}`}>
-                    <span className="dot">{i < view.stage && <Icon name="check" size={13} strokeWidth={3} />}</span>
-                    {st.title}
-                  </div>
+            <div className="run-bar" aria-hidden="true"><i style={{ width: `${view.pct}%` }} /></div>
+            <div className="scan">
+              <div className="scan-doc" aria-hidden="true">
+                {Array.from({ length: 19 }, (_, i) => (
+                  <i key={i} className={`${i === 0 ? 'h' : i === 3 || i === 10 ? 's' : ''} ${i / 19 <= view.pct / 100 ? 'on' : ''}`} style={{ width: i === 0 || i === 3 || i === 10 ? undefined : `${70 + ((i * 37) % 30)}%` }} />
                 ))}
+                <span className="scan-beam" />
               </div>
-              <AiLog view={view} />
+              <div>
+                <div className="pipeline">
+                  {(plan ?? []).map((st, i) => (
+                    <div key={st.title} className={`pipe-step ${i < view.stage ? 'done' : i === view.stage ? 'run' : ''}`}>
+                      <span className="dot">{i < view.stage && <Icon name="check" size={13} strokeWidth={3} />}</span>
+                      {st.title}
+                    </div>
+                  ))}
+                </div>
+                <AiLog view={view} />
+              </div>
             </div>
           </div>
         </div>
@@ -185,7 +176,6 @@ export default function Score() {
             onDragLeave={() => setOver(false)}
             onDrop={(e) => { e.preventDefault(); setOver(false); void pick(e.dataTransfer.files[0]) }}
           >
-            <input ref={input} type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden data-testid="file-input" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = '' }} />
             {loaded ? (<>
               <span className="up-ic" aria-hidden="true"><Icon name="file" size={20} /><i className="up-ok"><Icon name="check" size={10} strokeWidth={3.5} /></i></span>
               <div className="up-drop-text">
@@ -257,7 +247,7 @@ export default function Score() {
         </div>
         </div>
       ) : saved ? (
-        <ScoreDashboard report={saved.report} scan={saved} api={api} signedIn={!!user} onFix={goWriter} fixLabel={ent.active ? 'Fix in the Writer' : 'Unlock the Writer'} onUpload={() => { setUploading(true); setErr('') }} />
+        <ScoreDashboard report={saved.report} scan={saved} api={api} signedIn={!!user} onFix={goWriter} fixLabel={ent.active ? 'Fix in the Writer' : 'Unlock the Writer'} onUpload={() => { setErr(''); input.current?.click() }} />
       ) : null}
     </div>
   )
