@@ -864,3 +864,36 @@ button { font: inherit; color: inherit; }
   .pw-reel-track { animation: none; }
   .pf-dot { animation: none; }
 }
+
+/* ---------- notifications ---------- */
+.deskbar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; height: 64px; padding: 0 clamp(1.25rem, 3vw, 2.25rem); position: relative; z-index: 25; }
+@media (min-width: 901px) { .deskbar + .main { padding-top: 0.25rem; } }
+.topbar-end { display: flex; align-items: center; gap: 6px; }
+.nt { position: relative; }
+.nt-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid transparent; background: none; color: var(--text-2); cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.deskbar .nt-btn { border-color: var(--border); background: var(--surface); }
+.nt-btn:hover, .nt-btn.on { color: var(--text); background: var(--surface-2); }
+.nt-dot { position: absolute; top: 6px; right: 5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--orange); color: var(--orange-ink); font-size: 0.66rem; font-weight: 700; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px var(--bg); }
+.nt-pop { position: absolute; right: 0; top: calc(100% + 8px); width: min(380px, calc(100vw - 24px)); max-height: min(520px, 70vh); overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.45); z-index: 60; animation: ntIn 0.18s var(--ease); }
+@keyframes ntIn { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+.nt-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; position: sticky; top: 0; background: var(--surface); }
+.nt-head b { font-size: 0.95rem; font-weight: 600; }
+.nt-all { border: 0; background: none; color: var(--orange-text); font: inherit; font-size: 0.82rem; font-weight: 550; cursor: pointer; padding: 6px 4px; }
+.nt-list { list-style: none; margin: 0; padding: 0 6px 8px; display: grid; gap: 2px; }
+.nt-item { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: start; width: 100%; padding: 10px; border: 0; border-radius: 12px; background: none; color: var(--text); text-align: left; font: inherit; cursor: pointer; position: relative; }
+.nt-item:hover { background: var(--surface-2); }
+.nt-item.new::after { content: ''; position: absolute; left: 3px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--orange); }
+.nt-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--surface-3); color: var(--text-2); }
+.k-score .nt-ic, .k-rescore .nt-ic { background: var(--green-soft); color: var(--green); }
+.k-jobs .nt-ic { background: var(--info-soft); color: var(--info); }
+.k-plan .nt-ic, .k-welcome .nt-ic { background: var(--orange-soft); color: var(--orange-text); }
+.nt-txt { display: grid; gap: 1px; min-width: 0; }
+.nt-txt b { font-size: 0.88rem; font-weight: 600; line-height: 1.35; }
+.nt-txt span { font-size: 0.82rem; color: var(--text-3); line-height: 1.4; }
+.nt-item:not(.new) .nt-txt b { font-weight: 500; color: var(--text-2); }
+.nt-at { font-size: 0.75rem; color: var(--text-3); white-space: nowrap; padding-top: 2px; }
+.nt-empty { display: grid; justify-items: center; gap: 8px; padding: 28px 16px 34px; color: var(--text-3); font-size: 0.88rem; }
+@media (max-width: 900px) {
+  .deskbar { display: none; }
+  .nt-pop { position: fixed; top: 60px; right: 12px; left: 12px; width: auto; }
+}

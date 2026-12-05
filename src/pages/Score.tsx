@@ -182,12 +182,30 @@ export default function Score() {
             onDrop={(e) => { e.preventDefault(); setOver(false); void pick(e.dataTransfer.files[0]) }}
           >
             <input ref={input} type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden data-testid="file-input" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = '' }} />
-            <span className="up-ic" aria-hidden="true"><Icon name={loaded ? 'file' : 'upload'} size={24} /></span>
-            <div className="up-drop-text">
-              <div className="big">{phase === 'reading' ? 'Reading your resume…' : over ? 'Drop to read it' : loaded ? loaded.name : <><span className="up-fine">Drop your resume here</span><span className="up-touch">Upload your resume</span></>}</div>
-              <span className="muted">{loaded ? `${Math.round(loaded.size / 1024)} KB${loaded.pageCount ? ` · ${loaded.pageCount} page${loaded.pageCount > 1 ? 's' : ''}` : ''}` : 'PDF or DOCX, up to 5 MB'}</span>
-            </div>
-            <span className={loaded ? 'up-pick' : 'btn up-choose'}>{loaded ? 'Replace' : 'Choose file'}</span>
+            {loaded ? (<>
+              <span className="up-ic" aria-hidden="true"><Icon name="file" size={24} /></span>
+              <div className="up-drop-text">
+                <div className="big">{phase === 'reading' ? 'Reading your resume…' : loaded.name}</div>
+                <span className="muted">{`${Math.round(loaded.size / 1024)} KB${loaded.pageCount ? ` · ${loaded.pageCount} page${loaded.pageCount > 1 ? 's' : ''}` : ''}`}</span>
+              </div>
+              <span className="up-pick">Replace</span>
+            </>) : (<>
+              <div className="up-copy">
+                <span className="up-ic" aria-hidden="true"><Icon name="upload" size={24} /></span>
+                <div className="big">{phase === 'reading' ? 'Reading your resume…' : over ? 'Drop to read it' : <><span className="up-fine">Drop your resume here</span><span className="up-touch">Upload your resume</span></>}</div>
+                <span className="muted">PDF or DOCX, up to 5 MB</span>
+                <span className="btn up-choose">Choose file</span>
+              </div>
+              <div className="up-art" aria-hidden="true">
+                <div className="up-doc">
+                  <i className="h" /><i /><i className="hl bad" /><i /><i className="s" /><i /><i className="hl good" /><i /><i className="s" /><i /><i />
+                  <span className="up-beam" />
+                </div>
+                <div className="up-badge"><span className="up-badge-ring"><b>82</b></span></div>
+                <span className="up-chip bad"><Icon name="plus" size={12} strokeWidth={2.6} />Add a metric</span>
+                <span className="up-chip good"><Icon name="check" size={12} strokeWidth={2.6} />Clear impact</span>
+              </div>
+            </>)}
           </div>
           {loaded && (
             <div className="grid2" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
@@ -222,8 +240,10 @@ export default function Score() {
           {!saved && !loaded && (
             <nav className="up-alt" aria-label="Other ways to start">
               <span className="up-alt-h">No resume file on hand?</span>
-              <Link to="/writer" className="up-alt-a"><NavIcon name="builder" size={20} /><span>Build one from scratch</span>{!ent.active && <em>Pro</em>}<Icon name="arrow" size={16} className="up-alt-go" /></Link>
-              <Link to="/learn" className="up-alt-a"><NavIcon name="library" size={20} /><span>Browse the PM Library</span><Icon name="arrow" size={16} className="up-alt-go" /></Link>
+              <div className="up-alt-grid">
+                <Link to="/writer" className="up-alt-a a-build"><span className="up-alt-ic"><NavIcon name="builder" size={22} weight="fill" /></span><span className="up-alt-t"><b>Build one from scratch {!ent.active && <em>Pro</em>}</b><small>ATS-safe PM templates</small></span><Icon name="arrow" size={16} className="up-alt-go" /></Link>
+                <Link to="/learn" className="up-alt-a a-lib"><span className="up-alt-ic"><NavIcon name="library" size={22} weight="fill" /></span><span className="up-alt-t"><b>Browse the PM Library</b><small>Guided paths, free</small></span><Icon name="arrow" size={16} className="up-alt-go" /></Link>
+              </div>
             </nav>
           )}
         </div>

@@ -8,6 +8,7 @@ import { LogoMark, Wordmark } from './Logo'
 import { AuthModal } from './AuthModal'
 import { InstallPrompt } from './InstallPrompt'
 import { Onboarding } from './Onboarding'
+import { Notifications } from './Notifications'
 import { CommandPalette } from './CommandPalette'
 import { formatDate, hasStoredSession } from '../lib/util'
 import { lazy, Suspense } from 'react'
@@ -111,8 +112,12 @@ export function Shell() {
         <div className="shell-main">
           <header className="topbar">
             <Link to="/score" className="topbar-logo" aria-label="ProductRez home"><LogoMark size={28} /><Wordmark size={24} /></Link>
-            {user ? (!ent.active ? <Link to="/pricing" className="topbar-up"><NavIcon name="upgrade" size={15} weight="fill" />Upgrade</Link> : <span className="topbar-pro">Pro</span>) : <button className="btn sm" onClick={() => openAuth()}>Sign in</button>}
+            <div className="topbar-end">
+              {user && <Notifications />}
+              {user ? (!ent.active ? <Link to="/pricing" className="topbar-up"><NavIcon name="upgrade" size={15} weight="fill" />Upgrade</Link> : <span className="topbar-pro">Pro</span>) : <button className="btn sm" onClick={() => openAuth()}>Sign in</button>}
+            </div>
           </header>
+          {user && <div className="deskbar"><Notifications /></div>}
           <main className="main" id="main" key={loc.pathname}>
             <Outlet />
           </main>

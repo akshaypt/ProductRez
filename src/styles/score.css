@@ -217,7 +217,8 @@
 .up-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: clamp(28px, 4vw, 64px); align-items: start; }
 @media (max-width: 940px) { .up-grid { grid-template-columns: 1fr; } }
 .up-main { min-width: 0; }
-.up-solo { max-width: 680px; margin: clamp(8px, 6vh, 72px) auto 0; }
+.up-solo { position: relative; max-width: 760px; margin: clamp(8px, 4vh, 48px) auto 0; }
+.up-solo::before { content: ''; position: absolute; inset: -120px -10% auto; height: 420px; background: radial-gradient(50% 60% at 50% 40%, color-mix(in srgb, var(--orange) 16%, transparent), transparent 70%); pointer-events: none; z-index: -1; filter: blur(10px); }
 .up-head { position: relative; margin-bottom: 6px; }
 .up-head h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.08; letter-spacing: -0.035em; margin: 0 0 8px; }
 .up-head p { margin: 0; color: var(--text-2); font-size: 1rem; max-width: 52ch; }
@@ -297,3 +298,48 @@
 .drop.up-drop > .btn.up-choose, .drop.up-drop > .up-pick { justify-self: end; }
 @media (max-width: 520px) { .drop.up-drop > .btn.up-choose, .drop.up-drop > .up-pick { justify-self: stretch; } }
 @media (max-width: 900px) { .up-solo { margin-top: 4px; } }
+
+/* Hero upload card (no file yet): copy and button on the left, a resume being scored on the right. */
+.drop.up-drop:not(.has) { grid-template-columns: minmax(0, 1fr) 250px; gap: 24px; padding: clamp(24px, 4vw, 40px); border: 1px solid var(--border-strong); background: linear-gradient(160deg, var(--surface) 40%, color-mix(in srgb, var(--orange) 7%, var(--surface))); overflow: hidden; position: relative; }
+.drop.up-drop:not(.has)::after { content: ''; position: absolute; inset: 8px; border: 1.5px dashed var(--border-strong); border-radius: 13px; pointer-events: none; opacity: 0.7; transition: border-color 0.2s, opacity 0.2s; }
+.drop.up-drop:not(.has):hover::after, .drop.up-drop.over::after { border-color: var(--orange); opacity: 1; }
+.up-copy { display: grid; gap: 6px; justify-items: start; text-align: left; position: relative; z-index: 1; }
+.up-copy .up-ic { margin-bottom: 10px; }
+.up-copy .big { font-size: clamp(1.4rem, 2.6vw, 1.75rem); font-weight: 650; letter-spacing: -0.025em; }
+.up-copy .btn.up-choose { margin-top: 14px; height: 48px; padding: 0 24px; font-size: 0.98rem; box-shadow: 0 12px 30px -12px rgba(252, 128, 25, 0.7); }
+.up-art { position: relative; height: 210px; z-index: 1; }
+.up-doc { position: absolute; left: 30px; top: 8px; width: 150px; height: 194px; padding: 18px 16px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); box-shadow: 0 24px 50px -20px rgba(0,0,0,.5); display: grid; align-content: start; gap: 8px; transform: rotate(-4deg); overflow: hidden; transition: transform 0.4s var(--ease); }
+.up-drop:hover .up-doc { transform: rotate(-1deg) translateY(-4px); }
+.up-doc i { display: block; height: 5px; border-radius: 3px; background: var(--surface-3); }
+.up-doc i.h { width: 58%; height: 8px; background: var(--text-3); opacity: 0.55; margin-bottom: 4px; }
+.up-doc i.s { width: 34%; margin-top: 6px; background: var(--border-strong); }
+.up-doc i:nth-child(4n) { width: 82%; } .up-doc i:nth-child(5n) { width: 66%; }
+.up-doc i.hl { height: 9px; border-radius: 4px; }
+.up-doc i.hl.bad { background: color-mix(in srgb, var(--red) 35%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 55%, transparent); }
+.up-doc i.hl.good { background: color-mix(in srgb, var(--green) 35%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 55%, transparent); }
+.up-beam { position: absolute; left: 0; right: 0; top: 0; height: 36px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--orange) 30%, transparent), transparent); animation: upBeam 3.2s var(--ease) infinite; }
+@keyframes upBeam { 0% { transform: translateY(-40px); } 70%, 100% { transform: translateY(200px); } }
+.up-badge { position: absolute; right: 0; top: 0; width: 74px; height: 74px; border-radius: 50%; padding: 6px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 16px 34px -14px rgba(0,0,0,.55); animation: upFloat 5s ease-in-out infinite; }
+.up-badge-ring { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(var(--green) 82%, var(--surface-3) 0); }
+.up-badge-ring b { display: grid; place-items: center; width: calc(100% - 10px); height: calc(100% - 10px); border-radius: 50%; background: var(--surface); font-size: 1.25rem; font-weight: 650; letter-spacing: -0.03em; }
+.up-chip { position: absolute; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 12px 28px -14px rgba(0,0,0,.55); }
+.up-chip.bad { left: 0; top: 96px; color: var(--red); animation: upFloat 5s ease-in-out -1.5s infinite; }
+.up-chip.good { right: 0; bottom: 18px; color: var(--green); animation: upFloat 5s ease-in-out -3s infinite; }
+@keyframes upFloat { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .up-beam, .up-badge, .up-chip { animation: none; } .up-beam { display: none; } }
+.up-alt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.up-alt-a { min-height: 76px; padding: 14px 16px; gap: 14px; }
+.up-alt-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; flex: none; }
+.a-build .up-alt-ic { background: var(--info-soft); color: var(--info); }
+.a-lib .up-alt-ic { background: var(--green-soft); color: var(--green); }
+.up-alt-t { display: grid; gap: 2px; min-width: 0; }
+.up-alt-t b { font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+.up-alt-t small { font-size: 0.82rem; color: var(--text-3); font-weight: 400; }
+@media (max-width: 720px) {
+  .drop.up-drop:not(.has) { grid-template-columns: 1fr; }
+  .up-art { order: -1; height: 170px; width: 230px; margin: 0 auto -4px; transform: scale(0.86); transform-origin: top center; }
+  .up-copy { justify-items: center; text-align: center; }
+  .up-copy .up-ic { display: none; }
+  .up-copy .btn.up-choose { width: 100%; justify-content: center; }
+  .up-alt-grid { grid-template-columns: 1fr; }
+}

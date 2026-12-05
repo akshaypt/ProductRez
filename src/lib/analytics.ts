@@ -38,6 +38,8 @@ export interface Events {
   signed_in: { method: string }
   signed_out: Record<string, never>
   onboarding_completed: { stage: string; currency: string | null }
+  notifications_opened: { unread: number }
+  notification_opened: { kind: string }
 
   // ---- the app
   score_saved_opened: { score: number }
