@@ -145,7 +145,7 @@ export function SignInDialog({ open, onClose, onDone, theme, title = 'Sign in to
         <div className="si-head">
           <span className="si-logo"><LogoMark size={40} /></span>
           <h2>{title}</h2>
-          <p>{reason || 'No password needed. New here? We’ll create your free account.'}</p>
+          {reason && <p>{reason}</p>}
         </div>
         {!demo && GOOGLE_ON && (
           <>
@@ -156,7 +156,7 @@ export function SignInDialog({ open, onClose, onDone, theme, title = 'Sign in to
           </>
         )}
         <form className="si-form" onSubmit={submitEmail} noValidate>
-          <label className="si-label" htmlFor="si-email">Email address</label>
+          <label className="si-label" htmlFor="si-email">Email</label>
           <input
             id="si-email" ref={emailRef} type="email" className={'si-input' + (showInvalid ? ' bad' : '')}
             placeholder="name@example.com" autoComplete="email" inputMode="email" autoCapitalize="off" spellCheck={false}
