@@ -134,14 +134,12 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
           </nav>
           <div className="lp-nav-end">
             <button type="button" className="lp-icon-btn hide-sm" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} /></button>
-            <button type="button" className="lp-btn quiet sm hide-sm" onClick={() => { cta('sign_in', 'nav'); openAuthTo('/score', 'nav') }}>Sign in</button>
-            <a href="#top" className="lp-btn primary sm" onClick={toUpload('nav')}>Check my resume</a>
+            <button type="button" className="lp-btn quiet sm" onClick={() => { cta('sign_in', 'nav'); openAuthTo('/score', 'nav') }}>Sign in</button>
             <button type="button" className="lp-icon-btn lp-menu-btn" aria-expanded={sheet} aria-label="Menu" onClick={() => setSheet(!sheet)}><I n={sheet ? 'x' : 'menu'} /></button>
           </div>
         </div>
         <div className={'lp-sheet' + (sheet ? ' open' : '')}>
           {[['#features', 'Features'], ['#library', 'PM Library'], ['#faq', 'Questions']].map(([h, t]) => <a key={h} href={h} onClick={() => setSheet(false)}>{t}</a>)}
-          <button type="button" className="lp-btn quiet" onClick={() => { setSheet(false); openAuthTo('/score', 'menu') }}>Sign in</button>
         </div>
       </header>
 
@@ -287,12 +285,25 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
 
       <footer className="lp-foot">
         <div className="lp-wrap">
-          <div className="lp-foot-grid">
-            <div><Logo size={26} /><p className="about">Resume, salary and job tools built only for product managers.</p></div>
-            <div><h4>Product</h4><ul><li><a href="#features" onClick={go('score')}>Resume Score</a></li><li><a href="#features" onClick={go('pay')}>Salary Check</a></li><li><a href="#features" onClick={go('builder')}>Resume Builder</a></li><li><a href="#features" onClick={go('jobs')}>Early Access Jobs</a></li><li><Link to="/learn">PM Library</Link></li></ul></div>
-            <div><h4>Company</h4><ul><li><a href={`mailto:${CONTACT_EMAIL}`}>Contact</a></li><li><Link to="/privacy">Privacy</Link></li><li><Link to="/terms">Terms</Link></li></ul></div>
+          <div className="lp-foot-top">
+            <div className="lp-foot-brand"><Logo size={26} /><p>Resume, salary and job tools built only for product managers.</p></div>
+            <nav className="lp-foot-links" aria-label="Product">
+              <a href="#features" onClick={go('score')}>Resume Score</a>
+              <a href="#features" onClick={go('pay')}>Salary Check</a>
+              <a href="#features" onClick={go('builder')}>Resume Builder</a>
+              <a href="#features" onClick={go('jobs')}>Early Access Jobs</a>
+              <Link to="/learn">PM Library</Link>
+            </nav>
           </div>
-          <div className="lp-foot-base">© {new Date().getFullYear()} ProductRez</div>
+          <div className="lp-foot-base">
+            <span>© {new Date().getFullYear()} ProductRez</span>
+            <nav aria-label="Company">
+              <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
+              <Link to="/privacy">Privacy</Link>
+              <Link to="/terms">Terms</Link>
+              <button type="button" className="lp-foot-theme" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} s={15} /></button>
+            </nav>
+          </div>
         </div>
       </footer>
 
