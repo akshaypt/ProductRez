@@ -94,7 +94,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   const money = p?.currency === 'USD' ? 'USD' : 'INR'
   const features: Feature[] = useMemo(() => [
     { id: 'score', name: 'Resume Score', free: true, title: 'See what hiring managers see.', body: 'Every bullet is checked for impact, ownership and product sense. You get a score for your target level and the exact lines to fix first.', length: 5200, render: (t) => <ScoreDemo t={t} /> },
-    { id: 'pay', name: 'Salary Check', free: true, title: 'Find out if you’re underpaid.', body: 'Compare your pay with the market for your PM level, focus and city, and see what your resume says you could earn.', length: 5200, render: (t) => <PayDemo t={t} money={money} /> },
+    { id: 'pay', name: 'Salary Check', free: true, title: 'Find out if you’re underpaid.', body: 'Compare your pay with the market for your PM level, focus and city, and see what your skills could earn.', length: 5200, render: (t) => <PayDemo t={t} money={money} /> },
     { id: 'builder', name: 'Resume Builder', title: 'Turn tasks into results.', body: 'The bullet coach turns weak lines into measurable impact, using only the numbers you give it. Pick from 7 ATS-ready templates and download a PDF.', length: 6800, render: (t) => <BuilderDemo t={t} /> },
     { id: 'jobs', name: 'Early Access Jobs', title: 'Apply before the crowd.', body: 'Fresh PM roles straight from the career pages of 900+ product companies, ranked by how well they match your resume.', length: 4400, render: (t) => <JobsDemo t={t} money={money} /> },
   ], [money])

@@ -72,7 +72,7 @@ export function PayDemo({ t, money }: { t: number; money: Money }) {
         <div className="dm-rail" style={{ opacity: ramp(t, 100, 700) }}>
           <div className="dm-band" style={{ left: `${41 - 22 * band}%`, width: `${44 * band}%` }} />
           <div className={'dm-pin you' + on(t, 2500)} style={{ left: '4%' }}><b>You</b><span>{P.you}</span></div>
-          <div className={'dm-pin fair' + on(t, 3100)} style={{ left: '43%' }}><b>Your resume</b><span>{P.fair}</span></div>
+          <div className={'dm-pin fair' + on(t, 3100)} style={{ left: '43%' }}><b>Your skills</b><span>{P.fair}</span></div>
         </div>
         <div className="dm-rail-scale"><span>{P.lo}</span><span>{P.hi}</span></div>
         <div className={'dm-band-label' + on(t, 2000)}>{P.band}</div>
@@ -80,7 +80,7 @@ export function PayDemo({ t, money }: { t: number; money: Money }) {
       <div className={'dm-gap' + on(t, 3700)}>
         <span>You could be earning</span>
         <b>{P.unit(gap)} more a year</b>
-        <p>Your resume points to the middle of the market for your level. Your current pay sits near the bottom.</p>
+        <p>Your skills point to the middle of the market for your level. Your current pay sits near the bottom.</p>
       </div>
     </div>
   )
