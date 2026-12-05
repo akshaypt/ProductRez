@@ -31,6 +31,11 @@ const THEME = {
 }
 const okOrigin = (o: string) => /^https:\/\/(www\.)?productrez\.com$|^https:\/\/productrez(-app)?(-[a-z0-9-]+)?\.vercel\.app$|^http:\/\/localhost:\d+$/.test(o)
 
+/** Keeps the reason a checkout failed where the team can read it (function logs are not always at hand). Never throws. */
+async function logFailure(admin: any, row: { user_id: string; mode: string; plan: string; stage: string; status: number | null; detail: string }) {
+  try { await admin.from('checkout_errors').insert({ ...row, detail: row.detail.slice(0, 1000) }) } catch { /* ignore */ }
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(req) })
   // the pricing page pings this when it opens, so the function is already running when someone clicks a plan
@@ -67,7 +72,10 @@ Deno.serve(async (req) => {
 
   let productId: string
   try { productId = await ensureProduct(mode, tier, geo.currency, amount) }
-  catch (e) { return json(req, { error: 'dodo_error', detail: String(e).slice(0, 300) }, 502) }
+  catch (e) {
+    await logFailure(admin, { user_id: user.id, mode, plan, stage: 'product', status: null, detail: String(e) })
+    return json(req, { error: 'dodo_error', detail: String(e).slice(0, 300) }, 502)
+  }
   lap('product')
 
   const origin = req.headers.get('origin') ?? ''
@@ -97,7 +105,10 @@ Deno.serve(async (req) => {
     r = await dodo('/checkouts', { method: 'POST', body: plain })
   }
   lap('dodo')
-  if (!r.ok || !r.data?.checkout_url) return json(req, { error: 'dodo_error', detail: r.text?.slice(0, 300) }, 502)
+  if (!r.ok || !r.data?.checkout_url) {
+    await logFailure(admin, { user_id: user.id, mode, plan, stage: 'checkout', status: r.status, detail: r.text ?? '' })
+    return json(req, { error: 'dodo_error', detail: r.text?.slice(0, 300) }, 502)
+  }
 
   await admin.from('payments').insert({
     user_id: user.id, plan, price_tier: tier, amount_paise: amount, expected_amount: amount, currency: geo.currency,
