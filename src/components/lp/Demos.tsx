@@ -190,7 +190,7 @@ export function DemoPlayer({ features, onPick }: { features: Feature[]; onPick?:
   // keep the active pill in view on narrow screens without moving the page
   useEffect(() => {
     const row = pills.current, pill = row?.children[i] as HTMLElement | undefined
-    if (row && pill && row.scrollWidth > row.clientWidth) row.scrollTo({ left: pill.offsetLeft - 16, behavior: 'smooth' })
+    if (row && pill && row.scrollWidth > row.clientWidth) row.scrollTo({ left: pill.offsetLeft - 20, behavior: 'smooth' })
   }, [i])
 
   useEffect(() => {

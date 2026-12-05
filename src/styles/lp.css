@@ -547,3 +547,27 @@
 }
 @media (prefers-reduced-motion: reduce) { .lp-card { animation: none; } .caret { animation: none; } .dm * { transition: none !important; } }
 .lp-plan-note { margin-top: 20px; text-align: center; font-size: 14px; color: var(--ink-3); }
+
+/* phone polish */
+@media (max-width: 640px) {
+  .lp-wrap { padding: 0 20px; }
+  .lp-hero { padding: 28px 0 48px; }
+  .lp-show { margin-top: 4px; }
+  .lp-show .lp-paper, .lp-show .c-job { display: none; }
+  .lp-card { padding: 16px 18px; border-radius: 16px; }
+  .c-score .c-score-body { grid-template-columns: 84px 1fr; gap: 18px; }
+  .c-ring { width: 84px; height: 84px; }
+  .c-dims > div { grid-template-columns: 74px 1fr; font-size: 12.5px; }
+  .lp-sec { padding: 56px 0; }
+  .lp-head.center { text-align: left; }
+  .lp-head.center h2, .lp-head.center p { margin-left: 0; margin-right: 0; }
+  .lp-head h2 { font-size: 28px; }
+  .dp-pills { margin: 0 -20px; padding: 2px 20px 6px; scroll-padding: 0 20px; }
+  .dp-pills button { height: 38px; padding: 0 14px; font-size: 13.5px; }
+  .dp-m-copy { margin: 18px 0 16px; min-height: 0; }
+  .dp-m-copy .dp-title { font-size: 21px; }
+  .dp-stage { background: none; border: 0; padding: 0; border-radius: 0; place-items: start stretch; }
+  .dp-slot { place-items: start stretch; }
+  .dm { max-width: none; }
+  .lp-plan-note { padding: 0 8px; }
+}
