@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { GAuth, GScan, GToast } from '../g/shared'
 import { COMPANIES, CURRENCIES, currencyLabel, LEVELS, TRACKS } from '../../lib/g/data'
@@ -180,12 +180,19 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
                 <span className="lp-mark good" style={{ top: '52.1%', height: '2.8%' }} />
               </div></div>
               <div className="lp-card c-score">
-                <div className="k">Resume Score</div>
-                <div className="v">78<small> / 100</small></div>
-                <div className="s">3 fixes away from 92</div>
+                <div className="k">Resume Score<span className="c-tag">Senior PM</span></div>
+                <div className="c-score-body">
+                  <div className="c-ring" style={{ '--p': 78 } as CSSProperties}><b>78</b><span>/100</span></div>
+                  <div className="c-dims">
+                    {([['Impact', 64], ['PM craft', 82], ['Ownership', 76], ['ATS ready', 94]] as const).map(([k, v]) => (
+                      <div key={k}><span>{k}</span><i><b style={{ width: `${v}%` }} className={v < 70 ? 'lo' : ''} /></i></div>
+                    ))}
+                  </div>
+                </div>
+                <div className="c-score-foot"><span>3 fixes</span> lift you to <b>92</b></div>
               </div>
               <div className="lp-card c-pay">
-                <div className="k">Salary check<span className="c-pay-role">Senior PM</span></div>
+                <div className="k">Salary check<span className="c-tag">Senior PM</span></div>
                 <div className="c-pay-gap">
                   <span>You could be earning</span>
                   <div className="v green">{money === 'USD' ? '+$45k' : '+₹9L'}<small>more a year</small></div>
