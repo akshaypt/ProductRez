@@ -107,6 +107,8 @@ Deno.serve(async (req) => {
   lap('dodo')
   if (!r.ok || !r.data?.checkout_url) {
     await logFailure(admin, { user_id: user.id, mode, plan, stage: 'checkout', status: r.status, detail: r.text ?? '' })
+    // Dodo has not switched the account on for live payments yet: say checkout is paused, not that something broke
+    if (r.status === 403 && /MERCHANT_NOT_LIVE/.test(r.text ?? '')) return json(req, { error: 'payments_not_configured' }, 503)
     return json(req, { error: 'dodo_error', detail: r.text?.slice(0, 300) }, 502)
   }
 
