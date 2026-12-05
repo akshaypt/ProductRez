@@ -58,7 +58,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   const toUpload = (placement: string) => (e: React.MouseEvent) => {
     e.preventDefault(); cta('check_resume', placement)
     document.getElementById('top')?.scrollIntoView({ behavior: 'smooth' })
-    setTimeout(() => { L.nudgeOnly(); if (!L.loaded) file.current?.focus() }, 300)
+    setTimeout(() => { L.nudgeOnly(); if (!L.loaded) box.current?.querySelector<HTMLElement>('.lp-drop')?.focus({ preventScroll: true }) }, 300)
   }
 
   const pick = (id: 'level' | 'track' | 'company' | 'currency', label: string, opts: { label: string }[]) => {
