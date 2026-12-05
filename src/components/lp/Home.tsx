@@ -131,7 +131,6 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
             <a href="#features" onClick={go('builder')}>Resume Builder</a>
             <a href="#features" onClick={go('jobs')}>Jobs</a>
             <a href="#library">PM Library</a>
-            <Link to="/pricing">Pricing</Link>
           </nav>
           <div className="lp-nav-end">
             <button type="button" className="lp-icon-btn hide-sm" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} /></button>
@@ -289,8 +288,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
         <div className="lp-wrap">
           <div className="lp-foot-grid">
             <div><Logo size={26} /><p className="about">Resume, salary and job tools built only for product managers.</p></div>
-            <div><h4>Product</h4><ul><li><a href="#features" onClick={go('score')}>Resume Score</a></li><li><a href="#features" onClick={go('pay')}>Salary Check</a></li><li><a href="#features" onClick={go('builder')}>Resume Builder</a></li><li><a href="#features" onClick={go('jobs')}>Early Access Jobs</a></li><li><Link to="/pricing">Pricing</Link></li></ul></div>
-            <div><h4>Learn</h4><ul><li><Link to="/learn">PM Library</Link></li><li><Link to="/methodology">How scoring works</Link></li></ul></div>
+            <div><h4>Product</h4><ul><li><a href="#features" onClick={go('score')}>Resume Score</a></li><li><a href="#features" onClick={go('pay')}>Salary Check</a></li><li><a href="#features" onClick={go('builder')}>Resume Builder</a></li><li><a href="#features" onClick={go('jobs')}>Early Access Jobs</a></li><li><Link to="/learn">PM Library</Link></li></ul></div>
             <div><h4>Company</h4><ul><li><a href={`mailto:${CONTACT_EMAIL}`}>Contact</a></li><li><Link to="/privacy">Privacy</Link></li><li><Link to="/terms">Terms</Link></li></ul></div>
           </div>
           <div className="lp-foot-base">© {new Date().getFullYear()} ProductRez</div>
