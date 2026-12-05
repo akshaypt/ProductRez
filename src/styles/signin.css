@@ -97,3 +97,37 @@
 @keyframes siSheet { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .si-overlay, .si-card, .si-done-ico { animation: none; } }
 .si-card:focus { outline: none; }
+
+/* ---------- first-run setup ---------- */
+.ob-card { max-width: 480px; padding-top: 40px; }
+.ob-card:focus { outline: none; }
+.ob-skip { position: absolute; top: 14px; right: 14px; height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--si-ink-2); font: inherit; font-size: 14px; font-weight: 550; cursor: pointer; }
+.ob-skip:hover { background: var(--si-soft); color: var(--si-ink); }
+.ob-head { margin-bottom: 22px; }
+.ob-head h2 { font-size: 24px; }
+.ob-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ob-opt { position: relative; display: grid; gap: 14px; justify-items: start; text-align: left; padding: 16px; border-radius: 14px; border: 1.5px solid var(--si-line-2); background: var(--si-field); color: var(--si-ink); font: inherit; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s, transform .1s; }
+.ob-opt:hover:not(.on) { border-color: var(--si-ink-3); }
+.ob-opt:active { transform: scale(.98); }
+.ob-opt:focus-visible { outline: 2px solid var(--si-brand); outline-offset: 2px; }
+.ob-opt.on { border-color: var(--si-brand); background: color-mix(in srgb, var(--si-brand) 8%, var(--si-field)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--si-brand) 16%, transparent); }
+.ob-bars { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+.ob-bars i { width: 5px; border-radius: 2px; background: var(--si-line-2); }
+.ob-bars i:nth-child(1) { height: 7px; } .ob-bars i:nth-child(2) { height: 10px; } .ob-bars i:nth-child(3) { height: 14px; } .ob-bars i:nth-child(4) { height: 18px; }
+.ob-bars i.f { background: var(--si-ink-3); }
+.ob-opt.on .ob-bars i.f { background: var(--si-brand); }
+.ob-txt { display: grid; gap: 2px; }
+.ob-txt b { font-size: 15.5px; font-weight: 600; }
+.ob-txt span { font-size: 13.5px; color: var(--si-ink-3); }
+.ob-tick { position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--si-line-2); color: transparent; transition: background .15s, border-color .15s, color .15s; }
+.ob-opt.on .ob-tick { background: var(--si-brand); border-color: var(--si-brand); color: #fff; }
+.ob-go { margin-top: 20px; }
+@media (hover: none) { .ob-opt:hover:not(.on) { border-color: var(--si-line-2); } }
+@media (max-width: 520px) {
+  .ob-card { padding-top: 52px; }
+  .ob-skip { top: 10px; right: 10px; }
+  .ob-head h2 { font-size: 22px; }
+  .ob-opts { grid-template-columns: 1fr; gap: 8px; }
+  .ob-opt { grid-template-columns: auto 1fr; align-items: center; gap: 14px; padding: 14px 44px 14px 16px; }
+  .ob-tick { top: 50%; transform: translateY(-50%); right: 14px; }
+}
