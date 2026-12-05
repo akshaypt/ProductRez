@@ -7,7 +7,7 @@ import { saveHandoffFromAnalysis } from '../../lib/g/handoff'
 import { WhyPicks } from '../WhyPicks'
 import { Logo } from '../Logo'
 import { track, type Events } from '../../lib/analytics'
-import { formatMoney, priceOf, sixMonthSaving, usePricing } from '../../lib/pricing'
+import { usePricing } from '../../lib/pricing'
 import { useApp } from '../../state/app'
 import { CONTACT_EMAIL } from '../../data/site'
 import { BuilderDemo, DemoPlayer, JobsDemo, PayDemo, ScoreDemo, type Feature } from './Demos'
@@ -115,7 +115,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
             <a href="#features" onClick={() => go('builder')}>Resume Builder</a>
             <a href="#features" onClick={() => go('jobs')}>Jobs</a>
             <a href="#library">PM Library</a>
-            <a href="#pricing">Pricing</a>
+            <Link to="/pricing">Pricing</Link>
           </nav>
           <div className="lp-nav-end">
             <button type="button" className="lp-icon-btn hide-sm" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} /></button>
@@ -125,7 +125,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
           </div>
         </div>
         <div className={'lp-sheet' + (sheet ? ' open' : '')}>
-          {[['#features', 'Features'], ['#library', 'PM Library'], ['#pricing', 'Pricing'], ['#faq', 'Questions']].map(([h, t]) => <a key={h} href={h} onClick={() => setSheet(false)}>{t}</a>)}
+          {[['#features', 'Features'], ['#library', 'PM Library'], ['#faq', 'Questions']].map(([h, t]) => <a key={h} href={h} onClick={() => setSheet(false)}>{t}</a>)}
           <button type="button" className="lp-btn quiet" onClick={() => { setSheet(false); openAuthTo('/score', 'menu') }}>Sign in</button>
         </div>
       </header>
@@ -251,43 +251,8 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
           </div>
         </section>
 
-        <section className="lp-sec lp-alt" id="pricing">
-          <div className="lp-wrap">
-            <div className="lp-head center"><h2>Start free. Go Pro when you start applying.</h2><p>Pay once. Nothing renews on its own.</p></div>
-            <div className="lp-plans">
-              <div className="lp-plan">
-                <h3>Free</h3>
-                <div className="lp-price"><b>{p ? formatMoney(0, p.currency) : '\u00a0'}</b></div>
-                <p className="lp-plan-cap">Resume Score, salary check and the full PM Library. No card needed.</p>
-                <a href="#top" className="lp-btn quiet" onClick={toUpload('pricing_free')}>Start free</a>
-              </div>
-              {([
-                ['month', '1 month', null, '30 days of Pro'],
-                ['six_months', '6 months', p ? `Save ${sixMonthSaving(p)}%` : null, '182 days of Pro'],
-                ['lifetime', 'Lifetime', p?.launch.active ? 'Launch price' : 'Best value', 'Pay once, keep Pro forever'],
-              ] as const).map(([id, name, chip, cap]) => (
-                <div key={id} className={'lp-plan' + (id === 'lifetime' ? ' pro' : '')}>
-                  <h3>{name}{chip && <span className={'lp-chip' + (id === 'lifetime' ? ' hot' : '')}>{chip}</span>}</h3>
-                  <div className="lp-price">
-                    <b>{p ? formatMoney(priceOf(p, id), p.currency) : '\u00a0'}</b>
-                    {id === 'lifetime' && p?.launch.active && <s>{formatMoney(p.prices.lifetime, p.currency)}</s>}
-                  </div>
-                  <p className="lp-plan-cap">{id === 'lifetime' && p?.launch.active ? `Launch price for the first ${p.launch.seats} members` : cap}</p>
-                  <Link to="/pricing" className={'lp-btn ' + (id === 'lifetime' ? 'primary' : 'quiet')} onClick={() => cta('pricing', 'pricing')}>Choose</Link>
-                </div>
-              ))}
-            </div>
-            <div className="lp-pro-incl">
-              <b>Every Pro plan includes</b>
-              <span><I n="check" />Unlimited resume and salary checks</span>
-              <span><I n="check" />Resume Builder and 7 templates</span>
-              <span><I n="check" />Early Access Jobs, ranked for your resume</span>
-            </div>
-            {p?.refundDays ? <p className="lp-plan-note">Full refund within {p.refundDays} days on any plan.</p> : null}
-          </div>
-        </section>
 
-        <section className="lp-sec" id="faq">
+        <section className="lp-sec lp-alt" id="faq">
           <div className="lp-wrap">
             <div className="lp-head center"><h2>Questions, answered</h2></div>
             <div className="lp-faq">
