@@ -2,7 +2,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { ResumeData, ScoreInput, ScoreReport } from '@scoring'
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../env'
 import type { PricingFeed } from '../pricing'
-import { ApiError, type Api, type AppUser, type BuildOpts, type Entitlement, type Job, type LatestScan, type PlanId, type Progress, type StoredResume } from '../types'
+import { ApiError, type Api, type AccountSetup, type AppUser, type BuildOpts, type Entitlement, type Job, type LatestScan, type PlanId, type Progress, type StoredResume } from '../types'
 
 /** The colour mode the page is showing, so the checkout opens in the same one. */
 const pageTheme = (): 'light' | 'dark' => {
@@ -13,7 +13,8 @@ const pageTheme = (): 'light' | 'dark' => {
 
 export function createSupabaseApi(): Api {
   const sb: SupabaseClient = createClient(SUPABASE_URL!, SUPABASE_ANON_KEY!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
-  const toUser = (u: { id: string; email?: string | null; created_at?: string } | null | undefined): AppUser | null => (u ? { id: u.id, email: u.email ?? '', createdAt: u.created_at } : null)
+  const toUser = (u: { id: string; email?: string | null; created_at?: string; user_metadata?: { setup?: AccountSetup } } | null | undefined): AppUser | null =>
+    (u ? { id: u.id, email: u.email ?? '', createdAt: u.created_at, setup: u.user_metadata?.setup } : null)
 
   async function uid(): Promise<string> {
     const { data } = await sb.auth.getUser()
@@ -76,6 +77,9 @@ export function createSupabaseApi(): Api {
     async getUser() {
       const { data } = await sb.auth.getSession()
       return toUser(data.session?.user)
+    },
+    async saveSetup(setup) {
+      await sb.auth.updateUser({ data: { setup } })
     },
     onAuthChange(cb) {
       const { data } = sb.auth.onAuthStateChange((_e, session) => cb(toUser(session?.user)))

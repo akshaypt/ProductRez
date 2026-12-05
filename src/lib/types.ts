@@ -8,6 +8,13 @@ export interface AppUser {
   email: string
   /** When the account was created (ISO). Missing in the demo build. */
   createdAt?: string
+  /** First-run setup, saved on the account so it is asked once per person, not once per browser. */
+  setup?: AccountSetup
+}
+export interface AccountSetup {
+  onboarded: boolean
+  stage?: 'apm' | 'pm' | 'senior' | 'lead'
+  currency?: 'INR' | 'USD' | null
 }
 export interface Entitlement {
   active: boolean
@@ -126,6 +133,8 @@ export interface Api {
   mode: 'supabase' | 'demo'
   getUser(): Promise<AppUser | null>
   onAuthChange(cb: (u: AppUser | null) => void): () => void
+  /** Marks first-run setup as done on the account, with what it settled. */
+  saveSetup(s: AccountSetup): Promise<void>
   sendCode(email: string): Promise<void>
   verifyCode(email: string, code: string): Promise<void>
   signInWithGoogle(): Promise<void>

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { getApi } from '../lib/api'
-import type { Api, AppUser, Entitlement } from '../lib/types'
+import type { AccountSetup, Api, AppUser, Entitlement } from '../lib/types'
 import { currencyForMarket, store, type Currency } from '../lib/util'
 import { stageFor, takeHandoff } from '../lib/g/handoff'
 import { anonId } from '../lib/g/collect'
@@ -30,7 +30,14 @@ interface Ctx {
   authReason: string
   toast: (msg: string, kind?: 'ok' | 'err') => void
   toasts: { id: number; msg: string; kind: 'ok' | 'err' }[]
+  /** True only for a new account that has not been through setup and gave us nothing to set it up from. */
+  needsOnboarding: boolean
+  /** Finish setup: saved on the account so it is never asked again, on any device. */
+  finishOnboarding: (s: Omit<AccountSetup, 'onboarded'>) => void
 }
+
+// An account older than this predates per-account setup (or set up on another device before it existed): treat it as done.
+const NEW_ACCOUNT_MS = 24 * 60 * 60_000
 
 const NONE: Entitlement = { active: false, plan: 'none', expiresAt: null }
 const AppCtx = createContext<Ctx>(null as unknown as Ctx)
@@ -44,6 +51,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [authOpen, setAuthOpen] = useState(false)
   const [authReason, setAuthReason] = useState('')
   const [toasts, setToasts] = useState<Ctx['toasts']>([])
+  const [needsOnboarding, setNeedsOnboarding] = useState(false)
   const [prefs, setPrefsState] = useState<Prefs>(() => {
     const { region: _old, ...saved } = store.get<Partial<Prefs> & { region?: string }>('pr.prefs', {})
     const stage = (saved.stage as string) === 'aspiring' ? 'apm' : saved.stage // older saves had 'aspiring'
@@ -69,21 +77,56 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [prefs.theme])
 
   // Someone who was scored on the landing page and then signs in has already told us their level, focus and market,
-  // and we have their resume. Keep that check against the account (one per account, a new upload replaces it) and, for a
-  // first-time user, complete setup and seed the Writer instead of asking again. Returning users keep their settings.
-  const applyHandoff = useCallback((a: Api) => {
+  // and we have their resume. Keep that check against the account (one per account, a new upload replaces it) and seed the
+  // Writer. Returns what setup can be completed from it, if anything.
+  const applyHandoff = useCallback((a: Api): Omit<AccountSetup, 'onboarded'> | null => {
     // Attach this browser's earlier resume checks to the account that just signed in.
     setTimeout(() => { if (store.get<string | null>('pr.anon', null)) a.collectResume({ anonId: anonId(), link: true }).catch(() => {}) }, 0)
     const h = takeHandoff()
-    if (!h) return
+    if (!h) return null
     // Deferred: supabase-js can deadlock if you call it from inside its own auth-change callback.
     setTimeout(() => a.saveLatestScan({ fileName: h.fileName, picks: { level: h.level, track: h.track, company: h.company }, report: h.report }).catch(() => {}), 0)
-    const saved = store.get<Prefs | null>('pr.prefs', null)
-    if (saved?.onboarded) return
-    setPrefs({ stage: stageFor(h.level), currency: currencyForMarket(h.market), onboarded: true })
     store.set('pr.target', { level: h.level, track: h.track, company: h.company })
     import('@scoring').then(({ parseResume }) => store.set('pr.writer.import', parseResume(h.text).data)).catch(() => {})
+    return { stage: stageFor(h.level), currency: currencyForMarket(h.market) }
+  }, [])
+
+  // Onboarding is asked once per person: never after a resume check (we already know the answers), never for an account
+  // that has done it on any device, never for an account that existed before this rule. Everyone else sees it once.
+  const reconcileSetup = useCallback((a: Api, u: AppUser | null, fromResume: Omit<AccountSetup, 'onboarded'> | null) => {
+    if (!u) { setNeedsOnboarding(false); return }
+    const save = (x: Omit<AccountSetup, 'onboarded'>) => setTimeout(() => a.saveSetup({ onboarded: true, ...x }).catch(() => {}), 0)
+    if (u.setup?.onboarded) {
+      // done before, maybe elsewhere: bring this device in line, unless a fresh resume check just told us more
+      const x = fromResume ?? { stage: u.setup.stage, currency: u.setup.currency }
+      setPrefs({ ...(x.stage ? { stage: x.stage } : {}), ...(x.currency ? { currency: x.currency } : {}), onboarded: true })
+      if (fromResume) save(fromResume)
+      setNeedsOnboarding(false)
+      return
+    }
+    if (fromResume) {
+      setPrefs({ stage: fromResume.stage!, currency: fromResume.currency ?? null, onboarded: true })
+      save(fromResume)
+      setNeedsOnboarding(false)
+      return
+    }
+    const old = u.createdAt ? Date.now() - Date.parse(u.createdAt) > NEW_ACCOUNT_MS : false
+    const doneHere = store.get<string[]>('pr.onboarded', []).includes(u.id)
+    if (old || doneHere) {
+      const cur = store.get<Partial<Prefs>>('pr.prefs', {})
+      save({ stage: cur.stage, currency: cur.currency ?? null })
+      setNeedsOnboarding(false)
+      return
+    }
+    setNeedsOnboarding(true)
   }, [setPrefs])
+
+  const finishOnboarding = useCallback((x: Omit<AccountSetup, 'onboarded'>) => {
+    setPrefs({ ...(x.stage ? { stage: x.stage } : {}), ...(x.currency ? { currency: x.currency } : {}), onboarded: true })
+    setNeedsOnboarding(false)
+    if (user) store.set('pr.onboarded', [...store.get<string[]>('pr.onboarded', []).filter((i) => i !== user.id), user.id])
+    api?.saveSetup({ onboarded: true, ...x }).catch(() => {})
+  }, [api, user, setPrefs])
 
   const loadEnt = useCallback(async (a: Api, u: AppUser | null) => {
     const e = u ? await a.getEntitlement().catch(() => NONE) : NONE
@@ -99,7 +142,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!alive) return
       setApi(a)
       const u = await a.getUser()
-      if (u) applyHandoff(a)
+      reconcileSetup(a, u, u ? applyHandoff(a) : null)
       // already signed in when the page loaded: tie this visit to the account, no sign-in event
       if (u) identify(u.id, { email: u.email, created_at: u.createdAt })
       setUser(u)
@@ -121,7 +164,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           track('signed_out')
           resetAnalytics()
         }
-        if (nu) applyHandoff(a)
+        reconcileSetup(a, nu, nu ? applyHandoff(a) : null)
         setUser(nu)
         await loadEnt(a, nu)
       })
@@ -130,7 +173,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       alive = false
       off()
     }
-  }, [loadEnt, applyHandoff])
+  }, [loadEnt, applyHandoff, reconcileSetup])
 
   const refresh = useCallback(async () => {
     if (api) await loadEnt(api, await api.getUser())
@@ -169,8 +212,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       closeAuth: () => setAuthOpen(false),
       toast,
       toasts,
+      needsOnboarding,
+      finishOnboarding,
     }),
-    [api, ready, user, ent, refresh, resyncUser, prefs, setPrefs, authOpen, authReason, toast, toasts],
+    [api, ready, user, ent, refresh, resyncUser, prefs, setPrefs, authOpen, authReason, toast, toasts, needsOnboarding, finishOnboarding],
   )
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>
 }

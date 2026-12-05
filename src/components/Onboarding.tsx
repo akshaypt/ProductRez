@@ -13,11 +13,11 @@ const HINT: Record<Prefs['stage'], string> = {
 const STAGES: { id: Prefs['stage']; t: string; d: string }[] = LEVELS.map((l) => ({ id: l.v, t: l.label, d: HINT[l.v] }))
 
 export function Onboarding() {
-  const { user, prefs, setPrefs } = useApp()
+  const { user, prefs, needsOnboarding, finishOnboarding } = useApp()
   const [stage, setStage] = useState<Prefs['stage']>(prefs.stage)
   const [currency, setCurrency] = useState<Prefs['currency']>(prefs.currency)
-  const trap = useFocusTrap<HTMLDivElement>(!!user && !prefs.onboarded)
-  if (!user || prefs.onboarded) return null
+  const trap = useFocusTrap<HTMLDivElement>(!!user && needsOnboarding)
+  if (!user || !needsOnboarding) return null
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label="Personalise ProductRez">
       <div className="card modal wide" ref={trap}>
@@ -47,10 +47,10 @@ export function Onboarding() {
             </div>
             <span className="faint" style={{ fontSize: '0.85rem' }}>Optional. If you skip it, we read it from your resume. Change it any time in Account.</span>
           </div>
-          <button className="btn lg block" onClick={() => { track('onboarding_completed', { stage, currency }); setPrefs({ stage, currency, onboarded: true }) }}>
+          <button className="btn lg block" onClick={() => { track('onboarding_completed', { stage, currency }); finishOnboarding({ stage, currency }) }}>
             Start
           </button>
-          <button className="btn ghost block" onClick={() => { track('onboarding_completed', { stage: 'skipped', currency: null }); setPrefs({ onboarded: true }) }}>
+          <button className="btn ghost block" onClick={() => { track('onboarding_completed', { stage: 'skipped', currency: null }); finishOnboarding({}) }}>
             Skip for now
           </button>
         </div>

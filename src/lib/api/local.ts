@@ -62,6 +62,10 @@ export function createLocalApi(): Api {
     async getUser() {
       return read<AppUser | null>(K.user, null)
     },
+    async saveSetup(setup) {
+      const u = read<AppUser | null>(K.user, null)
+      if (u) write(K.user, { ...u, setup })
+    },
     onAuthChange(cb) {
       listeners.add(cb)
       return () => listeners.delete(cb)
