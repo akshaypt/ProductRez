@@ -243,7 +243,6 @@ export default function Score() {
           {loaded && (
             <div className="up-cta">
               <button className="btn lg up-go" onClick={run} disabled={phase !== 'idle'}>Review my resume</button>
-              <p className="up-legal">By reviewing you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>.</p>
             </div>
           )}
           {!saved && !loaded && (
