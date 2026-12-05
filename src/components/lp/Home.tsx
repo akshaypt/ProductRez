@@ -227,7 +227,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
 
         <section className="lp-proof" aria-label="ProductRez in numbers">
           <div className="lp-wrap lp-proof-in">
-            <div><b>900+</b><span>product companies watched for new PM roles</span></div>
+            <div><b>900+</b><span>product companies</span></div>
             <div><b>Every level</b><span>PM salary bands from APM to Group PM</span></div>
             <div><b>7</b><span>ATS-ready templates designed for PMs</span></div>
             <div><b>60+</b><span>free resources in the PM Library</span></div>
