@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import '../../styles/signin.css'
 import { useApp } from '../../state/app'
 import { useFocusTrap } from '../../lib/useFocusTrap'
@@ -177,12 +178,14 @@ export function SignInDialog({ open, onClose, onDone, theme, title = 'Sign in to
     )
   }
 
-  return (
+  // Rendered at the top of the page so the styles of whatever opened it never leak in.
+  return createPortal(
     <div className="si-overlay" data-theme={th} role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose() }}>
       <div className="si-card" ref={trap} role="dialog" aria-modal="true" aria-label="Sign in">
         {s.step !== 'done' && <button type="button" className="si-close" onClick={onClose} disabled={busy} aria-label="Close"><Ico d={P.x} s={16} /></button>}
         {body}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

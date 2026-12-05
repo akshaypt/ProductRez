@@ -61,21 +61,24 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
     setTimeout(() => { L.nudgeOnly(); if (!L.loaded) file.current?.focus() }, 300)
   }
 
-  const pick = (id: 'level' | 'track' | 'company' | 'currency', placeholder: string, opts: { label: string }[]) => {
+  const pick = (id: 'level' | 'track' | 'company' | 'currency', label: string, opts: { label: string }[]) => {
     const val = id === 'currency' ? currencyLabel(L.picks.currency) : L.picks[id]
+    const auto = id !== 'currency' && !!L.auto && !!L.picks[id] && L.auto[id] === L.picks[id]
     return (
-      <span className="lp-pick">
-        <button type="button" className={val ? '' : 'empty'} aria-haspopup="listbox" aria-expanded={menu === id} onClick={(e) => { e.stopPropagation(); setMenu(menu === id ? null : id) }}>
-          {val ?? placeholder}<I n="down" s={13} />
+      <div className={'lp-tile' + (menu === id ? ' open' : '') + (val ? '' : ' empty')}>
+        <button type="button" aria-haspopup="listbox" aria-expanded={menu === id} aria-label={`${label}: ${val ?? 'not set'}`} onClick={(e) => { e.stopPropagation(); setMenu(menu === id ? null : id) }}>
+          <span className="lp-tile-k">{label}{auto && <span className="lp-tile-auto" title="Filled in from your resume"><I n="spark" s={10} /></span>}</span>
+          <span className="lp-tile-v">{val ?? 'Choose'}<I n="down" s={14} /></span>
         </button>
-        <span className={'lp-pick-menu' + (menu === id ? ' open' : '')} role="listbox">
+        <span className={'lp-pick-menu' + (menu === id ? ' open' : '')} role="listbox" aria-label={label}>
           {opts.map((o) => (
-            <button type="button" role="option" aria-selected={val === o.label} key={o.label} onClick={(e) => { e.stopPropagation(); id === 'currency' ? L.setCurrency(CURRENCIES.find((c) => c.label === o.label)!.v) : L.setPicks({ ...L.picks, [id]: o.label }); setMenu(null) }}>{o.label}</button>
+            <button type="button" role="option" aria-selected={val === o.label} key={o.label} onClick={(e) => { e.stopPropagation(); id === 'currency' ? L.setCurrency(CURRENCIES.find((c) => c.label === o.label)!.v) : L.setPicks({ ...L.picks, [id]: o.label }); setMenu(null) }}>{o.label}{val === o.label && <I n="check" s={14} />}</button>
           ))}
         </span>
-      </span>
+      </div>
     )
   }
+
 
   const money = p?.currency === 'USD' ? 'USD' : 'INR'
   const features: Feature[] = useMemo(() => [
@@ -119,31 +122,53 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
               <h1>Turn your resume into PM interviews.</h1>
               <p className="lede">See it the way PM hiring managers do, find out what your skills should pay, and apply to early PM roles before everyone else. Free, in 30 seconds.</p>
 
-              <div ref={box} className={'lp-upload' + (over ? ' over' : '') + (L.loaded ? '' : ' idle')}
+              <div ref={box} className={'lp-upload' + (over ? ' over' : '') + (L.loaded ? ' has-file' : ' idle')}
                 onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
                 onDrop={(e) => { e.preventDefault(); setOver(false); L.onFile(e.dataTransfer.files[0]) }}>
                 <svg className="lp-ants" aria-hidden="true"><rect x="1" y="1" rx="15" ry="15" /></svg>
                 <input ref={file} type="file" className="sr-only" aria-label="Upload your resume" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => { L.onFile(e.target.files?.[0]); e.target.value = '' }} />
-                <div className={'lp-drop' + (L.loaded ? ' loaded' : '')} role="button" tabIndex={0} onClick={() => file.current?.click()} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), file.current?.click())}>
-                  <span className="lp-drop-ico"><I n={L.loaded ? 'check' : 'upload'} s={18} /></span>
-                  <span className="lp-drop-txt"><b>{loadedLabel}</b><span>{loadedSub}</span></span>
-                  {!L.loaded && <span className="lp-btn primary lp-drop-btn" aria-hidden="true"><I n="upload" s={16} />Upload resume</span>}
-                  {L.loaded && <span className="lp-btn quiet sm hide-sm" aria-hidden="true">Replace</span>}
-                </div>
+                {L.loaded ? (
+                  <div className="lp-file">
+                    <span className="lp-file-doc" aria-hidden="true">
+                      <span className="lp-file-lines"><i /><i /><i /><i /></span>
+                      <span className="lp-file-tag">{/\.docx$/i.test(L.loaded.name) ? 'DOCX' : 'PDF'}</span>
+                      <span className="lp-file-ok"><I n="check" s={12} /></span>
+                    </span>
+                    <span className="lp-file-txt">
+                      <b title={L.loaded.name}>{L.loaded.name}</b>
+                      <span><i className="lp-live" aria-hidden="true" />{L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score</span>
+                    </span>
+                    <button type="button" className="lp-file-swap" onClick={() => file.current?.click()} aria-label="Replace resume"><I n="refresh" s={15} /><span>Replace</span></button>
+                  </div>
+                ) : (
+                  <div className="lp-drop" role="button" tabIndex={0} onClick={() => file.current?.click()} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), file.current?.click())}>
+                    <span className="lp-drop-ico"><I n="upload" s={18} /></span>
+                    <span className="lp-drop-txt"><b>{loadedLabel}</b><span>{loadedSub}</span></span>
+                    <span className="lp-btn primary lp-drop-btn" aria-hidden="true"><I n="upload" s={16} />Upload resume</span>
+                  </div>
+                )}
                 {L.fileError && <p className="lp-err" role="alert">{L.fileError}</p>}
                 {L.loaded && (
-                  <>
-                    <div className="lp-calib">
-                      <div className={'lp-hint' + (L.autofilled ? ' ok' : '')}>{L.autofilled ? 'Filled in from your resume. Change anything that is off.' : 'Tell us what you are aiming for.'}</div>
-                      I'm targeting {pick('level', 'level', LEVELS)} roles in {pick('track', 'PM focus', TRACKS)} at {pick('company', 'company type', COMPANIES)}, paid in {pick('currency', 'currency', CURRENCIES)}.
-                      <WhyPicks why={L.why} auto={L.auto} picks={L.picks} />
+                  <div className="lp-setup">
+                    <div className={'lp-setup-head' + (L.autofilled ? ' ok' : '')}>
+                      <span className="lp-setup-ico"><I n={L.autofilled ? 'spark' : 'check'} s={14} /></span>
+                      <span>{L.autofilled ? <><b>We filled this in from your resume.</b> Change anything that’s off.</> : <><b>What are you aiming for?</b> Your score is calibrated to it.</>}</span>
                     </div>
-                    {L.jdOpen && <div className="lp-jd"><textarea aria-label="Job description" placeholder="Paste a job description to see which skills it asks for that your resume does not show." value={L.jd} onChange={(e) => L.setJd(e.target.value)} /></div>}
-                    <div className="lp-upload-foot">
-                      <button type="button" className="lp-btn primary" onClick={L.review}>Review my resume</button>
-                      <button type="button" className="lp-btn quiet" onClick={() => L.setJdOpen(!L.jdOpen)}>{L.jdOpen ? 'Remove job description' : 'Add a job description'}</button>
+                    <div className="lp-tiles">
+                      {pick('level', 'Target level', LEVELS)}
+                      {pick('track', 'PM focus', TRACKS)}
+                      {pick('company', 'Company type', COMPANIES)}
+                      {pick('currency', 'Salary currency', CURRENCIES)}
                     </div>
-                  </>
+                    <WhyPicks why={L.why} auto={L.auto} picks={L.picks} />
+                    <div className={'lp-jdx' + (L.jdOpen ? ' open' : '')}>
+                      <button type="button" className="lp-jdx-toggle" aria-expanded={L.jdOpen} onClick={() => L.setJdOpen(!L.jdOpen)}>
+                        <I n={L.jdOpen ? 'x' : 'plus'} s={14} />{L.jdOpen ? 'Remove job description' : <>Add a job description <span>Optional</span></>}
+                      </button>
+                      {L.jdOpen && <textarea autoFocus aria-label="Job description" placeholder="Paste the job description. We’ll show which skills it asks for that your resume doesn’t show yet." value={L.jd} onChange={(e) => L.setJd(e.target.value)} />}
+                    </div>
+                    <button type="button" className="lp-btn primary lp-go" onClick={L.review}>Review my resume<I n="arrow" s={17} /></button>
+                  </div>
                 )}
               </div>
               <div className="lp-fine">
