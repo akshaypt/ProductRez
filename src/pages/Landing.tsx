@@ -6,6 +6,8 @@ import '../styles/gd.css'
 import '../styles/gm.css'
 import '../styles/g.css'
 import '../styles/scan.css'
+import '../styles/lp.css'
+import { Home } from '../components/lp/Home'
 import { LandingDesktop } from '../components/g/LandingDesktop'
 import { LandingMobile } from '../components/g/LandingMobile'
 import { useMedia, useTheme } from '../lib/g/useLanding'
@@ -40,7 +42,7 @@ function Page({ view }: { view: 'landing' | 'report' }) {
   useEffect(() => {
     // The marketing pages own the whole viewport colour, so keep the browser chrome and overscroll in sync.
     const prev = document.body.style.background
-    document.body.style.background = theme === 'dark' ? '#09090b' : '#fafaf9'
+    document.body.style.background = theme === 'dark' ? (view === 'landing' ? '#0e0f12' : '#09090b') : (view === 'landing' ? '#ffffff' : '#fafaf9')
     return () => { document.body.style.background = prev }
   }, [theme])
   // The marketing page is for people who haven't signed in. Someone who arrives already signed in (a bookmark, the logo
@@ -55,6 +57,7 @@ function Page({ view }: { view: 'landing' | 'report' }) {
   const cls = (mobile ? 'gm' : 'gd') + (view === 'report' ? ' is-report' : '')
   // a saved session is still loading: show the page background, not a flash of the signed-out page
   if (view === 'landing' && (!ready ? hasStoredSession() : !!user && !checked.current) ) return <div className={cls} data-theme={theme} style={{ minHeight: '100vh' }} />
+  if (view === 'landing') return <Home theme={theme} toggleTheme={toggle} mobile={mobile} />
   return (
     <div className={cls} data-theme={theme}>
       {mobile ? <LandingMobile theme={theme} toggleTheme={toggle} view={view} /> : <LandingDesktop theme={theme} toggleTheme={toggle} view={view} />}

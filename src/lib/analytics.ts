@@ -16,7 +16,7 @@ import type { PostHog } from 'posthog-js'
 /** Every custom event and the properties it carries. Adding an event starts here. */
 export interface Events {
   // ---- acquisition: the landing page and the free resume check
-  landing_cta_clicked: { cta: 'check_resume' | 'sign_in' | 'unlock_matches' | 'writer' | 'job_ticket'; placement: string }
+  landing_cta_clicked: { cta: 'check_resume' | 'sign_in' | 'unlock_matches' | 'writer' | 'job_ticket' | 'pricing'; placement: string }
   resume_uploaded: { surface: 'landing' | 'score'; file_type: string; size_kb: number; pages: number | null; autofilled: boolean }
   resume_upload_failed: { surface: 'landing' | 'score'; file_type: string; reason: string }
   resume_pick_changed: { surface: 'landing' | 'score'; field: 'level' | 'track' | 'company' | 'currency'; value: string; was_autofilled: boolean }
