@@ -152,21 +152,20 @@ export type Feature = { id: string; name: string; title: string; body: string; f
 const HOLD = 2200
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Plays each feature's demo in turn while the section is on screen. Choosing one stops the tour on that feature. */
+/** Plays each feature's demo in turn while the section is on screen, then moves to the next. Choosing one jumps there and the tour carries on. */
 export function DemoPlayer({ features, onPick }: { features: Feature[]; onPick?: (id: string) => void }) {
   const [i, setI] = useState(0)
   const [t, setT] = useState(0)
-  // on narrow screens the demos sit inside the list, so moving on by itself would shift the page under the reader's thumb
-  const [auto, setAuto] = useState(() => !(typeof matchMedia === 'function' && matchMedia('(max-width: 1080px)').matches))
   const [seen, setSeen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
-  const st = useRef({ i: 0, t: 0, auto: true })
-  st.current = { i, t, auto }
+  const pills = useRef<HTMLDivElement>(null)
+  const st = useRef({ i: 0, t: 0 })
+  st.current = { i, t }
 
   useEffect(() => {
     const el = ref.current
     if (!el || typeof IntersectionObserver === 'undefined') { setSeen(true); return }
-    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: '-25% 0px -25% 0px' })
+    const io = new IntersectionObserver((es) => setSeen(es[es.length - 1].isIntersecting), { rootMargin: '-20% 0px -20% 0px' })
     io.observe(el)
     return () => io.disconnect()
   }, [])
@@ -179,12 +178,8 @@ export function DemoPlayer({ features, onPick }: { features: Feature[]; onPick?:
     const tick = (now: number) => {
       const dt = Math.min(64, now - last); last = now
       const s = st.current
-      const len = features[s.i].length
-      let nt = s.t + dt
-      if (nt >= len + HOLD) {
-        if (s.auto) { const ni = (s.i + 1) % features.length; setI(ni); setT(0); raf = requestAnimationFrame(tick); return }
-        nt = len + HOLD
-      }
+      const nt = s.t + dt
+      if (nt >= features[s.i].length + HOLD) { setI((s.i + 1) % features.length); setT(0); return }
       setT(nt)
       raf = requestAnimationFrame(tick)
     }
@@ -192,13 +187,19 @@ export function DemoPlayer({ features, onPick }: { features: Feature[]; onPick?:
     return () => cancelAnimationFrame(raf)
   }, [seen, features, i])
 
+  // keep the active pill in view on narrow screens without moving the page
   useEffect(() => {
-    const on = (e: Event) => { const n = features.findIndex((x) => x.id === (e as CustomEvent).detail); if (n >= 0) { setAuto(false); setI(n); setT(0) } }
+    const row = pills.current, pill = row?.children[i] as HTMLElement | undefined
+    if (row && pill && row.scrollWidth > row.clientWidth) row.scrollTo({ left: pill.offsetLeft - 16, behavior: 'smooth' })
+  }, [i])
+
+  useEffect(() => {
+    const on = (e: Event) => { const n = features.findIndex((x) => x.id === (e as CustomEvent).detail); if (n >= 0) { setI(n); setT(0) } }
     window.addEventListener('lp-demo', on)
     return () => window.removeEventListener('lp-demo', on)
   }, [features])
 
-  const pick = (n: number) => { setAuto(false); setI(n); setT(reduced() ? features[n].length : 0); onPick?.(features[n].id) }
+  const pick = (n: number) => { setI(n); setT(reduced() ? features[n].length : 0); onPick?.(features[n].id) }
   const f = features[i]
   const progress = clamp(t / (f.length + HOLD))
 
@@ -207,20 +208,38 @@ export function DemoPlayer({ features, onPick }: { features: Feature[]; onPick?:
       <div className="dp-list" role="tablist" aria-label="Product features">
         {features.map((x, n) => (
           <div key={x.id} className={'dp-item' + (n === i ? ' active' : '')}>
-            <button type="button" role="tab" aria-selected={n === i} aria-controls={`dp-panel-${x.id}`} id={`dp-tab-${x.id}`} onClick={() => pick(n)}>
+            <button type="button" role="tab" aria-selected={n === i} aria-controls="dp-panel" id={`dp-tab-${x.id}`} onClick={() => pick(n)}>
               <span className="dp-name">{x.name}{x.free && <span className="lp-tag">Free</span>}</span>
               <span className="dp-title">{x.title}</span>
             </button>
-            <div className="dp-more" hidden={n !== i}>
-              <p>{x.body}</p>
-              <div className="dp-stage dp-stage-inline" aria-hidden="true">{n === i && x.render(t)}</div>
-            </div>
-            <span className="dp-bar"><i style={{ width: `${n === i ? (auto ? progress : 1) * 100 : 0}%` }} /></span>
+            <div className="dp-more" hidden={n !== i}><p>{x.body}</p></div>
+            <span className="dp-bar"><i style={{ width: `${n === i ? progress * 100 : 0}%` }} /></span>
           </div>
         ))}
       </div>
-      <div className="dp-stage dp-stage-side" role="tabpanel" id={`dp-panel-${f.id}`} aria-labelledby={`dp-tab-${f.id}`}>
-        {f.render(t)}
+
+      <div className="dp-m">
+        <div className="dp-pills" ref={pills} role="tablist" aria-label="Product features">
+          {features.map((x, n) => (
+            <button key={x.id} type="button" role="tab" aria-selected={n === i} className={n === i ? 'on' : ''} onClick={() => pick(n)}>
+              <i style={{ width: `${n === i ? progress * 100 : 0}%` }} />
+              <span>{x.name}</span>
+            </button>
+          ))}
+        </div>
+        <div className="dp-m-copy" aria-live="polite">
+          <span className="dp-name">{f.name}{f.free && <span className="lp-tag">Free</span>}</span>
+          <h3 className="dp-title">{f.title}</h3>
+          <p>{f.body}</p>
+        </div>
+      </div>
+
+      <div className="dp-stage" role="tabpanel" id="dp-panel" aria-labelledby={`dp-tab-${f.id}`}>
+        {features.map((x, n) => (
+          <div key={x.id} className={'dp-slot' + (n === i ? ' on' : '')} aria-hidden={n !== i}>
+            {n === i ? x.render(t) : x.render(x.length)}
+          </div>
+        ))}
       </div>
     </div>
   )
