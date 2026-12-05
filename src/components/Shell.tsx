@@ -8,7 +8,10 @@ import { AuthModal } from './AuthModal'
 import { InstallPrompt } from './InstallPrompt'
 import { Onboarding } from './Onboarding'
 import { CommandPalette } from './CommandPalette'
-import { formatDate } from '../lib/util'
+import { formatDate, hasStoredSession } from '../lib/util'
+import { lazy, Suspense } from 'react'
+
+const LibraryPublic = lazy(() => import('./lp/LibraryPublic'))
 
 const TITLES: Record<string, string> = { '/pricing': 'Plans', '/account': 'Account' }
 
@@ -59,8 +62,11 @@ export function Shell() {
   // The PM Library is the exception: it is free and public.
   const isPublic = loc.pathname.startsWith('/learn')
   const signedOutGate = ready && !user && !isPublic
+  const visitor = !user && (ready || !hasStoredSession())
   const planLabel = ent.active ? (ent.plan === 'lifetime' ? 'Lifetime' : `Pro until ${formatDate(ent.expiresAt)}`) : 'Free plan'
   if (signedOutGate) return <Navigate to="/" replace />
+  // Visitors get the library in the marketing site's frame; signing in swaps to the app frame on the same URL.
+  if (isPublic && visitor) return <Suspense fallback={null}><LibraryPublic /></Suspense>
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>

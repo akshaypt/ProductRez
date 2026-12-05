@@ -5,29 +5,15 @@ import { COMPANIES, CURRENCIES, currencyLabel, LEVELS, TRACKS } from '../../lib/
 import { useLanding, type Theme } from '../../lib/g/useLanding'
 import { saveHandoffFromAnalysis } from '../../lib/g/handoff'
 import { WhyPicks } from '../WhyPicks'
-import { Logo } from '../Logo'
 import { track, type Events } from '../../lib/analytics'
 import { usePricing } from '../../lib/pricing'
 import { useApp } from '../../state/app'
-import { CONTACT_EMAIL } from '../../data/site'
+import { Logo } from '../Logo'
+import { I, MkFoot, MkNav } from './Chrome'
 import { BuilderDemo, DemoPlayer, JobsDemo, PayDemo, ScoreDemo, type Feature } from './Demos'
 
 // The marketing home page. The product is the imagery: a real ProductRez template marked up the way the score reads it,
 // then one section per feature, each showing that feature's own screen.
-
-const P: Record<string, string> = {
-  check: 'M20 6 9 17l-5-5',
-  upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
-  file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',
-  down: 'M6 9l6 6 6-6',
-  moon: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z',
-  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41',
-  menu: 'M4 7h16M4 12h16M4 17h16',
-  x: 'M18 6 6 18M6 6l12 12',
-}
-const I = ({ n, s = 16 }: { n: keyof typeof P; s?: number }) => (
-  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P[n]} /></svg>
-)
 
 const PATHS = [
   { id: 'break-in', weeks: 8, title: 'Break into PM in 8 weeks', blurb: 'For aspiring PMs and career switchers. Learn the job, build proof, then apply.' },
@@ -114,28 +100,17 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
       history.replaceState(null, '', '#features')
     })
   }
+  useEffect(() => {
+    const m = /^#f-(score|pay|builder|jobs)$/.exec(window.location.hash)
+    if (m) { const t = setTimeout(() => go(m[1])(), 350); return () => clearTimeout(t) }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const loadedLabel = L.reading ? 'Reading your resume…' : L.loaded ? L.loaded.name : 'Get your free score'
   const loadedSub = L.reading ? 'It stays in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX · Results in 30s'
 
   return (
     <div className="lp" data-theme={theme}>
       <a href="#main" className="sr-only">Skip to content</a>
-      <header className="lp-nav">
-        <div className="lp-wrap lp-nav-in">
-          <Link to="/" className="brand" aria-label="ProductRez home"><Logo size={28} /></Link>
-          <nav className="lp-nav-links" aria-label="Primary">
-            <a href="#features" onClick={go('score')}>Resume Score</a>
-            <a href="#features" onClick={go('pay')}>Salary Check</a>
-            <a href="#features" onClick={go('builder')}>Resume Builder</a>
-            <a href="#features" onClick={go('jobs')}>Jobs</a>
-            <a href="#library">PM Library</a>
-          </nav>
-          <div className="lp-nav-end">
-            <button type="button" className="lp-icon-btn hide-sm" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} /></button>
-            <button type="button" className="lp-btn dark sm lp-signin" onClick={() => { cta('sign_in', 'nav'); openAuthTo('/score', 'nav') }}>Sign in</button>
-          </div>
-        </div>
-      </header>
+      <MkNav theme={theme} toggleTheme={toggleTheme} go={go} onSignIn={() => { cta('sign_in', 'nav'); openAuthTo('/score', 'nav') }} />
 
       <main id="main">
         <section className="lp-hero" id="top">
@@ -277,29 +252,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
         </section>
       </main>
 
-      <footer className="lp-foot">
-        <div className="lp-wrap">
-          <div className="lp-foot-top">
-            <div className="lp-foot-brand"><Logo size={26} /><p>Resume, salary and job tools built only for product managers.</p></div>
-            <nav className="lp-foot-links" aria-label="Product">
-              <a href="#features" onClick={go('score')}>Resume Score</a>
-              <a href="#features" onClick={go('pay')}>Salary Check</a>
-              <a href="#features" onClick={go('builder')}>Resume Builder</a>
-              <a href="#features" onClick={go('jobs')}>Early Access Jobs</a>
-              <Link to="/learn">PM Library</Link>
-            </nav>
-          </div>
-          <div className="lp-foot-base">
-            <span>© {new Date().getFullYear()} ProductRez</span>
-            <nav aria-label="Company">
-              <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
-              <Link to="/privacy">Privacy</Link>
-              <Link to="/terms">Terms</Link>
-              <button type="button" className="lp-foot-theme" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} s={15} /></button>
-            </nav>
-          </div>
-        </div>
-      </footer>
+      <MkFoot theme={theme} toggleTheme={toggleTheme} go={go} />
 
       {/* the toast, scan and sign-in dialogs keep the look they have across the app */}
       <div className={(mobile ? 'gm' : 'gd') + ' lp-layer'} data-theme={theme}>
