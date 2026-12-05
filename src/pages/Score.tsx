@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useApp } from '../state/app'
 import type { LatestScan } from '../lib/types'
 import { Icon } from '../components/Icon'
+import { NavIcon } from '../components/NavIcon'
 import { ScoreDashboard } from '../components/score/ScoreDashboard'
 import '../styles/score.css'
 import { store } from '../lib/util'
@@ -221,8 +222,8 @@ export default function Score() {
           {!saved && !loaded && (
             <nav className="up-alt" aria-label="Other ways to start">
               <span className="up-alt-h">No resume file on hand?</span>
-              <Link to="/writer" className="up-alt-a"><Icon name="pen" size={18} /><span>Build one from scratch</span>{!ent.active && <em>Pro</em>}<Icon name="arrow" size={16} className="up-alt-go" /></Link>
-              <Link to="/learn" className="up-alt-a"><Icon name="book" size={18} /><span>Browse the PM Library</span><Icon name="arrow" size={16} className="up-alt-go" /></Link>
+              <Link to="/writer" className="up-alt-a"><NavIcon name="builder" size={20} /><span>Build one from scratch</span>{!ent.active && <em>Pro</em>}<Icon name="arrow" size={16} className="up-alt-go" /></Link>
+              <Link to="/learn" className="up-alt-a"><NavIcon name="library" size={20} /><span>Browse the PM Library</span><Icon name="arrow" size={16} className="up-alt-go" /></Link>
             </nav>
           )}
         </div>

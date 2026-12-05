@@ -138,20 +138,17 @@ button { font: inherit; color: inherit; }
 .shell-main { min-width: 0; }
 /* Sidebar: labelled by default (Linear, Notion, Vercel), collapsible to icons; the choice is remembered. */
 .side { position: sticky; top: 0; height: 100dvh; width: 244px; display: flex; flex-direction: column; gap: 2px; padding: 12px 10px; background: var(--bg); border-right: 1px solid var(--border); z-index: 30; transition: width 0.25s var(--ease); overflow: visible; }
-.side-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 40px; padding: 0 2px 0 6px; margin-bottom: 10px; }
+.side-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 40px; padding: 0 2px 0 6px; margin-bottom: 18px; }
 .side-brand { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; min-width: 0; }
 .side-word { display: flex; overflow: hidden; }
 .side-toggle { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--text-3); cursor: pointer; flex: none; }
 .side-toggle:hover { background: var(--surface-2); color: var(--text); }
-.side-search, .side-item, .side-up, .side-me { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--text-2); font: inherit; font-size: 0.9rem; font-weight: 500; text-decoration: none; cursor: pointer; text-align: left; white-space: nowrap; transition: background 0.15s, color 0.15s; }
-.side-search { color: var(--text-3); border: 1px solid var(--border); background: var(--surface); margin-bottom: 12px; }
-.side-search kbd { margin-left: auto; font-family: var(--font-mono); font-size: 0.72rem; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border); color: var(--text-3); background: var(--bg-subtle); }
-.side-search:hover { border-color: var(--border-strong); color: var(--text-2); }
+.side-item, .side-up, .side-me { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--text-2); font: inherit; font-size: 0.9rem; font-weight: 500; text-decoration: none; cursor: pointer; text-align: left; white-space: nowrap; transition: background 0.15s, color 0.15s; }
 .side-nav { display: grid; gap: 2px; }
-.side-item svg, .side-search svg, .side-up svg { flex: none; }
+.side-item svg, .side-up svg { flex: none; }
 .side-item:hover, .side-me:hover { background: var(--surface-2); color: var(--text); }
 .side-item.on { background: var(--surface-3); color: var(--text); font-weight: 600; }
-.side-item.on svg { color: var(--orange); stroke-width: 2.1; }
+.side-item.on svg { color: var(--orange); }
 .side-pro { margin-left: auto; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em; padding: 1px 7px; border-radius: 999px; color: var(--orange-text); background: var(--orange-soft); }
 .side-fill { flex: 1; }
 .side-up { color: var(--orange-text); font-weight: 600; background: var(--orange-soft); margin-bottom: 6px; }
@@ -167,19 +164,17 @@ button { font: inherit; color: inherit; }
 .side.mini { width: 64px; }
 .side.mini .side-txt, .side.mini .side-word { display: none; }
 .side.mini .side-head { flex-direction: column; height: auto; gap: 8px; padding: 0; }
-.side.mini .side-search, .side.mini .side-item, .side.mini .side-up, .side.mini .side-me { justify-content: center; padding: 0; width: 44px; height: 44px; margin-left: auto; margin-right: auto; }
-.side.mini .side-search { border-color: transparent; background: none; }
+.side.mini .side-item, .side.mini .side-up, .side.mini .side-me { justify-content: center; padding: 0; width: 44px; height: 44px; margin-left: auto; margin-right: auto; }
 .side.mini .tip { display: flex; align-items: center; gap: 8px; position: absolute; left: calc(100% + 12px); top: 50%; transform: translate(-4px, -50%); padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 0.8rem; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.2s var(--ease); box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); z-index: 40; }
 .side.mini .tip kbd { font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.7; }
-.side.mini :is(.side-search, .side-item, .side-up, .side-me):is(:hover, :focus-visible) .tip { opacity: 1; transform: translate(0, -50%); }
+.side.mini :is(.side-item, .side-up, .side-me):is(:hover, :focus-visible) .tip { opacity: 1; transform: translate(0, -50%); }
 @media (max-width: 1100px) and (min-width: 901px) {
   .side { width: 64px; }
   .side .side-txt, .side .side-word, .side-toggle { display: none; }
   .side .side-head { justify-content: center; padding: 0; }
-  .side :is(.side-search, .side-item, .side-up, .side-me) { justify-content: center; padding: 0; width: 44px; height: 44px; margin-left: auto; margin-right: auto; }
-  .side .side-search { border-color: transparent; background: none; }
+  .side :is(.side-item, .side-up, .side-me) { justify-content: center; padding: 0; width: 44px; height: 44px; margin-left: auto; margin-right: auto; }
   .side .tip { display: flex; position: absolute; left: calc(100% + 12px); top: 50%; transform: translate(-4px, -50%); padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 0.8rem; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; z-index: 40; }
-  .side :is(.side-search, .side-item, .side-up, .side-me):is(:hover, :focus-visible) .tip { opacity: 1; transform: translate(0, -50%); }
+  .side :is(.side-item, .side-up, .side-me):is(:hover, :focus-visible) .tip { opacity: 1; transform: translate(0, -50%); }
 }
 .main { min-width: 0; padding: clamp(1.25rem, 3vw, 2.25rem); padding-bottom: 6rem; }
 .page { max-width: 1180px; margin: 0 auto; animation: pageIn 0.5s var(--ease); }
@@ -200,7 +195,6 @@ button { font: inherit; color: inherit; }
   .tab-lbl { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.01em; line-height: 1.1; }
   .tabbar a.on { color: var(--text); }
   .tabbar a.on .tab-pill { background: var(--orange-soft); color: var(--orange-text); }
-  .tabbar a.on .tab-pill svg { stroke-width: 2.1; }
   .tabbar a.on .tab-lbl { font-weight: 650; }
   .tabbar a:active .tab-pill { transform: scale(0.92); }
   .main { padding-bottom: calc(6rem + var(--safe-b)); }
