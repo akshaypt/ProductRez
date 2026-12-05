@@ -223,7 +223,6 @@
 .up-head h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.08; letter-spacing: -0.035em; margin: 0 0 8px; }
 .up-head p { margin: 0; color: var(--text-2); font-size: 1rem; max-width: 52ch; }
 .up-head p b { color: var(--text); font-weight: 550; overflow-wrap: anywhere; }
-.up-cancel { position: absolute; top: 10px; right: 0; }
 .drop.up-drop { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; text-align: left; padding: clamp(22px, 3.5vw, 36px) clamp(18px, 3vw, 32px); border: 1.5px dashed var(--border-strong); border-radius: 18px; background: var(--surface); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
 .drop.up-drop:hover { border-color: var(--text-3); background: var(--surface); }
 .drop.up-drop.over { border-color: var(--orange); border-style: solid; background: var(--orange-soft); }
@@ -342,4 +341,55 @@
   .up-copy .up-ic { display: none; }
   .up-copy .btn.up-choose { width: 100%; justify-content: center; }
   .up-alt-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- upload form, once a file is in: everything fits one phone screen, the button never needs a scroll ---------- */
+.up-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.up-cancel { white-space: nowrap; }
+.up-solo.compact { margin-top: clamp(0px, 2vh, 24px); }
+.up-solo.compact .up-main { gap: 14px; }
+.up-solo.compact .up-head h1 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin: 0; }
+.up-replaces { font-size: 0.92rem !important; color: var(--text-3) !important; margin-top: 4px !important; display: flex; gap: 4px; min-width: 0; }
+.up-replaces b { color: var(--text-2) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.drop.up-drop.has { grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; padding: 12px 12px 12px 14px; border-radius: 14px; background: var(--surface); }
+.drop.up-drop.has .up-ic { position: relative; width: 44px; height: 44px; border-radius: 11px; }
+.up-ok { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--green); color: #fff; box-shadow: 0 0 0 2px var(--surface); }
+.drop.up-drop.has .big { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+.drop.up-drop.has .muted { font-size: 0.8rem; }
+.drop.up-drop.has > .up-pick { height: 36px; padding: 0 14px; font-size: 0.84rem; justify-self: end; width: auto; }
+.up-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.up-tile { position: relative; display: grid; gap: 2px; padding: 9px 12px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; min-width: 0; transition: border-color 0.15s; }
+.up-tile:hover { border-color: var(--border-strong); }
+.up-tile:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 20%, transparent); }
+.up-tile.empty { border-style: dashed; }
+.up-tile-k { display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-3); }
+.up-tile-auto { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-text); }
+.up-tile-v { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.92rem; font-weight: 600; min-width: 0; }
+.up-tile-v > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.up-tile-v svg { flex: none; color: var(--text-3); }
+.up-tile.empty .up-tile-v { color: var(--text-3); font-weight: 500; }
+.up-tile select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; min-height: 0; }
+.up-extras { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: -4px; }
+.up-extras .why-picks { margin: 0; font-size: 0.82rem; flex-basis: auto; }
+.up-extras .why-picks[open] { flex-basis: 100%; order: 2; }
+.up-jd-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 2px; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 0.85rem; font-weight: 550; cursor: pointer; margin-left: auto; }
+.up-jd-btn:hover { color: var(--text); }
+.up-opt { font-size: 0.72rem; font-weight: 500; color: var(--text-3); padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); }
+.up-jd { min-height: 110px; }
+.up-cta { display: grid; gap: 8px; }
+.up-cta .up-go { min-height: 54px; }
+.up-cta .up-legal { text-align: center; font-size: 0.78rem; max-width: none; }
+@media (max-width: 720px) {
+  .up-tiles { grid-template-columns: 1fr 1fr; }
+  .up-solo.compact .up-main { gap: 12px; }
+  /* Pinned above the tab bar, so the one action is always on screen. */
+  .up-cta { position: sticky; bottom: calc(64px + var(--safe-b)); z-index: 5; margin: 0 -1.25rem; padding: 14px 1.25rem 8px; background: linear-gradient(180deg, transparent, var(--bg-subtle) 22%); }
+}
+@media (max-width: 520px) {
+  .drop.up-drop.has { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .drop.up-drop.has > .up-pick { grid-column: auto; width: auto; justify-self: end; }
+  .up-opt { display: none; }
+  .up-extras { flex-wrap: nowrap; }
+  .up-extras .why-picks[open] ~ .up-jd-btn { display: none; }
+  .up-extras:has(.why-picks[open]) { flex-wrap: wrap; }
 }

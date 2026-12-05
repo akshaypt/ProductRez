@@ -11,7 +11,6 @@ import { COMPANIES, CURRENCIES, LEVELS, TRACKS } from '../lib/g/data'
 import { collectSubmission } from '../lib/g/collect'
 import { SCAN_MS, scanPlan, useScanTimeline, type ScanStage } from '../lib/g/scan'
 import { WhyPicks } from '../components/WhyPicks'
-import { UploadSample } from '../components/score/UploadSample'
 import { AiLog } from '../components/g/AiLog'
 import '../styles/scan.css'
 import { mergePicks } from '../lib/g/autofill'
@@ -107,10 +106,12 @@ export default function Score() {
 
   const showUpload = uploading || !saved
   const when = saved ? new Date(saved.updatedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : ''
-  const select = (id: 'level' | 'track' | 'company', label: string, opts: { label: string }[]) => (
-    <label className="field">
-      <span className="label">{label}</span>
-      <select className="select" value={picks[id] ?? ''} onChange={(e) => { if (e.target.value) track('resume_pick_changed', { surface: 'score', field: id, value: e.target.value, was_autofilled: !!auto?.[id] && auto[id] === picks[id] }); setPicks({ ...picks, [id]: e.target.value || null }) }}>
+  // A pick as a compact tile: label, value, and the native picker laid over it (so phones get their own picker).
+  const tile = (id: 'level' | 'track' | 'company', label: string, opts: { label: string }[]) => (
+    <label className={'up-tile' + (auto?.[id] && auto[id] === picks[id] ? ' auto' : '')}>
+      <span className="up-tile-k">{label}{auto?.[id] && auto[id] === picks[id] && <i className="up-tile-auto" title="Filled in from your resume"><Icon name="sparkle" size={10} /></i>}</span>
+      <span className="up-tile-v"><span>{picks[id] ?? (id === 'level' ? 'Detect from resume' : 'Choose')}</span><Icon name="chevd" size={16} /></span>
+      <select value={picks[id] ?? ''} aria-label={label} onChange={(e) => { if (e.target.value) track('resume_pick_changed', { surface: 'score', field: id, value: e.target.value, was_autofilled: !!auto?.[id] && auto[id] === picks[id] }); setPicks({ ...picks, [id]: e.target.value || null }) }}>
         {id === 'level' && <option value="">Detect from my resume</option>}
         {opts.map((o) => <option key={o.label} value={o.label}>{o.label}</option>)}
       </select>
@@ -163,18 +164,21 @@ export default function Score() {
           </div>
         </div>
       ) : showUpload ? (
-        <div className={saved ? 'up-grid' : 'up-solo'}>
+        <div className={'up-solo' + (loaded || saved ? ' compact' : '')}>
         <div className="stack up-main">
           <header className="up-head">
-            <h1>{saved ? 'Upload a new resume' : 'Score your resume'}</h1>
-            <p>{saved ? <>A new upload replaces <b>{saved.fileName}</b>.</> : 'Your score, the fixes that matter and your pay range, in 30 seconds.'}</p>
-            {saved && <button className="link-btn up-cancel" onClick={() => { setUploading(false); setErr('') }}>Cancel</button>}
+            <div className="up-head-row">
+              <h1>{saved ? 'Upload a new resume' : 'Score your resume'}</h1>
+              {saved && <button className="link-btn up-cancel" onClick={() => { setUploading(false); setLoaded(null); setErr('') }}>Cancel</button>}
+            </div>
+            {saved ? <p className="up-replaces">Replaces <b>{saved.fileName}</b> · scored {Math.round(saved.report.overall)}</p>
+              : !loaded && <p>Your score, the fixes that matter and your pay range, in 30 seconds.</p>}
           </header>
           <div
             className={`drop up-drop ${over ? 'over' : ''} ${loaded ? 'has' : ''}`}
             role="button"
             tabIndex={0}
-            aria-label="Upload your resume"
+            aria-label={loaded ? `Replace ${loaded.name}` : 'Upload your resume'}
             onClick={() => input.current?.click()}
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), input.current?.click())}
             onDragOver={(e) => { e.preventDefault(); setOver(true) }}
@@ -183,9 +187,9 @@ export default function Score() {
           >
             <input ref={input} type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden data-testid="file-input" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = '' }} />
             {loaded ? (<>
-              <span className="up-ic" aria-hidden="true"><Icon name="file" size={24} /></span>
+              <span className="up-ic" aria-hidden="true"><Icon name="file" size={20} /><i className="up-ok"><Icon name="check" size={10} strokeWidth={3.5} /></i></span>
               <div className="up-drop-text">
-                <div className="big">{phase === 'reading' ? 'Reading your resume…' : loaded.name}</div>
+                <div className="big" title={loaded.name}>{phase === 'reading' ? 'Reading your resume…' : loaded.name}</div>
                 <span className="muted">{`${Math.round(loaded.size / 1024)} KB${loaded.pageCount ? ` · ${loaded.pageCount} page${loaded.pageCount > 1 ? 's' : ''}` : ''}`}</span>
               </div>
               <span className="up-pick">Replace</span>
@@ -208,35 +212,40 @@ export default function Score() {
             </>)}
           </div>
           {loaded && (
-            <div className="grid2" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
-              {select('level', 'Target level', LEVELS)}
-              {select('track', 'PM focus', TRACKS)}
-              {select('company', 'Company type', COMPANIES)}
-              <label className="field">
-                <span className="label">Currency for pay</span>
-                <select className="select" value={picks.currency ?? ''} onChange={(e) => { const currency = (e.target.value || null) as 'INR' | 'USD' | null; setPicks({ ...picks, currency }); if (currency) setPrefs({ currency }) }}>
+            <div className="up-tiles">
+              {tile('level', 'Level', LEVELS)}
+              {tile('track', 'PM focus', TRACKS)}
+              {tile('company', 'Company', COMPANIES)}
+              <label className={'up-tile' + (picks.currency ? '' : ' empty')}>
+                <span className="up-tile-k">Pay in</span>
+                <span className="up-tile-v"><span>{CURRENCIES.find((c) => c.v === picks.currency)?.label ?? 'Choose'}</span><Icon name="chevd" size={16} /></span>
+                <select value={picks.currency ?? ''} aria-label="Currency for pay" onChange={(e) => { const currency = (e.target.value || null) as 'INR' | 'USD' | null; setPicks({ ...picks, currency }); if (currency) setPrefs({ currency }) }}>
                   {!picks.currency && <option value="">Choose currency</option>}
                   {CURRENCIES.map((c) => <option key={c.v} value={c.v}>{c.label}</option>)}
                 </select>
               </label>
             </div>
           )}
-          {loaded && <WhyPicks why={why} auto={auto} picks={picks} />}
           {loaded && (
-            <div className="field">
-              <button className="btn ghost" style={{ alignSelf: 'flex-start' }} onClick={() => { track('job_description_toggled', { surface: 'score', open: !showJd }); setShowJd((s) => !s) }} aria-expanded={showJd}>
-                <Icon name="target" size={18} /> {showJd ? 'Hide job description' : 'Targeting a specific job? Add its description'}
+            <div className="up-extras">
+              <WhyPicks why={why} auto={auto} picks={picks} />
+              <button type="button" className="up-jd-btn" onClick={() => { track('job_description_toggled', { surface: 'score', open: !showJd }); setShowJd((s) => !s) }} aria-expanded={showJd}>
+                <Icon name={showJd ? 'x' : 'plus'} size={14} strokeWidth={2.4} />{showJd ? 'Remove job description' : 'Add a job description'}<span className="up-opt">Optional</span>
               </button>
-              {showJd && <textarea className="textarea" placeholder="Paste the job description here for a keyword match" value={jd} onChange={(e) => setJd(e.target.value)} aria-label="Job description" />}
             </div>
           )}
+          {loaded && showJd && <textarea className="textarea up-jd" placeholder="Paste the job description for a keyword match" value={jd} onChange={(e) => setJd(e.target.value)} aria-label="Job description" autoFocus />}
           {err && (
             <div className="callout err" role="alert">
               <Icon name="x" size={18} /> <span>{err}</span>
             </div>
           )}
-          {loaded && <button className="btn lg up-go" onClick={run} disabled={phase !== 'idle'}>Review my resume</button>}
-          {loaded && <p className="up-legal">By reviewing you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>. No real ATS publishes a 0–100 number, so treat the score as a diagnostic, not a guarantee.</p>}
+          {loaded && (
+            <div className="up-cta">
+              <button className="btn lg up-go" onClick={run} disabled={phase !== 'idle'}>Review my resume</button>
+              <p className="up-legal">By reviewing you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>.</p>
+            </div>
+          )}
           {!saved && !loaded && (
             <nav className="up-alt" aria-label="Other ways to start">
               <span className="up-alt-h">No resume file on hand?</span>
@@ -247,7 +256,6 @@ export default function Score() {
             </nav>
           )}
         </div>
-        {saved && <UploadSample saved={saved} />}
         </div>
       ) : saved ? (
         <ScoreDashboard report={saved.report} scan={saved} api={api} signedIn={!!user} onFix={goWriter} fixLabel={ent.active ? 'Fix in the Writer' : 'Unlock the Writer'} onUpload={() => { setUploading(true); setErr('') }} />
