@@ -162,30 +162,15 @@ export default function Score() {
           </div>
         </div>
       ) : showUpload ? (
-        <div className="up-grid">
+        <div className={saved ? 'up-grid' : 'up-solo'}>
         <div className="stack up-main">
           <header className="up-head">
-            <span className="up-eyebrow">PM Resume Score</span>
-            {saved ? (
-              <>
-                <h1>Upload a new resume</h1>
-                <p>Scored again on impact, ownership, product craft, clarity and ATS safety. The file is read in your browser and never uploaded.</p>
-              </>
-            ) : (
-              <>
-                <h1>See your resume the way a hiring manager does</h1>
-                <p>Scored on impact, ownership, product craft, clarity and ATS safety. The file is read in your browser and never uploaded.</p>
-              </>
-            )}
+            <h1>{saved ? 'Upload a new resume' : 'Score your resume'}</h1>
+            <p>{saved ? <>A new upload replaces <b>{saved.fileName}</b>.</> : 'Your score, the fixes that matter and your pay range, in about 10 seconds.'}</p>
+            {saved && <button className="link-btn up-cancel" onClick={() => { setUploading(false); setErr('') }}>Cancel</button>}
           </header>
-          {saved && (
-            <div className="up-keep">
-              <span>Your account keeps one resume check. A new upload replaces <b>{saved.fileName}</b>.</span>
-              <button className="link-btn" onClick={() => { setUploading(false); setErr('') }}>Cancel</button>
-            </div>
-          )}
           <div
-            className={`drop up-drop ${over ? 'over' : ''}`}
+            className={`drop up-drop ${over ? 'over' : ''} ${loaded ? 'has' : ''}`}
             role="button"
             tabIndex={0}
             aria-label="Upload your resume"
@@ -196,13 +181,14 @@ export default function Score() {
             onDrop={(e) => { e.preventDefault(); setOver(false); void pick(e.dataTransfer.files[0]) }}
           >
             <input ref={input} type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden data-testid="file-input" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = '' }} />
-            <div className="up-page" aria-hidden="true"><i className="h" /><i /><i /><i style={{ width: '78%' }} /><i className="s" /><i /><i style={{ width: '88%' }} /><i style={{ width: '62%' }} /><i className="s" /><i /><i style={{ width: '80%' }} /></div>
+            <span className="up-ic" aria-hidden="true"><Icon name={loaded ? 'file' : 'upload'} size={24} /></span>
             <div className="up-drop-text">
-              <div className="big">{phase === 'reading' ? 'Reading your resume…' : over ? 'Drop to read it' : loaded ? loaded.name : 'Drop your resume here'}</div>
+              <div className="big">{phase === 'reading' ? 'Reading your resume…' : over ? 'Drop to read it' : loaded ? loaded.name : <><span className="up-fine">Drop your resume here</span><span className="up-touch">Upload your resume</span></>}</div>
               <span className="muted">{loaded ? `${Math.round(loaded.size / 1024)} KB${loaded.pageCount ? ` · ${loaded.pageCount} page${loaded.pageCount > 1 ? 's' : ''}` : ''}` : 'PDF or DOCX, up to 5 MB'}</span>
-              <span className="up-pick">{loaded ? 'Choose a different file' : 'Choose a file'}</span>
             </div>
+            <span className={loaded ? 'up-pick' : 'btn up-choose'}>{loaded ? 'Replace' : 'Choose file'}</span>
           </div>
+          {!loaded && <p className="up-trust"><Icon name="lock" size={14} /> Read in your browser. The file is never uploaded.</p>}
           {loaded && (
             <div className="grid2" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
               {select('level', 'Target level', LEVELS)}
@@ -231,11 +217,17 @@ export default function Score() {
               <Icon name="x" size={18} /> <span>{err}</span>
             </div>
           )}
-          <button className="btn lg up-go" onClick={run} disabled={!loaded || phase !== 'idle'}>Review my resume</button>
-          <p className="up-hint">{loaded ? 'Takes about 10 seconds' : 'Add your resume to start'}</p>
-          <p className="up-legal">Reviewing your resume means you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>. No real ATS publishes a 0–100 number, so treat the score as a diagnostic, not a guarantee.</p>
+          {loaded && <button className="btn lg up-go" onClick={run} disabled={phase !== 'idle'}>Review my resume</button>}
+          {loaded && <p className="up-legal">By reviewing you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>. No real ATS publishes a 0–100 number, so treat the score as a diagnostic, not a guarantee.</p>}
+          {!saved && !loaded && (
+            <nav className="up-alt" aria-label="Other ways to start">
+              <span className="up-alt-h">No resume file on hand?</span>
+              <Link to="/writer" className="up-alt-a"><Icon name="pen" size={18} /><span>Build one from scratch</span>{!ent.active && <em>Pro</em>}<Icon name="arrow" size={16} className="up-alt-go" /></Link>
+              <Link to="/learn" className="up-alt-a"><Icon name="book" size={18} /><span>Browse the PM Library</span><Icon name="arrow" size={16} className="up-alt-go" /></Link>
+            </nav>
+          )}
         </div>
-        <UploadSample saved={saved} />
+        {saved && <UploadSample saved={saved} />}
         </div>
       ) : saved ? (
         <ScoreDashboard report={saved.report} scan={saved} api={api} signedIn={!!user} onFix={goWriter} fixLabel={ent.active ? 'Fix in the Writer' : 'Unlock the Writer'} onUpload={() => { setUploading(true); setErr('') }} />
