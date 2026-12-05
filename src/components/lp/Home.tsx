@@ -141,8 +141,8 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
         <section className="lp-hero" id="top">
           <div className="lp-wrap lp-hero-grid">
             <div>
-              <h1>Land a better PM role. Get paid what you’re worth.</h1>
-              <p className="lede">See your resume the way hiring managers do, find out where your pay really stands, and apply to fresh PM roles before everyone else.</p>
+              <h1>Turn your resume into PM interviews.</h1>
+              <p className="lede">See it the way PM hiring managers do, find out what your skills should pay, and apply to early PM roles before everyone else. Free, in 30 seconds.</p>
 
               <div ref={box} className={'lp-upload' + (over ? ' over' : '') + (L.loaded ? '' : ' idle')}
                 onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
