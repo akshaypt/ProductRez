@@ -263,7 +263,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
 
         <section className="lp-close">
           <div className="lp-wrap lp-close-in">
-            <div><h2>Find out what you’re worth.</h2><p>Upload your resume and get your score and salary check in 30 seconds. Free.</p></div>
+            <div><h2>Find out what your skills are worth.</h2><p>Upload your resume and get your score and salary check in 30 seconds. Free.</p></div>
             <a href="#top" className="lp-btn primary" onClick={toUpload('closing')}>Check my resume</a>
           </div>
         </section>
