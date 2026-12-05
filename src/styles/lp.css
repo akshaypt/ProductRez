@@ -575,3 +575,25 @@
 }
 .lp[data-theme='dark'] .dp-pills button.on { background: #23262c; }
 .lp[data-theme='dark'] .dm-rail { background: var(--line); }
+
+/* phone: lighter on words */
+@media (max-width: 640px) {
+  .lp-hero .lede { font-size: 15.5px; }
+  .lp-head p { display: none; }
+  .lp-head.center p { display: block; }
+  .dp { margin-top: 20px; }
+  .dp-m-copy { margin: 14px 0 12px; }
+  .dp-m-copy .dp-name, .dp-m-copy p { display: none; }
+  .dp-m-copy .dp-title { margin: 0; font-size: 19px; }
+  .lp-compare .them { display: none; }
+  .lp-compare .row { padding-top: 12px; padding-bottom: 12px; }
+  .lp-lib { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lp-path { padding: 14px; }
+  .lp-path p { display: none; }
+  .lp-path h3 { font-size: 15px; line-height: 1.3; }
+}
+@media (max-width: 640px) {
+  #library .lp-feat-copy > p { display: none; }
+  #library .lp-feat-copy > div[style] { margin-top: 18px !important; }
+  #library .lp-feat { gap: 20px; }
+}
