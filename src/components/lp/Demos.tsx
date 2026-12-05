@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 // "See it work": one short, looping product demo per feature, drawn in HTML so it stays sharp, themeable and light.
 // Each demo is a pure function of `t`, the milliseconds since it started, so pausing, replaying and reduced motion are free.
@@ -152,13 +152,21 @@ export type Feature = { id: string; name: string; title: string; body: string; f
 const HOLD = 2200
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
+const SHORT: Record<string, string> = { score: 'Score', pay: 'Salary', builder: 'Builder', jobs: 'Jobs' }
+const ico = (d: string) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+const PILL_ICON: Record<string, ReactNode> = {
+  score: ico('M12 3a9 9 0 1 0 9 9M12 3v4m9 5h-4M12 12l4-4'),
+  pay: ico('M3 17l6-6 4 4 8-8M15 7h6v6'),
+  builder: ico('M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4'),
+  jobs: ico('M4 8h16v11H4zM9 8V5h6v3M4 13h16'),
+}
+
 /** Plays each feature's demo in turn while the section is on screen, then moves to the next. Choosing one jumps there and the tour carries on. */
 export function DemoPlayer({ features, onPick }: { features: Feature[]; onPick?: (id: string) => void }) {
   const [i, setI] = useState(0)
   const [t, setT] = useState(0)
   const [seen, setSeen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
-  const pills = useRef<HTMLDivElement>(null)
   const st = useRef({ i: 0, t: 0 })
   st.current = { i, t }
 
@@ -187,12 +195,6 @@ export function DemoPlayer({ features, onPick }: { features: Feature[]; onPick?:
     return () => cancelAnimationFrame(raf)
   }, [seen, features, i])
 
-  // keep the active pill in view on narrow screens without moving the page
-  useEffect(() => {
-    const row = pills.current, pill = row?.children[i] as HTMLElement | undefined
-    if (row && pill && row.scrollWidth > row.clientWidth) row.scrollTo({ left: pill.offsetLeft - 20, behavior: 'smooth' })
-  }, [i])
-
   useEffect(() => {
     const on = (e: Event) => { const n = features.findIndex((x) => x.id === (e as CustomEvent).detail); if (n >= 0) { setI(n); setT(0) } }
     window.addEventListener('lp-demo', on)
@@ -219,11 +221,12 @@ export function DemoPlayer({ features, onPick }: { features: Feature[]; onPick?:
       </div>
 
       <div className="dp-m">
-        <div className="dp-pills" ref={pills} role="tablist" aria-label="Product features">
+        <div className="dp-pills" role="tablist" aria-label="Product features">
           {features.map((x, n) => (
-            <button key={x.id} type="button" role="tab" aria-selected={n === i} className={n === i ? 'on' : ''} onClick={() => pick(n)}>
-              <i style={{ width: `${n === i ? progress * 100 : 0}%` }} />
-              <span>{x.name}</span>
+            <button key={x.id} type="button" role="tab" aria-selected={n === i} aria-label={x.name} className={n === i ? 'on' : n < i ? 'done' : ''} onClick={() => pick(n)}>
+              <span className="dp-pill-ico">{PILL_ICON[x.id]}</span>
+              <span className="dp-pill-txt">{SHORT[x.id] ?? x.name}</span>
+              <span className="dp-pill-bar"><i style={{ width: `${n === i ? progress * 100 : n < i ? 100 : 0}%` }} /></span>
             </button>
           ))}
         </div>
