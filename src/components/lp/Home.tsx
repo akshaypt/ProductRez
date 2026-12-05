@@ -7,7 +7,7 @@ import { saveHandoffFromAnalysis } from '../../lib/g/handoff'
 import { WhyPicks } from '../WhyPicks'
 import { Logo } from '../Logo'
 import { track, type Events } from '../../lib/analytics'
-import { formatMoney, usePricing } from '../../lib/pricing'
+import { formatMoney, priceOf, sixMonthSaving, usePricing } from '../../lib/pricing'
 import { useApp } from '../../state/app'
 import { CONTACT_EMAIL } from '../../data/site'
 import { BuilderDemo, DemoPlayer, JobsDemo, PayDemo, ScoreDemo, type Feature } from './Demos'
@@ -100,8 +100,6 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
     { id: 'jobs', name: 'Early Access Jobs', title: 'Apply before the crowd.', body: 'Fresh PM roles straight from the career pages of 900+ product companies, ranked by how well they match your resume.', length: 4400, render: (t) => <JobsDemo t={t} money={money} /> },
   ], [money])
   const go = (id: string) => { setSheet(false); window.dispatchEvent(new CustomEvent('lp-demo', { detail: id })) }
-  const month = p ? formatMoney(p.prices.month, p.currency) : null
-  const life = p ? formatMoney(p.launch.active ? p.prices.lifetime_launch : p.prices.lifetime, p.currency) : null
   const loadedLabel = L.reading ? 'Reading your resume…' : L.loaded ? L.loaded.name : (mobile ? 'Get your free score' : 'Drop your resume here')
   const loadedSub = L.reading ? 'It stays in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX · Results in 30s'
 
@@ -259,27 +257,33 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
             <div className="lp-plans">
               <div className="lp-plan">
                 <h3>Free</h3>
-                <div className="lp-price"><b>{p ? formatMoney(0, p.currency) : '₹0'}</b></div>
-                <ul className="lp-list">
-                  <li><I n="check" />Resume Score with salary check</li>
-                  <li><I n="check" />The full PM Library and learning paths</li>
-                  <li><I n="check" />No card, no sign-up to start</li>
-                </ul>
-                <a href="#top" className="lp-btn quiet" onClick={toUpload('pricing_free')}>Check my resume</a>
+                <div className="lp-price"><b>{p ? formatMoney(0, p.currency) : '\u00a0'}</b></div>
+                <p className="lp-plan-cap">Resume Score, salary check and the full PM Library. No card needed.</p>
+                <a href="#top" className="lp-btn quiet" onClick={toUpload('pricing_free')}>Start free</a>
               </div>
-              <div className="lp-plan pro">
-                <h3>Pro</h3>
-                <div className="lp-price">{month ? <><b>{month}</b>for a month</> : <b>&nbsp;</b>}</div>
-                <ul className="lp-list">
-                  <li><I n="check" />Unlimited resume and salary checks</li>
-                  <li><I n="check" />Resume Builder with the bullet coach and 7 templates</li>
-                  <li><I n="check" />Early Access Jobs, ranked for your resume</li>
-                  <li><I n="check" />Everything in Free</li>
-                </ul>
-                <Link to="/pricing" className="lp-btn primary" onClick={() => cta('pricing', 'pricing')}>See Pro plans</Link>
-              </div>
+              {([
+                ['month', '1 month', null, '30 days of Pro'],
+                ['six_months', '6 months', p ? `Save ${sixMonthSaving(p)}%` : null, '182 days of Pro'],
+                ['lifetime', 'Lifetime', p?.launch.active ? 'Launch price' : 'Best value', 'Pay once, keep Pro forever'],
+              ] as const).map(([id, name, chip, cap]) => (
+                <div key={id} className={'lp-plan' + (id === 'lifetime' ? ' pro' : '')}>
+                  <h3>{name}{chip && <span className={'lp-chip' + (id === 'lifetime' ? ' hot' : '')}>{chip}</span>}</h3>
+                  <div className="lp-price">
+                    <b>{p ? formatMoney(priceOf(p, id), p.currency) : '\u00a0'}</b>
+                    {id === 'lifetime' && p?.launch.active && <s>{formatMoney(p.prices.lifetime, p.currency)}</s>}
+                  </div>
+                  <p className="lp-plan-cap">{id === 'lifetime' && p?.launch.active ? `Launch price for the first ${p.launch.seats} members` : cap}</p>
+                  <Link to="/pricing" className={'lp-btn ' + (id === 'lifetime' ? 'primary' : 'quiet')} onClick={() => cta('pricing', 'pricing')}>Choose</Link>
+                </div>
+              ))}
             </div>
-            {life && <p className="lp-plan-note">Or get lifetime access for {life}, paid once.{p?.refundDays ? ` Full refund within ${p.refundDays} days.` : ''}</p>}
+            <div className="lp-pro-incl">
+              <b>Every Pro plan includes</b>
+              <span><I n="check" />Unlimited resume and salary checks</span>
+              <span><I n="check" />Resume Builder and 7 templates</span>
+              <span><I n="check" />Early Access Jobs, ranked for your resume</span>
+            </div>
+            {p?.refundDays ? <p className="lp-plan-note">Full refund within {p.refundDays} days on any plan.</p> : null}
           </div>
         </section>
 
