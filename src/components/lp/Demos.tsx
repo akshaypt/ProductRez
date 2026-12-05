@@ -42,7 +42,7 @@ export function ScoreDemo({ t }: { t: number }) {
         </div>
         <div className="dm-dims">
           {[['Impact', 68], ['PM craft', 86], ['Ownership', 82], ['ATS ready', 96]].map(([n, v], i) => (
-            <div key={n} className="dm-dim"><span>{n}</span><i><s style={{ width: `${(v as number) * ramp(t, 2200 + i * 150, 3400 + i * 150)}%` }} /></i></div>
+            <div key={n} className="dm-dim"><span>{n}</span><i><s className={(v as number) < 70 ? 'lo' : ''} style={{ width: `${(v as number) * ramp(t, 2200 + i * 150, 3400 + i * 150)}%` }} /></i></div>
           ))}
         </div>
         <div className="dm-fixes">

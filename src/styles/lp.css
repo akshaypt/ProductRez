@@ -441,7 +441,9 @@
 .dm-dims { display: grid; gap: 7px; }
 .dm-dim { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
 .dm-dim i { height: 5px; border-radius: 3px; background: var(--band); overflow: hidden; }
-.dm-dim s { display: block; height: 100%; background: var(--ink); border-radius: 3px; }
+.dm-dim i { background: var(--line); }
+.dm-dim s { display: block; height: 100%; background: var(--good); border-radius: 3px; }
+.dm-dim s.lo { background: #d99a00; }
 .dm-fixes { margin-top: 14px; display: grid; gap: 6px; }
 .dm-fix { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 1.35; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; opacity: 0; transform: translateX(8px); transition: opacity .35s, transform .35s; }
 .dm-fix b { color: var(--good); }
@@ -515,7 +517,7 @@
   .dp { grid-template-columns: 1fr; gap: 0; }
   .dp-list { display: none; }
   .dp-m { display: block; }
-  .dp-stage { min-height: 0; padding: 16px; border-radius: 16px; align-items: start; }
+  .dp-stage { min-height: 0; padding: 16px; border-radius: 16px; }
 }
 @media (max-width: 640px) {
   .lp-show { padding: 0; min-height: 0; display: grid; gap: 10px; }
