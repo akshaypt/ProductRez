@@ -703,3 +703,5 @@
 @media (prefers-reduced-motion: reduce) { .c-score, .c-pay, .c-job, .lp-paper { animation: none !important; } }
 /* job card sits level with the upload box, bottom-left of the composition */
 @media (min-width: 641px) { .c-job { right: auto; left: 2%; bottom: 52px; } }
+.lp-btn.lp-signin { padding: 0 16px; font-weight: 600; }
+.lp-btn.lp-signin:hover { opacity: .88; }

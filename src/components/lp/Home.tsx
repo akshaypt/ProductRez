@@ -132,7 +132,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
           </nav>
           <div className="lp-nav-end">
             <button type="button" className="lp-icon-btn hide-sm" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} /></button>
-            <button type="button" className="lp-btn quiet sm" onClick={() => { cta('sign_in', 'nav'); openAuthTo('/score', 'nav') }}>Sign in</button>
+            <button type="button" className="lp-btn dark sm lp-signin" onClick={() => { cta('sign_in', 'nav'); openAuthTo('/score', 'nav') }}>Sign in</button>
           </div>
         </div>
       </header>
