@@ -103,8 +103,8 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   const go = (id: string) => { setSheet(false); window.dispatchEvent(new CustomEvent('lp-demo', { detail: id })) }
   const month = p ? formatMoney(p.prices.month, p.currency) : null
   const life = p ? formatMoney(p.launch.active ? p.prices.lifetime_launch : p.prices.lifetime, p.currency) : null
-  const loadedLabel = L.reading ? 'Reading your resume…' : L.loaded ? L.loaded.name : 'Upload your resume'
-  const loadedSub = L.reading ? 'It stays in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX. Takes 30 seconds.'
+  const loadedLabel = L.reading ? 'Reading your resume…' : L.loaded ? L.loaded.name : (mobile ? 'Get your free score' : 'Drop your resume here')
+  const loadedSub = L.reading ? 'It stays in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX · Results in 30s'
 
   return (
     <div className="lp" data-theme={theme}>
@@ -147,7 +147,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
                 <div className={'lp-drop' + (L.loaded ? ' loaded' : '')} role="button" tabIndex={0} onClick={() => file.current?.click()} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), file.current?.click())}>
                   <span className="lp-drop-ico"><I n={L.loaded ? 'check' : 'upload'} s={18} /></span>
                   <span className="lp-drop-txt"><b>{loadedLabel}</b><span>{loadedSub}</span></span>
-                  {!L.loaded && <span className="lp-btn quiet sm hide-sm" aria-hidden="true">Choose file</span>}
+                  {!L.loaded && <span className="lp-btn primary lp-drop-btn" aria-hidden="true"><I n="upload" s={16} />Upload resume</span>}
                   {L.loaded && <span className="lp-btn quiet sm hide-sm" aria-hidden="true">Replace</span>}
                 </div>
                 {L.fileError && <p className="lp-err" role="alert">{L.fileError}</p>}
@@ -185,10 +185,15 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
                 <div className="s">3 fixes away from 92</div>
               </div>
               <div className="lp-card c-pay">
-                <div className="k">Salary check</div>
-                <div className="v green">{money === 'USD' ? '+$45k' : '+₹9L'}<small> a year</small></div>
-                <div className="mini-rail"><i className="mr-band" /><i className="mr-pin you" /><i className="mr-pin fair" /></div>
-                <div className="s muted">{money === 'USD' ? 'Market for your level: $290k–$345k' : 'Market for your level: ₹44L–₹53L'}</div>
+                <div className="k">Salary check<span className="c-pay-role">Senior PM</span></div>
+                <div className="c-pay-gap">
+                  <span>You could be earning</span>
+                  <div className="v green">{money === 'USD' ? '+$45k' : '+₹9L'}<small>more a year</small></div>
+                </div>
+                <div className="c-pay-bars">
+                  <div className="pb"><span>You</span><i><b className="you" style={{ width: money === 'USD' ? '67%' : '61%' }} /></i><em>{money === 'USD' ? '$245k' : '₹35L'}</em></div>
+                  <div className="pb"><span>Market</span><i><b className="mkt" style={money === 'USD' ? { left: '79%', width: '16%' } : { left: '77%', width: '16%' }} /></i><em>{money === 'USD' ? '$290–345k' : '₹44–53L'}</em></div>
+                </div>
               </div>
               <div className="lp-card c-job">
                 <div className="k"><span className="dm-new">New</span>2 hours ago</div>
