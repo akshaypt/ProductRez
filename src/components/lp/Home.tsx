@@ -44,10 +44,10 @@ const FAQ = [
   ['What happens to my resume?', 'It is read in your browser to produce your score. If you sign in, the result is saved to your account so you can come back to it. We never sell your data. The Privacy Policy has the details.'],
 ] as const
 const COMPARE = [
-  ['What gets checked', 'Outcomes, metrics, experiments and ownership in every bullet', 'Spelling, keywords and length'],
-  ['Pay', 'Your pay against the market for your PM level and city', 'Not covered'],
-  ['Jobs', 'Only PM roles, straight from company career pages', 'Every kind of role, from job boards'],
-  ['Rewrites', 'Built around impact, using only numbers you give it', 'Generic wording that can invent claims'],
+  ['What gets checked', 'Outcomes, metrics, experiments and ownership in every bullet', 'Spelling, keywords and length', 'Impact, metrics and ownership', 'Spelling and keywords'],
+  ['Pay', 'Your pay against the market for your PM level and city', 'Not covered', 'Your pay vs the PM market', 'Not covered'],
+  ['Jobs', 'Only PM roles, straight from company career pages', 'Every kind of role, from job boards', 'PM roles from company sites', 'Every role, from job boards'],
+  ['Rewrites', 'Built around impact, using only numbers you give it', 'Generic wording that can invent claims', 'Only your real numbers', 'Can invent claims'],
 ] as const
 
 
@@ -232,9 +232,9 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
           <div className="lp-wrap">
             <div className="lp-head"><h2>Made for product managers. Only product managers.</h2><p>General resume tools check spelling and keywords. ProductRez checks what PM hiring managers actually look for.</p></div>
             <div className="lp-compare" role="table" aria-label="ProductRez compared with general resume tools">
-              <div className="row head" role="row"><span role="columnheader" /><span role="columnheader"><Logo size={22} /></span><span role="columnheader">General resume tools</span></div>
-              {COMPARE.map(([k, a, b]) => (
-                <div className="row" role="row" key={k}><span role="rowheader">{k}</span><span role="cell" className="us"><I n="check" s={16} />{a}</span><span role="cell" className="them">{b}</span></div>
+              <div className="row head" role="row"><span role="columnheader" /><span role="columnheader"><Logo size={22} /></span><span role="columnheader"><span className="long">General resume tools</span><span className="short">Other tools</span></span></div>
+              {COMPARE.map(([k, a, b, sa, sb]) => (
+                <div className="row" role="row" key={k}><span role="rowheader">{k}</span><span role="cell" className="us"><I n="check" s={16} /><span><span className="long">{a}</span><span className="short">{sa}</span></span></span><span role="cell" className="them"><I n="x" s={14} /><span><span className="long">{b}</span><span className="short">{sb}</span></span></span></div>
               ))}
             </div>
           </div>
