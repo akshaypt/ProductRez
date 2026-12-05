@@ -554,7 +554,7 @@
   .lp-wrap { padding: 0 20px; }
   .lp-hero { padding: 28px 0 48px; }
   .lp-show { margin-top: 4px; }
-  .lp-show .lp-paper, .lp-show .c-job { display: none; }
+  .lp-show .lp-paper { display: none; }
   .lp-card { padding: 16px 18px; border-radius: 16px; }
   .c-score .c-score-body { grid-template-columns: 84px 1fr; gap: 18px; }
   .c-ring { width: 84px; height: 84px; }
@@ -686,5 +686,5 @@
 .c-pay { animation: lp-in .6s cubic-bezier(.2,.7,.2,1) .35s both, lp-float-b 7s ease-in-out 1.2s infinite; }
 .c-job { animation: lp-in .6s cubic-bezier(.2,.7,.2,1) .55s both, lp-float 6.5s ease-in-out 2s infinite; }
 .lp-paper { animation: lp-float 9s ease-in-out infinite; }
-@media (max-width: 640px) { .c-score, .c-pay, .lp-paper { animation: lp-in .6s both; } }
+@media (max-width: 640px) { .c-score, .c-pay, .c-job, .lp-paper { animation: lp-in .6s both; } }
 @media (prefers-reduced-motion: reduce) { .c-score, .c-pay, .c-job, .lp-paper { animation: none !important; } }
