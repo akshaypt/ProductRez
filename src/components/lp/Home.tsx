@@ -152,9 +152,10 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
               <h1>Land a better PM role. Get paid what you’re worth.</h1>
               <p className="lede">See your resume the way hiring managers do, find out where your pay really stands, and apply to fresh PM roles before everyone else.</p>
 
-              <div ref={box} className={'lp-upload' + (over ? ' over' : '')}
+              <div ref={box} className={'lp-upload' + (over ? ' over' : '') + (L.loaded ? '' : ' idle')}
                 onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
                 onDrop={(e) => { e.preventDefault(); setOver(false); L.onFile(e.dataTransfer.files[0]) }}>
+                <svg className="lp-ants" aria-hidden="true"><rect x="1" y="1" rx="15" ry="15" /></svg>
                 <input ref={file} type="file" className="sr-only" aria-label="Upload your resume" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => { L.onFile(e.target.files?.[0]); e.target.value = '' }} />
                 <div className={'lp-drop' + (L.loaded ? ' loaded' : '')} role="button" tabIndex={0} onClick={() => file.current?.click()} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), file.current?.click())}>
                   <span className="lp-drop-ico"><I n={L.loaded ? 'check' : 'upload'} s={18} /></span>

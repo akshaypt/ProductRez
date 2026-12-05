@@ -634,3 +634,21 @@
   .lp-plan .lp-btn { grid-column: 2; grid-row: 2 / span 2; height: 40px; padding: 0 14px; font-size: 14px; }
   .lp-pro-incl { grid-template-columns: 1fr; gap: 8px; padding: 16px 18px; }
 }
+
+/* upload box: draw the eye until a resume is in */
+.lp-upload { position: relative; }
+.lp-ants { display: none; }
+.lp-upload.idle { border-color: transparent; animation: lp-glow 3.2s ease-in-out infinite; }
+.lp-upload.idle .lp-ants { display: block; position: absolute; inset: -1.5px; width: calc(100% + 3px); height: calc(100% + 3px); pointer-events: none; overflow: visible; }
+.lp-ants rect { width: calc(100% - 2px); height: calc(100% - 2px); fill: none; stroke: color-mix(in srgb, var(--brand) 60%, var(--line-2)); stroke-width: 1.5; stroke-dasharray: 7 6; animation: lp-ants 1.4s linear infinite; }
+.lp-upload.idle:hover .lp-ants rect, .lp-upload.over .lp-ants rect { stroke: var(--brand); }
+@keyframes lp-ants { to { stroke-dashoffset: -13; } }
+@keyframes lp-glow { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 0%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 10%, transparent); } }
+.lp-upload.idle .lp-drop-ico svg { animation: lp-bob 2.4s ease-in-out infinite; }
+@keyframes lp-bob { 0%, 55%, 100% { transform: translateY(0); } 70% { transform: translateY(-4px); } 85% { transform: translateY(1px); } }
+.lp-drop-btn { position: relative; overflow: hidden; }
+.lp-upload.idle .lp-drop-btn::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); animation: lp-shine 3.6s ease-in-out infinite 1s; }
+@keyframes lp-shine { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) {
+  .lp-upload.idle, .lp-ants rect, .lp-upload.idle .lp-drop-ico svg, .lp-upload.idle .lp-drop-btn::after { animation: none !important; }
+}
