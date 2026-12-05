@@ -765,3 +765,50 @@
   .lpl-week-head { flex-direction: column; gap: 2px; }
   .lpl-save { flex-direction: column; align-items: stretch; }
 }
+
+/* ---------- legal and policy pages ---------- */
+.lpd-hero { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+.lpd-hero h1 { font-size: clamp(36px, 4.6vw, 52px); line-height: 1.05; margin-top: 12px; }
+.lpd-intro p { margin-top: 14px; font-size: 15px; color: var(--ink-3); max-width: 60ch; }
+.lpd-intro p:only-child { font-size: 17px; color: var(--ink-2); }
+.lpd-summary { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lpd-summary li { display: flex; gap: 10px; align-items: flex-start; padding: 16px 18px; background: var(--band); border: 1px solid var(--line); border-radius: var(--r-m); font-size: 15px; line-height: 1.45; }
+.lpd-summary svg { flex: none; margin-top: 2px; color: var(--good); }
+.lpd-body { padding: 48px 0 96px; }
+.lpd-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; align-items: start; }
+.lpd-toc { position: sticky; top: 96px; display: grid; gap: 2px; }
+.lpd-toc span { font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin-bottom: 8px; }
+.lpd-toc a { font-size: 14px; color: var(--ink-2); text-decoration: none; padding: 6px 0 6px 12px; border-left: 2px solid var(--line); }
+.lpd-toc a:hover { color: var(--ink); }
+.lpd-toc a[aria-current] { color: var(--ink); border-left-color: var(--brand); font-weight: 550; }
+.lpd-prose { max-width: 70ch; font-size: 16px; color: var(--ink-2); }
+.lpd-prose section { scroll-margin-top: 88px; }
+.lpd-prose section + section { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--line); }
+.lpd-prose h2 { font-size: 22px; line-height: 1.25; margin-bottom: 14px; }
+.lpd-prose p + p, .lpd-prose ul + p, .lpd-prose p + ul, .lpd-prose .lpd-table + p { margin-top: 14px; }
+.lpd-prose ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.lpd-prose li::marker { color: var(--ink-3); }
+.lpd-prose b { color: var(--ink); font-weight: 600; }
+.lpd-prose a { color: var(--brand); text-underline-offset: 3px; }
+.lpd-prose a.lp-btn { color: var(--brand-ink); text-decoration: none; }
+.lpd-prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: var(--band); padding: 1px 5px; border-radius: 5px; }
+.lpd-table { display: grid; border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; }
+.lpd-tr { display: grid; grid-template-columns: 170px 70px minmax(0, 1fr); gap: 16px; padding: 14px 16px; font-size: 14.5px; }
+.lpd-tr + .lpd-tr { border-top: 1px solid var(--line); }
+.lpd-tr.head { background: var(--band); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
+.lpd-tr .w { font-variant-numeric: tabular-nums; color: var(--ink); }
+.lpd-cta { margin-top: 44px !important; }
+@media (max-width: 900px) {
+  .lpd-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lpd-toc { display: none; }
+  .lpd-summary { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .lpd-hero { padding: 40px 0 28px; }
+  .lpd-body { padding: 32px 0 64px; }
+  .lpd-prose { font-size: 15.5px; }
+  .lpd-prose section + section { margin-top: 32px; padding-top: 32px; }
+  .lpd-tr { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .lpd-tr > :last-child { grid-column: 1 / -1; color: var(--ink-2); }
+  .lpd-tr.head { display: none; }
+}
