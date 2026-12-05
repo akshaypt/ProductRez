@@ -258,7 +258,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
       <div className={(mobile ? 'gm' : 'gd') + ' lp-layer'} data-theme={theme}>
       <GToast msg={L.toast} />
       <GScan open={L.scan.open} plan={L.scan.plan} sub={`Calibrating to ${L.picks.level ?? 'your'} ${L.picks.track ?? 'PM'} roles...`} />
-      <GAuth open={authOpen} title="Sign in to ProductRez" onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); L.go(authNext) }} />
+      <GAuth theme={theme} open={authOpen} title="Sign in to ProductRez" onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); L.go(authNext) }} />
       </div>
     </div>
   )

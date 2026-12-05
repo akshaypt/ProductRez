@@ -1,0 +1,97 @@
+/* The sign-in dialog. Self-contained tokens so it looks the same on the marketing pages and in the app. */
+.si-overlay {
+  --si-bg: #ffffff; --si-ink: #15171c; --si-ink-2: #5a606c; --si-ink-3: #8a909b; --si-line: #e4e6ea; --si-line-2: #d0d4da;
+  --si-field: #ffffff; --si-soft: #f4f5f7; --si-brand: #ee6a0c; --si-brand-hover: #d95e06; --si-brand-ink: #ffffff;
+  --si-bad: #c4320a; --si-bad-soft: #fdf0ec; --si-good: #0f7b57; --si-good-soft: #e3f4ec; --si-scrim: rgba(15, 17, 21, .5);
+  --si-shadow: 0 24px 64px -16px rgba(15, 17, 21, .35), 0 2px 6px rgba(15, 17, 21, .08);
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px;
+  background: var(--si-scrim); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  animation: siFade .18s ease-out;
+  font-family: 'Geist Variable', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.si-overlay[data-theme='dark'] {
+  --si-bg: #17191d; --si-ink: #f2f3f5; --si-ink-2: #a3a8b3; --si-ink-3: #737985; --si-line: #2a2d33; --si-line-2: #3a3e46;
+  --si-field: #101215; --si-soft: #1e2126; --si-bad: #ff8a65; --si-bad-soft: #2d1a14; --si-good: #4cc89a; --si-good-soft: #10291f;
+  --si-scrim: rgba(0, 0, 0, .62); --si-shadow: 0 24px 64px -16px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.si-card {
+  --orange: var(--si-brand);
+  position: relative; width: 100%; max-width: 420px; max-height: calc(100dvh - 32px); overflow: auto;
+  background: var(--si-bg); color: var(--si-ink); border-radius: 20px; box-shadow: var(--si-shadow);
+  padding: 32px 32px 24px; font-size: 15px; line-height: 1.5; text-align: left;
+  animation: siUp .22s cubic-bezier(.2, .9, .3, 1);
+}
+.si-card *, .si-card *::before, .si-card *::after { box-sizing: border-box; }
+.si-card h2 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 650; letter-spacing: -0.02em; color: var(--si-ink); }
+.si-card p { margin: 0; }
+.si-card :focus-visible { outline: 2px solid var(--si-brand); outline-offset: 2px; }
+
+.si-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--si-ink-3); cursor: pointer; }
+.si-close:hover:not(:disabled) { background: var(--si-soft); color: var(--si-ink); }
+.si-close:disabled { opacity: .4; cursor: default; }
+.si-back { display: inline-flex; align-items: center; gap: 6px; margin: -8px 0 12px -6px; padding: 6px; border: 0; border-radius: 8px; background: transparent; color: var(--si-ink-2); font: inherit; font-size: 14px; cursor: pointer; }
+.si-back:hover:not(:disabled) { color: var(--si-ink); background: var(--si-soft); }
+
+.si-head { text-align: center; margin-bottom: 24px; }
+.si-head p { margin-top: 8px; color: var(--si-ink-2); font-size: 15px; }
+.si-head p b { color: var(--si-ink); font-weight: 600; word-break: break-all; }
+.si-logo { display: inline-grid; margin-bottom: 16px; }
+.si-badge { display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px; border-radius: 14px; background: color-mix(in srgb, var(--si-brand) 12%, transparent); color: var(--si-brand); }
+
+.si-btn { width: 100%; height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; border: 1px solid transparent; font: inherit; font-size: 15.5px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, opacity .15s, color .15s; }
+.si-btn.primary { background: var(--si-brand); color: var(--si-brand-ink); }
+.si-btn.primary:hover:not(:disabled) { background: var(--si-brand-hover); }
+.si-btn.primary:disabled { background: var(--si-soft); color: var(--si-ink-3); border-color: var(--si-line); cursor: not-allowed; }
+.si-btn.google { background: var(--si-field); color: var(--si-ink); border-color: var(--si-line-2); }
+.si-btn.google:hover:not(:disabled) { background: var(--si-soft); }
+.si-btn.quiet { background: transparent; color: var(--si-ink); border-color: var(--si-line-2); }
+.si-btn.quiet:hover { background: var(--si-soft); }
+.si-btn:disabled:not(.primary) { opacity: .55; cursor: not-allowed; }
+
+.si-or { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--si-ink-3); font-size: 13px; }
+.si-or::before, .si-or::after { content: ''; flex: 1; height: 1px; background: var(--si-line); }
+
+.si-form { display: grid; gap: 12px; }
+.si-label { font-size: 14px; font-weight: 550; color: var(--si-ink); margin-bottom: -4px; }
+.si-input { width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--si-line-2); background: var(--si-field); color: var(--si-ink); font: inherit; font-size: 16px; transition: border-color .15s, box-shadow .15s; }
+.si-input::placeholder { color: var(--si-ink-3); }
+.si-input:focus { outline: none; border-color: var(--si-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--si-brand) 20%, transparent); }
+.si-input.bad { border-color: var(--si-bad); }
+.si-input.bad:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--si-bad) 18%, transparent); }
+.si-input:disabled { opacity: .6; }
+.si-field-err { margin-top: -6px !important; font-size: 13.5px; color: var(--si-bad); }
+.si-err { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--si-bad-soft); color: var(--si-bad); font-size: 14px; line-height: 1.4; }
+.si-err svg { flex: none; margin-top: 1px; }
+.si-wait { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; border-radius: 12px; background: var(--si-soft); color: var(--si-ink-2); font-size: 14.5px; }
+.si-wait .si-spin { margin: 0; }
+
+.si-note { margin-top: 14px !important; font-size: 13.5px; color: var(--si-ink-2); text-align: center; }
+.si-legal { margin-top: 20px !important; padding-top: 16px; border-top: 1px solid var(--si-line); font-size: 12.5px; color: var(--si-ink-3); text-align: center; }
+.si-legal a { color: var(--si-ink-2); text-underline-offset: 2px; }
+.si-help { display: grid; gap: 6px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--si-line); font-size: 13.5px; color: var(--si-ink-2); text-align: center; }
+.si-link { padding: 0; border: 0; background: none; font: inherit; color: var(--si-brand); font-weight: 600; cursor: pointer; text-decoration: none; }
+.si-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 2px; }
+.si-link:disabled { color: var(--si-ink-3); cursor: default; }
+.si-muted { color: var(--si-ink-3); font-variant-numeric: tabular-nums; }
+
+.si-spin { display: inline-block; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: siRot .7s linear infinite; }
+
+.si-done { display: grid; justify-items: center; gap: 10px; padding: 24px 0 16px; text-align: center; }
+.si-done p { color: var(--si-ink-2); font-size: 14.5px; }
+.si-done-ico { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--si-good-soft); color: var(--si-good); animation: siPop .45s cubic-bezier(.2, 1.4, .4, 1); }
+
+@keyframes siFade { from { opacity: 0; } }
+@keyframes siUp { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes siPop { from { transform: scale(.4); opacity: 0; } }
+@keyframes siRot { to { transform: rotate(360deg); } }
+
+/* phones: a sheet from the bottom, thumb-reachable */
+@media (max-width: 520px) {
+  .si-overlay { place-items: end center; padding: 0; }
+  .si-card { max-width: none; border-radius: 20px 20px 0 0; padding: 28px 20px calc(20px + env(safe-area-inset-bottom)); max-height: 92dvh; animation-name: siSheet; }
+  .si-head { margin-bottom: 20px; }
+  .si-card h2 { font-size: 21px; }
+}
+@keyframes siSheet { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .si-overlay, .si-card, .si-done-ico { animation: none; } }

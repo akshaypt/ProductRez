@@ -138,7 +138,7 @@ export default function LibraryPublic() {
       </main>
       <MkFoot theme={theme} toggleTheme={toggleTheme} />
       <div className={(mobile ? 'gm' : 'gd') + ' lp-layer'} data-theme={theme}>
-        <GAuth open={authOpen} title="Sign in to ProductRez" onClose={() => setAuthOpen(false)} onDone={() => setAuthOpen(false)} />
+        <GAuth theme={theme} open={authOpen} title="Sign in to ProductRez" onClose={() => setAuthOpen(false)} onDone={() => setAuthOpen(false)} />
       </div>
     </div>
   )

@@ -46,7 +46,7 @@ export function Privacy() {
       intro={<p>Plain-language summary · Last updated {LEGAL_UPDATED}</p>}
       summary={[
         'We don’t sell your data or show you ads.',
-        'We never share your resume or contact details with employers or recruiters.',
+        'Your resume file is read in your browser. The file itself is never uploaded.',
         'Email us any time to see, export or delete everything we hold about you.',
       ]}
       sections={[
@@ -76,7 +76,7 @@ export function Privacy() {
       </ul>
         </> },
         { id: 'what-we-dont-do', title: 'What we don’t do', body: <>
-          <ul><li>We don’t sell your data or show you ads.</li><li>We don’t share your resume or contact details with employers or recruiters.</li><li>We don’t use the file you upload for anything, because we never receive it.</li></ul>
+          <ul><li>We don’t sell your data or show you ads.</li><li>We don’t use the file you upload for anything, because we never receive it.</li></ul>
         </> },
         { id: 'your-choices', title: 'Your choices', body: <>
           <p>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> from the address on your resume or account to see, export or delete everything we hold about you, or to stop emails. This works even if you never created an account. Deleting your account also deletes the resume data saved against it.</p>

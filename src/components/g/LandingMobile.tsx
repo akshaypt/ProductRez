@@ -255,7 +255,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
           </nav>
         )}
       </div>
-      <GAuth open={authOpen} title={view === 'report' ? 'Sign in to unlock your full report' : 'Sign in to ProductRez'} onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); if (view !== 'report') L.go(authNext) }} />
+      <GAuth theme={theme} open={authOpen} title={view === 'report' ? 'Sign in to unlock your full report' : 'Sign in to ProductRez'} onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); if (view !== 'report') L.go(authNext) }} />
     </>
   )
 }

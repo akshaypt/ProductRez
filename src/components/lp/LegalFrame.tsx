@@ -84,7 +84,7 @@ export function LegalFrame({ title, eyebrow, heading, intro, summary, sections, 
       </main>
       <MkFoot theme={theme} toggleTheme={toggleTheme} />
       <div className={(mobile ? 'gm' : 'gd') + ' lp-layer'} data-theme={theme}>
-        <GAuth open={authOpen} title="Sign in to ProductRez" onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); nav('/score') }} />
+        <GAuth theme={theme} open={authOpen} title="Sign in to ProductRez" onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); nav('/score') }} />
       </div>
     </div>
   )
