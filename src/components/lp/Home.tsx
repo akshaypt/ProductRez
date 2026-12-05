@@ -99,7 +99,23 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
     { id: 'builder', name: 'Resume Builder', title: 'Turn tasks into results.', body: 'The bullet coach turns weak lines into measurable impact, using only the numbers you give it. Pick from 7 ATS-ready templates and download a PDF.', length: 6800, render: (t) => <BuilderDemo t={t} /> },
     { id: 'jobs', name: 'Early Access Jobs', title: 'Apply before the crowd.', body: 'Fresh PM roles straight from the career pages of 900+ product companies, ranked by how well they match your resume.', length: 4400, render: (t) => <JobsDemo t={t} money={money} /> },
   ], [money])
-  const go = (id: string) => { setSheet(false); window.dispatchEvent(new CustomEvent('lp-demo', { detail: id })) }
+  // Jump to a feature: switch the player to it, then bring the player itself (not the section heading) into the middle of the screen.
+  const go = (id: string) => (e?: React.MouseEvent) => {
+    e?.preventDefault()
+    setSheet(false)
+    window.dispatchEvent(new CustomEvent('lp-demo', { detail: id }))
+    requestAnimationFrame(() => {
+      const narrow = window.matchMedia('(max-width: 1080px)').matches
+      const el = document.querySelector<HTMLElement>(narrow ? '.dp-m' : '.dp')
+      if (!el) return
+      const nav = document.querySelector<HTMLElement>('.lp-nav')?.offsetHeight ?? 64
+      const r = el.getBoundingClientRect()
+      const room = window.innerHeight - nav
+      const top = narrow || r.height > room ? r.top + window.scrollY - nav - 12 : r.top + window.scrollY - nav - (room - r.height) / 2
+      window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      history.replaceState(null, '', '#features')
+    })
+  }
   const loadedLabel = L.reading ? 'Reading your resume…' : L.loaded ? L.loaded.name : (mobile ? 'Get your free score' : 'Drop your resume here')
   const loadedSub = L.reading ? 'It stays in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX · Results in 30s'
 
@@ -110,10 +126,10 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
         <div className="lp-wrap lp-nav-in">
           <Link to="/" className="brand" aria-label="ProductRez home"><Logo size={28} /></Link>
           <nav className="lp-nav-links" aria-label="Primary">
-            <a href="#features" onClick={() => go('score')}>Resume Score</a>
-            <a href="#features" onClick={() => go('pay')}>Salary Check</a>
-            <a href="#features" onClick={() => go('builder')}>Resume Builder</a>
-            <a href="#features" onClick={() => go('jobs')}>Jobs</a>
+            <a href="#features" onClick={go('score')}>Resume Score</a>
+            <a href="#features" onClick={go('pay')}>Salary Check</a>
+            <a href="#features" onClick={go('builder')}>Resume Builder</a>
+            <a href="#features" onClick={go('jobs')}>Jobs</a>
             <a href="#library">PM Library</a>
             <Link to="/pricing">Pricing</Link>
           </nav>
@@ -273,7 +289,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
         <div className="lp-wrap">
           <div className="lp-foot-grid">
             <div><Logo size={26} /><p className="about">Resume, salary and job tools built only for product managers.</p></div>
-            <div><h4>Product</h4><ul><li><a href="#features">Resume Score</a></li><li><a href="#features">Salary Check</a></li><li><a href="#features">Resume Builder</a></li><li><a href="#features">Early Access Jobs</a></li><li><Link to="/pricing">Pricing</Link></li></ul></div>
+            <div><h4>Product</h4><ul><li><a href="#features" onClick={go('score')}>Resume Score</a></li><li><a href="#features" onClick={go('pay')}>Salary Check</a></li><li><a href="#features" onClick={go('builder')}>Resume Builder</a></li><li><a href="#features" onClick={go('jobs')}>Early Access Jobs</a></li><li><Link to="/pricing">Pricing</Link></li></ul></div>
             <div><h4>Learn</h4><ul><li><Link to="/learn">PM Library</Link></li><li><Link to="/methodology">How scoring works</Link></li></ul></div>
             <div><h4>Company</h4><ul><li><a href={`mailto:${CONTACT_EMAIL}`}>Contact</a></li><li><Link to="/privacy">Privacy</Link></li><li><Link to="/terms">Terms</Link></li></ul></div>
           </div>
