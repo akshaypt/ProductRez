@@ -237,7 +237,6 @@
 .btn.up-choose { pointer-events: none; height: 44px; padding: 0 20px; font-weight: 600; white-space: nowrap; }
 .up-pick { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border-strong); font-weight: 500; font-size: 0.88rem; white-space: nowrap; }
 .up-drop:hover .up-pick { border-color: var(--text-3); }
-.up-trust { display: flex; align-items: center; justify-content: center; gap: 6px; margin: -2px 0 0; font-size: 0.82rem; color: var(--text-3); }
 .up-go { width: 100%; min-height: 56px; font-size: 1rem; font-weight: 600; }
 .up-alt { display: grid; gap: 8px; margin-top: clamp(20px, 5vh, 44px); padding-top: 20px; border-top: 1px solid var(--border); }
 .up-alt-h { font-size: 0.82rem; color: var(--text-3); margin-bottom: 2px; }

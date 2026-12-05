@@ -166,7 +166,7 @@ export default function Score() {
         <div className="stack up-main">
           <header className="up-head">
             <h1>{saved ? 'Upload a new resume' : 'Score your resume'}</h1>
-            <p>{saved ? <>A new upload replaces <b>{saved.fileName}</b>.</> : 'Your score, the fixes that matter and your pay range, in about 10 seconds.'}</p>
+            <p>{saved ? <>A new upload replaces <b>{saved.fileName}</b>.</> : 'Your score, the fixes that matter and your pay range, in 30 seconds.'}</p>
             {saved && <button className="link-btn up-cancel" onClick={() => { setUploading(false); setErr('') }}>Cancel</button>}
           </header>
           <div
@@ -188,7 +188,6 @@ export default function Score() {
             </div>
             <span className={loaded ? 'up-pick' : 'btn up-choose'}>{loaded ? 'Replace' : 'Choose file'}</span>
           </div>
-          {!loaded && <p className="up-trust"><Icon name="lock" size={14} /> Read in your browser. The file is never uploaded.</p>}
           {loaded && (
             <div className="grid2" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
               {select('level', 'Target level', LEVELS)}
