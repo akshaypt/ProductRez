@@ -30,10 +30,10 @@ const I = ({ n, s = 16 }: { n: keyof typeof P; s?: number }) => (
 )
 
 const PATHS = [
-  { weeks: 8, title: 'Break into PM in 8 weeks', blurb: 'For aspiring PMs and career switchers. Learn the job, build proof, then apply.' },
-  { weeks: 2, title: 'PM interview crash course', blurb: 'Two weeks to a structured, confident interview performance.' },
-  { weeks: 6, title: 'Become an AI PM in 6 weeks', blurb: 'Build the fluency to speak credibly about AI products and evals.' },
-  { weeks: 6, title: 'From PM to Senior PM', blurb: 'For PMs with 2+ years who want scope, strategy and influence.' },
+  { id: 'break-in', weeks: 8, title: 'Break into PM in 8 weeks', blurb: 'For aspiring PMs and career switchers. Learn the job, build proof, then apply.' },
+  { id: 'interview-sprint', weeks: 2, title: 'PM interview crash course', blurb: 'Two weeks to a structured, confident interview performance.' },
+  { id: 'ai-pm', weeks: 6, title: 'Become an AI PM in 6 weeks', blurb: 'Build the fluency to speak credibly about AI products and evals.' },
+  { id: 'senior-pm', weeks: 6, title: 'From PM to Senior PM', blurb: 'For PMs with 2+ years who want scope, strategy and influence.' },
 ]
 const FAQ = [
   ['What does ProductRez check in my resume?', 'Each bullet is read the way a PM hiring manager reads it: is there an outcome, a metric, a timeframe, real ownership and product judgement? You get a score for the level you are aiming at and a ranked list of the lines that will lift it most.'],
@@ -254,7 +254,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
               <div style={{ marginTop: 28 }}><Link to="/learn" className="lp-btn dark">Explore the PM Library</Link></div>
             </div>
             <div className="lp-lib">
-              {PATHS.map((x) => <Link to="/learn" key={x.title} className="lp-path"><span className="wk">{x.weeks} weeks</span><h3>{x.title}</h3><p>{x.blurb}</p></Link>)}
+              {PATHS.map((x) => <Link to={`/learn?path=${x.id}`} key={x.id} className="lp-path"><span className="wk">{x.weeks} weeks</span><h3>{x.title}</h3><p>{x.blurb}</p></Link>)}
             </div>
           </div>
         </section>

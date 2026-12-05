@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import library from '../data/resources.json'
 import { useApp } from '../state/app'
 import type { LearningPath, Progress, Resource, ResourceKind } from '../lib/types'
 import { Icon, type IconName } from '../components/Icon'
-import { AuthPrompt, LockCard } from '../components/Paywall'
 import { track, trackOnce } from '../lib/analytics'
 
 const KIND: Record<ResourceKind, { icon: IconName; label: string }> = {
@@ -18,24 +19,27 @@ const KIND: Record<ResourceKind, { icon: IconName; label: string }> = {
 const TOPICS: Record<string, string> = { start: 'Break into PM', sense: 'Product sense', discovery: 'Discovery', exec: 'Execution', strategy: 'Strategy', data: 'Data & experiments', ai: 'AI PM', tech: 'Technical', interview: 'Interviews', career: 'Career & leadership' }
 
 export default function Learn() {
-  const { user, ent, api, openAuth, ready } = useApp()
-  const [data, setData] = useState<{ resources: Resource[]; paths: LearningPath[] } | null>(null)
+  const { user, api, openAuth, ready } = useApp()
+  // The PM Library is free and public: the list ships with the app, progress needs an account.
+  const data = library as unknown as { resources: Resource[]; paths: LearningPath[] }
+  const [params, setParams] = useSearchParams()
   const [prog, setProg] = useState<Progress>({})
   const [topic, setTopic] = useState('all')
   const [kind, setKind] = useState<'all' | ResourceKind>('all')
   const [level, setLevel] = useState('all')
   const [q, setQ] = useState('')
-  const [pathId, setPathId] = useState<string | null>(null)
+  const pathId = params.get('path')
+  const setPathId = (id: string | null) => { setParams(id ? { path: id } : {}, { replace: false }); window.scrollTo(0, 0) }
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
-    if (!api || !user || !ent.active) return
-    api.listResources().then(setData)
-    api.getProgress().then(setProg)
-  }, [api, user, ent.active])
+    if (!api || !user) return
+    api.getProgress().then(setProg).catch(() => {})
+  }, [api, user])
 
   const byId = useMemo(() => new Map((data?.resources ?? []).map((r) => [r.id, r])), [data])
   const set = async (id: string, patch: { done?: boolean; bookmarked?: boolean }) => {
+    if (!user || !api) { openAuth('Sign in to save your progress in the PM Library.'); return }
     if (patch.done !== undefined) track('learn_resource_completed', { resource_id: id, done: patch.done })
     if (patch.bookmarked !== undefined) track('learn_resource_bookmarked', { resource_id: id, bookmarked: patch.bookmarked })
     setProg((p) => ({ ...p, [id]: { ...p[id], ...patch } }))
@@ -49,19 +53,16 @@ export default function Learn() {
   const filt = (filter: string, value: string) => track('learn_filtered', { filter, value })
   const opened = (r: Resource) => track('learn_resource_opened', { resource_id: r.id, kind: r.kind, source: pathId ? `path:${pathId}` : 'library' })
   const openPath = (id: string | null) => { if (id) track('learn_path_opened', { path_id: id }); setPathId(id) }
-  useEffect(() => { if (data) trackOnce('learn_viewed', 'learn_viewed', { resources: data.resources.length, paths: data.paths.length }) }, [data])
+  useEffect(() => { trackOnce('learn_viewed', 'learn_viewed', { resources: data.resources.length, paths: data.paths.length }) }, [data])
   const header = (
     <div className="page-head">
       <div>
-        <h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)' }}>Learn product</h1>
+        <h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)' }}>PM Library</h1>
         <p>A hand-picked library of the videos, articles, books and tools that actually move the needle, with guided paths so you never wonder what to study next.</p>
       </div>
     </div>
   )
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
-  if (!user) return <div className="page">{header}<AuthPrompt title="Sign in to explore the library" body="A free account is the first step." onSignIn={() => openAuth('Sign in to see the PM learning library.')} /></div>
-  if (!ent.active) return <div className="page">{header}<LockCard feature="learn" /></div>
-  if (!data) return <div className="page">{header}<div className="skeleton" style={{ height: 320 }} /></div>
 
   const path = data.paths.find((p) => p.id === pathId)
   const list = data.resources.filter((r) => (topic === 'all' || r.topics.includes(topic)) && (kind === 'all' || r.kind === kind) && (level === 'all' || r.level === level) && (!saved || prog[r.id]?.bookmarked) && (!q || `${r.title} ${r.source} ${r.why}`.toLowerCase().includes(q.toLowerCase())))

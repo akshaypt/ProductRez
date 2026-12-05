@@ -43,7 +43,7 @@ export function AuthModal() {
             <>
               <LogoMark size={44} />
               <div>
-                <h2 style={{ fontSize: '1.8rem' }}>{s.step === 'email' ? 'Sign in to ship your career' : (EMAIL_HAS_CODE ? 'Enter your code' : 'Check your email')}</h2>
+                <h2 style={{ fontSize: '1.8rem' }}>{s.step === 'email' ? 'Sign in to ProductRez' : (EMAIL_HAS_CODE ? 'Enter your code' : 'Check your email')}</h2>
                 <p className="muted" style={{ marginTop: 6 }}>
                   {s.step === 'email'
                     ? authReason || 'No password. We’ll email you a sign-in ' + (EMAIL_HAS_CODE ? 'code.' : 'link.')

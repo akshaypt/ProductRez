@@ -14,9 +14,9 @@ const TITLES: Record<string, string> = { '/pricing': 'Plans', '/account': 'Accou
 
 const NAV: { to: string; label: string; icon: IconName; paid: boolean }[] = [
   { to: '/score', label: 'Resume Score', icon: 'score', paid: false },
-  { to: '/writer', label: 'Resume Writer', icon: 'pen', paid: true },
+  { to: '/writer', label: 'Resume Builder', icon: 'pen', paid: true },
   { to: '/jobs', label: 'Early Access Jobs', icon: 'briefcase', paid: true },
-  { to: '/learn', label: 'Learn', icon: 'book', paid: true },
+  { to: '/learn', label: 'PM Library', icon: 'book', paid: false },
 ]
 
 function useOnline() {
@@ -56,7 +56,9 @@ export function Shell() {
   }, [])
   const idx = NAV.findIndex((n) => loc.pathname.startsWith(n.to))
   // The app, plans included, is for signed-in people. Scoring starts on the home page.
-  const signedOutGate = ready && !user
+  // The PM Library is the exception: it is free and public.
+  const isPublic = loc.pathname.startsWith('/learn')
+  const signedOutGate = ready && !user && !isPublic
   const planLabel = ent.active ? (ent.plan === 'lifetime' ? 'Lifetime' : `Pro until ${formatDate(ent.expiresAt)}`) : 'Free plan'
   if (signedOutGate) return <Navigate to="/" replace />
   return (
@@ -78,7 +80,7 @@ export function Shell() {
           </nav>
           <div className="spacer" />
           <button className="nav-link" onClick={() => setCmd(true)} aria-label="Open command palette"><Icon name="filter" size={19} /><span className="lbl">Search <kbd>⌘K</kbd></span></button>
-          {!ent.active && <Link to="/pricing" className="nav-link up" aria-label="Upgrade"><Icon name="zap" size={19} /><span className="lbl">Upgrade</span></Link>}
+          {user && !ent.active && <Link to="/pricing" className="nav-link up" aria-label="Upgrade"><Icon name="zap" size={19} /><span className="lbl">Upgrade</span></Link>}
           {user ? (
             <Link to="/account" className="rail-avatar" aria-label="Account">{(user.email[0] ?? 'U').toUpperCase()}<span className="lbl">{user.email}<small>{planLabel}</small></span></Link>
           ) : (
@@ -101,7 +103,7 @@ export function Shell() {
         {[...NAV, { to: '/account', label: 'Account', icon: 'user' as IconName, paid: false }].map((n) => (
           <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive ? 'active' : '')}>
             <Icon name={n.icon} size={22} />
-            {n.label.replace('Resume ', '').replace('Early Access ', '')}
+            {n.label.replace('Resume ', '').replace('Early Access ', '').replace('PM ', '')}
           </NavLink>
         ))}
       </nav>
