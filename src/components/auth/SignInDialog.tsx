@@ -110,7 +110,7 @@ export function SignInDialog({ open, onClose, onDone, theme, title = 'Sign in to
         <div className="si-head">
           <span className="si-badge"><Ico d={P.mail} s={22} /></span>
           <h2>Check your email</h2>
-          <p>{EMAIL_HAS_CODE ? 'Enter the 6-digit code we sent to' : 'We sent a sign-in link to'} <b>{s.email}</b>{EMAIL_HAS_CODE ? '.' : '. Open it on this device to continue.'}</p>
+          <p>{EMAIL_HAS_CODE ? 'Enter the 6-digit code we sent to' : 'We sent a sign-in link to'}<b className="si-email">{s.email}</b>{!EMAIL_HAS_CODE && 'Open it on this device to continue.'}</p>
         </div>
         {EMAIL_HAS_CODE ? (
           <form className="si-form" onSubmit={(e) => { e.preventDefault(); if (complete) s.setCode(s.code) }}>

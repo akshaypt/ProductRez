@@ -68,7 +68,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
       <div className={'lp-tile' + (menu === id ? ' open' : '') + (val ? '' : ' empty')}>
         <button type="button" aria-haspopup="listbox" aria-expanded={menu === id} aria-label={`${label}: ${val ?? 'not set'}`} onClick={(e) => { e.stopPropagation(); setMenu(menu === id ? null : id) }}>
           <span className="lp-tile-k">{label}{auto && <span className="lp-tile-auto" title="Filled in from your resume"><I n="spark" s={10} /></span>}</span>
-          <span className="lp-tile-v">{val ?? 'Choose'}<I n="down" s={14} /></span>
+          <span className="lp-tile-v"><span>{val ?? 'Choose'}</span><I n="down" s={14} /></span>
         </button>
         <span className={'lp-pick-menu' + (menu === id ? ' open' : '')} role="listbox" aria-label={label}>
           {opts.map((o) => (

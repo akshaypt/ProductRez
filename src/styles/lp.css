@@ -885,3 +885,4 @@
 @media (prefers-reduced-motion: reduce) {
   .lp-upload.has-file, .lp-file::after, .lp-file-ok, .lp-live, .lp-go::after, .lp-jdx textarea { animation: none; }
 }
+.lp-tile-v > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

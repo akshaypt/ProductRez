@@ -35,7 +35,8 @@
 
 .si-head { text-align: center; margin-bottom: 24px; }
 .si-head p { margin-top: 8px; color: var(--si-ink-2); font-size: 15px; }
-.si-head p b { color: var(--si-ink); font-weight: 600; word-break: break-all; }
+.si-head p b { color: var(--si-ink); font-weight: 600; }
+.si-head .si-email { display: block; margin: 2px 0; overflow-wrap: anywhere; }
 .si-logo { display: inline-grid; margin-bottom: 16px; }
 .si-badge { display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px; border-radius: 14px; background: color-mix(in srgb, var(--si-brand) 12%, transparent); color: var(--si-brand); }
 
