@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { GAuth, GScan, GToast } from '../g/shared'
 import { COMPANIES, CURRENCIES, currencyLabel, LEVELS, TRACKS } from '../../lib/g/data'
@@ -10,6 +10,7 @@ import { track, type Events } from '../../lib/analytics'
 import { formatMoney, usePricing } from '../../lib/pricing'
 import { useApp } from '../../state/app'
 import { CONTACT_EMAIL } from '../../data/site'
+import { BuilderDemo, DemoPlayer, JobsDemo, PayDemo, ScoreDemo, type Feature } from './Demos'
 
 // The marketing home page. The product is the imagery: a real ProductRez template marked up the way the score reads it,
 // then one section per feature, each showing that feature's own screen.
@@ -28,16 +29,6 @@ const I = ({ n, s = 16 }: { n: keyof typeof P; s?: number }) => (
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P[n]} /></svg>
 )
 
-const TEMPLATES = ['northstar', 'ledger', 'ink', 'launchpad', 'roadmap', 'signature', 'sprint']
-const tName = (t: string) => t[0].toUpperCase() + t.slice(1)
-
-/** Illustrative only: the page says so beside them. */
-const SAMPLE_JOBS = [
-  { role: 'Senior Product Manager, Payments', meta: 'Fintech scale-up · Bengaluru · ₹42L–₹54L', match: 91, ago: '9 hours ago' },
-  { role: 'Product Manager, Platform & API', meta: 'B2B SaaS · Remote, US · $190k–$230k', match: 86, ago: '14 hours ago' },
-  { role: 'Product Manager, AI Agents', meta: 'Series B startup · Hybrid, Pune', match: 82, ago: 'Yesterday' },
-  { role: 'Group Product Manager, Growth', meta: 'Consumer app · Gurugram', match: 77, ago: 'Yesterday' },
-]
 const PATHS = [
   { weeks: 8, title: 'Break into PM in 8 weeks', blurb: 'For aspiring PMs and career switchers. Learn the job, build proof, then apply.' },
   { weeks: 2, title: 'PM interview crash course', blurb: 'Two weeks to a structured, confident interview performance.' },
@@ -45,12 +36,20 @@ const PATHS = [
   { weeks: 6, title: 'From PM to Senior PM', blurb: 'For PMs with 2+ years who want scope, strategy and influence.' },
 ]
 const FAQ = [
-  ['What does the Resume Score check?', 'It reads your resume the way a PM hiring manager does: impact and metrics in each bullet, ownership, product craft, clarity and ATS readability. It is calibrated to the level, PM focus and company type you are aiming for, and it shows where your pay sits for that role in India or the US.'],
-  ['Is it really free?', 'Your first Resume Score is free, and the PM Library is free for everyone without an account. Pro adds unlimited scores, the Resume Builder and Early Access Jobs.'],
-  ['Where do Early Access Jobs come from?', 'Straight from the career pages and applicant tracking systems of product companies we track, not from job boards. New roles are picked up twice a day and closed ones are removed automatically.'],
-  ['Will the resume pass applicant tracking systems?', 'Every template is single-column with real text, standard section headings and no tables or graphics, which is what applicant tracking systems parse reliably.'],
-  ['What happens to my resume?', 'Your resume is read in your browser to produce the score. If you sign in, the result is saved to your account so you can come back to it. We never sell your data. The Privacy Policy has the details.'],
+  ['What does ProductRez check in my resume?', 'Each bullet is read the way a PM hiring manager reads it: is there an outcome, a metric, a timeframe, real ownership and product judgement? You get a score for the level you are aiming at and a ranked list of the lines that will lift it most.'],
+  ['How does the salary check work?', 'Tell us the level, PM focus and company type you are aiming for, and your current pay if you like. We place it against market pay for PM roles in India or the US and show where your resume says you should sit. It is a guide for your next conversation, not an offer.'],
+  ['Is it free?', 'Your first resume check, salary check included, is free and needs no sign-up. The PM Library is free for everyone. Pro adds unlimited checks, the Resume Builder and Early Access Jobs.'],
+  ['Where do Early Access Jobs come from?', 'Straight from the career pages of more than 900 product companies, not from job boards. We look for new PM roles every 12 hours and remove closed ones automatically, so you can apply while the list of applicants is still short.'],
+  ['Will my resume get through applicant tracking systems?', 'Every template is single-column with real text, standard headings and no tables or graphics, which is what applicant tracking systems read reliably.'],
+  ['What happens to my resume?', 'It is read in your browser to produce your score. If you sign in, the result is saved to your account so you can come back to it. We never sell your data. The Privacy Policy has the details.'],
 ] as const
+const COMPARE = [
+  ['What gets checked', 'Outcomes, metrics, experiments and ownership in every bullet', 'Spelling, keywords and length'],
+  ['Pay', 'Your pay against the market for your PM level and city', 'Not covered'],
+  ['Jobs', 'Only PM roles, straight from company career pages', 'Every kind of role, from job boards'],
+  ['Rewrites', 'Built around impact, using only numbers you give it', 'Generic wording that can invent claims'],
+] as const
+
 
 export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme: () => void; mobile: boolean }) {
   const L = useLanding()
@@ -94,10 +93,18 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
     )
   }
 
+  const money = p?.currency === 'USD' ? 'USD' : 'INR'
+  const features: Feature[] = useMemo(() => [
+    { id: 'score', name: 'Resume Score', free: true, title: 'See what hiring managers see.', body: 'Every bullet is checked for impact, ownership and product sense. You get a score for your target level and the exact lines to fix first.', length: 5200, render: (t) => <ScoreDemo t={t} /> },
+    { id: 'pay', name: 'Salary Check', free: true, title: 'Find out if you’re underpaid.', body: 'Compare your pay with the market for your PM level, focus and city, in rupees or dollars, and see what your resume says you could earn.', length: 5200, render: (t) => <PayDemo t={t} money={money} /> },
+    { id: 'builder', name: 'Resume Builder', title: 'Turn tasks into results.', body: 'The bullet coach turns weak lines into measurable impact, using only the numbers you give it. Pick from 7 ATS-ready templates and download a PDF.', length: 6800, render: (t) => <BuilderDemo t={t} /> },
+    { id: 'jobs', name: 'Early Access Jobs', title: 'Apply before the crowd.', body: 'Fresh PM roles straight from the career pages of 900+ product companies, ranked by how well they match your resume.', length: 4400, render: (t) => <JobsDemo t={t} money={money} /> },
+  ], [money])
+  const go = (id: string) => { setSheet(false); window.dispatchEvent(new CustomEvent('lp-demo', { detail: id })) }
   const month = p ? formatMoney(p.prices.month, p.currency) : null
   const life = p ? formatMoney(p.launch.active ? p.prices.lifetime_launch : p.prices.lifetime, p.currency) : null
   const loadedLabel = L.reading ? 'Reading your resume…' : L.loaded ? L.loaded.name : 'Upload your resume'
-  const loadedSub = L.reading ? 'It stays in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX, or drop the file here'
+  const loadedSub = L.reading ? 'It stays in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX. Takes 30 seconds.'
 
   return (
     <div className="lp" data-theme={theme}>
@@ -106,21 +113,22 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
         <div className="lp-wrap lp-nav-in">
           <Link to="/" className="brand" aria-label="ProductRez home"><Logo size={28} /></Link>
           <nav className="lp-nav-links" aria-label="Primary">
-            <a href="#score">Resume Score</a>
-            <a href="#builder">Resume Builder</a>
-            <a href="#jobs">Early Access Jobs</a>
+            <a href="#features" onClick={() => go('score')}>Resume Score</a>
+            <a href="#features" onClick={() => go('pay')}>Salary Check</a>
+            <a href="#features" onClick={() => go('builder')}>Resume Builder</a>
+            <a href="#features" onClick={() => go('jobs')}>Jobs</a>
             <a href="#library">PM Library</a>
             <a href="#pricing">Pricing</a>
           </nav>
           <div className="lp-nav-end">
             <button type="button" className="lp-icon-btn hide-sm" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} /></button>
             <button type="button" className="lp-btn quiet sm hide-sm" onClick={() => { cta('sign_in', 'nav'); openAuthTo('/score', 'nav') }}>Sign in</button>
-            <a href="#top" className="lp-btn primary sm" onClick={toUpload('nav')}>Score my resume</a>
+            <a href="#top" className="lp-btn primary sm" onClick={toUpload('nav')}>Check my resume</a>
             <button type="button" className="lp-icon-btn lp-menu-btn" aria-expanded={sheet} aria-label="Menu" onClick={() => setSheet(!sheet)}><I n={sheet ? 'x' : 'menu'} /></button>
           </div>
         </div>
         <div className={'lp-sheet' + (sheet ? ' open' : '')}>
-          {[['#score', 'Resume Score'], ['#builder', 'Resume Builder'], ['#jobs', 'Early Access Jobs'], ['#library', 'PM Library'], ['#pricing', 'Pricing']].map(([h, t]) => <a key={h} href={h} onClick={() => setSheet(false)}>{t}</a>)}
+          {[['#features', 'Features'], ['#library', 'PM Library'], ['#pricing', 'Pricing'], ['#faq', 'Questions']].map(([h, t]) => <a key={h} href={h} onClick={() => setSheet(false)}>{t}</a>)}
           <button type="button" className="lp-btn quiet" onClick={() => { setSheet(false); openAuthTo('/score', 'menu') }}>Sign in</button>
         </div>
       </header>
@@ -129,8 +137,8 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
         <section className="lp-hero" id="top">
           <div className="lp-wrap lp-hero-grid">
             <div>
-              <h1>Get the PM job your experience deserves.</h1>
-              <p className="lede">ProductRez reads your resume the way PM hiring managers do, helps you rewrite every bullet until it proves impact, and finds PM roles straight from company career pages.</p>
+              <h1>Land a better PM role. Get paid what you’re worth.</h1>
+              <p className="lede">See your resume the way hiring managers do, find out where your pay really stands, and apply to fresh PM roles before everyone else.</p>
 
               <div ref={box} className={'lp-upload' + (over ? ' over' : '')}
                 onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
@@ -159,31 +167,34 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
                 )}
               </div>
               <div className="lp-fine">
-                <span><I n="check" s={14} />First score free</span>
-                <span><I n="check" s={14} />No account needed to see it</span>
-                <span><I n="check" s={14} />Pay bands for India and the US</span>
+                <span><I n="check" s={14} />Free</span>
+                <span><I n="check" s={14} />No sign-up</span>
+                <span><I n="check" s={14} />Salaries for India and the US</span>
               </div>
               {L.loaded && <p className="lp-consent">Reviewing your resume means you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>.</p>}
             </div>
 
-            <div className="lp-review" aria-label="Example: a resume reviewed by ProductRez" role="img">
-              <div className="lp-paper">
-                <div className="lp-sheetimg">
-                  <img src="/templates/northstar.png" alt="" width={612} height={792} />
-                  <span className="lp-mark" style={{ top: '32.6%', height: '5.1%' }} />
-                  <span className="lp-mark good" style={{ top: '52.1%', height: '2.8%' }} />
-                  <span className="lp-mark" style={{ top: '61.8%', height: '2.7%' }} />
-                </div>
+            <div className="lp-show" aria-label="Example results from ProductRez" role="img">
+              <div className="lp-paper"><div className="lp-sheetimg"><img src="/templates/northstar.png" alt="" width={612} height={792} />
+                <span className="lp-mark" style={{ top: '32.6%', height: '5.1%' }} />
+                <span className="lp-mark good" style={{ top: '52.1%', height: '2.8%' }} />
+              </div></div>
+              <div className="lp-card c-score">
+                <div className="k">Resume Score</div>
+                <div className="v">78<small> / 100</small></div>
+                <div className="s">3 fixes away from 92</div>
               </div>
-              <div className="lp-notes">
-                <div className="lp-note" style={{ top: '33%' }}><b>Show the outcome <em>+6</em></b>Activation went from 38% to 61%. Lead with that, then how.</div>
-                <div className="lp-note good" style={{ top: '56%' }}><b>Strong bullet</b>Metric, method and timeframe are all here.</div>
-                <div className="lp-note" style={{ top: '76%' }}><b>Prove the PRDs mattered <em>+4</em></b>What changed because of them?</div>
+              <div className="lp-card c-pay">
+                <div className="k">Salary check</div>
+                <div className="v green">{money === 'USD' ? '+$45k' : '+₹9L'}<small> a year</small></div>
+                <div className="mini-rail"><i className="mr-band" /><i className="mr-pin you" /><i className="mr-pin fair" /></div>
+                <div className="s muted">{money === 'USD' ? 'Market for your level: $290k–$345k' : 'Market for your level: ₹44L–₹53L'}</div>
               </div>
-              <div className="lp-scorecard">
-                <div className="top"><span>Resume Score</span><span>Senior PM</span></div>
-                <div className="num">78<small> / 100</small></div>
-                <div className="sub">3 fixes found, worth up to +14</div>
+              <div className="lp-card c-job">
+                <div className="k"><span className="dm-new">New</span>2 hours ago</div>
+                <div className="t">Senior Product Manager, Payments</div>
+                <div className="s muted">{money === 'USD' ? 'Fintech scale-up · New York' : 'Fintech scale-up · Bengaluru'}</div>
+                <div className="s green strong">91% match</div>
               </div>
             </div>
           </div>
@@ -191,125 +202,39 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
 
         <section className="lp-proof" aria-label="ProductRez in numbers">
           <div className="lp-wrap lp-proof-in">
-            <div><b>900+</b><span>product companies tracked</span></div>
-            <div><b>Twice a day</b><span>new PM roles picked up</span></div>
-            <div><b>7</b><span>ATS-safe resume templates</span></div>
-            <div><b>60+</b><span>hand-picked PM resources</span></div>
+            <div><b>900+</b><span>product companies watched for new PM roles</span></div>
+            <div><b>Every level</b><span>PM salary bands from APM to Group PM</span></div>
+            <div><b>7</b><span>ATS-ready templates designed for PMs</span></div>
+            <div><b>60+</b><span>free resources in the PM Library</span></div>
           </div>
         </section>
 
-        <section className="lp-sec" id="score">
-          <div className="lp-wrap lp-feat">
-            <div className="lp-feat-copy">
-              <div className="name">Resume Score <span className="lp-tag">First score free</span></div>
-              <h2>See your resume the way a hiring manager does.</h2>
-              <p>Every bullet is checked for the things PM interviewers look for. You get a score for your target level and the exact lines to fix first.</p>
-              <ul className="lp-list">
-                <li><I n="check" />Impact, ownership, product craft and clarity, scored bullet by bullet</li>
-                <li><I n="check" />Calibrated to your level, PM focus and the companies you want</li>
-                <li><I n="check" />Where your pay sits against the market, in rupees or dollars</li>
-              </ul>
-              <a href="#top" className="lp-btn primary" onClick={toUpload('score')}>Score my resume</a>
-            </div>
-            <div className="lp-win">
-              <div className="lp-win-bar"><b>Resume Score</b><span>Senior PM · B2B SaaS</span></div>
-              <div className="lp-score">
-                <div className="lp-score-side">
-                  <div className="lp-ring">
-                    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--band)" strokeWidth="10" /><circle cx="60" cy="60" r="52" fill="none" stroke="var(--good)" strokeWidth="10" strokeLinecap="round" strokeDasharray="326.7" strokeDashoffset={326.7 * 0.16} /></svg>
-                    <div className="t"><b>84</b><span>Interview ready</span></div>
-                  </div>
-                  <div className="lp-dims">
-                    {[['Impact', 80], ['PM craft', 90], ['Ownership', 86], ['Clarity', 82]].map(([n, v]) => <div key={n} className="lp-dim"><span>{n}</span><i style={{ ['--w' as string]: `${v}%` }} /><b>{v}</b></div>)}
-                  </div>
-                </div>
-                <div className="lp-score-main">
-                  <div className="lp-bullet before">
-                    <div className="lab"><span>Before</span><span>Impact 0 of 3</span></div>
-                    <p>Automated customer support workflows using LLMs and collaborated with engineering to ship new dashboard features.</p>
-                    <div className="chips"><span className="lp-chip warn">No metric</span><span className="lp-chip warn">No quality guardrail</span></div>
-                  </div>
-                  <div className="lp-bullet after">
-                    <div className="lab"><span>After</span><span>Impact 3 of 3</span></div>
-                    <p>Shipped an LLM support copilot across 3 regions, deflecting 31% of tier-1 tickets while holding CSAT at 4.6/5.</p>
-                    <div className="chips"><span className="lp-chip ok">Before and after</span><span className="lp-chip ok">Guardrail</span><span className="lp-chip ok">Scope</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="lp-sec lp-alt" id="builder">
+        <section className="lp-sec" id="features">
           <div className="lp-wrap">
-            <div className="lp-feat flip">
-              <div className="lp-feat-copy">
-                <div className="name">Resume Builder <span className="lp-tag pro">Pro</span></div>
-                <h2>Rewrite every bullet until it proves impact.</h2>
-                <p>The bullet coach asks what you owned, what moved and by how much, then suggests a rewrite. It never invents numbers you did not give it.</p>
-                <ul className="lp-list">
-                  <li><I n="check" />Seven single-column templates that applicant tracking systems read cleanly</li>
-                  <li><I n="check" />Live score while you edit, so you can see each fix land</li>
-                  <li><I n="check" />Clean PDF download, ready to send</li>
-                </ul>
-                <button type="button" className="lp-btn dark" onClick={() => { cta('writer', 'builder'); openAuthTo('/writer', 'builder') }}>Open the Resume Builder</button>
-              </div>
-              <div className="lp-win">
-                <div className="lp-win-bar"><b>Resume Builder</b><span>Experience · Northwind Pay</span><span className="sp">Score 84</span></div>
-                <div className="lp-build">
-                  <div className="lp-build-edit">
-                    <div className="lp-field">Role<div>Senior Product Manager</div></div>
-                    <div className="lp-field">Bullet<div>Worked on the merchant onboarding roadmap and redesigned KYC.</div></div>
-                    <div className="lp-coach">
-                      <b>Bullet coach</b>
-                      What changed for merchants? You mentioned activation in your notes: 38% to 61%.
-                      <div className="lp-bullet after" style={{ marginTop: 10, background: 'var(--card)' }}><p>Owned the merchant onboarding roadmap across 3 squads; redesigned KYC after 40 customer interviews, lifting activation from 38% to 61% in two quarters.</p></div>
-                      <div className="acts"><span className="lp-btn primary sm">Use this</span><span className="lp-btn quiet sm">Try another</span></div>
-                    </div>
-                  </div>
-                  <div className="lp-build-prev"><img className="crop" src="/templates/northstar.png" alt="" width={612} height={792} loading="lazy" /></div>
-                </div>
-              </div>
-            </div>
-            <div className="lp-templates" aria-label="Resume templates">
-              {TEMPLATES.map((t) => <figure key={t}><img src={`/templates/${t}.png`} alt={`${tName(t)} resume template`} width={612} height={792} loading="lazy" /><figcaption>{tName(t)}</figcaption></figure>)}
-            </div>
+            <div className="lp-head"><h2>Everything you need to land your next PM role.</h2><p>From the first read of your resume to the moment you apply.</p></div>
+            <DemoPlayer features={features} onPick={(id) => track('landing_cta_clicked', { cta: 'demo', placement: id })} />
           </div>
         </section>
 
-        <section className="lp-sec" id="jobs">
-          <div className="lp-wrap lp-feat">
-            <div className="lp-feat-copy">
-              <div className="name">Early Access Jobs <span className="lp-tag pro">Pro</span></div>
-              <h2>PM roles from company career pages, ranked for you.</h2>
-              <p>We watch the hiring pages of more than 900 product companies, so you see new PM roles soon after they are posted, often before they reach the big job boards.</p>
-              <ul className="lp-list">
-                <li><I n="check" />Only product management roles, from APM to Group PM</li>
-                <li><I n="check" />Ranked by how well each one matches your resume</li>
-                <li><I n="check" />Checked twice a day; closed roles disappear on their own</li>
-              </ul>
-              <button type="button" className="lp-btn dark" onClick={() => { cta('unlock_matches', 'jobs'); openAuthTo('/jobs', 'jobs') }}>See my matches</button>
-            </div>
-            <div className="lp-win">
-              <div className="lp-win-bar"><b>Early Access Jobs</b><span>Ranked for your resume</span></div>
-              {SAMPLE_JOBS.map((j) => (
-                <div className="lp-jobs-row" key={j.role}>
-                  <div><h4>{j.role}</h4><p>{j.meta}</p></div>
-                  <div className="lp-match"><b>{j.match}% match</b><span>{j.ago}</span></div>
-                </div>
+        <section className="lp-sec lp-alt" id="why">
+          <div className="lp-wrap">
+            <div className="lp-head"><h2>Made for product managers. Only product managers.</h2><p>General resume tools check spelling and keywords. ProductRez checks what PM hiring managers actually look for.</p></div>
+            <div className="lp-compare" role="table" aria-label="ProductRez compared with general resume tools">
+              <div className="row head" role="row"><span role="columnheader" /><span role="columnheader"><Logo size={22} /></span><span role="columnheader">General resume tools</span></div>
+              {COMPARE.map(([k, a, b]) => (
+                <div className="row" role="row" key={k}><span role="rowheader">{k}</span><span role="cell" className="us"><I n="check" s={16} />{a}</span><span role="cell" className="them">{b}</span></div>
               ))}
-              <div className="lp-jobs-note">Example listings. Your matches come from your own resume after you sign in.</div>
             </div>
           </div>
         </section>
 
-        <section className="lp-sec lp-alt" id="library">
+        <section className="lp-sec" id="library">
           <div className="lp-wrap lp-feat flip">
             <div className="lp-feat-copy">
               <div className="name">PM Library <span className="lp-tag">Free</span></div>
-              <h2>Learn the craft from people who do it well.</h2>
-              <p>Videos, articles, books and podcasts we have picked for product managers, arranged into week-by-week learning paths. No account needed.</p>
-              <div style={{ marginTop: 28 }}><Link to="/learn" className="lp-btn dark">Browse the PM Library</Link></div>
+              <h2>Learn product management from the best, free.</h2>
+              <p>Videos, articles, books and podcasts picked for PMs, arranged into week-by-week learning paths. No sign-up needed.</p>
+              <div style={{ marginTop: 28 }}><Link to="/learn" className="lp-btn dark">Explore the PM Library</Link></div>
             </div>
             <div className="lp-lib">
               {PATHS.map((x) => <Link to="/learn" key={x.title} className="lp-path"><span className="wk">{x.weeks} weeks</span><h3>{x.title}</h3><p>{x.blurb}</p></Link>)}
@@ -317,37 +242,26 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
           </div>
         </section>
 
-        <section className="lp-sec">
-          <div className="lp-wrap">
-            <div className="lp-head"><h2>From first upload to applying, in one place.</h2></div>
-            <div className="lp-steps">
-              <div className="lp-step"><h3>Score your resume</h3><p>Upload it and see your score, the bullets holding you back and where your pay sits.</p></div>
-              <div className="lp-step"><h3>Fix it in the Resume Builder</h3><p>Rewrite each weak bullet with the coach and watch your score go up as you edit.</p></div>
-              <div className="lp-step"><h3>Apply to roles that fit</h3><p>Pick from PM roles matched to your resume and apply on the company's own site.</p></div>
-            </div>
-          </div>
-        </section>
-
         <section className="lp-sec lp-alt" id="pricing">
           <div className="lp-wrap">
-            <div className="lp-head center"><h2>Start free. Upgrade when you start applying.</h2><p>One-time payments, no subscription that renews on its own.</p></div>
+            <div className="lp-head center"><h2>Start free. Go Pro when you start applying.</h2><p>Pay once. Nothing renews on its own.</p></div>
             <div className="lp-plans">
               <div className="lp-plan">
                 <h3>Free</h3>
                 <div className="lp-price"><b>{p ? formatMoney(0, p.currency) : '₹0'}</b></div>
                 <ul className="lp-list">
-                  <li><I n="check" />One Resume Score</li>
+                  <li><I n="check" />Resume Score with salary check</li>
                   <li><I n="check" />The full PM Library and learning paths</li>
-                  <li><I n="check" />Pay check for your level, in India or the US</li>
+                  <li><I n="check" />No card, no sign-up to start</li>
                 </ul>
-                <a href="#top" className="lp-btn quiet" onClick={toUpload('pricing_free')}>Score my resume</a>
+                <a href="#top" className="lp-btn quiet" onClick={toUpload('pricing_free')}>Check my resume</a>
               </div>
               <div className="lp-plan pro">
                 <h3>Pro</h3>
                 <div className="lp-price">{month ? <><b>{month}</b>for a month</> : <b>&nbsp;</b>}</div>
                 <ul className="lp-list">
-                  <li><I n="check" />Unlimited Resume Scores</li>
-                  <li><I n="check" />Resume Builder with the bullet coach and all 7 templates</li>
+                  <li><I n="check" />Unlimited resume and salary checks</li>
+                  <li><I n="check" />Resume Builder with the bullet coach and 7 templates</li>
                   <li><I n="check" />Early Access Jobs, ranked for your resume</li>
                   <li><I n="check" />Everything in Free</li>
                 </ul>
@@ -360,7 +274,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
 
         <section className="lp-sec" id="faq">
           <div className="lp-wrap">
-            <div className="lp-head center"><h2>Questions people ask</h2></div>
+            <div className="lp-head center"><h2>Questions, answered</h2></div>
             <div className="lp-faq">
               {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
             </div>
@@ -369,8 +283,8 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
 
         <section className="lp-close">
           <div className="lp-wrap lp-close-in">
-            <div><h2>Find out what your resume is really saying.</h2><p>It takes about 30 seconds, and your first score is free.</p></div>
-            <a href="#top" className="lp-btn primary" onClick={toUpload('closing')}>Score my resume</a>
+            <div><h2>Find out what you’re worth.</h2><p>Upload your resume and get your score and salary check in 30 seconds. Free.</p></div>
+            <a href="#top" className="lp-btn primary" onClick={toUpload('closing')}>Check my resume</a>
           </div>
         </section>
       </main>
@@ -378,8 +292,8 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
       <footer className="lp-foot">
         <div className="lp-wrap">
           <div className="lp-foot-grid">
-            <div><Logo size={26} /><p className="about">Resume and job search tools built only for product managers, for roles in India and the US.</p></div>
-            <div><h4>Product</h4><ul><li><a href="#score">Resume Score</a></li><li><a href="#builder">Resume Builder</a></li><li><a href="#jobs">Early Access Jobs</a></li><li><Link to="/pricing">Pricing</Link></li></ul></div>
+            <div><Logo size={26} /><p className="about">Resume, salary and job tools built only for product managers, in India and the US.</p></div>
+            <div><h4>Product</h4><ul><li><a href="#features">Resume Score</a></li><li><a href="#features">Salary Check</a></li><li><a href="#features">Resume Builder</a></li><li><a href="#features">Early Access Jobs</a></li><li><Link to="/pricing">Pricing</Link></li></ul></div>
             <div><h4>Learn</h4><ul><li><Link to="/learn">PM Library</Link></li><li><Link to="/methodology">How scoring works</Link></li></ul></div>
             <div><h4>Company</h4><ul><li><a href={`mailto:${CONTACT_EMAIL}`}>Contact</a></li><li><Link to="/privacy">Privacy</Link></li><li><Link to="/terms">Terms</Link></li></ul></div>
           </div>
