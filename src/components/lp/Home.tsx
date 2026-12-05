@@ -57,7 +57,6 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   const [authOpen, setAuthOpen] = useState(false)
   const [authNext, setAuthNext] = useState('/score')
   const [menu, setMenu] = useState<string | null>(null)
-  const [sheet, setSheet] = useState(false)
   const [over, setOver] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const file = useRef<HTMLInputElement>(null)
@@ -71,7 +70,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   const cta = (name: Events['landing_cta_clicked']['cta'], placement: string) => track('landing_cta_clicked', { cta: name, placement })
   const openAuthTo = (next: string, source: string) => { if (L.user) return L.go(next); saveHandoffFromAnalysis(); setAuthNext(next); setAuthOpen(true); track('auth_opened', { source: `landing_${source}` }) }
   const toUpload = (placement: string) => (e: React.MouseEvent) => {
-    e.preventDefault(); setSheet(false); cta('check_resume', placement)
+    e.preventDefault(); cta('check_resume', placement)
     document.getElementById('top')?.scrollIntoView({ behavior: 'smooth' })
     setTimeout(() => { L.nudgeOnly(); if (!L.loaded) file.current?.focus() }, 300)
   }
@@ -102,7 +101,6 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   // Jump to a feature: switch the player to it, then bring the player itself (not the section heading) into the middle of the screen.
   const go = (id: string) => (e?: React.MouseEvent) => {
     e?.preventDefault()
-    setSheet(false)
     window.dispatchEvent(new CustomEvent('lp-demo', { detail: id }))
     requestAnimationFrame(() => {
       const narrow = window.matchMedia('(max-width: 1080px)').matches
@@ -135,11 +133,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
           <div className="lp-nav-end">
             <button type="button" className="lp-icon-btn hide-sm" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} /></button>
             <button type="button" className="lp-btn quiet sm" onClick={() => { cta('sign_in', 'nav'); openAuthTo('/score', 'nav') }}>Sign in</button>
-            <button type="button" className="lp-icon-btn lp-menu-btn" aria-expanded={sheet} aria-label="Menu" onClick={() => setSheet(!sheet)}><I n={sheet ? 'x' : 'menu'} /></button>
           </div>
-        </div>
-        <div className={'lp-sheet' + (sheet ? ' open' : '')}>
-          {[['#features', 'Features'], ['#library', 'PM Library'], ['#faq', 'Questions']].map(([h, t]) => <a key={h} href={h} onClick={() => setSheet(false)}>{t}</a>)}
         </div>
       </header>
 
