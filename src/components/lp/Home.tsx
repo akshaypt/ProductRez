@@ -37,7 +37,7 @@ const PATHS = [
 ]
 const FAQ = [
   ['What does ProductRez check in my resume?', 'Each bullet is read the way a PM hiring manager reads it: is there an outcome, a metric, a timeframe, real ownership and product judgement? You get a score for the level you are aiming at and a ranked list of the lines that will lift it most.'],
-  ['How does the salary check work?', 'Tell us the level, PM focus and company type you are aiming for, and your current pay if you like. We place it against market pay for PM roles in India or the US and show where your resume says you should sit. It is a guide for your next conversation, not an offer.'],
+  ['How does the salary check work?', 'Tell us the level, PM focus and company type you are aiming for, and your current pay if you like. We place it against market pay for similar PM roles (salary bands currently cover India and the US) and show where your resume says you should sit. It is a guide for your next conversation, not an offer.'],
   ['Is it free?', 'Your first resume check, salary check included, is free and needs no sign-up. The PM Library is free for everyone. Pro adds unlimited checks, the Resume Builder and Early Access Jobs.'],
   ['Where do Early Access Jobs come from?', 'Straight from the career pages of more than 900 product companies, not from job boards. We look for new PM roles every 12 hours and remove closed ones automatically, so you can apply while the list of applicants is still short.'],
   ['Will my resume get through applicant tracking systems?', 'Every template is single-column with real text, standard headings and no tables or graphics, which is what applicant tracking systems read reliably.'],
@@ -96,7 +96,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   const money = p?.currency === 'USD' ? 'USD' : 'INR'
   const features: Feature[] = useMemo(() => [
     { id: 'score', name: 'Resume Score', free: true, title: 'See what hiring managers see.', body: 'Every bullet is checked for impact, ownership and product sense. You get a score for your target level and the exact lines to fix first.', length: 5200, render: (t) => <ScoreDemo t={t} /> },
-    { id: 'pay', name: 'Salary Check', free: true, title: 'Find out if you’re underpaid.', body: 'Compare your pay with the market for your PM level, focus and city, in rupees or dollars, and see what your resume says you could earn.', length: 5200, render: (t) => <PayDemo t={t} money={money} /> },
+    { id: 'pay', name: 'Salary Check', free: true, title: 'Find out if you’re underpaid.', body: 'Compare your pay with the market for your PM level, focus and city, and see what your resume says you could earn.', length: 5200, render: (t) => <PayDemo t={t} money={money} /> },
     { id: 'builder', name: 'Resume Builder', title: 'Turn tasks into results.', body: 'The bullet coach turns weak lines into measurable impact, using only the numbers you give it. Pick from 7 ATS-ready templates and download a PDF.', length: 6800, render: (t) => <BuilderDemo t={t} /> },
     { id: 'jobs', name: 'Early Access Jobs', title: 'Apply before the crowd.', body: 'Fresh PM roles straight from the career pages of 900+ product companies, ranked by how well they match your resume.', length: 4400, render: (t) => <JobsDemo t={t} money={money} /> },
   ], [money])
@@ -169,7 +169,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
               <div className="lp-fine">
                 <span><I n="check" s={14} />Free</span>
                 <span><I n="check" s={14} />No sign-up</span>
-                <span><I n="check" s={14} />Salaries for India and the US</span>
+                <span><I n="check" s={14} />Built for product managers</span>
               </div>
               {L.loaded && <p className="lp-consent">Reviewing your resume means you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>.</p>}
             </div>
@@ -292,7 +292,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
       <footer className="lp-foot">
         <div className="lp-wrap">
           <div className="lp-foot-grid">
-            <div><Logo size={26} /><p className="about">Resume, salary and job tools built only for product managers, in India and the US.</p></div>
+            <div><Logo size={26} /><p className="about">Resume, salary and job tools built only for product managers.</p></div>
             <div><h4>Product</h4><ul><li><a href="#features">Resume Score</a></li><li><a href="#features">Salary Check</a></li><li><a href="#features">Resume Builder</a></li><li><a href="#features">Early Access Jobs</a></li><li><Link to="/pricing">Pricing</Link></li></ul></div>
             <div><h4>Learn</h4><ul><li><Link to="/learn">PM Library</Link></li><li><Link to="/methodology">How scoring works</Link></li></ul></div>
             <div><h4>Company</h4><ul><li><a href={`mailto:${CONTACT_EMAIL}`}>Contact</a></li><li><Link to="/privacy">Privacy</Link></li><li><Link to="/terms">Terms</Link></li></ul></div>
