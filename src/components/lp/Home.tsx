@@ -114,7 +114,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
       history.replaceState(null, '', '#features')
     })
   }
-  const loadedLabel = L.reading ? 'Reading your resume…' : L.loaded ? L.loaded.name : (mobile ? 'Get your free score' : 'Drop your resume here')
+  const loadedLabel = L.reading ? 'Reading your resume…' : L.loaded ? L.loaded.name : 'Get your free score'
   const loadedSub = L.reading ? 'It stays in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX · Results in 30s'
 
   return (
