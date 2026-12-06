@@ -250,7 +250,7 @@ export default function Score() {
         </div>
         </div>
       ) : saved ? (
-        <ScoreDashboard report={saved.report} scan={saved} api={api} signedIn={!!user} onFix={goWriter} fixLabel={ent.active ? 'Fix in the Writer' : 'Unlock the Writer'} onUpload={() => { setErr(''); input.current?.click() }} />
+        <ScoreDashboard report={saved.report} scan={saved} api={api} signedIn={!!user} onFix={goWriter} onUpload={() => { setErr(''); input.current?.click() }} />
       ) : null}
     </div>
   )

@@ -4,6 +4,7 @@ import type { Api, LatestScan } from '../../lib/types'
 import { Icon } from '../Icon'
 import { Radar, Ring, tone, useCount } from './charts'
 import { PayCard } from './PayCard'
+import { NextMove } from './NextMove'
 import { BulletsPanel, FixList, SkillsPanel, StandingPanel } from './Panels'
 import { ordinal, splitLabel } from '../../lib/pay'
 import { isWeakBullet } from '../../lib/bullets'
@@ -30,7 +31,7 @@ function Tile({ value, display, label, hint, children }: { value: number; displa
 }
 
 /** The signed-in score page: the score, what the market pays, the numbers behind them, then the detail in tabs. */
-export function ScoreDashboard({ report, scan, api, signedIn, onFix, fixLabel, onUpload }: { report: ScoreReport; scan: LatestScan; api: Api | null; signedIn: boolean; onFix: () => void; fixLabel: string; onUpload: () => void }) {
+export function ScoreDashboard({ report, scan, api, signedIn, onFix, onUpload }: { report: ScoreReport; scan: LatestScan; api: Api | null; signedIn: boolean; onFix: () => void; onUpload: () => void }) {
   const [tab, setTab] = useState<Tab>('fix')
   const { toast } = useApp()
   // A picture of the scores only: no name, no resume text.
@@ -78,20 +79,21 @@ export function ScoreDashboard({ report, scan, api, signedIn, onFix, fixLabel, o
   return (
     <div className="sd" data-testid="report">
       <header className="sd-head">
-        <div>
+        <div className="sd-title">
+          <span className="sd-eyebrow"><i aria-hidden="true" />Latest check · {when}</span>
           <h1>PM Resume Score</h1>
-          <div className="sd-meta">
-            <span className="sd-chip file" title={scan.fileName}><Icon name="file" size={14} /> <span>{scan.fileName}</span></span>
-            {meta.map((m) => <span key={m} className="sd-chip">{m}</span>)}
-            <span className="sd-when">Saved {when}</span>
+          <div className="sd-ctx">
+            <span className="sd-ctx-file" title={scan.fileName}><Icon name="file" size={14} /><span>{scan.fileName}</span></span>
+            {meta.length > 0 && <span className="sd-ctx-picks">{meta.map((m) => <span key={m}>{m}</span>)}</span>}
           </div>
         </div>
         <div className="sd-actions">
-          <button type="button" className="btn ghost" onClick={share} aria-label="Share your score card" title="Share a card with your scores only"><Icon name="share" size={17} /> Share</button>
-          <button type="button" className="btn ghost" onClick={onUpload}><Icon name="upload" size={17} /> New resume</button>
-          <button type="button" className="btn" onClick={onFix}><Icon name="pen" size={17} /> {fixLabel}</button>
+          <button type="button" className="sd-qbtn" onClick={share} aria-label="Share your score card" title="Share a card with your scores only"><Icon name="share" size={16} /><span>Share</span></button>
+          <button type="button" className="sd-qbtn" onClick={onUpload}><Icon name="upload" size={16} /><span>New resume</span></button>
         </div>
       </header>
+
+      <NextMove report={report} api={api} isPm={isPm} lift={lift} weak={toFix} onWriter={onFix} />
 
       <div className="sd-hero">
         <section className="sd-card sd-scorecard" aria-label="Your score">

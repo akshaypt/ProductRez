@@ -26,6 +26,7 @@ export interface Events {
   resume_review_failed: { surface: 'landing' | 'score'; reason: string }
   report_viewed: { surface: 'landing' | 'score'; score: number; signed_in: boolean; restored: boolean }
   report_cta_clicked: { cta: 'sign_in' | 'continue' | 'jobs' | 'back'; signed_in: boolean }
+  report_next_clicked: { target: 'writer' | 'jobs'; score: number; pro: boolean }
   pay_estimate_entered: { field: 'current' | 'expected' }
 
   // ---- sign-in
