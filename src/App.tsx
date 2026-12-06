@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AppProvider } from './state/app'
 import { Shell } from './components/Shell'
 import Landing, { Report } from './pages/Landing'
@@ -15,6 +15,20 @@ const Pricing = lazy(() => import('./pages/Pricing'))
 const Account = lazy(() => import('./pages/Account'))
 const JobDetail = lazy(() => import('./pages/JobDetail'))
 
+// One canonical URL per page on the production domain, so search engines don't split a page across hosts or query strings.
+// Library paths are distinct pages, so their ?path= stays.
+function Canonical() {
+  const { pathname, search } = useLocation()
+  useEffect(() => {
+    const path = new URLSearchParams(search).get('path')
+    const href = 'https://productrez.com' + pathname + (pathname === '/learn' && path ? `?path=${encodeURIComponent(path)}` : '')
+    let el = document.querySelector<HTMLLinkElement>('link[rel=canonical]')
+    if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el) }
+    el.href = href
+  }, [pathname, search])
+  return null
+}
+
 const Fallback = () => <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
 
 export default function App() {
@@ -22,6 +36,7 @@ export default function App() {
   return (
     <AppProvider>
       <BrowserRouter>
+        <Canonical />
         <Suspense fallback={<Fallback />}>
           <Routes>
             <Route path="/" element={<Landing />} />

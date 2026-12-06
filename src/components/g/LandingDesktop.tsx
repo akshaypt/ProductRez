@@ -57,7 +57,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
   }
 
   const stageTitle = L.reading ? 'Reading your resume…' : L.loaded ? `${L.loaded.name} loaded` : 'Drop your resume onto the scanner'
-  const stageSub = L.reading ? 'This stays in your browser.' : L.loaded ? `${L.loaded.pageCount ? L.loaded.pageCount + ' page' + (L.loaded.pageCount > 1 ? 's' : '') + ' detected. ' : ''}Hit “Review My Resume” below.` : 'Click to upload or drag a file here. We spot weak bullets and pay gaps in 30s.'
+  const stageSub = L.reading ? 'Reading it in your browser.' : L.loaded ? `${L.loaded.pageCount ? L.loaded.pageCount + ' page' + (L.loaded.pageCount > 1 ? 's' : '') + ' detected. ' : ''}Hit “Review My Resume” below.` : 'Click to upload or drag a file here. We spot weak bullets and pay gaps in 30s.'
 
   return (
     <>
@@ -71,7 +71,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
           </div>
           <div className="nav-cta">
             <button className="g-btn btn-ghost" onClick={toggleTheme} aria-label="Toggle theme" title={theme === 'dark' ? 'Switch to light' : 'Switch to dark'} style={{ padding: '8px 10px' }}><Ico n={theme === 'dark' ? 'sun' : 'moon'} /></button>
-            {!L.user && <button type="button" className="g-btn btn-ghost" onClick={() => { cta('sign_in', 'nav'); openAuthFromNav('nav') }}>Sign In</button>}
+            {!L.user && <button type="button" className="g-btn btn-ghost" onClick={() => { cta('sign_in', 'nav'); openAuthFromNav('nav') }}>Sign in</button>}
             <a href="#drop" className="g-btn btn-primary" onClick={toDrop}>Check My Resume</a>
           </div>
         </div>

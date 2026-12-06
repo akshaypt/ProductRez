@@ -219,7 +219,7 @@ export function ReportView({ v, a, signedIn, onSignIn, onBack, go }: { v: V; a: 
                 <div className="g-lock-ico"><Ico n="lock" /></div>
                 <h3>Sign in to unlock your full report</h3>
                 <p>See your line-by-line bullet fixes, market percentile, salary expectation check, and matching early-access PM jobs.</p>
-                <div className="lock-actions"><button type="button" className={v === 'd' ? 'g-btn btn-primary' : 'btn-main'} style={v === 'm' ? { width: '100%' } : undefined} onClick={() => { track('report_cta_clicked', { cta: 'sign_in', signed_in: signedIn }); track('auth_opened', { source: 'report' }); onSignIn() }}>Sign In</button></div>
+                <div className="lock-actions"><button type="button" className={v === 'd' ? 'g-btn btn-primary' : 'btn-main'} style={v === 'm' ? { width: '100%' } : undefined} onClick={() => { track('report_cta_clicked', { cta: 'sign_in', signed_in: signedIn }); track('auth_opened', { source: 'report' }); onSignIn() }}>Sign in</button></div>
               </div>
             </div>
             <div className="locked-grid" aria-hidden="true">

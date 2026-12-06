@@ -50,12 +50,14 @@ export default function Score() {
       const s = await suggest(r)
       if (s.message) { setErr(s.message); track('resume_upload_failed', { surface: 'score', file_type: fileTypeOf(f), reason: 'not_a_resume' }); return }
       track('resume_uploaded', { surface: 'score', file_type: fileTypeOf(f), size_kb: Math.round(f.size / 1024), pages: r.pageCount, autofilled: !!(s.picks.level || s.picks.track || s.picks.company) })
-      const fallback = LEVELS.find((l) => l.v === prefs.stage)?.label ?? 'Product Manager'
+      // The level the person told us at sign-up beats the one we read from the resume; detection only fills a gap.
+      const stated = LEVELS.find((l) => l.v === prefs.stage)?.label ?? null
+      const sug: Picks = stated ? { ...s.picks, level: null } : s.picks
       setLoaded(r)
       // Take the previous auto-picks now: the updater below runs later, after the ref has been moved on to the new suggestion.
       const prevAuto = autoRef.current
-      setPicks((p) => { const m = mergePicks(p, prevAuto, s.picks); return { ...m, level: m.level ?? fallback } })
-      autoRef.current = s.picks; setAuto(s.picks); setWhy(s.why ?? null)
+      setPicks((p) => { const m = mergePicks(p, prevAuto, sug); return { ...m, level: m.level ?? stated ?? 'Product Manager' } })
+      autoRef.current = sug; setAuto(sug); setWhy(s.why ?? null)
     } catch (e) {
       setErr(e instanceof ResumeReadError ? e.message : 'We could not read that file. Export your resume as a text-based PDF or DOCX and try again.')
       track('resume_upload_failed', { surface: 'score', file_type: fileTypeOf(f), reason: e instanceof ResumeReadError ? 'unreadable' : 'error' })
@@ -80,6 +82,7 @@ export default function Score() {
       const scan = { fileName: loaded.name, picks, report: a.report }
       try { await api.saveLatestScan(scan) } catch { toast('Scored, but we could not save it to your account. Try again later.', 'err') }
       setSaved({ ...scan, updatedAt: new Date().toISOString() })
+      window.dispatchEvent(new Event('pr:scan-saved'))
       store.set('pr.writer.import', a.report.parsed)
       setUploading(false); setLoaded(null); setJd(''); setShowJd(false)
     } catch (e) {

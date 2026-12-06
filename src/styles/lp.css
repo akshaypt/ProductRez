@@ -241,6 +241,7 @@
 .lp-foot-base { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink-3); font-size: 13px; }
 .lp-foot-base nav { display: flex; align-items: center; gap: 22px; }
 .lp-foot-base a { color: var(--ink-3); }
+.lp-foot-links a, .lp-foot-base nav a { display: inline-block; padding-block: 4px; }
 .lp-foot-theme { all: unset; cursor: pointer; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink-2); }
 .lp-foot-theme:hover { color: var(--ink); border-color: var(--line-2); }
 .lp-foot-theme:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

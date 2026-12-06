@@ -52,7 +52,7 @@ export default function Account() {
           })() : (
             <>
               <div className="row" style={{ gap: 10 }}><span className="chip">Free</span><span className="muted">Current plan</span></div>
-              <p className="muted">1 free resume score. Unlock the Writer, Early Access Jobs and Learn.</p>
+              <p className="muted">Free resume score and PM Library. Pro adds the Writer and Early Access Jobs.</p>
               <Link className="btn" to="/pricing" style={{ alignSelf: 'flex-start' }}>Unlock everything</Link>
             </>
           )}

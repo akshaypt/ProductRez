@@ -107,8 +107,17 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
     const m = /^#f-(score|pay|builder|jobs)$/.exec(window.location.hash)
     if (m) { const t = setTimeout(() => go(m[1])(), 350); return () => clearTimeout(t) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  // Once a file is in, the next step is the button: bring it on screen if the form pushed it below the fold.
+  useEffect(() => {
+    if (!L.loaded) return
+    const t = setTimeout(() => {
+      const b = box.current?.querySelector<HTMLElement>('.lp-go')
+      if (b && b.getBoundingClientRect().bottom > window.innerHeight - 8) b.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }, 120)
+    return () => clearTimeout(t)
+  }, [L.loaded])
   const loadedLabel = L.reading ? 'Reading your resume…' : L.loaded ? L.loaded.name : 'Get your free score'
-  const loadedSub = L.reading ? 'It stays in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX · Results in 30s'
+  const loadedSub = L.reading ? 'Read in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX · Results in 30s'
 
   return (
     <div className="lp" data-theme={theme}>

@@ -27,6 +27,9 @@ function ago(iso: string) {
 function useNotes() {
   const { api, user, ent } = useApp()
   const [notes, setNotes] = useState<Note[]>([])
+  const [tick, setTick] = useState(0)
+  // A new score changes what is worth saying, so rebuild the list when one is saved.
+  useEffect(() => { const on = () => setTick((t) => t + 1); window.addEventListener('pr:scan-saved', on); return () => window.removeEventListener('pr:scan-saved', on) }, [])
   useEffect(() => {
     if (!api || !user) { setNotes([]); return }
     let live = true
@@ -60,7 +63,7 @@ function useNotes() {
       if (live) setNotes(out)
     })()
     return () => { live = false }
-  }, [api, user, ent.active, ent.expiresAt])
+  }, [api, user, ent.active, ent.expiresAt, tick])
   return notes
 }
 
