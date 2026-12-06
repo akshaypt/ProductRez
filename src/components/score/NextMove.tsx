@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Briefcase, Lightning, NotePencil, Sparkle } from '@phosphor-icons/react'
+import { ArrowRight, Briefcase, NotePencil, Sparkle } from '@phosphor-icons/react'
 import type { ScoreReport } from '@ats'
 import type { Api, Job } from '../../lib/types'
 import { useApp } from '../../state/app'
@@ -39,7 +39,6 @@ export function NextMove({ report, api, isPm, lift, weak, onWriter }: { report: 
 
   const best = roles[0]
   const cta = ready ? (pro ? 'See my matched roles' : 'Unlock my matched roles') : pro ? 'Fix it in the Writer' : 'Unlock the Writer'
-  const fine = pro ? 'Included in your Pro plan' : 'Pro · one payment, never renews'
 
   return (
     <section className={'nm ' + (ready ? 'nm-jobs' : 'nm-writer')} aria-label="Your next move">
@@ -85,7 +84,6 @@ export function NextMove({ report, api, isPm, lift, weak, onWriter }: { report: 
           <span>{cta}</span>
           <ArrowRight size={17} weight="bold" className="nm-arr" aria-hidden="true" />
         </button>
-        <span className="nm-fine">{!pro && <Lightning size={12} weight="fill" aria-hidden="true" />}{fine}</span>
       </div>
     </section>
   )

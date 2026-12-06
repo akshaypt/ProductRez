@@ -72,8 +72,10 @@
 @media (prefers-reduced-motion: reduce) { .nm-btn::after, .nm-track i { animation: none; } }
 @media (max-width: 1100px) { .nm { grid-template-columns: minmax(0, 1fr) auto; } .nm-vis { display: none; } }
 @media (max-width: 720px) {
-  .nm { grid-template-columns: 1fr; padding: 18px; gap: 14px; border-radius: 18px; }
-  .nm-vis { display: block; } .nm-roles { max-width: none; }
+  .nm { grid-template-columns: 1fr; padding: 16px; gap: 12px; border-radius: 16px; }
+  .nm h2 { font-size: 1.15rem; } .nm p { font-size: 0.88rem; }
+  .nm-writer .nm-vis { display: none; } .nm-jobs .nm-vis { display: block; } .nm-roles { max-width: none; }
+  .nm-btn { height: 48px; }
   .nm-act { justify-items: stretch; } .nm-btn { justify-content: center; } .nm-fine { justify-content: center; }
   .nm-jump { justify-content: flex-start; } .nm-track { flex: 1; max-width: 140px; }
 }
@@ -275,8 +277,18 @@
   .sd-bullet { grid-template-columns: 24px 1fr; } .sd-str { grid-column: 2; grid-template-columns: repeat(3, 14px) 1fr; width: auto; justify-content: start; align-items: center; } .sd-str small { grid-column: auto; text-align: left; margin: 0 0 0 4px; }
   .sd-pay-top { align-items: flex-start; } .sd-pay-med { text-align: left; }
   .sd-stats { gap: 8px; } .sd-tile-stat { padding: 12px; gap: 10px; }
-  .sd-actions { width: 100%; align-items: stretch; } .sd-qbtn { flex: 1; height: 44px; justify-content: center; border-color: var(--border); }
-  .sd-ctx { display: flex; flex-wrap: wrap; } .sd-ctx-file { max-width: 100%; } .sd-ctx-picks { border-left: 0; border-top: 1px solid var(--border); width: 100%; }
+  /* phone: title, context and actions in two short lines, so the score shows sooner */
+  .sd-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 8px; }
+  .sd-title { display: contents; }
+  .sd-eyebrow { display: none; }
+  .sd-head h1 { grid-column: 1; font-size: 1.6rem; align-self: center; }
+  .sd-actions { grid-column: 2; grid-row: 1; flex-wrap: nowrap; gap: 4px; }
+  .sd-qbtn { width: 40px; height: 40px; padding: 0; justify-content: center; border-color: var(--border); }
+  .sd-qbtn span { display: none; }
+  .sd-ctx { grid-column: 1 / -1; display: flex; margin-top: 6px; font-size: 0.78rem; border-radius: 10px; }
+  .sd-ctx-file { flex: 0 1 auto; max-width: 42%; padding: 6px 10px; }
+  .sd-ctx-picks { flex: 1 1 0; display: block; padding: 6px 10px; }
+  .sd-ctx-picks span + span::before { margin: 0 6px 3px; }
 }
 
 /* Upload screen */

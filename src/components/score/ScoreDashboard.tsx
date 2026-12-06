@@ -5,6 +5,7 @@ import { Icon } from '../Icon'
 import { Radar, Ring, tone, useCount } from './charts'
 import { PayCard } from './PayCard'
 import { NextMove } from './NextMove'
+import { FilePlus, ShareNetwork } from '@phosphor-icons/react'
 import { BulletsPanel, FixList, SkillsPanel, StandingPanel } from './Panels'
 import { ordinal, splitLabel } from '../../lib/pay'
 import { isWeakBullet } from '../../lib/bullets'
@@ -88,8 +89,8 @@ export function ScoreDashboard({ report, scan, api, signedIn, onFix, onUpload }:
           </div>
         </div>
         <div className="sd-actions">
-          <button type="button" className="sd-qbtn" onClick={share} aria-label="Share your score card" title="Share a card with your scores only"><Icon name="share" size={16} /><span>Share</span></button>
-          <button type="button" className="sd-qbtn" onClick={onUpload}><Icon name="upload" size={16} /><span>New resume</span></button>
+          <button type="button" className="sd-qbtn" onClick={share} aria-label="Share your score card" title="Share a card with your scores only"><ShareNetwork size={17} weight="bold" aria-hidden="true" /><span>Share</span></button>
+          <button type="button" className="sd-qbtn" onClick={onUpload} aria-label="Upload a new resume"><FilePlus size={17} weight="bold" aria-hidden="true" /><span>New resume</span></button>
         </div>
       </header>
 
