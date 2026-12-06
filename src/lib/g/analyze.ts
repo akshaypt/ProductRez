@@ -90,7 +90,7 @@ export async function suggest(r: LoadedResume): Promise<{ picks: Picks; why?: Wh
   const rep = eng.scoreResume({ text: r.text, source: r.source, pageCount: r.pageCount ?? undefined, fileSizeBytes: r.size, market: marketForCurrency(detectCurrency(r.text) ?? 'USD') })
   // Level from PM years and titles, focus from the domain the person works in, company type from their employers: see inferContext.
   const ctx = eng.inferContext(rep)
-  return { picks: { level: lbl(LEVELS, ctx.level), track: lbl(TRACKS, ctx.track), company: lbl(COMPANIES, ctx.archetype), currency: detectCurrency(r.text) }, why: ctx.reasons }
+  return { picks: { level: lbl(LEVELS, ctx.level), track: lbl(TRACKS, ctx.track), company: lbl(COMPANIES, ctx.archetype), currency: null }, why: ctx.reasons }
 }
 
 export async function runAnalysis(r: LoadedResume, picks: Picks, jd: string): Promise<Analysis> {

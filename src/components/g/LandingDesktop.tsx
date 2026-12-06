@@ -1,3 +1,4 @@
+import { useVisitorCurrency } from '../../lib/geo'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { Ico } from './icons'
@@ -21,7 +22,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
   const [menu, setMenu] = useState<string | null>(null)
   const [expanded, setExpanded] = useState(false)
   const [fixes, setFixes] = useState<number[]>([])
-  const [cur, setCur] = useState<'INR' | 'USD'>('INR')
+  const [cur, setCur] = useState<'INR' | 'USD'>(useVisitorCurrency())
   const dz = useRef<HTMLDivElement>(null)
   const file = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)

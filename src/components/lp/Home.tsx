@@ -6,7 +6,7 @@ import { useLanding, type Theme } from '../../lib/g/useLanding'
 import { saveHandoffFromAnalysis } from '../../lib/g/handoff'
 import { WhyPicks } from '../WhyPicks'
 import { track, type Events } from '../../lib/analytics'
-import { usePricing } from '../../lib/pricing'
+import { useVisitorCurrency } from '../../lib/geo'
 import { useApp } from '../../state/app'
 import { Logo } from '../Logo'
 import { I, MkFoot, MkNav } from './Chrome'
@@ -39,7 +39,6 @@ const COMPARE = [
 export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme: () => void; mobile: boolean }) {
   const L = useLanding()
   const { api } = useApp()
-  const p = usePricing(api)
   const [authOpen, setAuthOpen] = useState(false)
   const [authNext, setAuthNext] = useState('/score')
   const [menu, setMenu] = useState<string | null>(null)
@@ -80,7 +79,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   }
 
 
-  const money = p?.currency === 'USD' ? 'USD' : 'INR'
+  const money = useVisitorCurrency()
   const features: Feature[] = useMemo(() => [
     { id: 'score', name: 'Resume Score', free: true, title: 'See what hiring managers see.', body: 'Every bullet is checked for impact, ownership and product sense. You get a score for your target level and the exact lines to fix first.', length: 5200, render: (t) => <ScoreDemo t={t} /> },
     { id: 'pay', name: 'Salary Check', free: true, title: 'Find out if you’re underpaid.', body: 'Compare your pay with the market for your PM level, focus and city, and see what your skills could earn.', length: 5200, render: (t) => <PayDemo t={t} money={money} /> },
@@ -167,7 +166,6 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
                       {pick('level', 'Target level', LEVELS)}
                       {pick('track', 'PM focus', TRACKS)}
                       {pick('company', 'Company type', COMPANIES)}
-                      {pick('currency', 'Salary currency', CURRENCIES)}
                     </div>
                     <WhyPicks why={L.why} auto={L.auto} picks={L.picks} />
                     <div className={'lp-jdx' + (L.jdOpen ? ' open' : '')}>

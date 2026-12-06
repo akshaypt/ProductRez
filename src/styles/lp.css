@@ -848,6 +848,7 @@
 .lp-setup-ico { flex: none; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; background: var(--band); color: var(--ink-2); }
 .lp-setup-head.ok .lp-setup-ico { background: linear-gradient(135deg, var(--brand), #f5a524); color: #fff; }
 .lp-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lp-tiles > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .lp-tile { position: relative; }
 .lp-tile > button { width: 100%; display: grid; gap: 1px; text-align: left; padding: 9px 12px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--band); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
 .lp-tile > button:hover { border-color: var(--ink-3); }

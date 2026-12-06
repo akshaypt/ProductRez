@@ -50,7 +50,6 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
   const [status, setStatus] = useState<Status>('idle')
   const [otherCur, setOtherCur] = useState(false)
   const [cmp, setCmp] = useState<CompensationReport | null>(null)
-  const [why, setWhy] = useState(false)
   const loaded = useRef(false)
 
   const curN = parseAmount(cur)
@@ -106,25 +105,11 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
   // Past either end of the band the ring can only say 1 or 99, so say how far outside it the amount is.
   const outside = (amount: number) =>
     amount > band.max ? `${money(cur$, amount - band.max)} above the high end` : amount < band.min ? `${money(cur$, band.min - amount)} below the low end` : ''
-  // Where an amount sits among 100 people at this level, in plain words (a percentile without the word).
-  const people = (p: number) => p >= 99 ? `That is more than almost every ${lvlName} earns.` : p <= 1 ? `That is less than almost every ${lvlName} earns.` : `That is more than ${p} of 100 ${lvlName}s earn.`
-  const typical = money(cur$, band.median)
   // One fact per row, in a few words: how far the amount is from typical pay (or the raise it asks for).
   const vsTypical = (amount: number) => {
     const gap = Math.round(amount - band.median)
     return outside(amount) || (Math.abs(gap) < band.median * 0.02 ? 'About typical pay' : `${money(cur$, Math.abs(gap))} ${gap > 0 ? 'above' : 'below'} typical`)
   }
-  const fitHigh = comp.resumeCalibratedBand.high
-  const curWhy = (v: string, gap: number) =>
-    v === 'significantly_underpaid' || v === 'underpaid' ? `You earn ${money(cur$, Math.abs(gap))} less than the typical ${typical}. There is room to ask for more on your next move.`
-    : v === 'decent' ? `You are paid about what is typical (${typical}) for this role.`
-    : v === 'good' ? `You earn ${money(cur$, gap)} more than the typical ${typical}.`
-    : 'You are among the best paid at this level. A bigger jump usually means moving up a level.'
-  const expWhy = (v: string, delta: number | null) =>
-    v === 'easy' ? `You could ask for more. A resume like yours supports up to ${money(cur$, fitHigh)}.`
-    : v === 'achievable' ? `A fair ask for a resume like yours.${delta !== null && delta > 40 ? ' It is a big jump from today, so in talks point to what the market pays, not your current pay.' : ''}`
-    : v === 'stretch' ? `Only the best-paying companies go this high. ${report.overall < 78 ? 'Fixing the gaps in your resume first will help.' : 'Competing offers help you get there.'}`
-    : 'This is above what this level pays. To get there, aim one level up or at higher-paying companies.'
 
   const field = (id: 'cur' | 'exp', title: string, value: string, bad: boolean) => (
     <label className={'sd-field' + (bad ? ' bad' : '')}>
@@ -220,25 +205,6 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
         </ul>
       )}
 
-      {(c || e) && (
-        <button type="button" className="sd-link" aria-expanded={why} onClick={() => setWhy((w) => !w)}>
-          {why ? 'Hide the detail' : 'What does this mean?'} <Icon name="chevd" size={14} style={{ transform: why ? 'rotate(180deg)' : 'none' }} />
-        </button>
-      )}
-      {why && (c || e) && (
-        <div className="sd-why">
-          <p>Typical pay is what the middle {lvlName} at this kind of company earns: {typical}. Half earn more, half earn less. These are estimates from our pay data, not a rating of you.</p>
-          {c && <p><b>Now:</b> {entry ? `${entry.label}. ${entry.hint ? entry.hint + '.' : ''}` : curWhy(c.verdict, c.gapVsMedian)} {people(c.percentileInBand)}</p>}
-          {e && <p><b>Ask:</b> {expWhy(e.verdict, e.deltaVsCurrentPercent)} {people(e.percentileInBand)}</p>}
-        </div>
-      )}
-
-      <details className="sd-how">
-        <summary>How we estimate this</summary>
-        <p>{comp.methodologyNote}</p>
-        <p>{comp.baseVsTotalNote}</p>
-        <p>{comp.trackPremiumNote}</p>
-      </details>
     </section>
   )
 }

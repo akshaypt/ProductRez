@@ -7,7 +7,8 @@ import { NavIcon } from '../components/NavIcon'
 import { ScoreDashboard } from '../components/score/ScoreDashboard'
 import '../styles/score.css'
 import { store } from '../lib/util'
-import { COMPANIES, CURRENCIES, LEVELS, TRACKS } from '../lib/g/data'
+import { useVisitorCurrency } from '../lib/geo'
+import { COMPANIES, LEVELS, TRACKS } from '../lib/g/data'
 import { collectSubmission } from '../lib/g/collect'
 import { SCAN_MS, scanPlan, useScanTimeline, type ScanStage } from '../lib/g/scan'
 import { WhyPicks } from '../components/WhyPicks'
@@ -19,7 +20,7 @@ import { captureError, fileTypeOf, track, trackOnce } from '../lib/analytics'
 
 
 export default function Score() {
-  const { user, ent, api, prefs, setPrefs, toast, ready } = useApp()
+  const { user, ent, api, prefs, toast, ready } = useApp()
   const nav = useNavigate()
   const [saved, setSaved] = useState<LatestScan | null | undefined>(undefined) // undefined while loading
   const [uploading, setUploading] = useState(false)
@@ -27,7 +28,10 @@ export default function Score() {
   const autoRef = useRef<Picks | null>(null)
   const [auto, setAuto] = useState<Picks | null>(null)
   const [why, setWhy] = useState<Why | null>(null)
-  const [picks, setPicks] = useState<Picks>({ level: null, track: null, company: null, currency: prefs.currency })
+  // Pay is always in the visitor's own currency (rupees in India, dollars elsewhere).
+  const money = useVisitorCurrency()
+  const [picks, setPicks] = useState<Picks>({ level: null, track: null, company: null, currency: money })
+  useEffect(() => { setPicks((p) => (p.currency === money ? p : { ...p, currency: money })) }, [money])
   const [jd, setJd] = useState('')
   const [showJd, setShowJd] = useState(false)
   const [phase, setPhase] = useState<'idle' | 'reading' | 'running'>('idle')
@@ -209,14 +213,6 @@ export default function Score() {
               {tile('level', 'Level', LEVELS)}
               {tile('track', 'PM focus', TRACKS)}
               {tile('company', 'Company', COMPANIES)}
-              <label className={'up-tile' + (picks.currency ? '' : ' empty')}>
-                <span className="up-tile-k">Pay in</span>
-                <span className="up-tile-v"><span>{CURRENCIES.find((c) => c.v === picks.currency)?.label ?? 'Choose'}</span><Icon name="chevd" size={16} /></span>
-                <select value={picks.currency ?? ''} aria-label="Currency for pay" onChange={(e) => { const currency = (e.target.value || null) as 'INR' | 'USD' | null; setPicks({ ...picks, currency }); if (currency) setPrefs({ currency }) }}>
-                  {!picks.currency && <option value="">Choose currency</option>}
-                  {CURRENCIES.map((c) => <option key={c.v} value={c.v}>{c.label}</option>)}
-                </select>
-              </label>
             </div>
           )}
           {loaded && (

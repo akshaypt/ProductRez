@@ -59,7 +59,6 @@ export default function Account() {
         </div>
         <div className="card stack">
           <h3>Preferences</h3>
-          <div className="field"><span className="label">Currency for pay</span><div className="seg" role="group" aria-label="Currency">{(['INR', 'USD'] as const).map((c) => <button key={c} aria-pressed={prefs.currency === c} onClick={() => setPrefs({ currency: c })}>{c === 'INR' ? '₹ INR' : '$ USD'}</button>)}</div><span className="faint" style={{ fontSize: '0.85rem' }}>Used for pay bands in your next resume check. Left unset, we read it from your resume.</span></div>
           <div className="field"><label className="label" htmlFor="exp">Experience level</label><select id="exp" className="select" value={prefs.stage} onChange={(e) => setPrefs({ stage: e.target.value as typeof prefs.stage })}>{LEVELS.map((l) => <option key={l.v} value={l.v}>{l.label}</option>)}</select><span className="faint" style={{ fontSize: '0.85rem' }}>The same levels are used when you score a resume, filter jobs and pick a resume template.</span></div>
           <div className="field"><span className="label">Theme</span><div className="seg" role="group" aria-label="Theme">{(['system', 'light', 'dark'] as const).map((t) => <button key={t} aria-pressed={prefs.theme === t} onClick={() => setPrefs({ theme: t })}>{t[0].toUpperCase() + t.slice(1)}</button>)}</div></div>
         </div>

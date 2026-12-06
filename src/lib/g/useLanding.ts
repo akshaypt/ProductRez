@@ -1,3 +1,4 @@
+import { useVisitorCurrency } from '../geo'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../../state/app'
@@ -41,12 +42,15 @@ export function useMedia(q: string): boolean {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 export function useLanding() {
-  const { user, openAuth, prefs, setPrefs, api } = useApp()
+  const { user, openAuth, setPrefs, api } = useApp()
   const go = useNavigate()
   const [loaded, setLoaded] = useState<LoadedResume | null>(null)
   const [reading, setReading] = useState(false)
   const [fileError, setFileError] = useState('')
-  const [picks, setPicks] = useState<Picks>({ level: null, track: null, company: null, currency: prefs.currency })
+  // Pay is always in the visitor's own currency (rupees in India, dollars elsewhere), never picked or read from the resume.
+  const money = useVisitorCurrency()
+  const [picks, setPicks] = useState<Picks>({ level: null, track: null, company: null, currency: money })
+  useEffect(() => { setPicks((p) => (p.currency === money ? p : { ...p, currency: money })) }, [money])
   const [autofilled, setAutofilled] = useState(false)
   const autoRef = useRef<Picks | null>(null)
   const [auto, setAuto] = useState<Picks | null>(null)

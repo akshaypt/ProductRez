@@ -1,3 +1,4 @@
+import { getGeo } from './geo'
 import { useEffect, useState } from 'react'
 import type { Api, PlanId } from './types'
 
@@ -62,26 +63,6 @@ export const priceOf = (p: Pricing, plan: PlanId): number => p.prices[tierFor(pl
 /** 6 months vs paying monthly for 6 months, in whole percent. */
 export const sixMonthSaving = (p: Pricing) => Math.round((1 - p.prices.six_months / (p.prices.month * 6)) * 100)
 
-/** Best guess of the country when /api/geo is not there (local dev, demo builds): only used for display, never to charge. */
-function guessCountry(): string {
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
-    return tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta' ? 'IN' : 'US'
-  } catch { return 'US' }
-}
-
-async function fetchGeo(): Promise<{ country: string; currency: Currency; token: string | null }> {
-  try {
-    const r = await fetch('/api/geo', { cache: 'no-store' })
-    const ct = r.headers.get('content-type') ?? ''
-    if (r.ok && ct.includes('json')) {
-      const g = await r.json()
-      if (g && /^[A-Z]{2}$/.test(g.country)) return { country: g.country, currency: g.country === 'IN' ? 'INR' : 'USD', token: typeof g.token === 'string' ? g.token : null }
-    }
-  } catch { /* fall through */ }
-  const country = guessCountry()
-  return { country, currency: country === 'IN' ? 'INR' : 'USD', token: null }
-}
 
 export function buildPricing(feed: PricingFeed, geo: { country: string; currency: Currency; token: string | null }, fallback: boolean): Pricing {
   return {
@@ -105,7 +86,7 @@ export function loadPricing(api: Api | null, fresh = false): Promise<Pricing> {
   if (!fresh && cached && Date.now() - cached.at < 60_000) return cached.promise
   const promise = (async () => {
     const [geo, feed] = await Promise.all([
-      fetchGeo(),
+      getGeo(fresh),
       api ? api.getPricing().catch(() => null) : Promise.resolve(null),
     ])
     const p = buildPricing(feed ?? FALLBACK_FEED, geo, !feed)

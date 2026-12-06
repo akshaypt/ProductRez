@@ -441,7 +441,7 @@
 .drop.up-drop.has .big { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
 .drop.up-drop.has .muted { font-size: 0.8rem; }
 .drop.up-drop.has > .up-pick { height: 36px; padding: 0 14px; font-size: 0.84rem; justify-self: end; width: auto; }
-.up-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.up-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .up-tile { position: relative; display: grid; gap: 2px; padding: 9px 12px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; min-width: 0; transition: border-color 0.15s; }
 .up-tile:hover { border-color: var(--border-strong); }
 .up-tile:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 20%, transparent); }
@@ -464,7 +464,7 @@
 .up-cta .up-go { min-height: 54px; }
 .up-cta .up-legal { text-align: center; font-size: 0.78rem; max-width: none; }
 @media (max-width: 720px) {
-  .up-tiles { grid-template-columns: 1fr 1fr; }
+  .up-tiles { grid-template-columns: 1fr 1fr; } .up-tiles > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .up-solo.compact .up-main { gap: 12px; }
   /* Pinned above the tab bar, so the one action is always on screen. */
   .up-cta { position: sticky; bottom: calc(64px + var(--safe-b)); z-index: 5; margin: 0 -1.25rem; padding: 14px 1.25rem 8px; background: linear-gradient(180deg, transparent, var(--bg-subtle) 22%); }
