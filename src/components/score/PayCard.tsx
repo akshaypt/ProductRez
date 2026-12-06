@@ -106,9 +106,14 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
   // Past either end of the band the ring can only say 1 or 99, so say how far outside it the amount is.
   const outside = (amount: number) =>
     amount > band.max ? `${money(cur$, amount - band.max)} above the high end` : amount < band.min ? `${money(cur$, band.min - amount)} below the low end` : ''
-  // Percentiles in plain words: "Beats 13 of 100 Senior PMs".
-  const people = (p: number) => p >= 99 ? `Beats almost every ${lvlName}` : p <= 1 ? `Below almost every ${lvlName}` : `Beats ${p} of 100 ${lvlName}s`
+  // Where an amount sits among 100 people at this level, in plain words (a percentile without the word).
+  const people = (p: number) => p >= 99 ? `That is more than almost every ${lvlName} earns.` : p <= 1 ? `That is less than almost every ${lvlName} earns.` : `That is more than ${p} of 100 ${lvlName}s earn.`
   const typical = money(cur$, band.median)
+  // One fact per row, in a few words: how far the amount is from typical pay (or the raise it asks for).
+  const vsTypical = (amount: number) => {
+    const gap = Math.round(amount - band.median)
+    return outside(amount) || (Math.abs(gap) < band.median * 0.02 ? 'About typical pay' : `${money(cur$, Math.abs(gap))} ${gap > 0 ? 'above' : 'below'} typical`)
+  }
   const fitHigh = comp.resumeCalibratedBand.high
   const curWhy = (v: string, gap: number) =>
     v === 'significantly_underpaid' || v === 'underpaid' ? `You earn ${money(cur$, Math.abs(gap))} less than the typical ${typical}. There is room to ask for more on your next move.`
@@ -201,7 +206,7 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
               <li className="sd-vrow">
                 <span className="sd-vk"><i className="sd-dotm cur" />Now<b>{money(cur$, c.amount)}</b></span>
                 <span className={`sd-vchip ${tone}`}>{entry ? entry.label : plain(c.verdictLabel)}</span>
-                <span className="sd-vd">{people(c.percentileInBand)} · {outside(c.amount) || (c.gapVsMedian === 0 ? 'right at typical pay' : `${money(cur$, Math.abs(c.gapVsMedian))} ${c.gapVsMedian > 0 ? 'above' : 'below'} typical`)}</span>
+                <span className="sd-vd">{vsTypical(c.amount)}</span>
               </li>
             )
           })()}
@@ -209,7 +214,7 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
             <li className="sd-vrow">
               <span className="sd-vk"><i className="sd-dotm exp" />Ask<b>{money(cur$, e.amount)}</b></span>
               <span className={`sd-vchip ${EXP_TONE[e.verdict]}`}>{!isPm && lvl === 'apm' ? ENTRY_ASK[e.verdict] : plain(e.verdictLabel)}</span>
-              <span className="sd-vd">{people(e.percentileInBand)}{e.deltaVsCurrentPercent !== null && e.deltaVsCurrentPercent !== 0 ? ` · ${Math.abs(e.deltaVsCurrentPercent)}% ${e.deltaVsCurrentPercent > 0 ? 'more' : 'less'} than now` : ''}{outside(e.amount) ? ` · ${outside(e.amount)}` : ''}</span>
+              <span className="sd-vd">{e.deltaVsCurrentPercent !== null && e.deltaVsCurrentPercent !== 0 ? `${Math.abs(e.deltaVsCurrentPercent)}% ${e.deltaVsCurrentPercent > 0 ? 'raise' : 'pay cut'}` : vsTypical(e.amount)}</span>
             </li>
           )}
         </ul>
@@ -222,9 +227,9 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
       )}
       {why && (c || e) && (
         <div className="sd-why">
-          <p>Picture 100 {lvlName}s at this kind of company, lined up by pay. {(() => { const n = Math.min(98, Math.max(2, (c ?? e)!.percentileInBand)); return <><b>Beats {n} of 100</b> means {n} of them earn less than that amount.</> })()} The one in the middle earns {typical}, the typical pay. These are estimates from our pay data, not a rating of you.</p>
-          {c && <p><b>Now:</b> {entry ? `${entry.label}. ${entry.hint ? entry.hint + '.' : ''}` : curWhy(c.verdict, c.gapVsMedian)}</p>}
-          {e && <p><b>Ask:</b> {expWhy(e.verdict, e.deltaVsCurrentPercent)}</p>}
+          <p>Typical pay is what the middle {lvlName} at this kind of company earns: {typical}. Half earn more, half earn less. These are estimates from our pay data, not a rating of you.</p>
+          {c && <p><b>Now:</b> {entry ? `${entry.label}. ${entry.hint ? entry.hint + '.' : ''}` : curWhy(c.verdict, c.gapVsMedian)} {people(c.percentileInBand)}</p>}
+          {e && <p><b>Ask:</b> {expWhy(e.verdict, e.deltaVsCurrentPercent)} {people(e.percentileInBand)}</p>}
         </div>
       )}
 
