@@ -20,7 +20,7 @@ export function PayChart({ band, fit, currency, current, expected }: Props) {
   const at = (v: number) => posOf(v, s)
   const pc = current === null ? null : at(current)
   const pe = expected === null ? null : at(expected)
-  const aria = [`Market range ${money(currency, band.min)} to ${money(currency, band.max)}, median ${money(currency, band.median)}.`, fit ? `Your resume supports ${money(currency, fit.low)} to ${money(currency, fit.high)}.` : '', current !== null ? `You now: ${money(currency, current)}.` : '', expected !== null ? `You want: ${money(currency, expected)}.` : ''].filter(Boolean).join(' ')
+  const aria = [`Market range ${money(currency, band.min)} to ${money(currency, band.max)}, typical ${money(currency, band.median)}.`, fit ? `Your resume supports ${money(currency, fit.low)} to ${money(currency, fit.high)}.` : '', current !== null ? `You now: ${money(currency, current)}.` : '', expected !== null ? `You want: ${money(currency, expected)}.` : ''].filter(Boolean).join(' ')
 
   // Two dots on (nearly) the same spot are nudged apart so both can be seen, always toward the inside of the chart so neither is cut off at an edge.
   const nudge = (own: number | null, other: number | null, which: 'cur' | 'exp') => {
@@ -32,7 +32,7 @@ export function PayChart({ band, fit, currency, current, expected }: Props) {
   }
 
   return (
-    <div className="sd-pay" role="img" title={aria} aria-label={aria}>
+    <div className="sd-pay" role="img" aria-label={aria}>
       <div className="sd-pay-track">
         {/* One continuous bar from the bottom to the top of the market band; the middle half (where most people sit) is a shade darker. */}
         <div className="sd-segs">
@@ -41,13 +41,13 @@ export function PayChart({ band, fit, currency, current, expected }: Props) {
         </div>
         {fit && <i className="sd-fit" style={{ left: `${at(fit.low)}%`, width: `${Math.max(2, at(fit.high) - at(fit.low))}%` }} />}
         <i className="sd-median" style={{ left: `${at(band.median)}%` }} />
-        {pc !== null && <i className="sd-dot cur" style={{ left: `calc(${pc}% + ${nudge(pc, pe, 'cur')}px)` }} />}
-        {pe !== null && <i className="sd-dot exp" style={{ left: `calc(${pe}% + ${nudge(pe, pc, 'exp')}px)` }} />}
+        {pc !== null && <i className="sd-dot cur" title={`Now ${money(currency, current!)}`} style={{ left: `calc(${pc}% + ${nudge(pc, pe, 'cur')}px)` }} />}
+        {pe !== null && <i className="sd-dot exp" title={`Ask ${money(currency, expected!)}`} style={{ left: `calc(${pe}% + ${nudge(pe, pc, 'exp')}px)` }} />}
       </div>
 
       <div className="sd-pay-axis">
         <span style={{ left: `${at(band.min)}%` }} className="start">{money(currency, band.min)}<small>low</small></span>
-        <span style={{ left: `${at(band.median)}%` }} className="mid">{money(currency, band.median)}<small>median</small></span>
+        <span style={{ left: `${at(band.median)}%` }} className="mid">{money(currency, band.median)}<small>typical</small></span>
         <span style={{ left: `${at(band.max)}%` }} className="end">{money(currency, band.max)}<small>high</small></span>
       </div>
 

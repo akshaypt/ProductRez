@@ -3,7 +3,7 @@ import type { CompensationReport, ScoreReport } from '@ats'
 import type { Api } from '../../lib/types'
 import { Icon } from '../Icon'
 import { PayChart } from './PayChart'
-import { money, ordinal, parseAmount, splitLabel, unitName } from '../../lib/pay'
+import { money, parseAmount, splitLabel, unitName } from '../../lib/pay'
 
 type Status = 'idle' | 'saving' | 'saved' | 'error'
 type Lvl = 'apm' | 'pm' | 'senior' | 'lead'
@@ -21,7 +21,7 @@ const CUR_TONE: Record<string, string> = { significantly_underpaid: 'bad', under
 const EXP_TONE: Record<string, string> = { easy: 'info', achievable: 'good', stretch: 'warn', inflated: 'bad' }
 /** The engine's labels ("Inflated for Selected Cohort") are for people already in PM. Someone asking about a move into product gets plainer words. */
 const ENTRY_ASK: Record<string, string> = { easy: 'Room to ask for more', achievable: 'Realistic for entry-level PM', stretch: 'Top of the entry-level range', inflated: 'Above entry-level PM pay' }
-/** "Underpaid (Bottom Quartile)" → "Underpaid": the percentile already says where in the band. */
+/** "Underpaid (Bottom Quartile)" → "Underpaid": the row detail already says where in the range. */
 const plain = (label: string) => { const t = splitLabel(label)[0].replace(/\s*\(.*?\)\s*/g, ' ').trim(); return t.charAt(0) + t.slice(1).toLowerCase() }
 
 /**
@@ -105,7 +105,21 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
   const pmYears = useMemo(() => pmYearsOf(report), [report])
   // Past either end of the band the ring can only say 1 or 99, so say how far outside it the amount is.
   const outside = (amount: number) =>
-    amount > band.max ? `${money(cur$, amount - band.max)} over the top of the band` : amount < band.min ? `${money(cur$, band.min - amount)} under the bottom of the band` : ''
+    amount > band.max ? `${money(cur$, amount - band.max)} above the high end` : amount < band.min ? `${money(cur$, band.min - amount)} below the low end` : ''
+  // Percentiles in plain words: "Beats 13 of 100 Senior PMs".
+  const people = (p: number) => p >= 99 ? `Beats almost every ${lvlName}` : p <= 1 ? `Below almost every ${lvlName}` : `Beats ${p} of 100 ${lvlName}s`
+  const typical = money(cur$, band.median)
+  const fitHigh = comp.resumeCalibratedBand.high
+  const curWhy = (v: string, gap: number) =>
+    v === 'significantly_underpaid' || v === 'underpaid' ? `You earn ${money(cur$, Math.abs(gap))} less than the typical ${typical}. There is room to ask for more on your next move.`
+    : v === 'decent' ? `You are paid about what is typical (${typical}) for this role.`
+    : v === 'good' ? `You earn ${money(cur$, gap)} more than the typical ${typical}.`
+    : 'You are among the best paid at this level. A bigger jump usually means moving up a level.'
+  const expWhy = (v: string, delta: number | null) =>
+    v === 'easy' ? `You could ask for more. A resume like yours supports up to ${money(cur$, fitHigh)}.`
+    : v === 'achievable' ? `A fair ask for a resume like yours.${delta !== null && delta > 40 ? ' It is a big jump from today, so in talks point to what the market pays, not your current pay.' : ''}`
+    : v === 'stretch' ? `Only the best-paying companies go this high. ${report.overall < 78 ? 'Fixing the gaps in your resume first will help.' : 'Competing offers help you get there.'}`
+    : 'This is above what this level pays. To get there, aim one level up or at higher-paying companies.'
 
   const field = (id: 'cur' | 'exp', title: string, value: string, bad: boolean) => (
     <label className={'sd-field' + (bad ? ' bad' : '')}>
@@ -187,7 +201,7 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
               <li className="sd-vrow">
                 <span className="sd-vk"><i className="sd-dotm cur" />Now<b>{money(cur$, c.amount)}</b></span>
                 <span className={`sd-vchip ${tone}`}>{entry ? entry.label : plain(c.verdictLabel)}</span>
-                <span className="sd-vd">{ordinal(c.percentileInBand)} percentile · {outside(c.amount) || (c.gapVsMedian === 0 ? 'at the median' : `${money(cur$, Math.abs(c.gapVsMedian))} ${c.gapVsMedian > 0 ? 'above' : 'below'} median`)}</span>
+                <span className="sd-vd">{people(c.percentileInBand)} · {outside(c.amount) || (c.gapVsMedian === 0 ? 'right at typical pay' : `${money(cur$, Math.abs(c.gapVsMedian))} ${c.gapVsMedian > 0 ? 'above' : 'below'} typical`)}</span>
               </li>
             )
           })()}
@@ -195,7 +209,7 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
             <li className="sd-vrow">
               <span className="sd-vk"><i className="sd-dotm exp" />Ask<b>{money(cur$, e.amount)}</b></span>
               <span className={`sd-vchip ${EXP_TONE[e.verdict]}`}>{!isPm && lvl === 'apm' ? ENTRY_ASK[e.verdict] : plain(e.verdictLabel)}</span>
-              <span className="sd-vd">{ordinal(e.percentileInBand)} percentile{e.deltaVsCurrentPercent !== null ? ` · ${e.deltaVsCurrentPercent >= 0 ? '+' : ''}${e.deltaVsCurrentPercent}% vs now` : ''}{outside(e.amount) ? ` · ${outside(e.amount)}` : ''}</span>
+              <span className="sd-vd">{people(e.percentileInBand)}{e.deltaVsCurrentPercent !== null && e.deltaVsCurrentPercent !== 0 ? ` · ${Math.abs(e.deltaVsCurrentPercent)}% ${e.deltaVsCurrentPercent > 0 ? 'more' : 'less'} than now` : ''}{outside(e.amount) ? ` · ${outside(e.amount)}` : ''}</span>
             </li>
           )}
         </ul>
@@ -208,9 +222,9 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
       )}
       {why && (c || e) && (
         <div className="sd-why">
-          <p><b>The percentile</b> is where an amount falls inside the market band, from 1 (the bottom) to 99 (the top). 50 is the median, and above the top of the band it stays at 99. It is an estimate from our pay bands, not a survey of real salaries, and it is not a score of you.</p>
-          {c && <p>{entry ? `${entry.label}. Your ${money(cur$, c.amount)} sits at the ${ordinal(c.percentileInBand)} percentile of the ${lvlName} band for this kind of company.` : c.summary}</p>}
-          {e && <p>{e.summary} <b>{e.actionNote}</b></p>}
+          <p>Picture 100 {lvlName}s at this kind of company, lined up by pay. {(() => { const n = Math.min(98, Math.max(2, (c ?? e)!.percentileInBand)); return <><b>Beats {n} of 100</b> means {n} of them earn less than that amount.</> })()} The one in the middle earns {typical}, the typical pay. These are estimates from our pay data, not a rating of you.</p>
+          {c && <p><b>Now:</b> {entry ? `${entry.label}. ${entry.hint ? entry.hint + '.' : ''}` : curWhy(c.verdict, c.gapVsMedian)}</p>}
+          {e && <p><b>Ask:</b> {expWhy(e.verdict, e.deltaVsCurrentPercent)}</p>}
         </div>
       )}
 
