@@ -54,6 +54,39 @@ export function Ring({ value, ghost = 0, size = 120, stroke = 10, color, childre
 const SHORT: Record<string, string> = { impact: 'Impact', craft: 'PM craft', ownership: 'Ownership', ats_hygiene: 'ATS read', experience_fit: 'Level fit', writing: 'Clarity', jd_match: 'Job match' }
 export const shortDim = (id: string, fallback: string): string => SHORT[id] ?? fallback
 
+/** A radar of the scoring dimensions: the shape of the resume at a glance. */
+export function Radar({ dims, size = 300 }: { dims: { id: string; label: string; score: number }[]; size?: number }) {
+  const on = useMounted()
+  const n = dims.length
+  const cx = size / 2
+  const cy = size / 2
+  const R = size / 2 - 44
+  const ang = (i: number) => (-Math.PI / 2) + (i * 2 * Math.PI) / n
+  const pt = (i: number, f: number): [number, number] => [cx + Math.cos(ang(i)) * R * f, cy + Math.sin(ang(i)) * R * f]
+  const poly = (f: (i: number) => number) => dims.map((_, i) => pt(i, f(i)).join(',')).join(' ')
+  return (
+    <svg className="sd-radar" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Score by area: ${dims.map((d) => `${shortDim(d.id, d.label)} ${d.score}`).join(', ')}`}>
+      {[0.25, 0.5, 0.75, 1].map((f) => <polygon key={f} points={poly(() => f)} fill="none" stroke="var(--border)" strokeWidth={1} />)}
+      {dims.map((_, i) => { const [x, y] = pt(i, 1); return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="var(--border)" strokeWidth={1} /> })}
+      <g style={{ transformOrigin: `${cx}px ${cy}px`, transform: on ? 'scale(1)' : 'scale(0.2)', opacity: on ? 1 : 0, transition: 'transform .9s cubic-bezier(.2,.8,.2,1), opacity .5s' }}>
+        <polygon points={poly((i) => dims[i].score / 100)} fill="var(--info)" fillOpacity={0.16} stroke="var(--info)" strokeWidth={2} strokeLinejoin="round" />
+        {dims.map((d, i) => { const [x, y] = pt(i, d.score / 100); return <circle key={d.id} cx={x} cy={y} r={4.5} fill={tone(d.score)} stroke="var(--surface)" strokeWidth={2} /> })}
+      </g>
+      {dims.map((d, i) => {
+        const [x, y] = pt(i, 1.2)
+        const a = Math.cos(ang(i))
+        const anchor = a > 0.3 ? 'start' : a < -0.3 ? 'end' : 'middle'
+        return (
+          <g key={d.id}>
+            <text x={x} y={y - 2} textAnchor={anchor} className="sd-radar-l">{shortDim(d.id, d.label)}</text>
+            <text x={x} y={y + 13} textAnchor={anchor} className="sd-radar-v" fill={tone(d.score)}>{d.score}</text>
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
 /** A thin horizontal progress bar. */
 export function Meter({ value, color, label }: { value: number; color?: string; label: string }) {
   const on = useMounted()
