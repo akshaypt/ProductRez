@@ -20,7 +20,7 @@
 .sd-ctx-picks span + span::before { content: ''; display: inline-block; width: 3px; height: 3px; margin: 0 9px 3px; border-radius: 50%; background: var(--text-3); }
 .sd-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .sd-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 0.78rem; font-weight: 500; color: var(--text-2); white-space: nowrap; }
-.sd-qbtn { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--text-2); font: inherit; font-size: 0.88rem; font-weight: 550; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.sd-qbtn { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font: inherit; font-size: 0.88rem; font-weight: 550; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
 .sd-qbtn:hover { background: var(--surface-2); color: var(--text); border-color: var(--border); }
 .sd-qbtn:focus-visible { outline: none; box-shadow: var(--ring); }
 
@@ -283,8 +283,7 @@
   .sd-eyebrow { display: none; }
   .sd-head h1 { grid-column: 1; font-size: 1.6rem; align-self: center; }
   .sd-actions { grid-column: 2; grid-row: 1; flex-wrap: nowrap; gap: 4px; }
-  .sd-qbtn { width: 40px; height: 40px; padding: 0; justify-content: center; border-color: var(--border); }
-  .sd-qbtn span { display: none; }
+  .sd-qbtn { height: 38px; padding: 0 12px; border-color: var(--border); background: var(--surface); font-size: 0.85rem; }
   .sd-ctx { grid-column: 1 / -1; display: flex; margin-top: 6px; font-size: 0.78rem; border-radius: 10px; }
   .sd-ctx-file { flex: 0 1 auto; max-width: 42%; padding: 6px 10px; }
   .sd-ctx-picks { flex: 1 1 0; display: block; padding: 6px 10px; }

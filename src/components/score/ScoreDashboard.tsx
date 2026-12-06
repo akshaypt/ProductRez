@@ -5,13 +5,10 @@ import { Icon } from '../Icon'
 import { Radar, Ring, tone, useCount } from './charts'
 import { PayCard } from './PayCard'
 import { NextMove } from './NextMove'
-import { FilePlus, ShareNetwork } from '@phosphor-icons/react'
+import { ArrowsClockwise } from '@phosphor-icons/react'
 import { BulletsPanel, FixList, SkillsPanel, StandingPanel } from './Panels'
 import { ordinal, splitLabel } from '../../lib/pay'
 import { isWeakBullet } from '../../lib/bullets'
-import { renderScoreCard } from '../../lib/shareCard'
-import { toLegacy } from '../../lib/v2'
-import { useApp } from '../../state/app'
 
 type Tab = 'fix' | 'bullets' | 'skills' | 'standing' | 'match'
 
@@ -34,27 +31,7 @@ function Tile({ value, display, label, hint, children }: { value: number; displa
 /** The signed-in score page: the score, what the market pays, the numbers behind them, then the detail in tabs. */
 export function ScoreDashboard({ report, scan, api, signedIn, onFix, onUpload }: { report: ScoreReport; scan: LatestScan; api: Api | null; signedIn: boolean; onFix: () => void; onUpload: () => void }) {
   const [tab, setTab] = useState<Tab>('fix')
-  const { toast } = useApp()
   // A picture of the scores only: no name, no resume text.
-  const share = async () => {
-    try {
-      const blob = await renderScoreCard(toLegacy(report))
-      const file = new File([blob], 'productrez-score.png', { type: 'image/png' })
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: `My PM resume score: ${report.overall}/100` })
-      } else {
-        const url = URL.createObjectURL(blob)
-        const a = document.createElement('a')
-        a.href = url
-        a.download = 'productrez-score.png'
-        a.click()
-        setTimeout(() => URL.revokeObjectURL(url), 2000)
-        toast('Score card saved. It shows scores only: no name, no resume text.')
-      }
-    } catch (e) {
-      if ((e as Error).name !== 'AbortError') toast('Could not create the card', 'err')
-    }
-  }
   const n = useCount(report.overall)
   // Reports saved before the PM-fit flag existed: a background other than a practising PM means a resume from outside product.
   const isPm = report.contextUsed.isPmResume ?? report.contextUsed.background === 'practicing_pm'
@@ -89,8 +66,7 @@ export function ScoreDashboard({ report, scan, api, signedIn, onFix, onUpload }:
           </div>
         </div>
         <div className="sd-actions">
-          <button type="button" className="sd-qbtn" onClick={share} aria-label="Share your score card" title="Share a card with your scores only"><ShareNetwork size={17} weight="bold" aria-hidden="true" /><span>Share</span></button>
-          <button type="button" className="sd-qbtn" onClick={onUpload} aria-label="Upload a new resume"><FilePlus size={17} weight="bold" aria-hidden="true" /><span>New resume</span></button>
+          <button type="button" className="sd-qbtn" onClick={onUpload} title="Upload an updated or different resume to score it again"><ArrowsClockwise size={17} weight="bold" aria-hidden="true" /><span>Rescore</span></button>
         </div>
       </header>
 
