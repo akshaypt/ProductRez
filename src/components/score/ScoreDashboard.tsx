@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import type { ScoreReport } from '@ats'
 import type { Api, LatestScan } from '../../lib/types'
 import { Icon } from '../Icon'
-import { Radar, Ring, tone, useCount } from './charts'
+import { Meter, Ring, shortDim, tone, useCount } from './charts'
 import { PayCard } from './PayCard'
 import { NextMove } from './NextMove'
 import { ArrowsClockwise } from '@phosphor-icons/react'
@@ -75,16 +75,24 @@ export function ScoreDashboard({ report, scan, api, signedIn, onFix, onUpload }:
       <div className="sd-hero">
         <section className="sd-card sd-scorecard" aria-label="Your score">
           <div className="sd-score-top">
-            <Ring value={report.overall} ghost={potential} size={176} stroke={14} label={`Overall score ${report.overall} out of 100`}>
+            <Ring value={report.overall} ghost={potential} size={136} stroke={12} label={`Overall score ${report.overall} out of 100`}>
               <div className="sd-score-n"><b>{n}</b><small>/ 100</small></div>
             </Ring>
             <div className="sd-score-txt">
               <span className={`sd-pill ${g.c} big`}>{g.l}</span>
               <p>{report.headline}</p>
-              {lift ? <span className="sd-lift"><Icon name="up" size={14} strokeWidth={3} style={{ marginTop: 2, flex: 'none' }} /> <span>The fixes below could take this to about <b>{lift}</b></span></span> : <span className="sd-lift ok"><Icon name="check" size={14} strokeWidth={3} /> Nothing big left to fix</span>}
+              {lift ? <span className="sd-lift"><Icon name="up" size={14} strokeWidth={3} style={{ marginTop: 2, flex: 'none' }} /> <span>Fixes below could take this to&nbsp;<b>{lift}</b></span></span> : <span className="sd-lift ok"><Icon name="check" size={14} strokeWidth={3} /> Nothing big left to fix</span>}
             </div>
           </div>
-          <Radar dims={report.dimensions} />
+          <div className="sd-dims" role="list" aria-label="Score by area">
+            {report.dimensions.map((d) => (
+              <div key={d.id} className="sd-dim" role="listitem">
+                <span>{shortDim(d.id, d.label)}</span>
+                <b style={{ color: tone(d.score) }}>{d.score}</b>
+                <Meter value={d.score} label={`${shortDim(d.id, d.label)} ${d.score} of 100`} />
+              </div>
+            ))}
+          </div>
         </section>
 
         <PayCard report={report} api={api} signedIn={signedIn} />

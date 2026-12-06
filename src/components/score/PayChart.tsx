@@ -46,7 +46,6 @@ export function PayChart({ band, fit, currency, current, expected }: Props) {
   return (
     <div className="sd-pay" role="img" aria-label={aria}>
       <div className={'sd-pay-flags' + (current === null && expected === null ? ' empty' : '')}>
-        {current === null && expected === null && <div className="sd-pay-hint" style={{ left: `${at(band.median)}%` }}>Add your pay to see where you land</div>}
 
         {together && pc !== null && pe !== null && current !== null && expected !== null &&
           pill('both', (pc + pe) / 2, 'both', (
@@ -73,6 +72,7 @@ export function PayChart({ band, fit, currency, current, expected }: Props) {
           <i className="seg lo" style={{ left: `${at(band.p75)}%`, width: `${at(band.max) - at(band.p75)}%` }} />
           <i className="seg off" style={{ left: `${at(band.max)}%`, width: `${100 - at(band.max)}%` }} />
         </div>
+        {fit && <i className="sd-fit" style={{ left: `${at(fit.low)}%`, width: `${Math.max(2, at(fit.high) - at(fit.low))}%` }} />}
         <i className="sd-median" style={{ left: `${at(band.median)}%` }} />
         {pc !== null && <i className="sd-dot cur" style={{ left: `calc(${pc}% + ${nudge(pc, pe, 'cur')}px)` }} />}
         {pe !== null && <i className="sd-dot exp" style={{ left: `calc(${pe}% + ${nudge(pe, pc, 'exp')}px)` }} />}
@@ -84,13 +84,6 @@ export function PayChart({ band, fit, currency, current, expected }: Props) {
         <span style={{ left: `${at(band.max)}%` }} className="end">{money(currency, band.max)}<small>high</small></span>
       </div>
 
-      {fit && (
-        <div className="sd-pay-fit">
-          <i style={{ left: `${at(fit.low)}%`, width: `${Math.max(2, at(fit.high) - at(fit.low))}%` }} />
-          {/* Centred under the band, unless the band is near an edge: then the label starts or ends with it so it is never cut off. */}
-          <span className={alignAt((at(fit.low) + at(fit.high)) / 2)} style={{ left: `${alignAt((at(fit.low) + at(fit.high)) / 2) === 'end' ? at(fit.high) : alignAt((at(fit.low) + at(fit.high)) / 2) === 'start' ? at(fit.low) : (at(fit.low) + at(fit.high)) / 2}%` }}>Fits your resume <b>{money(currency, fit.low)} to {money(currency, fit.high)}</b></span>
-        </div>
-      )}
     </div>
   )
 }

@@ -114,7 +114,6 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
         <em>{cur$ === 'INR' ? '₹' : '$'}</em>
         <input inputMode="decimal" autoComplete="off" placeholder={cur$ === 'INR' ? 'e.g. 38' : 'e.g. 150'} value={value} aria-invalid={bad} aria-label={`${title} in ${unit}`}
           onChange={(ev) => { (id === 'cur' ? setCur : setExp)(ev.target.value); setDirty(true); setStatus('idle') }} />
-        <u>{unit}</u>
       </div>
     </label>
   )
@@ -130,7 +129,6 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
       </header>
 
       <div className="sd-lvl-row">
-        <span>Compare pay by level</span>
         <div className="sd-seg sd-lvl" role="group" aria-label="Pay for which level">
           {LEVELS.map(([v, short, long]) => (
             <button key={v} type="button" aria-pressed={lvl === v} title={v === startLvl ? `${long}: the level your resume is scored for` : long} onClick={() => setLvl(v)}>{short}{v === startLvl && <i className="sd-you">you</i>}</button>
@@ -157,22 +155,19 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
       )}
 
       <div className="sd-pay-top">
-        <div>
-          <small>{fit ? 'Pay range for a resume like yours' : `Typical ${lvlName} pay`}</small>
-          <div className="sd-big">{fit ? money(cur$, fit.low) : money(cur$, band.p25)} <span>to</span> {fit ? money(cur$, fit.high) : money(cur$, band.p75)}</div>
-          <p className="sd-big-note">{fit ? `This is the ${lvlName} range, placed by how strong your resume is. Stronger bullets move you up it.` : 'The middle half of what people at this level earn.'}</p>
-        </div>
-        <div className="sd-pay-med">
-          <small>Market median</small>
-          <b>{money(cur$, band.median)}</b>
-        </div>
+        <small>{fit ? <><i className="sd-key" aria-hidden="true" />Your range</> : `Typical ${lvlName} pay`}</small>
+        <div className="sd-big">{fit ? money(cur$, fit.low) : money(cur$, band.p25)} <span>to</span> {fit ? money(cur$, fit.high) : money(cur$, band.p75)}</div>
+        <p className="sd-big-note">{fit ? `Where a ${lvlName} resume this strong usually lands. Stronger bullets move you up.` : 'The middle half of what people at this level earn.'}</p>
       </div>
 
       <PayChart band={band} fit={fit} currency={cur$} current={curN} expected={expN} />
 
-      <div className="sd-pay-inputs">
-        {field('cur', `Current ${label}`, cur, curBad)}
-        {field('exp', `Expected ${label}`, exp, expBad)}
+      <div className="sd-yours">
+        <div className="sd-yours-h"><b>Your {label}</b><em>in {unit}</em>{!c && !e && <span>See where you stand and if your ask is realistic</span>}</div>
+        <div className="sd-pay-inputs">
+          {field('cur', 'Current', cur, curBad)}
+          {field('exp', 'Expected', exp, expBad)}
+        </div>
       </div>
       <div className="sd-save" aria-live="polite">
         {curBad || expBad ? <span className="err">Enter a number between 1 and 10,000.</span>
@@ -230,8 +225,6 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
           {e && <p>{e.summary} <b>{e.actionNote}</b></p>}
         </div>
       )}
-
-      {!c && !e && <p className="sd-empty">Add your current and expected {label} and we will show where you stand against the market and whether your ask is realistic.</p>}
 
       <details className="sd-how">
         <summary>How we estimate this</summary>
