@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CompensationReport, ScoreReport } from '@ats'
 import type { Api } from '../../lib/types'
 import { Icon } from '../Icon'
-import { Ring } from './charts'
 import { PayChart } from './PayChart'
 import { money, ordinal, parseAmount, splitLabel, unitName } from '../../lib/pay'
 
@@ -22,7 +21,8 @@ const CUR_TONE: Record<string, string> = { significantly_underpaid: 'bad', under
 const EXP_TONE: Record<string, string> = { easy: 'info', achievable: 'good', stretch: 'warn', inflated: 'bad' }
 /** The engine's labels ("Inflated for Selected Cohort") are for people already in PM. Someone asking about a move into product gets plainer words. */
 const ENTRY_ASK: Record<string, string> = { easy: 'Room to ask for more', achievable: 'Realistic for entry-level PM', stretch: 'Top of the entry-level range', inflated: 'Above entry-level PM pay' }
-const TONE_VAR: Record<string, string> = { good: 'var(--green)', info: 'var(--info)', warn: 'var(--amber)', bad: 'var(--red)' }
+/** "Underpaid (Bottom Quartile)" → "Underpaid": the percentile already says where in the band. */
+const plain = (label: string) => { const t = splitLabel(label)[0].replace(/\s*\(.*?\)\s*/g, ' ').trim(); return t.charAt(0) + t.slice(1).toLowerCase() }
 
 /**
  * For someone who is not in a PM role yet, "underpaid" would be a verdict on the wrong job. Their current pay is shown against the
@@ -157,7 +157,7 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
       <div className="sd-pay-top">
         <small>{fit ? <><i className="sd-key" aria-hidden="true" />Your range</> : `Typical ${lvlName} pay`}</small>
         <div className="sd-big">{fit ? money(cur$, fit.low) : money(cur$, band.p25)} <span>to</span> {fit ? money(cur$, fit.high) : money(cur$, band.p75)}</div>
-        <p className="sd-big-note">{fit ? `Where a ${lvlName} resume this strong usually lands. Stronger bullets move you up.` : 'The middle half of what people at this level earn.'}</p>
+        <p className="sd-big-note">{fit ? `Where a ${lvlName} resume at this score usually lands. Stronger bullets move you up.` : 'The middle half of what people at this level earn.'}</p>
       </div>
 
       <PayChart band={band} fit={fit} currency={cur$} current={curN} expected={expN} />
@@ -180,37 +180,25 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
       {otherCur && curN === null && expN === null && <p className="sd-note">You saved pay in {cur$ === 'INR' ? 'dollars' : 'rupees'} before. This report is in {cur$ === 'INR' ? 'rupees' : 'dollars'}, so enter amounts in {unit}.</p>}
 
       {(c || e) && (
-        <div className="sd-verdicts">
+        <ul className="sd-verdicts" aria-label="How your pay compares">
           {c && (() => {
             const tone = entry ? entry.tone : CUR_TONE[c.verdict]
             return (
-              <div className={`sd-verdict ${tone}`}>
-                <Ring value={c.percentileInBand} size={68} stroke={7} color={TONE_VAR[tone]} label={`Position in the pay band: ${ordinal(c.percentileInBand)} percentile`}>
-                  <span className="sd-rn"><b>{c.percentileInBand}</b><i>percentile</i></span>
-                </Ring>
-                <div>
-                  <small>{isPm ? 'Where you are now' : 'Your current pay'}</small>
-                  <strong>{entry ? entry.label : splitLabel(c.verdictLabel)[0]}</strong>
-                  <span>{outside(c.amount) || (c.gapVsMedian === 0 ? 'At the median' : `${money(cur$, Math.abs(c.gapVsMedian))} ${c.gapVsMedian > 0 ? 'above' : 'below'} the median`)}</span>
-                  {entry?.hint && <span className="sd-v-sub">{entry.hint}</span>}
-                </div>
-              </div>
+              <li className="sd-vrow">
+                <span className="sd-vk"><i className="sd-dotm cur" />Now<b>{money(cur$, c.amount)}</b></span>
+                <span className={`sd-vchip ${tone}`}>{entry ? entry.label : plain(c.verdictLabel)}</span>
+                <span className="sd-vd">{ordinal(c.percentileInBand)} percentile · {outside(c.amount) || (c.gapVsMedian === 0 ? 'at the median' : `${money(cur$, Math.abs(c.gapVsMedian))} ${c.gapVsMedian > 0 ? 'above' : 'below'} median`)}</span>
+              </li>
             )
           })()}
           {e && (
-            <div className={`sd-verdict ${EXP_TONE[e.verdict]}`}>
-              <Ring value={e.percentileInBand} size={68} stroke={7} color={TONE_VAR[EXP_TONE[e.verdict]]} label={`Position in the pay band: ${ordinal(e.percentileInBand)} percentile`}>
-                <span className="sd-rn"><b>{e.percentileInBand}</b><i>percentile</i></span>
-              </Ring>
-              <div>
-                <small>{isPm ? 'What you are asking' : lvl === 'apm' ? 'Your ask vs entry-level PM' : `Your ask vs ${lvlName}`}</small>
-                <strong>{!isPm && lvl === 'apm' ? ENTRY_ASK[e.verdict] : splitLabel(e.verdictLabel)[0]}</strong>
-                <span>{outside(e.amount) || (e.deltaVsCurrentPercent !== null ? `${e.deltaVsCurrentPercent >= 0 ? '+' : ''}${e.deltaVsCurrentPercent}% vs now` : splitLabel(e.verdictLabel)[1] || 'Calibrated to your resume')}</span>
-                {outside(e.amount) && e.deltaVsCurrentPercent !== null && <span className="sd-v-sub">{e.deltaVsCurrentPercent >= 0 ? '+' : ''}{e.deltaVsCurrentPercent}% vs now</span>}
-              </div>
-            </div>
+            <li className="sd-vrow">
+              <span className="sd-vk"><i className="sd-dotm exp" />Ask<b>{money(cur$, e.amount)}</b></span>
+              <span className={`sd-vchip ${EXP_TONE[e.verdict]}`}>{!isPm && lvl === 'apm' ? ENTRY_ASK[e.verdict] : plain(e.verdictLabel)}</span>
+              <span className="sd-vd">{ordinal(e.percentileInBand)} percentile{e.deltaVsCurrentPercent !== null ? ` · ${e.deltaVsCurrentPercent >= 0 ? '+' : ''}${e.deltaVsCurrentPercent}% vs now` : ''}{outside(e.amount) ? ` · ${outside(e.amount)}` : ''}</span>
+            </li>
           )}
-        </div>
+        </ul>
       )}
 
       {(c || e) && (
@@ -220,7 +208,7 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
       )}
       {why && (c || e) && (
         <div className="sd-why">
-          <p><b>The number in the ring</b> is where an amount falls inside the market band, from 1 (the bottom) to 99 (the top). 50 is the median, and above the top of the band it stays at 99. It is an estimate from our pay bands, not a survey of real salaries, and it is not a score of you.</p>
+          <p><b>The percentile</b> is where an amount falls inside the market band, from 1 (the bottom) to 99 (the top). 50 is the median, and above the top of the band it stays at 99. It is an estimate from our pay bands, not a survey of real salaries, and it is not a score of you.</p>
           {c && <p>{entry ? `${entry.label}. Your ${money(cur$, c.amount)} sits at the ${ordinal(c.percentileInBand)} percentile of the ${lvlName} band for this kind of company.` : c.summary}</p>}
           {e && <p>{e.summary} <b>{e.actionNote}</b></p>}
         </div>

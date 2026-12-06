@@ -36,6 +36,14 @@ export function ScoreDashboard({ report, scan, api, signedIn, onFix, onUpload }:
   // Reports saved before the PM-fit flag existed: a background other than a practising PM means a resume from outside product.
   const isPm = report.contextUsed.isPmResume ?? report.contextUsed.background === 'practicing_pm'
   const g = isPm ? GRADE[report.grade] : { l: 'Not a PM resume yet', c: 'warn' }
+  // One plain sentence instead of the engine's long calibration note: what this score means for the roles they picked.
+  const LVL: Record<string, string> = { apm: 'APM', pm: 'PM', senior: 'Senior PM', lead: 'Lead / Group PM' }
+  const role = LVL[report.contextUsed.level] ?? 'PM'
+  const co = scan.picks.company ? (scan.picks.company === scan.picks.company.toUpperCase() ? scan.picks.company : scan.picks.company.toLowerCase()) : null
+  const at = co ? ` at ${co}` : ''
+  const verdictLine = !isPm
+    ? 'Your resume does not show product work yet, so it is scored against entry-level PM roles.'
+    : ({ ship: `Ready to send for ${role} roles${at}.`, beta: `A few fixes from ready for ${role} roles${at}.`, alpha: `Needs work before you apply for ${role} roles${at}.`, prototype: `Not ready yet for ${role} roles${at}. Start with the fixes below.` } as Record<string, string>)[report.grade] ?? report.headline
   const potential = Math.min(100 - report.overall, report.findings.reduce((s, f) => s + f.gain, 0))
   const lift = potential >= 1 ? Math.min(100, Math.round(report.overall + potential)) : null
   const st = report.stats
@@ -80,7 +88,7 @@ export function ScoreDashboard({ report, scan, api, signedIn, onFix, onUpload }:
             </Ring>
             <div className="sd-score-txt">
               <span className={`sd-pill ${g.c} big`}>{g.l}</span>
-              <p>{report.headline}</p>
+              <p className="sd-verdict-line">{verdictLine}</p>
               {lift ? <span className="sd-lift"><Icon name="up" size={14} strokeWidth={3} style={{ marginTop: 2, flex: 'none' }} /> <span>Fixes below could take this to&nbsp;<b>{lift}</b></span></span> : <span className="sd-lift ok"><Icon name="check" size={14} strokeWidth={3} /> Nothing big left to fix</span>}
             </div>
           </div>

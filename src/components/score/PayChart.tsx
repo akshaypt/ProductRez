@@ -1,4 +1,4 @@
-import { alignAt, clusters, edgeOf, money, posOf, scaleFor, type Band, type Cur } from '../../lib/pay'
+import { money, posOf, scaleFor, type Band, type Cur } from '../../lib/pay'
 
 interface Props {
   band: Band
@@ -11,19 +11,15 @@ interface Props {
 
 /**
  * The market pay range for the person's level, focus and company type as a horizontal ruler.
- * Above it, one small pill per value shows where the person is today and where they want to be. When the two would collide they
- * share a single pill ("₹35L → ₹40L"), so the chart never has two labels and two stems stacked on one spot. Below it are the median
- * and the range their resume supports. The range stretches (within limits) so a value stays on the chart; only a value far outside it is
- * pinned to the edge with an arrow. Everything is positioned by percentage, so it scales from a phone to a wide screen.
+ * The range their resume supports is the green stretch on the bar; today's pay and the ask are dots in the same colours as the rows below,
+ * which carry the amounts, so the bar never needs labels that could collide. The range stretches (within limits) so a dot stays on it.
+ * Everything is positioned by percentage, so it scales from a phone to a wide screen.
  */
 export function PayChart({ band, fit, currency, current, expected }: Props) {
   const s = scaleFor(band, [current, expected].filter((v): v is number => v !== null))
   const at = (v: number) => posOf(v, s)
   const pc = current === null ? null : at(current)
   const pe = expected === null ? null : at(expected)
-  const together = clusters(pc, pe)
-  const ec = current === null ? null : edgeOf(current, s)
-  const ee = expected === null ? null : edgeOf(expected, s)
   const aria = [`Market range ${money(currency, band.min)} to ${money(currency, band.max)}, median ${money(currency, band.median)}.`, fit ? `Your resume supports ${money(currency, fit.low)} to ${money(currency, fit.high)}.` : '', current !== null ? `You now: ${money(currency, current)}.` : '', expected !== null ? `You want: ${money(currency, expected)}.` : ''].filter(Boolean).join(' ')
 
   // Two dots on (nearly) the same spot are nudged apart so both can be seen, always toward the inside of the chart so neither is cut off at an edge.
@@ -35,42 +31,13 @@ export function PayChart({ band, fit, currency, current, expected }: Props) {
     return which === 'cur' ? -8 : 8
   }
 
-  const pill = (key: string, pct: number, className: string, children: React.ReactNode, title?: string) => (
-    <div key={key} className={`sd-flag ${className} ${alignAt(pct)}`} style={{ left: `${pct}%` }}>
-      <div className="sd-flag-chip" title={title}>{children}</div>
-      <span className="sd-flag-stem" />
-    </div>
-  )
-  const arrow = (edge: 'below' | 'above' | null, where: 'before' | 'after') => (edge === 'below' && where === 'before' ? <i className="sd-arrow" aria-hidden="true">◂</i> : edge === 'above' && where === 'after' ? <i className="sd-arrow" aria-hidden="true">▸</i> : null)
-
   return (
-    <div className="sd-pay" role="img" aria-label={aria}>
-      <div className={'sd-pay-flags' + (current === null && expected === null ? ' empty' : '')}>
-
-        {together && pc !== null && pe !== null && current !== null && expected !== null &&
-          pill('both', (pc + pe) / 2, 'both', (
-            <>
-              {arrow(ec === 'below' && ee === 'below' ? 'below' : null, 'before')}
-              <i className="sd-dotm cur" /><b>{money(currency, current)}</b>
-              <i className="sd-to" aria-hidden="true">→</i>
-              <i className="sd-dotm exp" /><b>{money(currency, expected)}</b>
-              {arrow(ec === 'above' && ee === 'above' ? 'above' : null, 'after')}
-            </>
-          ), `You now ${money(currency, current)}, you want ${money(currency, expected)}`)}
-
-        {!together && current !== null && pc !== null &&
-          pill('cur', pc, 'cur', <>{arrow(ec, 'before')}<small>You now</small><b>{money(currency, current)}</b>{arrow(ec, 'after')}</>, ec ? `${money(currency, current)} is outside the range shown` : undefined)}
-        {!together && expected !== null && pe !== null &&
-          pill('exp', pe, 'exp', <>{arrow(ee, 'before')}<small>You want</small><b>{money(currency, expected)}</b>{arrow(ee, 'after')}</>, ee ? `${money(currency, expected)} is outside the range shown` : undefined)}
-      </div>
-
+    <div className="sd-pay" role="img" title={aria} aria-label={aria}>
       <div className="sd-pay-track">
+        {/* One continuous bar from the bottom to the top of the market band; the middle half (where most people sit) is a shade darker. */}
         <div className="sd-segs">
-          <i className="seg off" style={{ left: 0, width: `${at(band.min)}%` }} />
-          <i className="seg lo" style={{ left: `${at(band.min)}%`, width: `${at(band.p25) - at(band.min)}%` }} />
-          <i className="seg core" style={{ left: `${at(band.p25)}%`, width: `${at(band.p75) - at(band.p25)}%` }} />
-          <i className="seg lo" style={{ left: `${at(band.p75)}%`, width: `${at(band.max) - at(band.p75)}%` }} />
-          <i className="seg off" style={{ left: `${at(band.max)}%`, width: `${100 - at(band.max)}%` }} />
+          <i className="sd-seg-band" style={{ left: `${at(band.min)}%`, width: `${at(band.max) - at(band.min)}%` }} />
+          <i className="sd-seg-core" style={{ left: `${at(band.p25)}%`, width: `${at(band.p75) - at(band.p25)}%` }} />
         </div>
         {fit && <i className="sd-fit" style={{ left: `${at(fit.low)}%`, width: `${Math.max(2, at(fit.high) - at(fit.low))}%` }} />}
         <i className="sd-median" style={{ left: `${at(band.median)}%` }} />
