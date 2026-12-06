@@ -176,9 +176,23 @@
 
 /* ---------- stat tiles ---------- */
 .sd-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.sd-tile-stat { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); }
-.sd-tile-stat b { display: block; font-size: 1.3rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; }
-.sd-tile-stat span { display: block; font-size: 0.82rem; color: var(--text-2); margin-top: 2px; } .sd-tile-stat small { font-size: 0.72rem; color: var(--text-3); }
+/* Vitals: four cards in one system. The tone colour tints the corner glow, the icon chip and the bar. */
+.sd-vital { --c: var(--green); position: relative; overflow: hidden; display: grid; gap: 12px; align-content: start; padding: 18px 18px 16px; border-radius: 20px;
+  background: radial-gradient(130% 100% at 100% 0%, color-mix(in srgb, var(--c) 13%, transparent), transparent 58%), var(--surface);
+  border: 1px solid color-mix(in srgb, var(--c) 20%, var(--border)); }
+.sd-vital::before { content: ''; position: absolute; inset: 0 12% auto; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 70%, transparent), transparent); }
+.sd-vital.info { --c: var(--info); } .sd-vital.warn { --c: var(--amber); } .sd-vital.bad { --c: var(--red); }
+.sd-vital-h { display: flex; align-items: center; gap: 9px; font-size: 0.8rem; font-weight: 600; color: var(--text-2); line-height: 1.2; }
+.sd-vital-i { flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent); }
+.sd-vital-v { display: flex; align-items: baseline; gap: 2px; min-width: 0; }
+.sd-vital-v b { font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sd-vital-v em { font-style: normal; font-size: 1.05rem; font-weight: 600; color: var(--text-3); letter-spacing: -0.02em; }
+.sd-vital-bar { position: relative; height: 6px; border-radius: 99px; background: var(--surface-3); }
+.sd-vital-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent), var(--c)); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent); transform-origin: left; animation: sd-vgrow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.sd-vital-bar u { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--text); opacity: 0.5; }
+.sd-vital small { font-size: 0.8rem; color: var(--text-3); line-height: 1.35; }
+@keyframes sd-vgrow { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .sd-vital-bar i { animation: none; } }
 
 /* ---------- tabs ---------- */
 .sd-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; margin-top: 6px; } .sd-tabs::-webkit-scrollbar { display: none; }
@@ -283,7 +297,7 @@
   .sd-lvl-row, .sd-lvl { width: 100%; } .sd-lvl { display: grid; grid-template-columns: repeat(4, 1fr); } .sd-lvl button { padding: 7px 4px; }
   .sd-score-top { gap: 16px; } .sd-radar { max-width: 250px; }
   .sd-yours-h span { flex-basis: 100%; }
-  .sd-stats { gap: 8px; } .sd-tile-stat { padding: 12px; gap: 10px; }
+  .sd-stats { gap: 10px; } .sd-vital { padding: 14px 14px 13px; gap: 10px; border-radius: 18px; } .sd-vital-v b { font-size: 1.6rem; } .sd-vital-v em { font-size: 0.92rem; } .sd-vital-h { font-size: 0.76rem; gap: 7px; min-height: 2.5em; } .sd-vital-i { width: 24px; height: 24px; border-radius: 8px; } .sd-vital small { font-size: 0.74rem; }
   /* phone: title, context and actions in two short lines, so the score shows sooner */
   .sd-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 8px; }
   .sd-title { display: contents; }
@@ -372,7 +386,6 @@
 /* Phones: four tabs fit without clipping, stat tiles read as number + label, CTC inputs are easy to tap. */
 @media (max-width: 720px) {
   .sd-tabs { gap: 0; } .sd-tabs button { padding: 12px 11px; font-size: 0.88rem; gap: 6px; }
-  .sd-tile-stat { flex-direction: column; align-items: flex-start; } .sd-tile-stat small { display: none; }
   .sd-pay-inputs input { min-height: 44px; }
 }
 .drop.up-drop { justify-items: stretch; }

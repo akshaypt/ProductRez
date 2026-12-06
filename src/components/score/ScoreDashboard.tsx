@@ -5,9 +5,8 @@ import { Icon } from '../Icon'
 import { Radar, Ring, tone, useCount } from './charts'
 import { PayCard } from './PayCard'
 import { NextMove } from './NextMove'
-import { ArrowsClockwise } from '@phosphor-icons/react'
+import { ArrowsClockwise, Scan, SealCheck, Target, TrendUp } from '@phosphor-icons/react'
 import { BulletsPanel, FixList, SkillsPanel, StandingPanel } from './Panels'
-import { ordinal, splitLabel } from '../../lib/pay'
 import { isWeakBullet } from '../../lib/bullets'
 
 type Tab = 'fix' | 'bullets' | 'skills' | 'standing' | 'match'
@@ -19,11 +18,17 @@ const GRADE: Record<ScoreReport['grade'], { l: string; c: string }> = {
   prototype: { l: 'Rebuild the core', c: 'bad' },
 }
 
-function Tile({ value, display, label, hint, children }: { value: number; display: ReactNode; label: string; hint: string; children?: ReactNode }) {
+type Tone = 'good' | 'info' | 'warn' | 'bad'
+
+/** One vital sign: what it measures, the number, a bar toward full (with the target marked where there is one) and a plain next step. */
+function Vital({ tone: t, icon, label, value, unit, fill, target, hint }: { tone: Tone; icon: ReactNode; label: string; value: ReactNode; unit?: string; fill: number; target?: number; hint: string }) {
+  const pct = Math.max(3, Math.min(100, Math.round(fill)))
   return (
-    <div className="sd-tile-stat">
-      <Ring value={value} size={58} stroke={6} label={`${label}: ${value}%`}>{children}</Ring>
-      <div><b>{display}</b><span>{label}</span><small>{hint}</small></div>
+    <div className={`sd-vital ${t}`}>
+      <div className="sd-vital-h"><span className="sd-vital-i" aria-hidden="true">{icon}</span><span>{label}</span></div>
+      <div className="sd-vital-v"><b>{value}</b>{unit && <em>{unit}</em>}</div>
+      <div className="sd-vital-bar" role="img" aria-label={`${label}: ${pct} out of 100`}><i style={{ width: `${pct}%` }} />{target !== undefined && <u style={{ left: `${target}%` }} title="Target" />}</div>
+      <small>{hint}</small>
     </div>
   )
 }
@@ -99,10 +104,26 @@ export function ScoreDashboard({ report, scan, api, signedIn, onFix, onUpload }:
       </div>
 
       <div className="sd-stats">
-        <Tile value={st.bullets ? (st.bulletsWithMetrics / st.bullets) * 100 : 0} display={`${st.bulletsWithMetrics}/${st.bullets}`} label="Bullets with a number" hint="Aim for about half"><Icon name="target" size={16} /></Tile>
-        <Tile value={(proven / Math.max(1, report.competencies.length)) * 100} display={`${proven}/${report.competencies.length}`} label="PM skills proven" hint="Shown by results"><Icon name="score" size={16} /></Tile>
-        <Tile value={report.marketStanding.percentile} display={ordinal(report.marketStanding.percentile)} label="Percentile" hint={isPm ? splitLabel(report.marketStanding.tierLabel)[0] : 'Against PM applicants'}><Icon name="up" size={16} strokeWidth={3} /></Tile>
-        <Tile value={ats} display={ats >= 85 ? 'Clean' : ats >= 65 ? 'Mostly clean' : 'Check layout'} label="ATS read" hint={`${ats} of 100`}><Icon name="scan" size={16} /></Tile>
+        {(() => {
+          const bp = st.bullets ? (st.bulletsWithMetrics / st.bullets) * 100 : 0
+          const nSkills = report.competencies.length
+          const sp = (proven / Math.max(1, nSkills)) * 100
+          const pr = report.marketStanding.percentile
+          return (<>
+            <Vital tone={bp >= 50 ? 'good' : bp >= 30 ? 'warn' : 'bad'} icon={<Target size={15} weight="bold" />} label="Bullets with numbers"
+              value={st.bulletsWithMetrics} unit={`/${st.bullets}`} fill={bp} target={50}
+              hint={bp >= 50 ? 'On target: half or more' : `Aim for ${Math.ceil(st.bullets / 2)} or more`} />
+            <Vital tone={sp >= 75 ? 'good' : sp >= 50 ? 'warn' : 'bad'} icon={<SealCheck size={15} weight="bold" />} label="PM skills proven"
+              value={proven} unit={`/${nSkills}`} fill={sp}
+              hint={proven === nSkills ? 'Every skill backed by results' : `${nSkills - proven} still need proof`} />
+            <Vital tone={pr >= 75 ? 'good' : pr >= 50 ? 'info' : pr >= 30 ? 'warn' : 'bad'} icon={<TrendUp size={15} weight="bold" />} label="Where you rank"
+              value={pr >= 50 ? `Top ${Math.max(1, 100 - pr)}%` : `Beats ${pr}%`} fill={pr}
+              hint={isPm ? `Among ${role} applicants` : 'Among entry-level PM applicants'} />
+            <Vital tone={ats >= 85 ? 'good' : ats >= 65 ? 'warn' : 'bad'} icon={<Scan size={15} weight="bold" />} label="ATS readability"
+              value={ats >= 85 ? 'Clean' : ats >= 65 ? 'Mostly clean' : 'Needs work'} fill={ats}
+              hint={`${ats}/100 on ATS checks`} />
+          </>)
+        })()}
       </div>
 
       <div className="sd-tabs" role="tablist" aria-label="Report sections">
