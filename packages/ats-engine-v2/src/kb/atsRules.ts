@@ -1,7 +1,9 @@
 import type { InputFieldSpec } from '../types.ts'
 
 export const SECTION_ALIASES: Record<string, RegExp> = {
-  summary: /^(professional\s+)?(summary|profile|objective|about(\s+me)?|career\s+summary|executive\s+summary)$/i,
+  // "Summary", "Profile Summary", "Professional Profile", "Career Objective", "Summary of Qualifications", "About Me", "Overview"…
+  summary:
+    /^((professional|career|executive|personal|profile|product|leadership|personal\s+profile)\s+)?(summary|profile|objective|overview|about(\s+me)?|statement|snapshot|introduction)(\s+(summary|statement|of\s+qualifications))?$/i,
   experience:
     /^((professional|work|relevant|product|industry|related)\s+)?(experience|employment(\s+history)?|work\s+history|career\s+history)$/i,
   projects: /^((selected|personal|side|key|academic|product|ai)\s+)?projects?(\s*(&|and)\s*(case\s+studies|teardowns|portfolio))?$/i,

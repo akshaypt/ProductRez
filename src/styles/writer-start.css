@@ -16,7 +16,10 @@
 .tg-meta { display: grid; gap: 2px; padding: 0 4px 4px; }
 .tg-meta b { font-weight: 600; }
 .tg-meta span { font-size: 0.8rem; color: var(--text-3); line-height: 1.4; }
-.tg-rec { font-style: normal; font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 1px 8px; justify-self: start; }
+.tg-doc { position: relative; }
+/* Small label on the page itself, so the name and tagline below line up across cards */
+.tg-rec { position: absolute; left: 8px; bottom: 8px; font-style: normal; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #fff; background: rgba(20, 23, 28, 0.82); border-radius: 999px; padding: 3px 8px; line-height: 1.2; pointer-events: none; backdrop-filter: blur(4px); }
 .start-bar { position: sticky; bottom: 0; z-index: 5; margin-top: 22px; padding: 14px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--border); }
 .start-from { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .start-lbl { font-size: 0.86rem; color: var(--text-3); }
@@ -284,7 +287,6 @@
   .start-lbl { font-size: 0.78rem; }
   .start-from .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; border-radius: 12px; flex-wrap: nowrap; }
   .start-from .seg button { min-height: 40px; height: auto; padding: 4px 6px; border-radius: 9px; line-height: 1.2; white-space: normal; text-align: center; font-size: 0.86rem; }
-  .start-from .seg button[aria-checked='true'] { background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--border-strong); font-weight: 600; }
   .start-bar .btn.lg { min-height: 50px; }
 
   /* Template picker: a full-screen page with a scrolling chip row */
@@ -309,3 +311,20 @@
 .tg-card { position: relative; }
 .tg-card.on { border-color: #fc8019; box-shadow: 0 0 0 1px #fc8019; }
 .tg-tick { position: absolute; top: 16px; right: 16px; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fc8019; color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+
+/* "Start with": a standard segmented control. The chosen option is a filled, ringed segment with a tick;
+   the other reads as a tappable option (visible outline on hover/focus), not as plain text. */
+.start-from .seg { background: var(--surface-2); border-color: var(--border-strong); }
+.start-from .seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--text-2); font-weight: 500; }
+.start-from .seg button:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.start-from .seg button:focus-visible { outline: 2px solid #fc8019; outline-offset: 1px; }
+.start-from .seg button[aria-checked='true'] { background: color-mix(in srgb, #fc8019 16%, var(--surface)); color: var(--text); font-weight: 600;
+  box-shadow: 0 0 0 1.5px #fc8019, 0 1px 3px rgba(0, 0, 0, 0.2); }
+.start-from .seg button .seg-tick { color: #fc8019; flex: none; }
+
+/* A resume that started blank waits for its first Compile */
+.pdock.is-ready { border-color: color-mix(in srgb, #fc8019 55%, var(--border)); }
+.pv-empty.is-ready .btn { margin-top: 6px; }
+
+/* The bell floats at the top right on desktop: the start header's Cancel sits to its left, like page titles */
+@media (min-width: 901px) { .start-head { padding-right: 56px; } }

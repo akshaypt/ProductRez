@@ -309,13 +309,20 @@ export default function Writer() {
     if (!cur) return ''
     try { return buildLatex(cur.data, cur.template, { paper: cur.options.paper, fontSize: cur.options.fontSize, accent: cur.options.accent, boldMetrics: cur.options.boldMetrics }) } catch { return '' }
   }, [cur])
-  const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting && !blank, cur?.id ?? null)
+  // A resume that opened blank never compiles by itself: its first PDF is built when the person presses Compile (with the
+  // Fabricator), not from the first letter they type. One that opened with content compiles once on open, as before.
+  const openedBlank = useRef<{ id: string | null; blank: boolean }>({ id: null, blank: false })
+  if (cur && openedBlank.current.id !== cur.id) openedBlank.current = { id: cur.id, blank: !hasContent(cur.data) }
+  const startsBlank = !!cur && openedBlank.current.id === cur.id && openedBlank.current.blank
+  const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting && !blank && !startsBlank, cur?.id ?? null)
   // A design change (template, paper, size, colour) is itself a request to see the result: compile once its new source is ready.
   const compileNext = useRef(false)
   const [fabFor, setFabFor] = useState<string | null>(null)
   const { compile: compileNow, stale, compiling } = compiled
   // First load: the Fabricator plays from the moment a resume waits for its first PDF until that PDF has landed.
-  const firstWait = !blank && !compiled.unavailable && !compiled.good && compiled.status !== 'error'
+  // Has content, has never been compiled, and waits for the person to press Compile.
+  const readyFirst = startsBlank && !blank && !compiled.good && compiled.status === 'idle'
+  const firstWait = !blank && !readyFirst && !compiled.unavailable && !compiled.good && compiled.status !== 'error'
   useEffect(() => { if (firstWait && curId) setFabFor(curId) }, [firstWait, curId])
   const glyphs = useMemo(() => (cur ? buildPlainText(cur.data).replace(/\s/g, '').length : 0), [cur])
   useEffect(() => { if (compileNext.current) { compileNext.current = false; void compileNow() } }, [generated, compileNow])
@@ -443,11 +450,12 @@ export default function Writer() {
   const fab = !!cur && fabFor === cur.id && (waiting || showPdf)
   const failed = compiled.status === 'error' && !stale && !!compiled.good
   // One header above the PDF, always in the same place: where the preview stands on the left, the way to update it on the right.
-  const pvState = blank ? 'empty' : compiling || !compiled.good ? 'busy' : stale ? 'stale' : failed ? 'error' : 'fresh'
-  const bar = compiled.unavailable || (!compiled.good && !waiting) ? null : (
-    <div className={`pv-head is-${pvState} ${justUpdated && pvState === 'fresh' ? 'just' : ''}`}>
+  const pvState = blank ? 'empty' : readyFirst ? 'ready' : compiling || !compiled.good ? 'busy' : stale ? 'stale' : failed ? 'error' : 'fresh'
+  const bar = compiled.unavailable || (!compiled.good && !waiting && !readyFirst) ? null : (
+    <div className={`pv-head is-${pvState === 'ready' ? 'stale' : pvState} ${justUpdated && pvState === 'fresh' ? 'just' : ''}`}>
       <span className="pv-status" role="status" aria-live="polite">
         {pvState === 'busy' ? <><Loader size="xs" />Compiling…</>
+          : pvState === 'ready' ? <><span className="pv-dot" aria-hidden="true" />Ready to build your PDF</>
           : pvState === 'stale' ? <><span className="pv-dot" aria-hidden="true" />New changes</>
           : pvState === 'error' ? <><Icon name="x" size={14} />Couldn’t compile. Showing the last version.</>
           : <><Icon name="check" size={14} />Up to date</>}
@@ -469,9 +477,10 @@ export default function Writer() {
   }
   const closePreview = () => { if (inPreview) nav(-1); else setTab(lastTab.current); window.scrollTo(0, 0) }
   // Before the first PDF lands the dock still reads as ready: opening the preview then plays the Fabricator there.
-  const dockState = blank ? 'empty' : !compiled.good ? 'fresh' : pvState
+  const dockState = blank ? 'empty' : readyFirst ? 'ready' : !compiled.good ? 'fresh' : pvState
   const dockText: Record<string, [string, string]> = {
     empty: ['Nothing to preview yet', 'Add your details to build the PDF'],
+    ready: ['Ready to build', 'Compile to see your PDF'],
     busy: ['Compiling…', 'Your new PDF is on its way'],
     stale: ['New changes', 'Your preview is behind your edits'],
     error: ['Couldn’t compile', 'Tap Try again'],
@@ -482,11 +491,11 @@ export default function Writer() {
       <button type="button" className="pdock-main" onClick={openPreview} disabled={blank}>
         <span className="pdock-thumb" aria-hidden="true"><u /><u /><u /><u /><u /><u /><i className="pdock-scan" /></span>
         <span className="pdock-text" role="status" aria-live="polite">
-          <b>{dockState === 'busy' ? <Loader size="xs" /> : dockState === 'stale' ? <span className="pv-dot" aria-hidden="true" /> : dockState === 'error' ? <Icon name="x" size={14} /> : dockState === 'empty' ? null : <Icon name="check" size={14} />}{dockText[dockState][0]}</b>
+          <b>{dockState === 'busy' ? <Loader size="xs" /> : dockState === 'stale' || dockState === 'ready' ? <span className="pv-dot" aria-hidden="true" /> : dockState === 'error' ? <Icon name="x" size={14} /> : dockState === 'empty' ? null : <Icon name="check" size={14} />}{dockText[dockState][0]}</b>
           <small>{dockText[dockState][1]}</small>
         </span>
       </button>
-      {dockState === 'stale' || dockState === 'error'
+      {dockState === 'stale' || dockState === 'error' || dockState === 'ready'
         ? <button type="button" className="pdock-btn pri" onClick={() => { openPreview(); updatePreview(dockState === 'error' ? 'retry' : 'dock') }}>{dockState === 'error' ? 'Try again' : 'Compile'}</button>
         : <button type="button" className="pdock-btn" onClick={openPreview} disabled={blank}>Preview <Icon name="chevronRight" size={15} /></button>}
     </div>
@@ -499,7 +508,18 @@ export default function Writer() {
       {tab !== 'contact' && tab !== 'finish' && <button type="button" className="btn btn-2 sm" onClick={() => { lastTab.current = 'contact'; setTab('contact') }}>Go to Contact</button>}
     </div>
   )
-  const preview = (style?: React.CSSProperties) => blank ? emptyPreview : showPdf || waiting
+  const readyPreview = (
+    <>
+      {bar}
+      <div className="pv-empty is-ready" data-testid="pv-ready">
+        <div className="pv-empty-doc" aria-hidden="true"><u /><u /><u /><u /><u /><u /><u /></div>
+        <b>Your PDF is ready to build</b>
+        <span>Compile when you’re ready to see it. Keep editing as long as you like first.</span>
+        <button type="button" className="btn" onClick={() => updatePreview('first')}><Icon name="refresh" size={15} /> Compile</button>
+      </div>
+    </>
+  )
+  const preview = (style?: React.CSSProperties) => blank ? emptyPreview : readyFirst ? readyPreview : showPdf || waiting
     ? (
       <>
         {bar}
@@ -690,6 +710,7 @@ export default function Writer() {
         <b className="mbar-title">Preview</b>
         <span className={`mbar-sub pv-${pvState}`} role="status" aria-live="polite">
           {pvState === 'empty' ? <>Nothing to preview yet</>
+            : pvState === 'ready' ? <><span className="pv-dot" aria-hidden="true" />Not compiled yet</>
             : pvState === 'busy' ? <><Loader size="xs" />Compiling…</>
             : pvState === 'stale' ? <><span className="pv-dot" aria-hidden="true" />New changes</>
             : pvState === 'error' ? <><Icon name="x" size={13} />Couldn’t compile</>
@@ -765,7 +786,7 @@ export default function Writer() {
       {isPhone && tab === 'finish' && (
         <div className="pfoot">
           {blank ? <button className="btn lg block" disabled><Icon name="download" size={17} /> Download PDF</button>
-            : pvState === 'stale' || pvState === 'error'
+            : pvState === 'stale' || pvState === 'error' || pvState === 'ready'
             ? <button className="btn lg block" onClick={() => updatePreview(pvState === 'error' ? 'retry' : 'footer')}>{pvState === 'error' ? 'Try again' : 'Compile'}</button>
             : <button className="btn lg block" onClick={() => void downloadPdf()} disabled={compiling || pdfBusy}>{compiling ? <><Loader size="xs" tone="current" /> Compiling…</> : pdfBusy ? <><Loader size="xs" tone="current" /> Preparing…</> : <><Icon name="download" size={17} /> Download PDF</>}</button>}
         </div>

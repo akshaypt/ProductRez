@@ -26,6 +26,7 @@ export function normalizeText(raw: string): string {
     .replace(/[‘’]/g, "'")
     .replace(/[“”]/g, '"')
     .replace(/\u00ad/g, '')
+    .replace(/([a-z])-\n([a-z])/g, '$1$2') // a word hyphenated across a line break ("Prod-\nuct")
     .replace(/ {3,}|\t+/g, '\t')
     .replace(/ {2}/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
@@ -40,6 +41,27 @@ function sectionOf(line: string): keyof typeof SECTION_ALIASES | null {
     if (re.test(t)) return key as keyof typeof SECTION_ALIASES
   }
   return null
+}
+
+/** Section headings outside the standard set. Their content is used, but they don't count as standard sections. */
+const LINKS_HEADING = /^(work\s+samples?|samples|portfolio|links|online\s+profiles?|profiles?\s+(&|and)\s+links)$/i
+
+/** A heading written on the same line as its text: "Summary: Product manager with…", "PROFILE — Product manager…". */
+function inlineSection(line: string): { section: keyof typeof SECTION_ALIASES; rest: string } | null {
+  const m = line.match(/^([A-Za-z][A-Za-z &]{2,40}?)\s*(?:[:：|]|\s[–—-]\s|\t)\s*(.{20,})$/)
+  if (!m) return null
+  // Only for the summary: "Skills: SQL, Python" or "Languages: English" stay labelled lines inside their section
+  const section = sectionOf(m[1])
+  return section === 'summary' ? { section, rest: m[2].trim() } : null
+}
+
+/** Prose rather than a contact or title line: a sentence of eight or more words. */
+function isProse(t: string): boolean {
+  const words = t.split(/\s+/)
+  if (words.length < 8 || EMAIL.test(t) || LINKEDIN.test(t) || /^\+?\d[\d\s().-]{7,}/.test(t)) return false
+  if ((t.match(/[|•·]/g) ?? []).length >= 2) return false // "Senior PM | Fintech | Payments" is a headline
+  const lower = words.filter((w) => /^[a-z]/.test(w)).length
+  return lower / words.length >= 0.35 && (/[.!]$/.test(t) || t.length >= 60)
 }
 
 function looksLikeHeader(line: string): boolean {
@@ -68,6 +90,11 @@ export function logicalLines(text: string): { text: string; bullet: boolean; tab
     const prev = out[out.length - 1]
     const startsLower = /^[a-z(]/.test(line)
     const isHeading = !!sectionOf(line)
+    // A word broken across lines with a hyphen joins back into one word
+    if (prev && prev.text && !isHeading && /[a-z]-$/.test(prev.text) && /^[a-z]/.test(line)) {
+      prev.text = prev.text.slice(0, -1) + line
+      continue
+    }
     if (
       prev &&
       prev.text &&
@@ -174,7 +201,7 @@ export function parseResume(rawText: string, now = new Date()): ParseResult {
     extras: [],
   }
 
-  let firstSection = lines.findIndex((l) => !l.bullet && sectionOf(l.text))
+  let firstSection = lines.findIndex((l) => !l.bullet && (sectionOf(l.text) || inlineSection(flat(l.text))))
   if (firstSection === -1) firstSection = Math.min(lines.length, 6)
   const head = lines.slice(0, firstSection).filter((l) => l.text)
   const headText = head.map((l) => l.text).join('\n')
@@ -193,7 +220,7 @@ export function parseResume(rawText: string, now = new Date()): ParseResult {
   const firstLine = head[0]?.text ?? ''
   if (firstLine && !EMAIL.test(firstLine) && firstLine.split(/\s+/).length <= 5) data.basics.name = firstLine
   const second = head[1]?.text ?? ''
-  if (second && !EMAIL.test(second) && !PHONE.test(second) && !URL.test(second) && second.length < 90) data.basics.headline = second
+  if (second && !EMAIL.test(second) && !PHONE.test(second) && !URL.test(second) && second.length < 90 && !isProse(second)) data.basics.headline = second
   const locM = headText.match(/\b([A-Z][a-zA-Z .]+,\s*(?:[A-Z]{2}|India|USA|United States|Remote))\b/)
   data.basics.location = locM?.[1] ?? ''
 
@@ -202,17 +229,39 @@ export function parseResume(rawText: string, now = new Date()): ParseResult {
   const buckets: Record<string, { text: string; bullet: boolean }[]> = {}
   for (let i = firstSection; i < lines.length; i++) {
     const l = lines[i]
+    if (!l.bullet && LINKS_HEADING.test(flat(l.text).replace(/[:：]\s*$/, ''))) {
+      current = 'links' as never
+      buckets.links ??= []
+      continue
+    }
     const s = !l.bullet ? sectionOf(l.text) : null
-    if (s) {
-      current = s
-      if (!sectionsFound.includes(s)) sectionsFound.push(s)
-      buckets[s] ??= []
+    const inline = !l.bullet && !s ? inlineSection(flat(l.text)) : null
+    if (s || inline) {
+      const key = (s ?? inline!.section) as keyof typeof SECTION_ALIASES
+      current = key
+      if (!sectionsFound.includes(key)) sectionsFound.push(key)
+      buckets[key] ??= []
+      if (inline) buckets[key].push({ ...l, text: inline.rest })
       continue
     }
     if (current !== 'head') (buckets[current] ??= []).push(l)
   }
 
   data.summary = (buckets.summary ?? []).map((l) => flat(l.text)).filter(Boolean).join(' ')
+  // Many resumes put the summary straight under the name and contact lines, with no heading
+  if (!data.summary) {
+    const contact = new Set([data.basics.name, data.basics.headline].filter(Boolean))
+    data.summary = head.map((l) => flat(l.text)).filter((t) => !contact.has(t) && isProse(t)).join(' ')
+  }
+  // Links under "Work Samples" / "Portfolio" fill the profile's link fields
+  for (const l of buckets.links ?? []) {
+    for (const u of flat(l.text).match(new RegExp(URL, 'gi')) ?? []) {
+      if (EMAIL.test(u) || LINKEDIN.test(u)) continue
+      if (GITHUB.test(u)) data.basics.github ||= u
+      else if (!data.basics.portfolio) data.basics.portfolio = u
+      else data.basics.website ||= u
+    }
+  }
 
   const parseEntries = (items: { text: string; bullet: boolean }[]) => {
     const entries: { header: string[]; bullets: string[] }[] = []
