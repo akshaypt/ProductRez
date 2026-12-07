@@ -25,7 +25,7 @@ const PATHS = [
 const FAQ = [
   ['What does ProductRez check in my resume?', 'Each bullet is read the way a PM hiring manager reads it: is there an outcome, a metric, a timeframe, real ownership and product judgement? You get a score for the level you are aiming at and a ranked list of the lines that will lift it most.'],
   ['How does the salary check work?', 'Tell us the level, PM focus and company type you are aiming for, and your current pay if you like. We place it against market pay for similar PM roles (salary bands currently cover India and the US) and show where your resume says you should sit. It is a guide for your next conversation, not an offer.'],
-  ['Is it free?', 'Your first resume check, salary check included, is free and needs no sign-up. The PM Library is free for everyone. Pro adds unlimited checks, the Resume Builder and Early Access Jobs.'],
+  ['Is it free?', 'Yes. The resume score, salary check included, is free as often as you like, and you can try it without signing up. The PM Library is free too. Pro adds the Resume Builder and Early Access Jobs.'],
   ['Where do Early Access Jobs come from?', 'Straight from the career pages of more than 900 product companies. You only see roles posted in the last 3 days, and closed ones disappear on their own, so you apply while the list of applicants is still short.'],
   ['Will my resume get through applicant tracking systems?', 'Every template is single-column with real text, standard headings and no tables or graphics, which is what applicant tracking systems read reliably.'],
 ] as const

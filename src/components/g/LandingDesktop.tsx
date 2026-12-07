@@ -272,7 +272,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
               {L.user
                 ? <Link to="/writer" className="g-btn btn-primary">Open the Writer <Ico n="arrow" /></Link>
                 : <button type="button" className="g-btn btn-primary" onClick={() => { cta('writer', 'writer'); openAuthTo('/writer', 'writer') }}>Start free, then open the Writer <Ico n="arrow" /></button>}
-              <p className="rw-note">Your first resume score is free. The Writer is part of ProductRez Pro, a one-time payment with no subscription.</p>
+              <p className="rw-note">Your resume score is always free. The Writer is part of ProductRez Pro, a one-time payment with no subscription.</p>
             </div>
           </div>
         </div>

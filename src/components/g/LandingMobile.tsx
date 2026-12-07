@@ -216,7 +216,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
             {L.user
               ? <Link to="/writer" className="btn-main" style={{ marginTop: 18 }}>Open the Writer <Ico n="arrow" sm /></Link>
               : <button type="button" className="btn-main" style={{ marginTop: 18 }} onClick={() => { cta('writer', 'writer'); openAuthTo('/writer', 'writer') }}>Start free, then open the Writer <Ico n="arrow" sm /></button>}
-            <p className="m-rw-note">Your first resume score is free. The Writer is part of ProductRez Pro, a one-time payment with no subscription.</p>
+            <p className="m-rw-note">Your resume score is always free. The Writer is part of ProductRez Pro, a one-time payment with no subscription.</p>
           </section>
           </main>
 

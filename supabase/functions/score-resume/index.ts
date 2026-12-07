@@ -23,7 +23,7 @@ Deno.serve(async (req) => {
   const check = checkResume(text)
   if (!check.ok) return json(req, { error: 'not_a_resume', reason: check.reason, message: check.message }, 422)
 
-  // Atomic quota check: free accounts get one score, paid accounts are unlimited.
+  // Scoring is free for every signed-in account with no limit (consume_score only checks there is a user).
   const { data: allowed, error } = await adminClient().rpc('consume_score', { p_user: user.id })
   if (error) return json(req, { error: 'quota_check_failed' }, 500)
   if (!allowed) return json(req, { error: 'free_score_used' }, 402)

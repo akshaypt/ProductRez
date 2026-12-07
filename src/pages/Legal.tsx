@@ -53,7 +53,7 @@ export function Terms() {
     <LegalFrame title="Terms of Service" eyebrow="Trust" heading="Terms of use"
       intro={<p>Plain-language summary · Last updated {LEGAL_UPDATED}</p>}
       summary={[
-        'Your first resume check, salary check included, is free. So is the PM Library.',
+        'Resume checks, salary check included, are free with no limit. So is the PM Library.',
         'Paid plans are one-time payments. Nothing renews automatically.',
         'Full refund within 7 days of purchase, no questions asked.',
       ]}
@@ -63,7 +63,7 @@ export function Terms() {
         </> },
         { id: 'plans', title: 'Plans', body: <>
           <ul>
-        <li>Your first resume check, salary check included, is <b>free</b>, and the PM Library is free for everyone. Paid plans add unlimited resume checks, the Resume Builder and Early Access Jobs.</li>
+        <li>Resume checks, salary check included, are <b>free with no limit</b>, and the PM Library is free for everyone. Paid plans add the Resume Builder and Early Access Jobs.</li>
         <li>Paid plans are <b>one-time payments</b> with no automatic renewal: 1 month (30 days), 6 months (182 days) and Lifetime. Buying again while a plan is active adds time. Current prices are shown in the app once you sign in.</li>
         <li><b>Currency.</b> Visitors in India pay in Indian rupees; everyone else pays in US dollars. The currency is set by the country you visit from and can’t be changed at checkout. Prices include applicable taxes (GST, VAT or sales tax).</li>
         <li><b>Launch price.</b> Lifetime is offered at a lower launch price to a limited number of early buyers. The pricing page shows how many launch spots are left. When they run out, or if we end the offer, Lifetime returns to its regular price. Buying at either price gives exactly the same access.</li>

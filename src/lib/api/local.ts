@@ -125,7 +125,6 @@ export function createLocalApi(): Api {
     },
     async scoreResume(input: ScoreInput) {
       if (!read<AppUser | null>(K.user, null)) throw new ApiError('unauthenticated')
-      if (!entitlement().active && read<ScoreReport | null>(K.score, null)) throw new ApiError('free_score_used')
       const check = checkResume(input.text)
       if (!check.ok) throw new ApiError('unknown', check.message)
       const report = scoreResume(input)

@@ -69,7 +69,7 @@ export function RzNav({ onHome = false }: { onHome?: boolean }) {
             {ready && user ? <Link className="btn" to="/score">Open app</Link> : (
               <>
                 <button className="rz-link rz-login" onClick={() => openAuth()}>Login</button>
-                <button className="btn" onClick={() => openAuth('Create a free account. Your first resume score is on us.')}>Try for free</button>
+                <button className="btn" onClick={() => openAuth('Create a free account. Your resume score is always free.')}>Try for free</button>
               </>
             )}
             <button className="rz-burger" aria-label={sheet ? 'Close menu' : 'Open menu'} aria-expanded={sheet} aria-controls="rz-sheet" onClick={() => setSheet((v) => !v)}><Icon name={sheet ? 'x' : 'menu'} size={22} /></button>
@@ -85,7 +85,7 @@ export function RzNav({ onHome = false }: { onHome?: boolean }) {
               {RES.map((m) => <Link key={m.to} to={m.to} onClick={() => setSheet(false)}><span className="ic"><Icon name={m.icon} size={20} /></span><span><b>{m.t}</b><small>{m.d}</small></span></Link>)}
               {!(ready && user) && (
                 <div className="rz-sheet-cta">
-                  <button className="btn lg block" onClick={() => { setSheet(false); openAuth('Create a free account. Your first resume score is on us.') }}>Try for free</button>
+                  <button className="btn lg block" onClick={() => { setSheet(false); openAuth('Create a free account. Your resume score is always free.') }}>Try for free</button>
                   <button className="btn ghost lg block" onClick={() => { setSheet(false); openAuth() }}>Login</button>
                 </div>
               )}
