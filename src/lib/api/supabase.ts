@@ -63,6 +63,8 @@ export function createSupabaseApi(): Api {
     track: (r.track as string) ?? null,
     market: (r.market as Job['market']) ?? null,
     skills: (r.skills as string[]) ?? [],
+    yearsRequired: r.years_required != null ? Number(r.years_required) : null,
+    logo: (r.logo_url as string) ?? null,
     salary: r.salary_min != null && r.salary_max != null && r.salary_currency ? { min: Number(r.salary_min), max: Number(r.salary_max), currency: r.salary_currency as 'INR' | 'USD' } : null,
     match: r.score != null ? { score: Number(r.score), matched: (r.matched as string[]) ?? [], missing: (r.missing as string[]) ?? [] } : null,
     locked: r.locked === true,

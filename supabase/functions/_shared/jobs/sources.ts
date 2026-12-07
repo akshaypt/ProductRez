@@ -33,6 +33,14 @@ export interface RawJob {
   workplace: 'remote' | 'hybrid' | 'onsite' | null
   /** Platform-specific pointer used to fetch the full posting (Workday: the posting's path). */
   ref?: string
+  /** The company's logo, when the feed sends one. */
+  logo?: string
+}
+
+/** Only a plain https image link is kept; anything else is dropped. */
+export const safeLogo = (v: unknown): string | undefined => {
+  const s = typeof v === 'string' ? v.trim() : ''
+  return /^https:\/\/[^\s"'<>]+$/.test(s) && s.length < 500 ? s : undefined
 }
 
 export interface JobRow {
@@ -49,6 +57,7 @@ export interface JobRow {
   archetype: string | null
   skills: string[]
   years_required: number | null
+  logo_url: string | null
   salary_min: number | null
   salary_max: number | null
   salary_currency: 'INR' | 'USD' | null
@@ -356,6 +365,7 @@ export function normalizeHimalayas(json: J, keep?: Keep): (RawJob & { company: s
       department: '',
       compensation: money(j),
       workplace: 'remote' as const,
+      logo: safeLogo(j.companyLogo),
     }
   }).filter((r: { company: string; url: string } | null) => r && r.company && r.url)
 }
@@ -378,6 +388,7 @@ export function normalizeRemoteOk(json: J, keep?: Keep): (RawJob & { company: st
     department: '',
     compensation: Number(j.salary_min) > 0 && Number(j.salary_max) > 0 ? `USD ${Math.round(Number(j.salary_min))} - ${Math.round(Number(j.salary_max))}` : '',
     workplace: 'remote' as const,
+    logo: safeLogo(j.company_logo) ?? safeLogo(j.logo),
   })).filter((r: { company: string; url: string }) => r.company && r.url)
 }
 
@@ -570,6 +581,7 @@ export function toRow(raw: RawJob, company: RowCompany, now: Date, windowHours =
     archetype: company.archetype,
     skills: c.skills,
     years_required: c.yearsRequired,
+    logo_url: raw.logo ?? null,
     salary_min: c.salary?.min ?? null,
     salary_max: c.salary?.max ?? null,
     salary_currency: c.salary?.currency ?? null,

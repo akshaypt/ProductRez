@@ -1,15 +1,17 @@
+import { useEffect, useState } from 'react'
 import { skillLabel } from '@ats'
 import type { Job } from '../../lib/types'
 import { Icon } from '../Icon'
-import { useApp } from '../../state/app'
-import { useViewed } from '../../lib/viewedJobs'
-import { dayLabel } from '../../lib/util'
 import { LEVELS as LEVEL_OPTIONS } from '../../lib/g/data'
+import { citiesOf } from '../../lib/cities'
+import { logoSources } from './logo'
 
 /** The same four level names as the score page, onboarding and the account page. */
 export const LEVELS = Object.fromEntries(LEVEL_OPTIONS.map((l) => [l.v, l.label])) as Record<'apm' | 'pm' | 'senior' | 'lead', string>
 export const MODES = { remote: 'Remote', hybrid: 'Hybrid', onsite: 'On-site' } as const
 export const money = (j: Job) => (j.salary ? (j.salary.currency === 'INR' ? `₹${j.salary.min}–${j.salary.max}L` : `$${j.salary.min}–${j.salary.max}k`) : null)
+/** Yearly pay in US dollars, to sort roles by pay across both currencies. */
+export const payUsd = (j: Job) => (!j.salary ? -1 : j.salary.currency === 'INR' ? (j.salary.max * 100000) / 85 : j.salary.max * 1000)
 const hue = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h }
 
 /** Roles from an open job feed (not a company's own board) carry the feed's name, which we must show and link to. */
@@ -20,25 +22,97 @@ export const FEED_NAMES: Record<string, { name: string; url: string; short: bool
 }
 export const feedOf = (j: Job) => FEED_NAMES[j.id.split(':')[0]] ?? null
 
-export function Logo({ company, big }: { company: string; big?: boolean }) {
-  return <div className={`jc-logo ${big ? 'big' : ''}`} style={{ ['--h' as string]: hue(company) }} aria-hidden="true">{company.slice(0, 1).toUpperCase()}</div>
+const COUNTRY = { IN: 'India', US: 'United States', OTHER: 'Anywhere' } as const
+
+/** First city, then "+2 more"; a remote role shows where it is open to. Some sources send 200-character location lists. */
+export function shortLocation(j: Pick<Job, 'location' | 'country'>): string {
+  const cities = citiesOf(j.location || '')
+  if (cities.length) return cities.length > 1 ? `${cities[0]} +${cities.length - 1} more` : cities[0]
+  const rest = (j.location || '').replace(/^\s*remote\b[\s,:-]*/i, '').trim()
+  if (rest) return rest.length > 34 ? `${rest.slice(0, 32).trim()}…` : rest
+  return COUNTRY[j.country] ?? 'Anywhere'
 }
 
-/** "Remote - US" already says remote, so the work-mode chip is dropped when the location carries it. */
-export function Facts({ job }: { job: Job }) {
-  const { user } = useApp()
-  const { isViewed } = useViewed(user?.id)
-  const mode = job.workMode ? MODES[job.workMode] : null
-  const inLoc = !!mode && (job.location || '').toLowerCase().includes(mode.toLowerCase())
+/** "Just now", "5h ago", "Yesterday", "2 days ago". */
+export function ago(j: Job, now = Date.now()): { label: string; fresh: boolean } {
+  const t = new Date(j.postedAt ?? j.postedOn).getTime()
+  const h = Math.max(0, (now - t) / 3_600_000)
+  if (h < 1) return { label: 'Just now', fresh: true }
+  if (h < 24) return { label: `${Math.floor(h)}h ago`, fresh: true }
+  if (h < 48) return { label: 'Yesterday', fresh: false }
+  return { label: `${Math.floor(h / 24)} days ago`, fresh: false }
+}
+
+export function fitBand(score: number): { tone: 'strong' | 'partial' | 'weak'; word: string } {
+  return score >= 70 ? { tone: 'strong', word: 'Strong fit' } : score >= 45 ? { tone: 'partial', word: 'Partial fit' } : { tone: 'weak', word: 'Weak fit' }
+}
+
+/**
+ * The company's logo where we can find one (the feed's, else the icon of the company's own site), otherwise a lettered tile.
+ * A site with no icon of its own gets a tiny placeholder from the icon service, so anything under 32px wide falls back too.
+ */
+export function Logo({ job, size = 44 }: { job: Pick<Job, 'company' | 'url' | 'logo'>; size?: number }) {
+  const srcs = logoSources(job)
+  const [i, setI] = useState(0)
+  const [ok, setOk] = useState(false)
+  useEffect(() => { setI(0); setOk(false) }, [job.company, job.url, job.logo])
+  const src = srcs[i]
+  const style = { ['--h' as string]: hue(job.company), ['--s' as string]: `${size}px` }
   return (
-    <div className="jc-facts">
-      {mode && !inLoc && <span className="chip">{mode}</span>}
-      {job.level && <span className="chip">{LEVELS[job.level]}</span>}
-      {money(job) && <span className="chip good">{money(job)}</span>}
-      <span className="chip"><Icon name="clock" size={12} /> {dayLabel(job.postedAt ?? job.postedOn)}</span>
-      {feedOf(job) && <span className="chip" title={`This role comes from ${feedOf(job)!.name}`}>via {feedOf(job)!.name}</span>}
-      {isViewed(job.id) && <span className="chip viewed" title="You clicked Apply on this role"><Icon name="check" size={12} /> Viewed</span>}
-      {job.sample && <span className="chip warn">sample</span>}
+    <div className={`jl ${ok ? 'img' : ''}`} style={style} aria-hidden="true">
+      {!ok && <span>{(job.company.trim()[0] || '?').toUpperCase()}</span>}
+      {src && <img src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className={ok ? '' : 'probe'}
+        onLoad={(e) => { if (e.currentTarget.naturalWidth >= 32) setOk(true); else setI((n) => n + 1) }}
+        onError={() => setI((n) => n + 1)} />}
+    </div>
+  )
+}
+
+/** Location, work mode, level and years, pay: the same order on every row and on the role page. */
+export function FactLine({ job }: { job: Job }) {
+  const pay = money(job)
+  return (
+    <div className="jr-facts">
+      <span><Icon name="pin" size={13} /> {shortLocation(job)}</span>
+      {job.workMode && <span><Icon name="home" size={13} /> {MODES[job.workMode]}</span>}
+      {job.level && <span><Icon name="score" size={13} /> {LEVELS[job.level]}{job.yearsRequired ? ` · ${job.yearsRequired}+ yrs` : ''}</span>}
+      {pay ? <span className="pay">{pay}</span> : job.country === 'US' ? <span className="nopay">Pay not listed</span> : null}
+    </div>
+  )
+}
+
+export function FitMeter({ score, wide }: { score: number; wide?: boolean }) {
+  const { tone } = fitBand(score)
+  return <span className={`fit-meter ${tone} ${wide ? 'wide' : ''}`} aria-hidden="true"><i style={{ width: `${Math.max(4, Math.min(100, score))}%` }} /></span>
+}
+
+/** Score, a bar, a word and the skills count: the fit column on each row. */
+export function Fit({ job }: { job: Job }) {
+  if (!job.match) return null
+  const { score, matched, missing } = job.match
+  const { tone, word } = fitBand(score)
+  const total = matched.length + missing.length
+  return (
+    <div className={`jr-fit ${tone}`} title="Skills, focus, level, pay and freshness compared with your latest resume">
+      <span className="n">{score}<small>%</small></span>
+      <FitMeter score={score} />
+      <span className="w">{word}</span>
+      {total > 0 && <span className="cov">{matched.length} of {total} skills</span>}
+    </div>
+  )
+}
+
+/** One line: skills the person has, then what the role asks for that their resume lacks. */
+export function SkillLine({ job }: { job: Job }) {
+  if (!job.match) return null
+  const have = job.match.matched.slice(0, 3).map(skillLabel)
+  const miss = job.match.missing.slice(0, 2).map(skillLabel)
+  if (!have.length && !miss.length) return null
+  return (
+    <div className="jr-skills">
+      {have.length > 0 && <span className="h"><Icon name="check" size={12} /> {have.join(', ')}</span>}
+      {have.length > 0 && miss.length > 0 && <span className="dot" aria-hidden="true">·</span>}
+      {miss.length > 0 && <span className="m">Missing {miss.join(', ')}</span>}
     </div>
   )
 }
@@ -60,28 +134,4 @@ export function Posting({ text }: { text: string }) {
   })
   flush()
   return <div className="posting">{out}</div>
-}
-
-export function Skills({ job }: { job: Job }) {
-  if (!job.match) return null
-  const { matched, missing } = job.match
-  const total = matched.length + missing.length
-  if (total === 0) return null
-  // three signals at most (two skills the person has and one they lack, or three of one kind) so cards stay quick to scan
-  const m = matched.slice(0, missing.length ? 2 : 3)
-  const x = missing.slice(0, 3 - m.length)
-  return (
-    <div className="jc-skills" aria-label="Skills this role asks for">
-      {m.map((k) => <span key={k} className="sk have"><Icon name="check" size={11} /> {skillLabel(k)}</span>)}
-      {x.map((k) => <span key={k} className="sk lack">{skillLabel(k)}</span>)}
-      {total > m.length + x.length && <span className="sk more">+{total - m.length - x.length}</span>}
-    </div>
-  )
-}
-
-export function Score({ job }: { job: Job }) {
-  if (!job.match) return null
-  const s = job.match.score
-  const tone = s >= 70 ? 'good' : s >= 45 ? 'mid' : 'low'
-  return <div className={`jc-score ${tone}`} title="Skills, focus, pay and freshness compared with your latest resume"><b>{s}%</b><span>match</span></div>
 }

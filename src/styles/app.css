@@ -974,3 +974,4 @@ button { font: inherit; color: inherit; }
 .pc-chip.skel { color: transparent; background: var(--surface-3); border-color: transparent; }
 .pc-math.skel { width: 70%; border-radius: 8px; background: var(--surface-3); color: transparent; }
 .pc-seats.skel span { display: block; width: 55%; border-radius: 8px; background: var(--surface-3); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

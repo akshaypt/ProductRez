@@ -45,6 +45,10 @@ export interface Job {
   postedAt?: string
   salary?: { min: number; max: number; currency: 'INR' | 'USD' } | null
   skills?: string[]
+  /** Years of experience the posting asks for, when it says. */
+  yearsRequired?: number | null
+  /** The company's logo from the job feed, when it sent one. */
+  logo?: string | null
   /** How well this posting fits the signed-in person's latest resume. Absent until they have scored one. */
   match?: { score: number; matched: string[]; missing: string[] } | null
   /** True when a free account is previewing a match: no apply link. */
