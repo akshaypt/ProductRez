@@ -610,6 +610,8 @@ button { font: inherit; color: inherit; }
   .topic, .cat, .filters button, .fchips button { min-height: 44px; }
   .page-head .chip, .mhead .chip { min-height: 44px; }
   .icon-btn, .x, button[aria-label] { min-width: 44px; min-height: 44px; }
+  /* the switch keeps its shape; an invisible halo gives it the 44px tap target */
+  button.tog2 { min-width: 36px; min-height: 20px; } button.tog2::before { content: ''; position: absolute; inset: -12px -6px; }
   .job button, .res button, .res .btn { min-height: 44px; }
   input:not([type=checkbox]):not([type=radio]), select, .input, .select { min-height: 44px; }
   .jc .btn, .jc button { min-height: 44px; }

@@ -137,6 +137,8 @@ const F = ({ label, value, onChange, placeholder, type = 'text' }: { label: stri
 )
 
 type Tab = 'contact' | 'summary' | 'experience' | 'projects' | 'education' | 'skills' | 'finish'
+const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent)
+
 const TABS: { id: Tab; label: string }[] = [
   { id: 'contact', label: 'Contact' }, { id: 'summary', label: 'Summary' }, { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' }, { id: 'education', label: 'Education' }, { id: 'skills', label: 'Skills' },
@@ -190,9 +192,7 @@ export default function Writer() {
   const loadKey = `${user?.id ?? ''}:${ent.active}`
   const [loadedKey, setLoadedKey] = useState<string | null>(null)
   const loaded = ready && loadedKey === loadKey
-  const [pendingOpt, setPendingOpt] = useState(false) // a paper / size / colour change is waiting for its new PDF
   const lastTab = useRef<Tab>('experience')
-  const sawCompiling = useRef(false)
   const [mobileView, setMobileView] = useState(false)
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const [pdfBusy, setPdfBusy] = useState(false)
@@ -259,18 +259,47 @@ export default function Writer() {
     }
   }, [cur, level])
 
-  // The real PDF is the preview, so what is on screen is exactly what gets downloaded. It updates a moment after the person stops editing.
+  // The real PDF is the preview, so what is on screen is exactly what gets downloaded. It compiles when the resume opens, on a design
+  // change, and when the person asks (Update preview, Ctrl/Cmd+Enter). Typing never waits on a compile.
   const generated = useMemo(() => {
     if (!cur) return ''
     try { return buildLatex(cur.data, cur.template, { paper: cur.options.paper, fontSize: cur.options.fontSize, accent: cur.options.accent, boldMetrics: cur.options.boldMetrics }) } catch { return '' }
   }, [cur])
-  const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting, pendingOpt ? 0 : 1400, cur?.id ?? null)
+  const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting, cur?.id ?? null)
+  // A design change (template, paper, size, colour) is itself a request to see the result: compile once its new source is ready.
+  const compileNext = useRef(false)
+  const { compile: compileNow, stale, compiling } = compiled
+  useEffect(() => { if (compileNext.current) { compileNext.current = false; void compileNow() } }, [generated, compileNow])
+  const updatePreview = useCallback((how: string) => {
+    if (compiling) return
+    track('writer_preview_updated', { how })
+    void compileNow()
+  }, [compiling, compileNow])
+  // Ctrl/Cmd+Enter and Ctrl/Cmd+S update the preview, as in Overleaf. The draft itself saves on its own.
+  useEffect(() => {
+    if (!cur || starting) return
+    const k = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return
+      if (e.key !== 'Enter' && e.key.toLowerCase() !== 's') return
+      e.preventDefault()
+      updatePreview(e.key === 'Enter' ? 'shortcut_enter' : 'shortcut_s')
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [cur, starting, updatePreview])
+  // A brief "up to date" after each update the person caused (not the first one when the resume opens).
+  const [justUpdated, setJustUpdated] = useState(false)
+  const firstGood = useRef(true)
+  useEffect(() => { firstGood.current = true }, [cur?.id])
+  useEffect(() => {
+    if (!compiled.good) return
+    if (firstGood.current) { firstGood.current = false; return }
+    setJustUpdated(true)
+    const t = setTimeout(() => setJustUpdated(false), 1800)
+    return () => clearTimeout(t)
+  }, [compiled.good])
   // On a narrow column the tab row scrolls sideways: keep the open tab in view.
   useEffect(() => { document.querySelector('.wtab[aria-selected="true"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }) }, [tab])
-  useEffect(() => {
-    if (compiled.status === 'compiling') sawCompiling.current = true
-    else if ((compiled.status === 'ok' || compiled.status === 'error' || compiled.status === 'unavailable') && sawCompiling.current) { sawCompiling.current = false; setPendingOpt(false) }
-  }, [compiled.status])
 
   if (!ready || !loaded) return <div className="page"><PageLoader /></div>
   if (!user) return <div className="page"><AuthPrompt title="Sign in to build your resume" body="The Resume Builder turns your experience into a recruiter-ready, ATS-safe LaTeX resume." onSignIn={() => openAuth('Sign in to open the Resume Builder.')} /></div>
@@ -302,7 +331,7 @@ export default function Writer() {
   }
 
   const meta = templateById(cur.template)
-  const setOpt = (o: Partial<BuildOpts>) => { for (const [k, v] of Object.entries(o)) track('writer_option_changed', { option: k, value: String(v) }); setPendingOpt(true); patch((r) => ({ ...r, options: { ...r.options, ...o } })) }
+  const setOpt = (o: Partial<BuildOpts>) => { for (const [k, v] of Object.entries(o)) track('writer_option_changed', { option: k, value: String(v) }); compileNext.current = true; patch((r) => ({ ...r, options: { ...r.options, ...o } })) }
   const ph = placeholderCount(cur.data)
   const guard = () => {
     if (ph > 0 && !window.confirm(`${ph} [placeholder] ${ph > 1 ? 'blanks are' : 'blank is'} still in your resume. Export anyway?`)) return false
@@ -328,6 +357,7 @@ export default function Writer() {
       const slow = new Promise<null>((res) => setTimeout(() => res(null), 25000))
       const r = await Promise.race([api.compileLatex(tex).catch(() => null), slow])
       if (r?.ok && r.pdf) {
+        compiled.adopt(tex, r) // the fresh PDF is also the newest preview
         const url = URL.createObjectURL(new Blob([new Uint8Array(r.pdf)], { type: 'application/pdf' }))
         const a = document.createElement('a')
         a.href = url
@@ -358,15 +388,34 @@ export default function Writer() {
   const showPdf = !!compiled.good?.pdf && !compiled.unavailable
   // Until this resume's own PDF is ready, show a quiet placeholder rather than an approximation that then jumps.
   const waiting = !compiled.unavailable && !compiled.good && compiled.status !== 'error'
-  // Changing paper size, font size or colour dims the page and says so until the new PDF is in.
-  const veil = pendingOpt && !compiled.unavailable
+  // While a compile runs, the last PDF stays readable but dims, and the bar above it says what is happening.
+  const dim = compiling && !!compiled.good
+  const failed = compiled.status === 'error' && !stale && !!compiled.good
+  // One header above the PDF, always in the same place: where the preview stands on the left, the way to update it on the right.
+  const pvState = compiling ? 'busy' : stale ? 'stale' : failed ? 'error' : 'fresh'
+  const bar = compiled.unavailable || !compiled.good ? null : (
+    <div className={`pv-head is-${pvState} ${justUpdated && pvState === 'fresh' ? 'just' : ''}`}>
+      <span className="pv-status" role="status" aria-live="polite">
+        {pvState === 'busy' ? <><Loader size="xs" />Updating preview…</>
+          : pvState === 'stale' ? <><span className="pv-dot" aria-hidden="true" />Behind your edits</>
+          : pvState === 'error' ? <><Icon name="x" size={14} />Couldn’t update. Showing the last version.</>
+          : <><Icon name="check" size={14} />Up to date</>}
+      </span>
+      <button className="pv-btn" onClick={() => updatePreview(pvState === 'error' ? 'retry' : 'button')} disabled={pvState === 'busy' || pvState === 'fresh'} data-testid="update-preview"
+        title={`Update preview (${IS_MAC ? '⌘' : 'Ctrl'}+Enter)`}>
+        <Icon name="refresh" size={14} />{pvState === 'error' ? 'Try again' : 'Update preview'}
+        <kbd className="pv-kbd" aria-hidden="true">{IS_MAC ? '⌘↵' : 'Ctrl ↵'}</kbd>
+      </button>
+    </div>
+  )
   const preview = (style?: React.CSSProperties) => showPdf
     ? (
-      <div className={`paper-wrap pdf-wrap ${veil ? 'is-updating' : ''}`} style={style} data-testid="pdf-preview" aria-busy={veil}>
-        <PdfView bytes={compiled.good!.pdf!} label={`${displayTitle(cur)} preview`} />
-        {veil && <div className="pdf-veil" role="status" aria-live="polite"><Loader size="sm" /> Updating your resume…</div>}
-        {!veil && compiled.status === 'error' && <div className="pdf-note" role="status">Preview could not update. Showing the last version.</div>}
-      </div>
+      <>
+        {bar}
+        <div className={`paper-wrap pdf-wrap ${dim ? 'is-updating' : ''}`} style={style} data-testid="pdf-preview" aria-busy={dim}>
+          <PdfView bytes={compiled.good!.pdf!} label={`${displayTitle(cur)} preview`} />
+        </div>
+      </>
     )
     : waiting
     ? <div className="paper-wrap pdf-wrap" style={style} aria-busy="true"><div className="pdf-wait"><Loader size="lg" />Preparing your preview…</div></div>
@@ -488,12 +537,12 @@ export default function Writer() {
         <i className="wtab-ind" />
         {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className="wtab" onClick={() => { lastTab.current = t.id; setTab(t.id) }}>{t.label}</button>)}
       </div>
-      <button className="btn ghost wfinish-row" onClick={() => { lastTab.current = tab; setTab('finish') }}>Preview <Icon name="arrow" size={15} /></button>
+      <button className="btn ghost wfinish-row" onClick={() => { lastTab.current = tab; setTab('finish'); if (stale) updatePreview('open_preview') }}>Preview <Icon name="arrow" size={15} /></button>
     </div>
   )
   const finishBtn = tab === 'finish'
     ? <button className="btn ghost wclose" onClick={() => setTab(lastTab.current)} aria-label="Close preview and go back to editing"><Icon name="x" size={15} /> Edit</button>
-    : <button className="btn ghost wfinish-top" onClick={() => { lastTab.current = tab; setTab('finish') }}>Preview <Icon name="arrow" size={15} /></button>
+    : <button className="btn ghost wfinish-top" onClick={() => { lastTab.current = tab; setTab('finish'); if (stale) updatePreview('open_preview') }}>Preview <Icon name="arrow" size={15} /></button>
 
     return (
     <div className="page writer-page" style={{ maxWidth: 1440 }}>
@@ -576,12 +625,12 @@ export default function Writer() {
       )}
 
       {tab !== 'finish' && (
-        <button className="btn lg" style={{ position: 'fixed', right: 16, bottom: 'calc(5.2rem + var(--safe-b))', zIndex: 25 }} id="mobile-toggle" aria-label={mobileView ? 'Back to editing' : 'Preview resume'} onClick={() => setMobileView((v) => !v)}>
+        <button className="btn lg" style={{ position: 'fixed', right: 16, bottom: 'calc(5.2rem + var(--safe-b))', zIndex: 25 }} id="mobile-toggle" aria-label={mobileView ? 'Back to editing' : 'Preview resume'} onClick={() => { if (!mobileView && stale) updatePreview('open_preview'); setMobileView((v) => !v) }}>
           <Icon name={mobileView ? 'edit' : 'eye'} size={18} /> <span className="bl-fab">{mobileView ? 'Edit' : 'Preview'}</span>
         </button>
       )}
       <style>{`#mobile-toggle{display:none}@media(min-width:641px) and (max-width:900px){#mobile-toggle{display:inline-flex}}`}</style>
-      <TemplateModal open={tplOpen} onClose={() => setTplOpen(false)} data={cur.data} current={cur.template} stage={level} onPick={(id) => { if (id !== cur.template) track('writer_template_changed', { from: cur.template, to: id }); setPendingOpt(true); patch((r) => ({ ...r, template: id, options: { ...r.options, accent: templateById(id).accentDefault, fontSize: templateById(id).fontSize } })) }} />
+      <TemplateModal open={tplOpen} onClose={() => setTplOpen(false)} data={cur.data} current={cur.template} stage={level} onPick={(id) => { if (id !== cur.template) track('writer_template_changed', { from: cur.template, to: id }); compileNext.current = true; patch((r) => ({ ...r, template: id, options: { ...r.options, accent: templateById(id).accentDefault, fontSize: templateById(id).fontSize } })) }} />
       {printing && createPortal(
         <div id="print-root">
           <style>{`@page{size:${cur.options.paper === 'a4' ? 'A4' : 'letter'};margin:0}`}</style>

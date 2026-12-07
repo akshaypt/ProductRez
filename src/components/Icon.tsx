@@ -8,6 +8,7 @@ const P: Record<string, string> = {
   user: 'M20 21a8 8 0 10-16 0M12 11a4 4 0 100-8 4 4 0 000 8z',
   lock: 'M5 11h14v10H5zM8 11V7a4 4 0 118 0v4',
   check: 'M4 12.5l5 5L20 6.5',
+  refresh: 'M20 11a8 8 0 00-14.9-3.5M4 4v4h4M4 13a8 8 0 0014.9 3.5M20 20v-4h-4',
   plus: 'M12 5v14M5 12h14',
   x: 'M6 6l12 12M18 6L6 18',
   menu: 'M4 7h16M4 12h16M4 17h16',

@@ -48,6 +48,7 @@ export interface Events {
   writer_template_changed: { from: string; to: string }
   writer_section_added: { section: string }
   writer_option_changed: { option: string; value: string }
+  writer_preview_updated: { how: string }
   writer_bullet_coach_opened: Record<string, never>
   writer_rewrite_requested: { ok: boolean; suggestions: number; duration_ms: number }
   writer_rewrite_applied: { position: number }

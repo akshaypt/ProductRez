@@ -72,7 +72,7 @@
 
 /* Preview: dims and says so while a paper / size / colour change is compiling */
 .pdf-wrap, .paper-wrap { position: relative; }
-.pdf-wrap.is-updating .pdf-view { opacity: 0.35; filter: grayscale(0.3); transition: opacity 0.2s; pointer-events: none; }
+.pdf-wrap.is-updating .pdf-view { opacity: 0.55; filter: saturate(0.6); transition: opacity 0.2s; pointer-events: none; }
 .pdf-veil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 0.92rem; font-weight: 600; color: var(--text); text-shadow: 0 0 10px var(--bg); }
 .pdf-veil .spin { width: 20px; height: 20px; border: 2px solid var(--text-3); border-right-color: transparent; border-radius: 50%; animation: dlspin 0.8s linear infinite; }
 .pdf-note { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 10px; background: var(--red-soft); color: var(--red); font-size: 0.82rem; text-align: center; }
@@ -113,4 +113,42 @@
   .writer-bar .bar-right .live-score { order: 0; }
   .writer-bar .bar-right .save-ind:not(.error) { order: 1; margin-left: 0; }
   .writer-bar .bar-right > :last-child { order: 2; }
+  /* Four controls do not fit one phone row: Download takes its own full-width row, easy to reach with a thumb. */
+  .writer-bar .bar-right { flex-wrap: wrap; row-gap: 8px; }
+  .writer-bar .bar-right .btn-dl { order: 3; flex: 1 1 100%; min-width: 0; margin-left: 0; }
 }
+
+/* ---------- Preview header ----------
+   Always above the PDF, never over it. Quiet when the preview is current; the button lights up when it falls behind. */
+.pv-head { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 6px 6px 6px 14px; margin-bottom: 10px; border-radius: 14px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: border-color 0.3s, box-shadow 0.3s; }
+.pv-head.is-stale { border-color: color-mix(in srgb, #fc8019 45%, var(--border)); box-shadow: 0 0 0 3px color-mix(in srgb, #fc8019 10%, transparent); }
+.pv-head.is-error { border-color: color-mix(in srgb, var(--red) 45%, var(--border)); }
+.pv-status { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 0.85rem; font-weight: 500; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-head.is-fresh .pv-status svg { color: var(--green); }
+.pv-head.is-stale .pv-status { color: var(--text); }
+.pv-head.is-error .pv-status { color: var(--red); }
+.pv-head.just .pv-status { color: var(--green); animation: pv-flash 0.5s ease both; }
+.pv-dot { width: 8px; height: 8px; border-radius: 50%; background: #fc8019; flex: none; animation: pv-ping 1.8s ease-out infinite; }
+.pv-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 8px 0 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: transparent; color: var(--text-2); font: inherit; font-weight: 600; font-size: 0.84rem;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.15s, opacity 0.25s;
+}
+.pv-btn:disabled { cursor: default; opacity: 0.5; padding-right: 13px; }
+.pv-btn:disabled .pv-kbd { display: none; }
+.pv-head.is-stale .pv-btn, .pv-head.is-error .pv-btn {
+  border-color: transparent; background: linear-gradient(180deg, #ff9233, #f0700f); color: #1a0f05; opacity: 1;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 4px 14px rgba(252, 128, 25, 0.32);
+}
+.pv-head.is-stale .pv-btn:hover, .pv-head.is-error .pv-btn:hover { filter: brightness(1.06); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 6px 20px rgba(252, 128, 25, 0.45); }
+.pv-btn:not(:disabled):active { transform: scale(0.97); }
+.pv-btn:focus-visible { outline: 2px solid #fc8019; outline-offset: 2px; }
+.pv-btn svg { transition: transform 0.45s var(--ease); }
+.pv-btn:not(:disabled):hover svg { transform: rotate(180deg); }
+.pv-head.is-error .pv-btn { padding-right: 13px; }
+.pv-head.is-error .pv-kbd { display: none; }
+.pv-kbd { font: 600 0.72rem/1 ui-sans-serif, system-ui; padding: 4px 6px; border-radius: 6px; background: color-mix(in srgb, currentColor 14%, transparent); letter-spacing: 0.02em; }
+@media (hover: none) { .pv-kbd { display: none; } .pv-btn { padding: 0 13px; } }
+@keyframes pv-ping { 0% { box-shadow: 0 0 0 0 rgba(252, 128, 25, 0.55); } 80%, 100% { box-shadow: 0 0 0 7px rgba(252, 128, 25, 0); } }
+@keyframes pv-flash { from { opacity: 0.2; transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .pv-dot, .pv-head.just .pv-status { animation: none; } .pv-btn svg { transition: none; } }
