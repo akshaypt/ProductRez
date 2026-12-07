@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Icon, type IconName } from './Icon'
+import { Icon } from './Icon'
 import { useApp } from '../state/app'
 import { formatMoney, priceOf, usePricing, type Pricing } from '../lib/pricing'
 import { track, trackOnce } from '../lib/analytics'
@@ -12,36 +11,19 @@ import type { Job } from '../lib/types'
 //     Concrete, personal proof beats any claim, and nothing here is invented (no made-up reviews or numbers).
 //  2. One obvious action that opens checkout right here, with the price on the button. No detour via another page.
 //  3. Real urgency only: the launch price and the seats actually left, from the same table checkout uses.
-//  4. Risk taken away next to the button: pay once, never renews, money back within the refund window.
+//  4. Risk taken away next to the button: pay once, money back within the refund window.
+//  6. Little text: a headline, one line, the price and the button. The side cards show the features.
 //  5. A cheaper way in (1 month) for people not ready for lifetime, kept visually secondary.
 
 export type PaywallFeature = 'jobs' | 'job' | 'writer' | 'learn'
 
-const COPY: Record<PaywallFeature, { title: string; body: (n: number | null) => string }> = {
-  jobs: {
-    title: 'Your matched roles are waiting.',
-    body: (n) => `${n ? `${n.toLocaleString()} early PM roles are live right now` : 'Early PM roles are added twice a day'}, straight from company job boards and ranked against your resume. Pro shows you every one, with the apply link.`,
-  },
-  job: {
-    title: 'This role is part of Pro.',
-    body: () => 'See the full description, how well you match and what is missing from your resume, then apply on the company’s own site.',
-  },
-  writer: {
-    title: 'Turn your score into a sharper resume.',
-    body: () => 'Rewrite every weak bullet with the coach, pick one of 7 ATS-safe templates, and download a clean PDF in one click.',
-  },
-  learn: {
-    title: 'Study what actually moves the needle.',
-    body: () => 'Hand-picked videos, books, newsletters and tools for PMs, with guided paths so you always know what to read next.',
-  },
+// One headline and one short line. The floating cards at the sides (a reel on phones) show the features, so the card does not list them.
+const COPY: Record<PaywallFeature, { title: string; line: string }> = {
+  jobs: { title: 'Your matched roles are waiting.', line: 'Fresh PM roles from company job boards, ranked against your resume.' },
+  job: { title: 'This role is part of Pro.', line: 'See how well you match, then apply on the company’s own site.' },
+  writer: { title: 'Turn your score into a sharper resume.', line: 'Fix every weak bullet, then download an ATS-safe PDF.' },
+  learn: { title: 'Study what actually moves the needle.', line: 'Guided paths through the best PM videos, books and tools.' },
 }
-
-const INCLUDES: { icon: IconName; text: string }[] = [
-  { icon: 'briefcase', text: 'Every early PM role, ranked against your resume' },
-  { icon: 'pen', text: 'Resume Writer with 7 ATS-safe templates' },
-  { icon: 'sparkle', text: 'Bullet coach that never invents metrics' },
-  { icon: 'book', text: 'The full learning library and guided paths' },
-]
 
 const pctOff = (p: Pricing) => (p.launch.active && p.prices.lifetime > 0 ? Math.round((1 - priceOf(p, 'lifetime') / p.prices.lifetime) * 100) : 0)
 
@@ -144,8 +126,6 @@ export function LockCard({ feature, compact = false }: { feature: PaywallFeature
   const p = usePricing(api)
   const { choose, intent, busy } = useCheckout(p, { surface: `paywall_${feature}` })
   const proofs = useProofs(feature, p)
-  const [counts, setCounts] = useState<number | null>(null)
-  useEffect(() => { if (feature === 'jobs' && api) api.jobCounts().then((c) => setCounts(c.total)).catch(() => {}) }, [api, feature])
   useEffect(() => { trackOnce(`paywall:${feature}`, 'paywall_viewed', { feature }) }, [feature])
 
   const copy = COPY[feature]
@@ -174,10 +154,8 @@ export function LockCard({ feature, compact = false }: { feature: PaywallFeature
         )}
 
         <h2 id="pw-title">{copy.title}</h2>
-        <p className="pw-body">{copy.body(counts)}</p>
+        <p className="pw-body">{copy.line}</p>
 
-        {/* the reel: on small screens the proof cards scroll by above the price instead of floating at the sides */}
-        <div className="pw-reel" aria-hidden="true"><div className="pw-reel-track">{[...proofs, ...proofs].map((x, i) => <div key={`${x.key}-${i}`} className="pf">{x.node}</div>)}</div></div>
 
         <div className="pw-price">
           <div className="pw-amt-row">
@@ -185,13 +163,12 @@ export function LockCard({ feature, compact = false }: { feature: PaywallFeature
             {launch && p && <s className="pw-was">{formatMoney(p.prices.lifetime, p.currency)}</s>}
             {off > 0 && <span className="pw-off">{off}% off</span>}
           </div>
-          <p className="pw-cap">Lifetime access · one payment, never renews</p>
+          <p className="pw-cap">Lifetime access · pay once</p>
           {showMeter && p && (
             <div className="pw-meter" role="meter" aria-valuemin={0} aria-valuemax={p.launch.seats} aria-valuenow={taken} aria-label="Launch spots claimed">
               <span style={{ width: `${p.launch.seats ? Math.max(3, Math.min(100, (taken / p.launch.seats) * 100)) : 0}%` }} />
             </div>
           )}
-          {launch && p && <p className="pw-meter-note">{showMeter ? `${taken.toLocaleString()} of ${p.launch.seats.toLocaleString()} launch spots claimed. ` : ''}After that, lifetime is {formatMoney(p.prices.lifetime, p.currency)}.</p>}
         </div>
 
 
@@ -203,29 +180,18 @@ export function LockCard({ feature, compact = false }: { feature: PaywallFeature
           onClick={() => buy('lifetime')}
           data-testid="paywall-buy"
         >
-          {busy === 'lifetime' ? <><Spinner />Opening checkout</> : <>Get lifetime access{life ? ` · ${life}` : ''} <Icon name="arrow" size={18} /></>}
+          {busy === 'lifetime' ? <><Spinner />Opening checkout</> : <>Get lifetime access <Icon name="arrow" size={18} /></>}
         </button>
+        <p className="pw-trust"><span><Icon name="lock" size={12} style={{ verticalAlign: '-1px', marginRight: 4 }} />Secure checkout</span> · <span>{p?.refundDays ?? 7}-day money-back</span> · <span>{p?.currency === 'INR' ? 'UPI & cards' : 'All major cards'}</span></p>
         {p && (
-          <p className="pw-alt">
-            Not ready for lifetime?{' '}
-            <button type="button" className="link-btn" disabled={busy !== null} onPointerEnter={() => intent('month')} onFocus={() => intent('month')} onClick={() => buy('month')}>
-              {busy === 'month' ? 'Opening…' : `Try 1 month for ${formatMoney(priceOf(p, 'month'), p.currency)}`}
-            </button>
-            <span aria-hidden="true"> · </span>
-            <Link to="/pricing" onClick={() => track('paywall_cta_clicked', { feature, plan: 'compare' })}>All plans</Link>
-          </p>
-        )}
-        <ul className="pw-trust">
-          <li><Icon name="lock" size={12} /> Secure checkout</li>
-          <li>{p?.refundDays ?? 7}-day money-back</li>
-          <li>{p?.currency === 'INR' ? 'UPI & cards · GST included' : 'Cards · taxes included'}</li>
-        </ul>
-        {!compact && (
-          <ul className="pw-incl">
-            {INCLUDES.map((f) => <li key={f.text}><span><Icon name={f.icon} size={16} /></span>{f.text}</li>)}
-          </ul>
+          <button type="button" className="pw-alt link-btn" disabled={busy !== null} onPointerEnter={() => intent('month')} onFocus={() => intent('month')} onClick={() => buy('month')}>
+            {busy === 'month' ? 'Opening…' : `or try 1 month for ${formatMoney(priceOf(p, 'month'), p.currency)}`}
+          </button>
         )}
       </div>
+
+      {/* phones and tablets: the same cards as a row you can swipe, under the price card instead of inside it */}
+      <div className="pw-strip" aria-hidden="true">{proofs.map((x) => <div key={x.key} className="pf">{x.node}</div>)}</div>
     </section>
   )
 }
