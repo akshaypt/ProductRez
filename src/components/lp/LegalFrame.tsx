@@ -11,7 +11,7 @@ import { GAuth } from '../g/shared'
 import { I, MkFoot, MkNav } from './Chrome'
 import { useNavigate } from 'react-router-dom'
 
-// Terms, Privacy and How scoring works, in the marketing site's frame.
+// Terms and Privacy, in the marketing site's frame.
 
 export type LegalSection = { id: string; title: string; body: ReactNode }
 

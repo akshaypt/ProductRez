@@ -4,7 +4,7 @@ import { AppProvider } from './state/app'
 import { Shell } from './components/Shell'
 import Landing, { Report } from './pages/Landing'
 import { installPointerFx } from './lib/motion'
-import { Methodology, Privacy, Terms } from './pages/Legal'
+import { Privacy, Terms } from './pages/Legal'
 import { UpdateBanner } from './components/UpdateBanner'
 
 const Score = lazy(() => import('./pages/Score'))
@@ -41,7 +41,6 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/report" element={<Report />} />
-            <Route path="/methodology" element={<Methodology />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route element={<Shell />}>

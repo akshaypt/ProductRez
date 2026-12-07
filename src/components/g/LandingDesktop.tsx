@@ -283,7 +283,6 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
         <div className="container footer-inner">
           <span>ProductRez · Built exclusively for Product Managers</span>
           <div className="footer-links">
-            <Link to="/methodology">How scoring works</Link>
             <a href="mailto:contact@productrez.com">Contact</a>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>

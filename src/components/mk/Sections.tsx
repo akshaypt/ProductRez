@@ -21,7 +21,6 @@ const MENU: { to: string; icon: IconName; t: string; d: string }[] = [
   { to: '/learn', icon: 'book', t: 'Learn', d: 'Guided paths and resources' },
 ]
 const RES: { to: string; icon: IconName; t: string; d: string }[] = [
-  { to: '/methodology', icon: 'info', t: 'How scoring works', d: 'The full rubric, no black box' },
   { to: '/privacy', icon: 'lock', t: 'Privacy', d: 'How your resume is handled' },
   { to: '/terms', icon: 'file', t: 'Terms', d: 'Plans and usage' },
 ]
@@ -134,7 +133,7 @@ export function Templates({ onStart }: { onStart: () => void }) {
               <article className="car-card" key={t.id}>
                 <div className="car-doc" onMouseMove={tilt} onMouseLeave={untilt}>
                   <ResumePreview data={data} template={t.id} accent="111111" paper="letter" fontSize={t.fontSize} showBreaks={false} />
-                  <div className="acts"><button className="btn sm" onClick={onStart}>Use template</button><Link className="btn sm ghost" to="/methodology">Why it’s ATS-safe</Link></div>
+                  <div className="acts"><button className="btn sm" onClick={onStart}>Use template</button></div>
                 </div>
                 <div className="car-meta"><b>{t.name}</b><p>{t.tagline}. Best for: {t.bestFor}.</p></div>
               </article>
@@ -334,7 +333,7 @@ export function RzFooter() {
         <div className="rz-foot">
           <div><span style={{ color: '#fafafa', display: 'inline-block' }}><Logo /></span><p style={{ marginTop: 14, color: '#a0a0a0', maxWidth: '22em', fontSize: '0.92rem' }}>The career workspace for product managers and aspiring PMs in the US and India.</p></div>
           <div><h5>Product</h5><Link to="/score">Resume Score</Link><Link to="/writer">Resume Writer</Link><Link to="/jobs">Early Access Jobs</Link><Link to="/learn">Learn</Link></div>
-          <div><h5>Resources</h5><Link to="/methodology">How scoring works</Link><a href="/#templates">Templates</a></div>
+          <div><h5>Resources</h5><a href="/#templates">Templates</a></div>
           <div><h5>Legal</h5><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
           <div><h5>Account</h5><Link to="/account">Account</Link></div>
         </div>

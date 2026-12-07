@@ -3,7 +3,7 @@ let chromium
 try { ({ chromium } = require('playwright')) } catch { ({ chromium } = require('/opt/node-tools/node_modules/playwright')) }
 const BASE = process.env.BASE_URL || 'http://localhost:4173'
 const SIZES = [[320, 568], [360, 740], [390, 844], [768, 1024], [1280, 800]]
-const ROUTES = ['/', '/methodology', '/privacy', '/terms', '/score', '/pricing']
+const ROUTES = ['/', '/privacy', '/terms', '/score', '/pricing']
 let failed = false
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed = true }
 ;(async () => {

@@ -10,7 +10,7 @@ import { JobsList, PathList, Tickets, useDemoReport } from './parts'
 import { Headline, LabelRow } from './primitives'
 
 const ITEMS = [
-  { k: 'Score', n: '01', body: <><b>A review that reads like a hiring manager.</b> Every issue is a ticket with the exact bullets behind it, so you know what to fix first.</>, cta: 'How scoring works', to: '/methodology' },
+  { k: 'Score', n: '01', body: <><b>A review that reads like a hiring manager.</b> Every issue is a ticket with the exact bullets behind it, so you know what to fix first.</>, cta: 'Score your resume', to: '/score' },
   { k: 'Write', n: '02', body: <><b>Resumes that parse.</b> Six single-column templates exported as clean LaTeX, with a coach that never invents numbers.</>, cta: 'See templates', to: '#templates' },
   { k: 'Apply', n: '03', body: <><b>New roles from company career pages.</b> Updated twice a day for the US and India, with a direct apply link on every role.</>, cta: 'Browse jobs', to: '/jobs' },
   { k: 'Learn', n: '04', body: <><b>The best material, in order.</b> Guided paths through hand-picked videos, books and tools, with progress you can see.</>, cta: 'Explore the library', to: '/learn' },

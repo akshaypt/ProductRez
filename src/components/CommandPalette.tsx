@@ -32,7 +32,6 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       { id: 'jobs', group: 'Go to', label: 'Early Access Jobs', icon: 'briefcase', run: go('/jobs') },
       { id: 'learn', group: 'Go to', label: 'PM Library', icon: 'book', run: go('/learn') },
       { id: 'pricing', group: 'Go to', label: 'Plans & pricing', icon: 'zap', run: go('/pricing') },
-      { id: 'method', group: 'Go to', label: 'How scoring works', icon: 'info', run: go('/methodology') },
       { id: 'account', group: 'Go to', label: 'Account & settings', icon: 'user', run: go('/account') },
       { id: 'theme', group: 'Actions', label: `Theme: ${prefs.theme === 'dark' ? 'switch to light' : 'switch to dark'}`, icon: prefs.theme === 'dark' ? 'sun' : 'moon', run: () => setPrefs({ theme: prefs.theme === 'dark' ? 'light' : 'dark' }) },
     ]

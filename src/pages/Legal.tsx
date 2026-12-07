@@ -2,44 +2,6 @@ import { Link } from 'react-router-dom'
 import { LegalFrame } from '../components/lp/LegalFrame'
 import { CONTACT_EMAIL, LEGAL_UPDATED } from '../data/site'
 
-export function Methodology() {
-  const rows: [string, string, string][] = [
-    ['Impact & metrics', '30%', 'Share of bullets with a quantified outcome, how many show a before → after, and whether the first bullets under each role lead with results.'],
-    ['Ownership & scope', '18%', 'Whether bullets open with ownership verbs (not “helped”, “responsible for”) and carry scope signals appropriate to the level you target.'],
-    ['Product craft', '20%', 'Evidence for 8 PM competencies: discovery, strategy, prioritization, execution, data, go-to-market, technical fluency, influence.'],
-    ['Writing clarity', '14%', 'Bullet length, repeated openers, buzzwords, first-person pronouns and passive voice.'],
-    ['ATS & structure', '18%', 'Whether the text extracts cleanly: contact details, standard headings, parsable dates, page length, layout artefacts.'],
-    ['Job match (optional)', '10%', 'Keyword overlap with a job description you paste in. When used, the other weights scale by 0.9.'],
-  ]
-  return (
-    <LegalFrame title="How scoring works" eyebrow="Transparency" heading="How scoring works"
-      intro={<p>We’d rather you understand the score than trust it blindly. This is exactly what ProductRez measures, and what it can’t.</p>}
-      sections={[
-        { id: 'rubric', title: 'The rubric', body: <>
-          <div className="lpd-table" role="table">
-            <div className="lpd-tr head" role="row"><span role="columnheader">Dimension</span><span role="columnheader">Weight</span><span role="columnheader">What we check</span></div>
-            {rows.map(([a, b, c]) => <div className="lpd-tr" role="row" key={a}><b role="cell">{a}</b><span role="cell" className="w">{b}</span><span role="cell">{c}</span></div>)}
-          </div>
-          <p>Every dimension is scored 0–100, weighted, and shown with the exact bullets that drove it. Scores above 82 are compressed slightly so that only exceptional resumes approach 100.</p>
-        </> },
-        { id: 'priorities', title: 'Fix priorities', body: <ul>
-          <li><b>P0</b>: blockers that can stop a human or a parser from reading your resume (unreadable text, no contact email, no experience section) or that are severe gaps (almost no quantified outcomes).</li>
-          <li><b>P1</b>: meaningful improvements worth doing before you apply.</li>
-          <li><b>P2</b>: polish.</li>
-        </ul> },
-        { id: 'levels', title: 'Levels', body: <p>We estimate your level (Associate, PM, Senior, Group/Director+) from years of experience and titles, then check that your bullets show the scope that level is hired for. You can override the target level when you score.</p> },
-        { id: 'limits', title: 'What the score is not', body: <ul>
-          <li><b>Not an “ATS pass rate”.</b> No real applicant tracking system publishes a 0–100 score, and recruiters differ in how they use them. We test what is testable: whether your text parses, whether the structure is standard, and whether your content shows what PM hiring managers screen for.</li>
-          <li><b>Not a prediction of interviews.</b> We have not run outcome studies, so we make no claims about callback rates.</li>
-          <li><b>Not a model of any specific company.</b> The rubric encodes widely shared PM hiring practice. It’s a rules-based analysis, not a company-specific or AI-judged verdict.</li>
-          <li><b>Not a substitute for your judgement.</b> Add numbers only where they’re true. Our rewrite tool uses <code>[X%]</code> placeholders and never invents metrics.</li>
-        </ul> },
-      ]}
-      after={<p className="lpd-cta"><Link className="lp-btn primary" to="/#top">Get your free score</Link></p>}
-    />
-  )
-}
-
 export function Privacy() {
   return (
     <LegalFrame title="Privacy Policy" eyebrow="Trust" heading="Privacy"

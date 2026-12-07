@@ -221,7 +221,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
           </main>
 
           <footer className="m-footer">
-            <div className="mf-links"><Link to="/methodology">How scoring works</Link><a href="mailto:contact@productrez.com">Contact</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
+            <div className="mf-links"><a href="mailto:contact@productrez.com">Contact</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
             <span>ProductRez · Built exclusively for Product Managers</span>
           </footer>
         </>
@@ -251,7 +251,6 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
             <button type="button" className="sheet-opt" onClick={() => jump('preview')}>How It Works</button>
             <button type="button" className="sheet-opt" onClick={() => jump('jobs')}>Early Access Jobs</button>
             <button type="button" className="sheet-opt" onClick={() => jump('rewriter')}>The Writer</button>
-            <Link className="sheet-opt" to="/methodology" onClick={() => setMenu(false)}>How scoring works</Link>
             {!L.user && <button type="button" className="btn-main" style={{ marginTop: 8 }} onClick={() => { setMenu(false); cta('sign_in', 'menu'); openAuthFromNav('menu') }}>Sign in</button>}
           </nav>
         )}

@@ -7,7 +7,7 @@ import { CONTACT_EMAIL } from '../data/site'
 import { useApp } from '../state/app'
 
 /**
- * Signed out: the landing page's links, so Privacy/Terms/How scoring works don't feel like a different site.
+ * Signed out: the landing page's links, so Privacy/Terms don't feel like a different site.
  * Signed in: the app's own sections, so nothing on these pages leads back to the marketing site.
  */
 function LegalNav() {
@@ -47,7 +47,6 @@ function LegalFooter() {
       <div className="lg-wrap lg-foot-in">
         <span>ProductRez · Built exclusively for Product Managers</span>
         <nav className="lg-foot-links" aria-label="Footer">
-          <Link to="/methodology">How scoring works</Link>
           <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>
