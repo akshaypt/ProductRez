@@ -95,7 +95,7 @@ export function PriceCards({ p, onChoose, onIntent, busy, active = false, lifeti
                 {six && p && <span className="pc-chip">Save {sixMonthSaving(p)}%</span>}
               </header>
               <div className="pc-price sm">{amt(plan.id)}</div>
-              <p className="pc-cap">{six ? (p ? `About ${formatMoney(Math.round(p.prices.six_months / 6 / 10) * 10, p.currency)} a month, all of Pro` : ' ') : 'All of Pro for 30 days'}</p>
+              <p className="pc-cap">{six ? (p ? `About ${formatMoney(p.currency === 'INR' ? Math.floor(p.prices.six_months / 600) * 100 : Math.round(p.prices.six_months / 6 / 10) * 10, p.currency)} a month, all of Pro` : ' ') : 'All of Pro for 30 days'}</p>
               {btn(plan.id, 'btn ghost block')}
             </article>
           )
