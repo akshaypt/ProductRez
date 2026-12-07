@@ -246,7 +246,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
 
         <section className="lp-sec" id="features">
           <div className="lp-wrap">
-            <div className="lp-head"><h2>Everything you need to land your next PM role.</h2><p>From the first read of your resume to the moment you apply.</p></div>
+            <div className="lp-head split"><h2>Everything you need to land your next PM role.</h2><p>From the first read of your resume to the moment you apply.</p></div>
             <DemoPlayer features={features} onPick={(id) => track('landing_cta_clicked', { cta: 'demo', placement: id })} />
           </div>
         </section>

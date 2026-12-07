@@ -217,6 +217,12 @@
 .lp-head p { margin-top: 14px; font-size: 17px; color: var(--ink-2); max-width: 56ch; }
 .lp-head.center { text-align: center; }
 .lp-head.center h2, .lp-head.center p { margin-left: auto; margin-right: auto; }
+/* Wide screens: heading on the left, the supporting line on the right, lined up with the two columns of the demo below. */
+@media (min-width: 1081px) {
+  .lp-head.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .lp-head.split h2 { max-width: 20ch; }
+  .lp-head.split p { justify-self: end; margin: 0 0 6px; padding-left: 20px; border-left: 2px solid color-mix(in srgb, var(--brand) 55%, transparent); font-size: 18px; line-height: 1.55; max-width: 34ch; }
+}
 
 /* plans */
 .lp-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
