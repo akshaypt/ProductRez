@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Bell, Briefcase, CheckCircle, Clock, Gauge, Sparkle } from '@phosphor-icons/react'
 import { useApp } from '../state/app'
-import { formatDate } from '../lib/util'
+import { formatDate, store } from '../lib/util'
 import { track } from '../lib/analytics'
 
 // Notifications are built from the account's real state (score, plan, matched jobs). Nothing here is made up,
@@ -25,13 +25,17 @@ function ago(iso: string) {
 }
 
 function useNotes() {
-  const { api, user, ent } = useApp()
-  const [notes, setNotes] = useState<Note[]>([])
+  const { api, user, ent, ready, shown } = useApp()
+  // The last list seen on this device, so the bell's count is right from the first frame of a refresh.
+  const [notes, setNotes] = useState<Note[]>(() => {
+    const c = store.get<{ u: string; notes: Note[] } | null>(NOTES, null)
+    return c && c.u === shown?.user?.id ? c.notes : []
+  })
   const [tick, setTick] = useState(0)
   // A new score changes what is worth saying, so rebuild the list when one is saved.
   useEffect(() => { const on = () => setTick((t) => t + 1); window.addEventListener('pr:scan-saved', on); return () => window.removeEventListener('pr:scan-saved', on) }, [])
   useEffect(() => {
-    if (!api || !user) { setNotes([]); return }
+    if (!api || !user) { if (ready) setNotes([]); return }
     let live = true
     ;(async () => {
       const out: Note[] = []
@@ -60,13 +64,14 @@ function useNotes() {
       } catch { /* jobs are optional here */ }
       if (joined) out.push({ id: 'welcome', kind: 'welcome', title: 'Welcome to ProductRez', body: scan ? 'Your account is ready.' : 'Start with a free resume score.', at: joined, to: '/score' })
       out.sort((a, b) => b.at.localeCompare(a.at))
-      if (live) setNotes(out)
+      if (live) { setNotes(out); store.set(NOTES, { u: user.id, notes: out }) }
     })()
     return () => { live = false }
-  }, [api, user, ent.active, ent.expiresAt, tick])
+  }, [api, user, ready, ent.active, ent.expiresAt, tick])
   return notes
 }
 
+const NOTES = 'pr.notes'
 const ICON: Record<Kind, typeof Bell> = { welcome: Sparkle, score: Gauge, jobs: Briefcase, plan: Clock, rescore: Gauge }
 
 export function Notifications({ className = '' }: { className?: string }) {

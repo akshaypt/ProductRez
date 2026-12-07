@@ -55,7 +55,11 @@ function useOnline() {
 
 // children: a page rendered outside the app's routes (Terms, Privacy) that a signed-in person should still read in the app.
 export function Shell({ children }: { children?: ReactNode } = {}) {
-  const { user, ent, openAuth, api, toasts, ready } = useApp()
+  const { user, openAuth, api, toasts, ready, shown } = useApp()
+  // The frame draws the remembered person and plan until the account has loaded (see `shown`); unknown draws nothing in their place.
+  const me = shown?.user ?? null
+  const ent = shown?.ent ?? { active: false, plan: 'none' as const, expiresAt: null }
+  const known = !!shown
   const online = useOnline()
   const loc = useLocation()
   const [cmd, setCmd] = useState(false)
@@ -90,7 +94,8 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
   // The app, plans included, is for signed-in people. Scoring starts on the home page.
   // The PM Library is the exception: it is free and public.
   const isPublic = loc.pathname.startsWith('/learn')
-  const signedOutGate = ready && !user && !isPublic
+  // A visitor with no saved sign-in can be sent home at once, without first drawing the app's frame.
+  const signedOutGate = !isPublic && !user && (ready || !hasStoredSession())
   const visitor = !user && (ready || !hasStoredSession())
   const planLabel = ent.active ? (ent.plan === 'lifetime' ? 'Lifetime access' : `Until ${formatDate(ent.expiresAt)}`) : 'Free plan'
   if (signedOutGate) return <Navigate to="/" replace />
@@ -119,7 +124,7 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
               <Fragment key={n.to}>
                 <NavLink to={n.to} className={({ isActive }) => 'side-item' + (isActive ? ' on' : '')}>
                   <NavIcon name={n.icon} size={22} weight="bold" /><span className="side-txt">{n.label}</span>
-                  {n.paid && !ent.active && <span className="side-pro side-txt">Pro</span>}
+                  {n.paid && known && !ent.active && <span className="side-pro side-txt">Pro</span>}
                   <span className="tip">{n.label}</span>
                 </NavLink>
                 {/* the score is home base; the tools it leads to sit below a hairline */}
@@ -128,13 +133,13 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
             ))}
           </nav>
           <div className="side-fill" />
-          {user && !ent.active && (
+          {me && !ent.active && (
             <Link to="/pricing" className="side-item side-up"><NavIcon name="upgrade" size={22} weight="fill" /><span className="side-txt">Upgrade to Pro</span><span className="tip">Upgrade to Pro</span></Link>
           )}
-          {user ? (
+          {!known ? <span className="side-me side-ph" aria-hidden="true" /> : me ? (
             <NavLink to="/account" className={({ isActive }) => 'side-me' + (isActive ? ' on' : '')}>
-              <span className={`side-av${ent.active ? ' is-pro' : ''}`} aria-hidden="true">{initials(user.email)}</span>
-              <span className="side-who side-txt"><b>Account{ent.active && <ProBadge />}</b><small>{api?.mode === 'demo' ? 'Demo mode' : planLabel}</small></span>
+              <span className={`side-av${ent.active ? ' is-pro' : ''}`} aria-hidden="true">{initials(me.email)}</span>
+              <span className="side-who side-txt"><b>Account{ent.active && <ProBadge />}</b><small>{__DEMO__ ? 'Demo mode' : planLabel}</small></span>
               <span className="tip">Account</span>
             </NavLink>
           ) : (
@@ -145,12 +150,12 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
           <header className="topbar">
             <Link to="/score" className="topbar-logo" aria-label="ProductRez home"><LogoMark size={28} /><Wordmark size={24} /></Link>
             <div className="topbar-end">
-              {user && <Notifications />}
-              {user ? (!ent.active ? <Link to="/pricing" className="topbar-up"><NavIcon name="upgrade" size={15} weight="fill" />Upgrade</Link> : <Link to="/account" className="topbar-pro" aria-label="Your Pro plan"><ProBadge size="md" /></Link>) : <button className="btn sm" onClick={() => openAuth()}>Sign in</button>}
+              {me && <Notifications />}
+              {!known ? <span className="topbar-ph" aria-hidden="true" /> : me ? (!ent.active ? <Link to="/pricing" className="topbar-up"><NavIcon name="upgrade" size={15} weight="fill" />Upgrade</Link> : <Link to="/account" className="topbar-pro" aria-label="Your Pro plan"><ProBadge size="md" /></Link>) : <button className="btn sm" onClick={() => openAuth()}>Sign in</button>}
             </div>
           </header>
           {/* The bell sits on the page title row, level with the logo, inside the same column as the page. */}
-          {user && <div className="deskbar"><div className="deskbar-in"><Notifications /></div></div>}
+          {me && <div className="deskbar"><div className="deskbar-in"><Notifications /></div></div>}
           <main className="main" id="main" key={loc.pathname}>
             {children ?? <Suspense fallback={<PageLoader />}><Outlet /></Suspense>}
           </main>

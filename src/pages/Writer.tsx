@@ -242,6 +242,7 @@ export default function Writer() {
         toast('Imported your scored resume. Review each section, parsing isn’t perfect.')
       } else {
         setList(rs)
+        pristine.current = rs[0] ?? null
         setCur(rs[0] ?? null)
       }
       setLoadedKey(loadKey)
@@ -258,8 +259,10 @@ export default function Writer() {
   const data = (fn: (d: ResumeData) => void) => patch((r) => { const d = structuredClone(r.data); fn(d); return { ...r, data: d } })
 
   // Autosave (debounced): local first so offline edits never get lost, then the account.
+  // A resume just opened, unchanged, is already saved: no "Saving…" on open.
+  const pristine = useRef<StoredResume | null>(null)
   useEffect(() => {
-    if (!cur || !api) return
+    if (!cur || !api || cur === pristine.current) return
     store.set(`pr.writer.draft.${cur.id}`, cur)
     clearTimeout(saveTimer.current)
     setSaveState('saving')
@@ -625,7 +628,7 @@ export default function Writer() {
       onTemplate={() => setTplOpen(true)}
       onCopy={() => { const r = { ...structuredClone(cur), id: uid(), title: `${displayTitle(cur)} (copy)`, updatedAt: new Date().toISOString() }; setList((l) => [r, ...l]); setCur(r); toast('Made a copy') }}
       onRename={() => titleRef.current?.focus()}
-      onOpen={(id) => { const r = list.find((x) => x.id === id); if (r) setCur(r) }}
+      onOpen={(id) => { const r = list.find((x) => x.id === id); if (r) { pristine.current = r; setCur(r) } }}
       onDelete={() => { if (!window.confirm(`Delete “${displayTitle(cur)}”? This cannot be undone.`)) return; api?.deleteResume(cur.id); const rest = list.filter((x) => x.id !== cur.id); setList(rest); setCur(rest[0] ?? null) }}
     />
   )

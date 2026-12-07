@@ -971,3 +971,9 @@ button { font: inherit; color: inherit; }
   .nt-pop { position: fixed; top: 60px; right: 12px; left: 12px; width: auto; }
 }
 
+/* Until the account is known (a saved session with nothing remembered), the header keeps the space its button will take */
+.topbar-ph { display: inline-block; width: 76px; height: 34px; }
+.side-ph { display: block; height: 52px; pointer-events: none; }
+.pc-chip.skel { color: transparent; background: var(--surface-3); border-color: transparent; }
+.pc-math.skel { width: 70%; border-radius: 8px; background: var(--surface-3); color: transparent; }
+.pc-seats.skel span { display: block; width: 55%; border-radius: 8px; background: var(--surface-3); }

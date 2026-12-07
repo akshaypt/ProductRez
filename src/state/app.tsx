@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { getApi } from '../lib/api'
 import type { AccountSetup, Api, AppUser, Entitlement } from '../lib/types'
-import { currencyForMarket, store, type Currency } from '../lib/util'
+import { currencyForMarket, hasStoredSession, store, type Currency } from '../lib/util'
 import { stageFor, takeHandoff } from '../lib/g/handoff'
 import { anonId } from '../lib/g/collect'
 import { identify, resetAnalytics, setPerson, takeAuthMethod, track } from '../lib/analytics'
@@ -19,6 +19,12 @@ interface Ctx {
   ready: boolean
   user: AppUser | null
   ent: Entitlement
+  /**
+   * Who to draw in the app's frame (header, sidebar, plan badges) before the account has finished loading: the person and plan
+   * remembered from their last visit, so a refresh opens on the right header instead of "Sign in", then "Upgrade", then "PRO".
+   * Null only while a saved session exists and nothing is remembered: draw a neutral placeholder then. Pages still wait on `ready`.
+   */
+  shown: { user: AppUser | null; ent: Entitlement } | null
   refresh: () => Promise<void>
   /** Reads the saved session again and updates the signed-in person: used when a sign-in finished somewhere this tab was not told about. */
   resyncUser: () => Promise<void>
@@ -40,6 +46,13 @@ interface Ctx {
 const NEW_ACCOUNT_MS = 24 * 60 * 60_000
 
 const NONE: Entitlement = { active: false, plan: 'none', expiresAt: null }
+const SNAP = 'pr.snap'
+type Snap = { user: AppUser; ent: Entitlement }
+const readSnap = (): Snap | null => {
+  if (!hasStoredSession()) return null
+  const s = store.get<Snap | null>(SNAP, null)
+  return s?.user?.id ? s : null
+}
 const AppCtx = createContext<Ctx>(null as unknown as Ctx)
 export const useApp = () => useContext(AppCtx)
 
@@ -48,6 +61,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AppUser | null>(null)
   const [ent, setEnt] = useState<Entitlement>(NONE)
   const [ready, setReady] = useState(false)
+  const [snap] = useState(readSnap)
   const [authOpen, setAuthOpen] = useState(false)
   const [authReason, setAuthReason] = useState('')
   const [toasts, setToasts] = useState<Ctx['toasts']>([])
@@ -145,8 +159,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       reconcileSetup(a, u, u ? applyHandoff(a) : null)
       // already signed in when the page loaded: tie this visit to the account, no sign-in event
       if (u) identify(u.id, { email: u.email, created_at: u.createdAt })
-      setUser(u)
+      // the person and their plan arrive together, so nothing draws a signed-in free account on the way to Pro
       await loadEnt(a, u)
+      setUser(u)
       setReady(true)
       let current = u?.id ?? null
       off = a.onAuthChange(async (nu) => {
@@ -165,8 +180,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           resetAnalytics()
         }
         reconcileSetup(a, nu, nu ? applyHandoff(a) : null)
-        setUser(nu)
         await loadEnt(a, nu)
+        setUser(nu)
       })
     })
     return () => {
@@ -182,9 +197,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const resyncUser = useCallback(async () => {
     if (!api) return
     const u = await api.getUser()
-    setUser(u)
     await loadEnt(api, u)
+    setUser(u)
   }, [api, loadEnt])
+
+  // Remember who is signed in and on which plan, for the next refresh's first frame.
+  useEffect(() => {
+    if (!ready) return
+    if (user) store.set(SNAP, { user, ent })
+    else { try { localStorage.removeItem(SNAP) } catch { /* blocked */ } }
+  }, [ready, user, ent])
+  const shown = useMemo(() => (ready ? { user, ent } : snap ? snap : hasStoredSession() ? null : { user: null, ent: NONE }), [ready, user, ent, snap])
 
   const toast = useCallback((msg: string, kind: 'ok' | 'err' = 'ok') => {
     const id = Date.now() + Math.random()
@@ -198,6 +221,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       ready,
       user,
       ent,
+      shown,
       refresh,
       resyncUser,
       prefs,
@@ -215,7 +239,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       needsOnboarding,
       finishOnboarding,
     }),
-    [api, ready, user, ent, refresh, resyncUser, prefs, setPrefs, authOpen, authReason, toast, toasts, needsOnboarding, finishOnboarding],
+    [api, ready, user, ent, shown, refresh, resyncUser, prefs, setPrefs, authOpen, authReason, toast, toasts, needsOnboarding, finishOnboarding],
   )
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>
 }

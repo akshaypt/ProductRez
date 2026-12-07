@@ -163,7 +163,9 @@ export function LockCard({ feature }: { feature: PaywallFeature }) {
         <div className={'pw-show ' + (writer ? 'writer' : 'jobs')}>{writer ? <WriterShow /> : <JobsShow {...peek} />}</div>
 
         <div className="pw-offer">
-          {launch && p ? (
+          {!p ? (
+            <p className="pw-pill quiet" style={{ visibility: 'hidden' }} aria-hidden="true">&nbsp;</p>
+          ) : launch ? (
             <p className="pw-pill"><i className="pw-dot" aria-hidden="true" /><span>{showMeter ? <>Launch price · <b>{p.launch.remaining.toLocaleString()}</b> of {p.launch.seats.toLocaleString()} spots left</> : <>Launch price for the first <b>{p.launch.seats.toLocaleString()}</b> members</>}</span></p>
           ) : (
             <p className="pw-pill quiet"><Icon name="zap" size={13} /> ProductRez Pro</p>

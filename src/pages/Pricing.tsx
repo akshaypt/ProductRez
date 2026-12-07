@@ -8,6 +8,7 @@ import { useApp } from '../state/app'
 import type { PlanId } from '../lib/types'
 import { formatMoney, priceOf, sixMonthSaving, usePricing, type Pricing as PricingT } from '../lib/pricing'
 import { trackOnce } from '../lib/analytics'
+import { PageLoader } from '../components/Loader'
 import { useCheckout } from '../lib/useCheckout'
 import { Loader } from '../components/Loader'
 
@@ -54,7 +55,7 @@ export function PriceCards({ p, onChoose, onIntent, busy, active = false, lifeti
         <div className="pc-main">
           <header className="pc-top">
             <h2>Lifetime</h2>
-            <span className="pc-chip hot">{launch ? 'Launch price' : 'Best value'}</span>
+            {p ? <span className="pc-chip hot">{launch ? 'Launch price' : 'Best value'}</span> : <span className="pc-chip skel" aria-hidden="true">Launch price</span>}
           </header>
           <div className="pc-price">
             {amt('lifetime')}
@@ -62,6 +63,8 @@ export function PriceCards({ p, onChoose, onIntent, busy, active = false, lifeti
             {off > 0 && <span className="pc-off">{off}% off</span>}
           </div>
           <p className="pc-cap">Pro is yours for good, including everything we add next.</p>
+          {/* Until prices arrive, hold the space the launch lines will take, so the card does not grow under the reader */}
+          {!p && <><p className="pc-math skel" aria-hidden="true">&nbsp;</p><div className="pc-seats skel" aria-hidden="true"><span>&nbsp;</span></div></>}
           {p && months > 1 && months < 12 && <p className="pc-math"><Check size={14} weight="bold" />Less than {months} months of the monthly plan</p>}
           {launch && p && (
             <div className="pc-seats" data-testid="launch-bar">
@@ -104,13 +107,15 @@ export function PriceCards({ p, onChoose, onIntent, busy, active = false, lifeti
 }
 
 export default function Pricing() {
-  const { ent, api } = useApp()
+  const { api, ready, shown } = useApp()
+  // The plan remembered from the last visit draws the page at once: a Pro member never sees "Get lifetime access" first.
+  const ent = shown?.ent ?? { active: false, plan: 'none' as const, expiresAt: null }
   const p = usePricing(api)
   const { choose, intent, busy } = useCheckout(p, { surface: 'pricing', handleReturn: true })
   useEffect(() => {
-    if (!p) return
+    if (!p || !ready) return
     trackOnce('pricing_viewed', 'pricing_viewed', { currency: p.currency, launch_active: p.launch.active, launch_remaining: p.launch.remaining, has_plan: ent.active, plan: ent.active ? ent.plan ?? null : null })
-  }, [p, ent.active, ent.plan])
+  }, [p, ready, ent.active, ent.plan])
 
   const lifetime = ent.active && ent.plan === 'lifetime'
   const sub = lifetime
@@ -119,6 +124,7 @@ export default function Pricing() {
       ? `Your Pro plan runs until ${longDate(ent.expiresAt)}. Any plan you add starts after that.`
       : null
   const days = p?.refundDays ?? 7
+  if (!shown) return <div className="page"><PageLoader /></div>
   const inr = p?.currency === 'INR'
 
   const trust: [ReactNode, string, string][] = [

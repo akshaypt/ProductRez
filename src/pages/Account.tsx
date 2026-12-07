@@ -26,8 +26,10 @@ export default function Account() {
   const [pay, setPay] = useState<LastPayment | null>(null)
   const [steps, setSteps] = useState(false)
   useEffect(() => { if (api && user) api.getLatestScan().then(setScan).catch(() => {}) }, [api, user])
-  useEffect(() => { if (api && user && ent.active) api.getLastPayment().then(setPay).catch(() => {}) }, [api, user, ent.active])
-  if (!ready) return <div className="page"><PageLoader /></div>
+  // The plan row says what was paid; wait for it so the row does not change from "Started" to "Bought … · ₹999" under the reader.
+  const [payDone, setPayDone] = useState(false)
+  useEffect(() => { if (api && user && ent.active) api.getLastPayment().then(setPay).catch(() => {}).finally(() => setPayDone(true)) }, [api, user, ent.active])
+  if (!ready || (user && ent.active && !payDone)) return <div className="page"><PageLoader /></div>
   if (!user) return <div className="page"><AuthPrompt title="You’re not signed in" body="Sign in to see your plan and settings." onSignIn={() => openAuth()} /></div>
   const lifetime = ent.plan === 'lifetime'
   const left = ent.expiresAt ? Math.max(0, Math.ceil((new Date(ent.expiresAt).getTime() - Date.now()) / 86_400_000)) : null

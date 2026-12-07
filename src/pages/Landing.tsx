@@ -57,6 +57,8 @@ function Page({ view }: { view: 'landing' | 'report' }) {
   const cls = (mobile ? 'gm' : 'gd') + (view === 'report' ? ' is-report' : '')
   // a saved session is still loading: show the page background, not a flash of the signed-out page
   if (view === 'landing' && (!ready ? hasStoredSession() : !!user && !checked.current) ) return <div className={cls} data-theme={theme} style={{ minHeight: '100vh' }} />
+  // A report with nothing in memory is being fetched or sent home: keep the page background until one of those happens.
+  if (view === 'report' && !analysis) return <div className={cls} data-theme={theme} style={{ minHeight: '100vh' }} />
   if (view === 'landing') return <Home theme={theme} toggleTheme={toggle} mobile={mobile} />
   return (
     <div className={cls} data-theme={theme}>
