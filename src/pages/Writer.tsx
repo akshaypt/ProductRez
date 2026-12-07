@@ -21,7 +21,7 @@ import { Fabricator } from '../components/writer/Fabricator'
 import { MissionControl } from '../components/writer/MissionControl'
 import { StartScreen, type StartKind } from '../components/writer/StartScreen'
 import { FileMenu } from '../components/writer/FileMenu'
-import { recommendedFor } from '../components/writer/TemplateGallery'
+import { ordered, recommendedFor } from '../components/writer/TemplateGallery'
 import '../styles/writer-start.css'
 import { track } from '../lib/analytics'
 import { PageLoader, Loader } from '../components/Loader'
@@ -159,7 +159,7 @@ function TemplateModal({ open, onClose, data, current, onPick, stage }: { open: 
   const trap = useFocusTrap<HTMLDivElement>(open)
   if (!open) return null
   const recommended = recommendedFor(stage)
-  const shown = TEMPLATES.filter((t) => filter === 'All templates' || (filter === 'Recommended' ? recommended.includes(t.id) : STYLE_OF[t.id] === filter))
+  const shown = ordered(recommendedFor(stage)).filter((t) => filter === 'All templates' || (filter === 'Recommended' ? recommended.includes(t.id) : STYLE_OF[t.id] === filter))
   const groups = ['All templates', 'Recommended', 'Classic', 'Modern', 'Compact']
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label="Resume templates" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { TEMPLATES, templateById } from '@latex'
 import { autoTitle, displayTitle, timeAgo } from '../src/lib/resumeTitle'
 import { emptyResume, sampleResume } from '../src/lib/resume'
-import { recommendedFor } from '../src/components/writer/TemplateGallery'
+import { ordered, recommendedFor } from '../src/components/writer/TemplateGallery'
 
 describe('resume title', () => {
   const named = sampleResume('us')
@@ -78,5 +78,15 @@ describe('blank resume', () => {
     expect(hasContent(b)).toBe(true)
     const c = emptyResume(); c.skills[0].items = 'SQL'
     expect(hasContent(c)).toBe(true)
+  })
+})
+
+describe('recommended template', () => {
+  it('is one template, Signature, listed first for every level', () => {
+    for (const stage of ['apm', 'pm', 'senior', 'lead']) {
+      expect(recommendedFor(stage)).toEqual(['signature'])
+      expect(ordered(recommendedFor(stage))[0].id).toBe('signature')
+      expect(ordered(recommendedFor(stage))).toHaveLength(TEMPLATES.length)
+    }
   })
 })
