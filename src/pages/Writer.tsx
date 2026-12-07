@@ -184,7 +184,11 @@ export default function Writer() {
   const [params] = useSearchParams()
   const [list, setList] = useState<StoredResume[]>([])
   const [cur, setCur] = useState<StoredResume | null>(null)
-  const [loaded, setLoaded] = useState(false)
+  // Loaded for this exact person and plan. A refresh briefly has the account before its Pro status;
+  // without the key, that moment counted as "loaded with no resumes" and flashed the template picker.
+  const loadKey = `${user?.id ?? ''}:${ent.active}`
+  const [loadedKey, setLoadedKey] = useState<string | null>(null)
+  const loaded = ready && loadedKey === loadKey
   const [pendingOpt, setPendingOpt] = useState(false) // a paper / size / colour change is waiting for its new PDF
   const lastTab = useRef<Tab>('experience')
   const sawCompiling = useRef(false)
@@ -202,8 +206,9 @@ export default function Writer() {
   const level = prefs.stage
 
   useEffect(() => {
+    if (!ready) return
     if (!api || !user || !ent.active) {
-      setLoaded(true)
+      setLoadedKey(loadKey)
       return
     }
     api.getLatestScan().then(setSavedScan).catch(() => {})
@@ -219,9 +224,9 @@ export default function Writer() {
         setList(rs)
         setCur(rs[0] ?? null)
       }
-      setLoaded(true)
+      setLoadedKey(loadKey)
     })
-  }, [api, user, ent.active, params, toast])
+  }, [api, user, ent.active, params, toast, ready, loadKey])
 
   const patch = useCallback((fn: (r: StoredResume) => StoredResume) => {
     setCur((c) => {
