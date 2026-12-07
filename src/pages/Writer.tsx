@@ -196,6 +196,15 @@ export default function Writer() {
   const loaded = ready && loadedKey === loadKey
   const lastTab = useRef<Tab>('experience')
   const [mobileView, setMobileView] = useState(false)
+  // Phones get their own flow: a preview dock while editing, and the PDF screen (the finish tab) as the place every compile plays.
+  const [isPhone, setIsPhone] = useState(() => typeof matchMedia === 'function' && matchMedia('(max-width: 640px)').matches)
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return
+    const mq = matchMedia('(max-width: 640px)'), h = () => setIsPhone(mq.matches)
+    mq.addEventListener('change', h)
+    return () => mq.removeEventListener('change', h)
+  }, [])
+  const [designOpen, setDesignOpen] = useState(false)
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const [pdfBusy, setPdfBusy] = useState(false)
   const [printing, setPrinting] = useState(false)
@@ -420,6 +429,29 @@ export default function Writer() {
     </div>
   )
   const pdf = compiled.good?.pdf
+  const openPreview = () => { lastTab.current = tab === 'finish' ? lastTab.current : tab; setTab('finish'); window.scrollTo(0, 0) }
+  const dockState = !compiled.good ? 'first' : pvState
+  const dockText: Record<string, [string, string]> = {
+    first: ['Building your preview…', 'Tap to watch it come together'],
+    busy: ['Compiling…', 'Your new PDF is on its way'],
+    stale: ['New changes', 'Your preview is behind your edits'],
+    error: ['Couldn’t compile', 'Tap Try again'],
+    fresh: [justUpdated ? 'Updated' : 'Up to date', 'Tap to open the preview'],
+  }
+  const dock = isPhone && tab !== 'finish' && !compiled.unavailable ? (
+    <div className={`pdock is-${dockState} ${justUpdated && dockState === 'fresh' ? 'just' : ''}`} role="region" aria-label="Preview">
+      <button type="button" className="pdock-main" onClick={openPreview}>
+        <span className="pdock-thumb" aria-hidden="true">{dockState === 'first' ? <i className="pdock-core" /> : <><u /><u /><u /><u /><u /><u /><i className="pdock-scan" /></>}</span>
+        <span className="pdock-text" role="status" aria-live="polite">
+          <b>{dockState === 'busy' || dockState === 'first' ? <Loader size="xs" /> : dockState === 'stale' ? <span className="pv-dot" aria-hidden="true" /> : dockState === 'error' ? <Icon name="x" size={14} /> : <Icon name="check" size={14} />}{dockText[dockState][0]}</b>
+          <small>{dockText[dockState][1]}</small>
+        </span>
+      </button>
+      {dockState === 'stale' || dockState === 'error'
+        ? <button type="button" className="pdock-btn pri" onClick={() => { openPreview(); updatePreview(dockState === 'error' ? 'retry' : 'dock') }}>{dockState === 'error' ? 'Try again' : 'Compile'}</button>
+        : <button type="button" className="pdock-btn" onClick={openPreview}>Preview <Icon name="chevronRight" size={15} /></button>}
+    </div>
+  ) : null
   const preview = (style?: React.CSSProperties) => showPdf || waiting
     ? (
       <>
@@ -609,13 +641,18 @@ export default function Writer() {
             <div key={tab} style={{ animation: 'tabIn .45s var(--ease) both' }}>{sectionBody()}</div>
           </div>
           <div className="preview-col">
-            {preview()}
+            {!isPhone && preview()}
           </div>
         </div>
       ) : (
         <div className="finish" style={{ animation: 'tabIn .45s var(--ease) both' }}>
-          <div>
-            <div className="ftool">
+          <div className="fmain">
+            <button type="button" className="fdesign" onClick={() => setDesignOpen((o) => !o)} aria-expanded={designOpen} aria-controls="ftool">
+              <span className="fsw" style={{ background: `#${cur.options.accent}` }} aria-hidden="true" />
+              <span className="fdesign-sum">{cur.options.paper === 'a4' ? 'A4' : 'US Letter'} · {cur.options.fontSize}pt · Bold metrics {cur.options.boldMetrics ? 'on' : 'off'}</span>
+              <span className="fdesign-go">Design <Icon name="chevronRight" size={14} /></span>
+            </button>
+            <div className={`ftool ${designOpen ? 'open' : ''}`} id="ftool">
               <div className="seg" role="group" aria-label="Paper"><button aria-pressed={cur.options.paper === 'letter'} onClick={() => setOpt({ paper: 'letter' })}>US Letter</button><button aria-pressed={cur.options.paper === 'a4'} onClick={() => setOpt({ paper: 'a4' })}>A4</button></div>
               <div className="seg" role="group" aria-label="Font size"><button aria-pressed={cur.options.fontSize === 10} onClick={() => setOpt({ fontSize: 10 })}>10pt</button><button aria-pressed={cur.options.fontSize === 11} onClick={() => setOpt({ fontSize: 11 })}>11pt</button></div>
               {meta.accentChoices.length > 1 && <div className="row" style={{ gap: 8 }} role="group" aria-label="Accent colour">{meta.accentChoices.map((c) => <button key={c} className="swatch" style={{ background: `#${c}` }} aria-label={`Accent #${c}`} aria-pressed={cur.options.accent === c} onClick={() => setOpt({ accent: c })} />)}</div>}
@@ -638,6 +675,14 @@ export default function Writer() {
         </div>
       )}
 
+      {dock}
+      {isPhone && tab === 'finish' && (
+        <div className="pfoot">
+          {pvState === 'stale' || pvState === 'error'
+            ? <button className="btn lg block" onClick={() => updatePreview(pvState === 'error' ? 'retry' : 'footer')}>{pvState === 'error' ? 'Try again' : 'Compile'}</button>
+            : <button className="btn lg block" onClick={() => void downloadPdf()} disabled={compiling || pdfBusy}>{compiling ? <><Loader size="xs" tone="current" /> Compiling…</> : pdfBusy ? <><Loader size="xs" tone="current" /> Preparing…</> : <><Icon name="download" size={17} /> Download PDF</>}</button>}
+        </div>
+      )}
       {tab !== 'finish' && (
         <button className="btn lg" style={{ position: 'fixed', right: 16, bottom: 'calc(5.2rem + var(--safe-b))', zIndex: 25 }} id="mobile-toggle" aria-label={mobileView ? 'Back to editing' : 'Preview resume'} onClick={() => setMobileView((v) => !v)}>
           <Icon name={mobileView ? 'edit' : 'eye'} size={18} /> <span className="bl-fab">{mobileView ? 'Edit' : 'Preview'}</span>

@@ -115,7 +115,8 @@ export function Fabricator({ ready, aspect, onDone }: { ready: boolean; aspect: 
       const dt = Math.min(0.05, (now - last) / 1000); last = now
       const e = (now - t0) / 1000, cx = R.x + R.w / 2, cy = R.y + Math.min(R.h, H) / 2
 
-      if (mode === 'busy' && readyRef.current) {
+      // swirl for at least 1.4 s, even when the PDF is already there (the phone opens the preview after it is built)
+      if (mode === 'busy' && readyRef.current && now - t0 > 1400) {
         if (!readyAt) readyAt = now
         const page = el.parentElement?.querySelector<HTMLCanvasElement>('canvas.pdf-page')
         const pts = page && !reduce ? inkPoints(page, el, N) : null

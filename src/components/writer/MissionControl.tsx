@@ -67,10 +67,17 @@ export function MissionControl({ active, glyphs, pageWidthPt, children }: { acti
   useEffect(() => {
     if (active) {
       window.clearTimeout(end.current)
-      if (rig.current) {
-        try { const r = lineBoxes(rig.current, pageWidthPt); setBoxes(r.boxes); setScan(r.scan) } catch { setBoxes([]); setScan(null) }
+      // The PDF may still be drawing (the phone opens this screen and compiles in the same tap): look again until it is there.
+      let tries = 0, retry = 0
+      const measure = () => {
+        if (!rig.current || now.current !== 'busy') return
+        let found = false
+        try { const r = lineBoxes(rig.current, pageWidthPt); setBoxes(r.boxes); setScan(r.scan); found = !!r.scan } catch { setBoxes([]); setScan(null) }
+        if (!found && ++tries < 12) retry = window.setTimeout(measure, 150)
       }
       t0.current = performance.now(); setT(0); go('busy')
+      measure()
+      return () => window.clearTimeout(retry)
     } else if (now.current === 'busy') {
       go('done')
       end.current = window.setTimeout(() => go('off'), 1300)

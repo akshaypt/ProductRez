@@ -152,3 +152,57 @@
 @keyframes pv-ping { 0% { box-shadow: 0 0 0 0 rgba(252, 128, 25, 0.55); } 80%, 100% { box-shadow: 0 0 0 7px rgba(252, 128, 25, 0); } }
 @keyframes pv-flash { from { opacity: 0.2; transform: translateY(3px); } }
 @media (prefers-reduced-motion: reduce) { .pv-dot, .pv-head.just .pv-status { animation: none; } .pv-btn svg { transition: none; } }
+
+/* ---------- Phone flow: preview dock while editing, PDF-first preview screen ---------- */
+.pdock, .pfoot, .fdesign { display: none; }
+@media (max-width: 640px) {
+  /* Editing: the dock replaces the Preview row and the full-width Download button */
+  .writer-page .wfinish-row, .writer-page .writer-bar .btn-dl { display: none; }
+  .writer-page .edit-col { padding-bottom: 150px; }
+  .pdock { position: fixed; left: 10px; right: 10px; bottom: calc(4.6rem + var(--safe-b, 0px)); z-index: 26; display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 18px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s; animation: pdock-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  .pdock.is-stale, .pdock.is-error { border-color: color-mix(in srgb, #fc8019 55%, var(--border)); box-shadow: 0 0 0 3px color-mix(in srgb, #fc8019 12%, transparent), 0 12px 30px rgba(0, 0, 0, 0.35); }
+  .pdock-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .pdock-thumb { position: relative; flex: none; width: 36px; height: 47px; border-radius: 4px; background: #fff; overflow: hidden; padding: 5px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+  .pdock-thumb u { display: block; height: 2px; border-radius: 2px; background: #bdbdbd; margin-bottom: 3px; }
+  .pdock-thumb u:first-child { width: 60%; height: 3px; background: #fc8019; }
+  .pdock-thumb u:nth-child(2) { width: 85%; } .pdock-thumb u:nth-child(3) { width: 92%; } .pdock-thumb u:nth-child(4) { width: 70%; } .pdock-thumb u:nth-child(5) { width: 88%; } .pdock-thumb u:nth-child(6) { width: 55%; }
+  .pdock-scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #fc8019; box-shadow: 0 0 6px 1px rgba(252, 128, 25, 0.8); opacity: 0; }
+  .pdock.is-busy .pdock-scan { opacity: 1; animation: pdock-scan 1.1s cubic-bezier(0.55, 0, 0.45, 1) infinite; }
+  .pdock.is-first .pdock-thumb { background: radial-gradient(circle at 50% 55%, #1b1f2a, #08090d); }
+  .pdock-core { position: absolute; left: 50%; top: 55%; width: 26px; height: 9px; margin: -4.5px 0 0 -13px; border-radius: 50%;
+    background: radial-gradient(closest-side, #ffe8cd, #fc8019 45%, transparent); animation: pdock-core 1.2s ease-in-out infinite; }
+  .pdock.just .pdock-thumb { animation: pdock-pop 0.6s ease; }
+  .pdock-text { min-width: 0; display: grid; line-height: 1.25; }
+  .pdock-text b { display: flex; align-items: center; gap: 7px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+  .pdock-text small { font-size: 0.78rem; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pdock.is-fresh .pdock-text b svg { color: var(--green); }
+  .pdock.is-error .pdock-text b { color: var(--red); }
+  .pdock-btn { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; cursor: pointer;
+    font: inherit; font-weight: 600; font-size: 0.9rem; background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
+  .pdock-btn.pri { background: linear-gradient(180deg, #ff9233, #e26d0b); color: #fff; }
+
+  /* PDF screen: status, then the PDF, then the design summary; one big action at thumb height */
+  .writer-page .finish { padding-bottom: 96px; }
+  .fmain { display: flex; flex-direction: column; }
+  .fmain > .pv-head { order: 0; }
+  .fmain > .pdf-wrap, .fmain > .paper-wrap { order: 1; margin-top: 0 !important; }
+  .fmain > .fdesign { order: 2; }
+  .fmain > .ftool { order: 3; display: none; margin-top: 8px; }
+  .fmain > .ftool.open { display: flex; }
+  .fdesign { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-2); font: inherit; font-size: 0.88rem; text-align: left; cursor: pointer; }
+  .fsw { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .fdesign-sum { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fdesign-go { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; color: var(--text); }
+  .fdesign[aria-expanded='true'] .fdesign-go svg { transform: rotate(90deg); }
+  .pfoot { display: block; position: fixed; left: 0; right: 0; bottom: calc(4.4rem + var(--safe-b, 0px)); z-index: 26; padding: 10px 12px 10px;
+    background: linear-gradient(transparent, var(--bg) 35%); }
+  .pfoot .btn { width: 100%; justify-content: center; min-height: 52px; }
+}
+@keyframes pdock-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes pdock-scan { from { top: 0; } to { top: 100%; } }
+@keyframes pdock-core { 50% { transform: scale(1.25) rotate(8deg); opacity: 0.8; } }
+@keyframes pdock-pop { 30% { transform: scale(1.12); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 60%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .pdock-scan, .pdock-core, .pdock, .pdock.just .pdock-thumb { animation: none !important; } }
