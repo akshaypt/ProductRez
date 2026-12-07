@@ -4,6 +4,7 @@ import { NavLink, Navigate, Outlet, Link, useLocation } from 'react-router-dom'
 import { useApp } from '../state/app'
 import { Icon } from './Icon'
 import { NavIcon, type NavIconName } from './NavIcon'
+import { ProBadge } from './ProBadge'
 import { LogoMark, Wordmark } from './Logo'
 import { AuthModal } from './AuthModal'
 import { InstallPrompt } from './InstallPrompt'
@@ -79,7 +80,7 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
   const isPublic = loc.pathname.startsWith('/learn')
   const signedOutGate = ready && !user && !isPublic
   const visitor = !user && (ready || !hasStoredSession())
-  const planLabel = ent.active ? (ent.plan === 'lifetime' ? 'Lifetime' : `Pro until ${formatDate(ent.expiresAt)}`) : 'Free plan'
+  const planLabel = ent.active ? (ent.plan === 'lifetime' ? 'Lifetime access' : `Until ${formatDate(ent.expiresAt)}`) : 'Free plan'
   if (signedOutGate) return <Navigate to="/" replace />
   // Visitors get the library in the marketing site's frame; signing in swaps to the app frame on the same URL.
   if (isPublic && visitor) return <Suspense fallback={null}><LibraryPublic /></Suspense>
@@ -120,8 +121,8 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
           )}
           {user ? (
             <NavLink to="/account" className={({ isActive }) => 'side-me' + (isActive ? ' on' : '')}>
-              <span className="side-av" aria-hidden="true">{initials(user.email)}</span>
-              <span className="side-who side-txt"><b>Account</b><small>{api?.mode === 'demo' ? 'Demo mode' : planLabel}</small></span>
+              <span className={`side-av${ent.active ? ' is-pro' : ''}`} aria-hidden="true">{initials(user.email)}</span>
+              <span className="side-who side-txt"><b>Account{ent.active && <ProBadge />}</b><small>{api?.mode === 'demo' ? 'Demo mode' : planLabel}</small></span>
               <span className="tip">Account</span>
             </NavLink>
           ) : (
@@ -133,7 +134,7 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
             <Link to="/score" className="topbar-logo" aria-label="ProductRez home"><LogoMark size={28} /><Wordmark size={24} /></Link>
             <div className="topbar-end">
               {user && <Notifications />}
-              {user ? (!ent.active ? <Link to="/pricing" className="topbar-up"><NavIcon name="upgrade" size={15} weight="fill" />Upgrade</Link> : <span className="topbar-pro">Pro</span>) : <button className="btn sm" onClick={() => openAuth()}>Sign in</button>}
+              {user ? (!ent.active ? <Link to="/pricing" className="topbar-up"><NavIcon name="upgrade" size={15} weight="fill" />Upgrade</Link> : <Link to="/account" className="topbar-pro" aria-label="Your Pro plan"><ProBadge size="md" /></Link>) : <button className="btn sm" onClick={() => openAuth()}>Sign in</button>}
             </div>
           </header>
           {/* The bell sits on the page title row, level with the logo, inside the same column as the page. */}

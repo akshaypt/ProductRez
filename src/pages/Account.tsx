@@ -7,6 +7,7 @@ import { useApp } from '../state/app'
 import { AuthPrompt } from '../components/Paywall'
 import { installSteps, useInstall } from '../components/InstallPrompt'
 import { planName } from '../data/plans'
+import { ProBadge } from '../components/ProBadge'
 import { formatMoney } from '../lib/pricing'
 import { LEVELS } from '../lib/g/data'
 import '../styles/account.css'
@@ -40,7 +41,7 @@ export default function Account() {
           <h2 id="set-plan">Your plan</h2>
           <div className="set-card">
             {ent.active ? (
-              <Row title={<>{planName(ent.plan)} <span className="chip good">Active</span></>}
+              <Row title={<span className="set-pro"><ProBadge size="md" />{planName(ent.plan)}</span>}
                 desc={<>{bought ? `${pay ? 'Bought' : 'Started'} ${formatDate(bought)}` : 'Active'}{money && ` · ${money}`} · {lifetime ? 'never expires' : <>until {formatDate(ent.expiresAt)}{left !== null && ` (${left} ${left === 1 ? 'day' : 'days'} left)`}</>}</>}>
                 {!lifetime && <Link className="btn ghost" to="/pricing">Extend plan</Link>}
               </Row>

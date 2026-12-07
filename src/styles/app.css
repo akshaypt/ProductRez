@@ -208,7 +208,7 @@ button { font: inherit; color: inherit; }
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 56px; padding: 0 12px; position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: saturate(1.6) blur(16px); border-bottom: 1px solid var(--border); }
   .topbar-logo { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; }
   .topbar-up { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: 999px; background: var(--orange-soft); color: var(--orange-text); font-size: 0.82rem; font-weight: 600; text-decoration: none; }
-  .topbar-pro { justify-self: end; font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface-3); color: var(--text-2); min-width: 44px; text-align: center; }
+  .topbar-pro { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; text-decoration: none; }
   /* Tab bar: icon in a pill that lights up for the current tab (Material 3, iOS 18). */
   .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 6px 4px calc(6px + var(--safe-b)); background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: saturate(1.6) blur(20px); border-top: 1px solid var(--border); }
   .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; text-decoration: none; color: var(--text-3); -webkit-tap-highlight-color: transparent; }

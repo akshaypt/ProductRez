@@ -24,7 +24,7 @@ ok(await p.locator('.install-steps li').count()>=2,n+': without a one-click prom
 await p.goto(B+'/pricing');await p.waitForTimeout(800);await p.getByRole('button',{name:/Get lifetime access/}).click();await p.waitForTimeout(2300)
 await p.goto(B+'/account');await p.waitForTimeout(1500)
 txt=await p.locator('section[aria-labelledby=set-plan]').innerText()
-ok(/Lifetime/.test(txt)&&/Active/.test(txt),n+': the current plan is named (Lifetime) and marked active')
+ok(/Lifetime/.test(txt)&&/PRO/.test(txt),n+': the current plan is named (Lifetime) and carries the Pro badge')
 ok(/(Bought|Started) .*\d{4}/.test(txt),n+': it shows when the plan was bought')
 ok(/never expires/i.test(txt),n+': lifetime says it never expires')
 ok(/₹999|\$\d/.test(txt),n+': it shows what was paid')
