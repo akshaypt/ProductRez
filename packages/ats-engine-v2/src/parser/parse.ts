@@ -33,6 +33,15 @@ export function normalizeText(raw: string): string {
     .trim()
 }
 
+/** The name a resume's "extra" heading gets in the Writer: Certifications and Achievements are standard; others keep their own. */
+export function extraTitle(heading: string): string {
+  const h = heading.replace(/[:：]\s*$/, '').trim()
+  if (/certif|licen[cs]e|courses?\b|training/i.test(h)) return 'Certifications'
+  if (/award|honou?r|achiev|accomplish|recognition/i.test(h)) return 'Achievements'
+  const t = h.toLowerCase()
+  return t.charAt(0).toUpperCase() + t.slice(1)
+}
+
 function sectionOf(line: string): keyof typeof SECTION_ALIASES | null {
   const t = line.replace(/[:：]\s*$/, '').replace(/\s+/g, ' ').trim()
   if (!t || t.length > 48) return null
@@ -227,6 +236,8 @@ export function parseResume(rawText: string, now = new Date()): ParseResult {
   const sectionsFound: string[] = []
   let current: keyof typeof SECTION_ALIASES | 'head' = 'head'
   const buckets: Record<string, { text: string; bullet: boolean }[]> = {}
+  // Lines under "extra" headings, kept per heading so Certifications and Achievements stay their own sections
+  const extraGroups: { title: string; lines: string[] }[] = []
   for (let i = firstSection; i < lines.length; i++) {
     const l = lines[i]
     if (!l.bullet && LINKS_HEADING.test(flat(l.text).replace(/[:：]\s*$/, ''))) {
@@ -242,9 +253,18 @@ export function parseResume(rawText: string, now = new Date()): ParseResult {
       if (!sectionsFound.includes(key)) sectionsFound.push(key)
       buckets[key] ??= []
       if (inline) buckets[key].push({ ...l, text: inline.rest })
+      if (key === 'extras' && s) {
+        const title = extraTitle(flat(l.text))
+        if (!extraGroups.some((g) => g.title === title)) extraGroups.push({ title, lines: [] })
+      }
       continue
     }
     if (current !== 'head') (buckets[current] ??= []).push(l)
+    if (current === 'extras' && extraGroups.length) {
+      const t = flat(l.text)
+      const last = extraGroups[extraGroups.length - 1]
+      if (t) last.lines.push(t)
+    }
   }
 
   data.summary = (buckets.summary ?? []).map((l) => flat(l.text)).filter(Boolean).join(' ')
@@ -314,7 +334,9 @@ export function parseResume(rawText: string, now = new Date()): ParseResult {
   if (data.skills.length > 1 && data.skills.every((s) => s.label === 'Skills')) {
     data.skills = [{ id: id('s'), label: 'Skills', items: data.skills.map((s) => s.items).join(', ') }]
   }
-  if (buckets.extras?.length) {
+  if (extraGroups.some((g) => g.lines.length)) {
+    for (const g of extraGroups) if (g.lines.length) data.extras.push({ id: id('o'), title: g.title, items: g.lines })
+  } else if (buckets.extras?.length) {
     data.extras.push({ id: id('o'), title: 'Additional', items: buckets.extras.map((l) => flat(l.text)).filter(Boolean) })
   }
 

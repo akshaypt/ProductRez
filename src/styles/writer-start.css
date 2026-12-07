@@ -65,7 +65,10 @@
   main.main:has(.writer-page) { padding-top: 1rem; padding-bottom: 0; }
   .writer-page { height: calc(100dvh - 1rem); display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
   .writer-page .writer, .writer-page .finish { flex: 1; min-height: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
-  .writer-page .edit-col, .writer-page .preview-col, .writer-page .finish > div { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 8px; padding-bottom: 1.5rem; }
+  /* The scrollbar's room is always kept (scrollbar-gutter), so a scrollbar appearing never narrows the column. Without it a
+     column whose content sits right at the fold loops: the bar narrows it, text and the width-scaled PDF re-flow shorter,
+     the bar goes, it widens again — the whole panel shakes. */
+  .writer-page .edit-col, .writer-page .preview-col, .writer-page .finish > div { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-gutter: stable; padding-right: 8px; padding-bottom: 1.5rem; }
   .writer-page .preview-col { position: static; }
 }
 

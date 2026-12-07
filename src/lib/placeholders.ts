@@ -32,6 +32,7 @@ export function placeholderSpots(d: ResumeData): string[] {
   if (d.experience.some((x) => x.bullets.some(hasPlaceholder) || hasPlaceholder(`${x.title} ${x.company}`))) out.push('experience')
   if (d.projects.some((p) => p.bullets.some(hasPlaceholder))) out.push('projects')
   if (d.education.some((e) => hasPlaceholder(`${e.school} ${e.degree} ${e.details}`))) out.push('education')
-  if (d.skills.some((s) => hasPlaceholder(s.items)) || d.extras.some((e) => e.items.some(hasPlaceholder))) out.push('skills')
+  if (d.skills.some((s) => hasPlaceholder(s.items))) out.push('skills')
+  for (const e of d.extras) if (e.items.some(hasPlaceholder)) out.push((e.title || 'other sections').toLowerCase())
   return out
 }

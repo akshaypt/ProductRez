@@ -11,7 +11,7 @@ export const SECTION_ALIASES: Record<string, RegExp> = {
   skills:
     /^((technical|core|key|relevant)\s+)?(skills?|competenc(y|ies)|tools?(\s+(&|and)\s+technologies)?|technologies|skills\s*(&|and)\s*tools?|expertise)$/i,
   extras:
-    /^(certifications?|licenses?|awards?(\s+(&|and)\s+honou?rs)?|honou?rs|achievements?|publications?|volunteer(ing)?(\s+experience)?|activities|extracurriculars?|interests|languages|speaking|patents?|courses?|community)$/i,
+    /^((key|notable|selected|professional|other)\s+)?(certifications?|licen[cs]es?(\s+(&|and)\s+certifications?)?|certifications?\s+(&|and)\s+(licen[cs]es?|courses?|trainings?)|awards?(\s+(&|and)\s+(honou?rs|achievements?|recognitions?))?|honou?rs(\s+(&|and)\s+awards?)?|achievements?(\s+(&|and)\s+awards?)?|accomplishments?|recognitions?|publications?|volunteer(ing)?(\s+experience)?|activities|extracurriculars?|interests|languages|speaking|patents?|courses?|trainings?|community)$/i,
 }
 
 export const STOPWORDS = new Set(

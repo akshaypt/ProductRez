@@ -9,9 +9,29 @@ export function PdfView({ bytes, label = 'Compiled resume' }: { bytes: Uint8Arra
   useEffect(() => {
     const el = box.current
     if (!el) return
-    const ro = new ResizeObserver(() => setWidth(Math.floor(el.clientWidth)))
+    // The PDF's height follows its width, so a scrollbar that appears because of it can narrow it again: a loop that makes
+    // the panel shake. A width that flips back to the one before within a moment is that loop, so it settles on the narrower.
+    const seen: { w: number; t: number }[] = []
+    let locked: number | null = null
+    const measure = () => {
+      const w = Math.floor(el.clientWidth)
+      const now = performance.now()
+      // Settled after a flip: ignore the scrollbar-sized wobble, follow only a real resize.
+      if (locked !== null && Math.abs(w - locked) <= 24) return
+      locked = null
+      const prev = seen[seen.length - 2]
+      if (prev && prev.w === w && now - prev.t < 600) {
+        locked = Math.min(w, seen[seen.length - 1].w)
+        setWidth(locked)
+        return
+      }
+      seen.push({ w, t: now })
+      if (seen.length > 3) seen.shift()
+      setWidth(w)
+    }
+    const ro = new ResizeObserver(measure)
     ro.observe(el)
-    setWidth(Math.floor(el.clientWidth))
+    measure()
     return () => ro.disconnect()
   }, [])
 

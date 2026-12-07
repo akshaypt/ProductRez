@@ -100,13 +100,33 @@ const F = ({ label, value, onChange, placeholder, type = 'text' }: { label: stri
   <div className="field"><label>{label}</label><input className="input" type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} /></div>
 )
 
-type Tab = 'contact' | 'summary' | 'experience' | 'projects' | 'education' | 'skills' | 'finish'
+type Tab = 'contact' | 'summary' | 'experience' | 'projects' | 'education' | 'skills' | 'certifications' | 'achievements' | 'finish'
+const STD_EXTRA = /^(certifications|achievements)$/i
 const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent)
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'contact', label: 'Contact' }, { id: 'summary', label: 'Summary' }, { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' }, { id: 'education', label: 'Education' }, { id: 'skills', label: 'Skills' },
+  { id: 'certifications', label: 'Certifications' }, { id: 'achievements', label: 'Achievements' },
 ]
+
+/** One line per entry, with add and remove: Certifications, Achievements and any other extra section a resume brings. */
+function LineList({ items, onChange, placeholder, addLabel, multiline }: { items: string[]; onChange: (v: string[]) => void; placeholder: string; addLabel: string; multiline?: boolean }) {
+  const rows = items.length ? items : ['']
+  return (
+    <div className="stack" style={{ gap: 8 }}>
+      {rows.map((it, i) => (
+        <div className="row" key={i} style={{ flexWrap: 'nowrap', alignItems: 'flex-start', gap: 6 }}>
+          {multiline
+            ? <textarea className="textarea" rows={2} style={{ minHeight: 52 }} value={it} placeholder={i === 0 ? placeholder : undefined} aria-label={`${addLabel.replace(/^Add /, '')} ${i + 1}`} onChange={(e) => onChange(rows.map((x, j) => (j === i ? e.target.value : x)))} />
+            : <input className="input" value={it} placeholder={i === 0 ? placeholder : undefined} aria-label={`${addLabel.replace(/^Add /, '')} ${i + 1}`} onChange={(e) => onChange(rows.map((x, j) => (j === i ? e.target.value : x)))} />}
+          <button className="btn sm ghost" style={{ minHeight: 38 }} onClick={() => onChange(rows.filter((_, j) => j !== i))} aria-label={`Remove ${addLabel.replace(/^Add /, '').toLowerCase()} ${i + 1}`} disabled={rows.length === 1 && !rows[0]}><Icon name="trash" size={14} /></button>
+        </div>
+      ))}
+      <button className="btn ghost" style={{ justifySelf: 'start' }} onClick={() => onChange([...rows, ''])}><Icon name="plus" size={16} /> {addLabel}</button>
+    </div>
+  )
+}
 const STYLE_OF: Record<string, string> = { ledger: 'Classic', ink: 'Classic', northstar: 'Classic', signature: 'Classic', roadmap: 'Modern', launchpad: 'Modern', sprint: 'Compact' }
 
 function TemplateModal({ open, onClose, data, current, onPick, stage }: { open: boolean; onClose: () => void; data: ResumeData; current: string; onPick: (id: string) => void; stage: string }) {
@@ -218,6 +238,18 @@ export default function Writer() {
     })
   }, [])
   const data = (fn: (d: ResumeData) => void) => patch((r) => { const d = structuredClone(r.data); fn(d); return { ...r, data: d } })
+  // Certifications and Achievements live in the resume's extra sections, matched by title.
+  const extra = (title: string) => cur?.data.extras.find((x) => x.title.toLowerCase() === title.toLowerCase())?.items ?? []
+  const setExtra = (title: string, items: string[]) => data((d) => {
+    let g = d.extras.find((x) => x.title.toLowerCase() === title.toLowerCase())
+    if (!g) {
+      g = { id: uid(), title, items: [] }
+      // Certifications print before Achievements, both before other extra sections
+      const at = title === 'Certifications' ? 0 : d.extras.findIndex((x) => !STD_EXTRA.test(x.title))
+      d.extras.splice(at < 0 ? d.extras.length : at, 0, g)
+    }
+    g.items = items
+  })
 
   // Autosave (see lib/autosave): every change is kept on this device at once; the account copy is sent when the person
   // pauses, at most every 20 seconds while they keep typing, and right away when the tab is hidden or the resume changes.
@@ -613,6 +645,29 @@ export default function Writer() {
               ))}
               <button className="btn ghost" style={{ justifySelf: 'start' }} onClick={() => { track('writer_section_added', { section: 'skills' }); data((d) => d.skills.push({ id: uid(), label: '', items: '' })) }}><Icon name="plus" size={16} /> Add group</button>
             </div>
+          </div>
+        )
+      case 'certifications':
+        return (
+          <div className="wcard"><h3 className="wh">Certifications</h3><p className="muted wsub">One per line: name, issuer, year. Only ones a recruiter for this role would value.</p>
+            <LineList items={extra('Certifications')} onChange={(v) => setExtra('Certifications', v)} placeholder="Certified Scrum Product Owner (CSPO), Scrum Alliance, 2023" addLabel="Add certification" multiline />
+          </div>
+        )
+      case 'achievements':
+        return (
+          <div className="stack">
+            <div className="wcard"><h3 className="wh">Achievements</h3><p className="muted wsub">Awards and recognition, one per line, with who gave it and when.</p>
+              <LineList items={extra('Achievements')} onChange={(v) => setExtra('Achievements', v)} placeholder="CEO Award for Product Excellence, Acme, 2024" addLabel="Add achievement" multiline />
+            </div>
+            {cur.data.extras.filter((x) => !STD_EXTRA.test(x.title)).map((x) => (
+              <div className="wcard" key={x.id}>
+                <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                  <h3 className="wh" style={{ margin: 0 }}>{x.title || 'Other'}</h3>
+                  <button className="btn sm ghost" onClick={() => data((d) => { d.extras = d.extras.filter((e) => e.id !== x.id) })}><Icon name="trash" size={14} /> Remove section</button>
+                </div>
+                <LineList items={x.items} onChange={(v) => data((d) => { const g = d.extras.find((e) => e.id === x.id); if (g) g.items = v })} placeholder="" addLabel="Add line" />
+              </div>
+            ))}
           </div>
         )
       default:
