@@ -464,7 +464,7 @@ button { font: inherit; color: inherit; }
 .lock-ico { width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); display: grid; place-items: center; color: var(--text); }
 .otp { letter-spacing: 0.5em; text-align: center; font: 500 1.5rem var(--font-mono); }
 .skeleton { background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2)); background-size: 200% 100%; animation: shimmer 1.3s infinite; border-radius: 10px; } @keyframes shimmer { to { background-position: -200% 0; } }
-.install { position: fixed; z-index: 90; left: 1rem; right: 1rem; bottom: calc(5.4rem + var(--safe-b)); max-width: 420px; margin-left: auto; display: flex; gap: 0.8rem; align-items: center; padding: 0.8rem 1rem; box-shadow: var(--sh-pop); } @media (min-width: 901px) { .install { bottom: 1.2rem; right: 1.2rem; left: auto; } }
+.card.install { position: fixed; z-index: 90; left: 1rem; right: 1rem; bottom: calc(5.4rem + var(--safe-b)); max-width: 420px; margin-left: auto; display: flex; gap: 0.8rem; align-items: center; padding: 0.8rem 1rem; box-shadow: var(--sh-pop); } @media (min-width: 901px) { .card.install { bottom: 1.2rem; right: 1.2rem; left: auto; } }
 .offline { background: var(--ink); color: var(--ink-fg); text-align: center; font-size: 0.82rem; padding: 0.35rem; font-weight: 550; }
 .confetti { display: none; }
 .onboard-opt { text-align: left; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 0.75rem 1rem; cursor: pointer; display: grid; gap: 2px; font: inherit; transition: all 0.15s; }

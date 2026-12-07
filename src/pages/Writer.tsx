@@ -16,7 +16,8 @@ import { emptyResume, placeholderCount, sampleResume, withIds } from '../lib/res
 import { useLatexCompile } from '../lib/useLatexCompile'
 import { autoTitle, displayTitle } from '../lib/resumeTitle'
 import { PdfView } from '../components/PdfView'
-import { Typesetting } from '../components/writer/Typesetting'
+import { Fabricator } from '../components/writer/Fabricator'
+import { MissionControl } from '../components/writer/MissionControl'
 import { StartScreen, type StartKind } from '../components/writer/StartScreen'
 import { FileMenu } from '../components/writer/FileMenu'
 import { recommendedFor } from '../components/writer/TemplateGallery'
@@ -270,7 +271,13 @@ export default function Writer() {
   const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting, cur?.id ?? null)
   // A design change (template, paper, size, colour) is itself a request to see the result: compile once its new source is ready.
   const compileNext = useRef(false)
+  const [fabFor, setFabFor] = useState<string | null>(null)
   const { compile: compileNow, stale, compiling } = compiled
+  // First load: the Fabricator plays from the moment a resume waits for its first PDF until that PDF has landed.
+  const firstWait = !compiled.unavailable && !compiled.good && compiled.status !== 'error'
+  const curId = cur?.id ?? null
+  useEffect(() => { if (firstWait && curId) setFabFor(curId) }, [firstWait, curId])
+  const glyphs = useMemo(() => (cur ? buildPlainText(cur.data).replace(/\s/g, '').length : 0), [cur])
   useEffect(() => { if (compileNext.current) { compileNext.current = false; void compileNow() } }, [generated, compileNow])
   const updatePreview = useCallback((how: string) => {
     if (compiling) return
@@ -392,6 +399,8 @@ export default function Writer() {
   const waiting = !compiled.unavailable && !compiled.good && compiled.status !== 'error'
   // While a compile runs, the last PDF stays readable but dims, and the bar above it says what is happening.
   const dim = compiling && !!compiled.good
+  // First load plays the Fabricator until this resume's first PDF has landed.
+  const fab = !!cur && fabFor === cur.id && (waiting || showPdf)
   const failed = compiled.status === 'error' && !stale && !!compiled.good
   // One header above the PDF, always in the same place: where the preview stands on the left, the way to update it on the right.
   const pvState = compiling ? 'busy' : stale ? 'stale' : failed ? 'error' : 'fresh'
@@ -410,18 +419,20 @@ export default function Writer() {
       </button>
     </div>
   )
-  const preview = (style?: React.CSSProperties) => showPdf
+  const pdf = compiled.good?.pdf
+  const preview = (style?: React.CSSProperties) => showPdf || waiting
     ? (
       <>
         {bar}
-        <div className={`paper-wrap pdf-wrap ${dim ? 'is-updating' : ''}`} style={style} data-testid="pdf-preview" aria-busy={dim}>
-          <PdfView bytes={compiled.good!.pdf!} label={`${displayTitle(cur)} preview`} />
-          {dim && <Typesetting over />}
+        <div className={`paper-wrap pdf-wrap ${dim ? 'is-updating' : ''} ${fab ? 'is-fab' : ''}`} style={style} data-testid={showPdf ? 'pdf-preview' : undefined} aria-busy={dim || waiting}>
+          <MissionControl active={dim && !fab} glyphs={glyphs} pageWidthPt={cur.options.paper === 'a4' ? 595 : 612}>
+            {pdf && <PdfView bytes={pdf} label={`${displayTitle(cur)} preview`} />}
+          </MissionControl>
+          {fab && <Fabricator ready={showPdf} aspect={cur.options.paper === 'a4' ? 210 / 297 : 8.5 / 11} onDone={() => setFabFor(null)} />}
+          {waiting && <span className="pl-sr" role="status">Preparing your preview</span>}
         </div>
       </>
     )
-    : waiting
-    ? <div className="paper-wrap pdf-wrap" style={style} aria-busy="true"><Typesetting /><span className="pl-sr" role="status">Preparing your preview</span></div>
     : <div className="paper-wrap" style={style}>
         <ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} />
         {compiled.status === 'error' && <div className="pdf-note" role="status" data-testid="pdf-fallback">The PDF preview is unavailable right now. This is a close approximation.</div>}
