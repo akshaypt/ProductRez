@@ -41,6 +41,7 @@ export function createSupabaseApi(): Api {
       if (code === 'ai_busy' || code === 'ai_error' || code === 'ai_parse') throw new ApiError('unknown', 'The AI coach couldn’t answer just now. Try again in a moment.')
       if (code === 'ai_refused') throw new ApiError('unknown', 'The AI coach couldn’t rewrite this bullet. Try rephrasing it.')
       if (code === 'bullet_too_short') throw new ApiError('unknown', 'Write a rough bullet first, then rewrite it.')
+      if (code === 'summary_empty') throw new ApiError('unknown', 'Add a role or a rough summary first, then rewrite it.')
       if (code === 'free_score_used' || code === 'paywall' || code === 'ai_not_configured' || code === 'payments_not_configured' || code === 'unauthenticated'
         || code === 'geo_required' || code === 'price_changed' || code === 'already_lifetime') throw new ApiError(code)
       throw new ApiError('unknown', code ?? error.message)
@@ -235,8 +236,12 @@ export function createSupabaseApi(): Api {
       return res.tex
     },
     async rewriteBullet(bullet, role, level) {
-      const res = await invoke<{ options: string[] }>('rewrite-bullet', { bullet, role, level })
-      return res.options
+      const res = await invoke<{ text: string }>('rewrite-bullet', { kind: 'bullet', bullet, role, level })
+      return res.text
+    },
+    async rewriteSummary(text, context, level) {
+      const res = await invoke<{ text: string }>('rewrite-bullet', { kind: 'summary', text, context, level })
+      return res.text
     },
     async getPricing() {
       return await invoke<PricingFeed>('pricing', {})

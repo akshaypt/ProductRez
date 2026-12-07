@@ -166,7 +166,10 @@ export interface Api {
   exportLatex(data: ResumeData, template: string, options: BuildOpts): Promise<string>
   /** Compiles LaTeX to a real PDF on the compiler service. `unavailable` means no compiler is set up here. */
   compileLatex(source: string): Promise<CompileResult>
-  rewriteBullet(bullet: string, role: string, level: string): Promise<string[]>
+  /** One AI rewrite of a bullet. Numbers the person never gave come back as placeholders like [X%]. */
+  rewriteBullet(bullet: string, role: string, level: string): Promise<string>
+  /** One AI rewrite of the summary, grounded only in the resume's own facts. */
+  rewriteSummary(text: string, context: SummaryContext, level: string): Promise<string>
   /** Public price list and launch seats (see src/lib/pricing.ts). */
   getPricing(): Promise<PricingFeed>
   /**
@@ -181,4 +184,13 @@ export interface Api {
   confirmSession(sessionId: string): Promise<CheckoutStatus>
   /** Wakes the checkout function so the first click doesn't pay for its cold start. Never throws. */
   warmCheckout(): void
+}
+
+/** Facts from the resume the summary rewrite may use. `years` is worked out by the app from the role dates. */
+export interface SummaryContext {
+  headline: string
+  years: number | null
+  roles: string[]
+  highlights: string[]
+  skills: string
 }

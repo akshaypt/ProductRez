@@ -12,7 +12,7 @@ import { useFocusTrap } from '../lib/useFocusTrap'
 import { SemiGauge } from '../components/SemiGauge'
 import { AuthPrompt, LockCard } from '../components/Paywall'
 import { guessPaper, slug, store, uid } from '../lib/util'
-import { emptyResume, hasContent, placeholderCount, sampleResume, withIds } from '../lib/resume'
+import { emptyResume, hasContent, sampleResume, withIds } from '../lib/resume'
 import { useLatexCompile } from '../lib/useLatexCompile'
 import { createSaver, type Saver } from '../lib/autosave'
 import { autoTitle, displayTitle } from '../lib/resumeTitle'
@@ -25,9 +25,11 @@ import { ordered, recommendedFor } from '../components/writer/TemplateGallery'
 import '../styles/writer-start.css'
 import { track } from '../lib/analytics'
 import { PageLoader, Loader } from '../components/Loader'
+import { AiField } from '../components/writer/AiField'
+import { fillForScore, placeholderSpots } from '../lib/placeholders'
+import { summaryContext } from '../lib/summaryContext'
 
 const FLAGS: Record<string, string> = { 'no-metric': 'claims a result, add the number', 'no-baseline-delta': 'add a starting point', 'missing-guardrail': 'add a guardrail', 'activity-only': 'activity, not outcome', 'no-verb': 'start with a verb', 'weak-verb': 'weak opener', 'too-long': 'too long', 'too-short': 'too short', 'first-person': 'drop I/we', passive: 'passive', buzzword: 'buzzword' }
-const METRIC_CHIPS = ['[X%] lift', 'from [A] to [B]', 'for [N] users', 'in [N] weeks', 'saving $[X]']
 
 /** A new resume. The title stays empty, so it reads "Your Name – Resume" until the person types their own. */
 const newResume = (data: ResumeData, template = 'ledger'): StoredResume => ({
@@ -39,83 +41,42 @@ const newResume = (data: ResumeData, template = 'ledger'): StoredResume => ({
   updatedAt: new Date().toISOString(),
 })
 
-function Placeholders({ text }: { text: string }) {
-  return <>{text.split(/(\[[^\]]+\])/g).map((p, i) => (/^\[.*\]$/.test(p) ? <span key={i} className="ph">{p}</span> : p))}</>
-}
-
 function BulletEditor({ value, role, level, onChange, onRemove, onMove, first, last }: { value: string; role: string; level: string; onChange: (v: string) => void; onRemove: () => void; onMove: (d: -1 | 1) => void; first: boolean; last: boolean }) {
-  const { api, toast } = useApp()
-  const [coach, setCoach] = useState(false)
-  const [opts, setOpts] = useState<string[] | null>(null)
-  const [busy, setBusy] = useState(false)
-  const rev = useMemo(() => (value.trim().length > 3 ? reviewBulletV2(value, 'experience', role, 0, true) : null), [value, role])
-  const ref = useRef<HTMLTextAreaElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (el) {
-      el.style.height = 'auto'
-      el.style.height = `${el.scrollHeight + 2}px`
-    }
-  }, [value])
-
-  const rewrite = async () => {
-    if (!api || value.trim().length < 8) return toast('Write a rough bullet first, then rewrite it.', 'err')
-    setBusy(true)
-    const t0 = performance.now()
+  const { api } = useApp()
+  // Scored as it will read once its [blanks] hold real numbers, so a rewrite with [X%] shows its real strength.
+  const rev = useMemo(() => (value.trim().length > 3 ? reviewBulletV2(fillForScore(value), 'experience', role, 0, true) : null), [value, role])
+  const request = async () => {
+    if (!api) throw new Error('Rewrite failed. Try again.')
     try {
-      const out = await api.rewriteBullet(value, role, level)
-      setOpts(out)
-      track('writer_rewrite_requested', { ok: true, suggestions: out.length, duration_ms: Math.round(performance.now() - t0) })
+      return await api.rewriteBullet(value, role, level)
     } catch (e) {
-      track('writer_rewrite_requested', { ok: false, suggestions: 0, duration_ms: Math.round(performance.now() - t0) })
       if (e instanceof ApiError && e.code === 'ai_not_configured') {
         const { localRewrite } = await import('../lib/rewrite')
-        setOpts(localRewrite(value, role, level))
-        toast('AI rewrite isn’t enabled yet. Showing fill-in-the-blank scaffolds.')
-      } else toast(e instanceof Error ? e.message : 'Rewrite failed', 'err')
-    } finally {
-      setBusy(false)
+        return localRewrite(value, role, level)[0]
+      }
+      throw e
     }
   }
-
   return (
-    <div className="bullet-edit">
-      <div className="row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
-        <textarea ref={ref} className="textarea" rows={2} style={{ minHeight: 52 }} value={value} onChange={(e) => onChange(e.target.value)} aria-label="Bullet" />
+    <AiField
+      field="bullet"
+      label="Bullet"
+      value={value}
+      onChange={onChange}
+      request={request}
+      minLength={8}
+      side={
         <div style={{ display: 'grid', gap: 4 }}>
           <button className="btn sm ghost" style={{ minHeight: 28, padding: '0 8px' }} onClick={() => onMove(-1)} disabled={first} aria-label="Move up"><Icon name="up" size={14} /></button>
           <button className="btn sm ghost" style={{ minHeight: 28, padding: '0 8px' }} onClick={() => onMove(1)} disabled={last} aria-label="Move down"><Icon name="down" size={14} /></button>
         </div>
-      </div>
-      <div className="meta">
+      }
+      meta={<>
         {rev && <span className={`meter l${rev.impact}`} title={`Impact ${rev.impact}/3`}><i /><i /><i /></span>}
         {rev?.flags.slice(0, 3).map((f) => <span key={f} className="chip warn">{FLAGS[f]}</span>)}
-        <span style={{ flex: 1 }} />
-        <button className="btn sm ghost" onClick={() => { if (!coach) track('writer_bullet_coach_opened'); setCoach((c) => !c) }} aria-expanded={coach}><Icon name="edit" size={14} /> Coach</button>
-        <button className="btn sm ghost" onClick={onRemove} aria-label="Remove bullet"><Icon name="trash" size={14} /></button>
-      </div>
-      {coach && (
-        <div className="coach">
-          <b>Impact formula: Verb + what you owned + metric change + timeframe</b>
-          <div className="row" style={{ gap: 6 }}>
-            {METRIC_CHIPS.map((c) => (
-              <button key={c} className="chip btnish" onClick={() => { track('writer_skill_chip_added'); onChange(`${value.replace(/\s+$/, '')}${value.trim() ? ', ' : ''}${c}`) }}>+ {c}</button>
-            ))}
-          </div>
-          <div>
-            <button className="btn sm" onClick={rewrite} disabled={busy}><Icon name="edit" size={14} /> {busy ? <><Loader size="xs" tone="current" />Working…</> : 'Suggest rewrites'}</button>
-            <span className="faint" style={{ fontSize: '0.8rem', marginLeft: 8 }}>Never invents numbers. Fill the highlighted [blanks] yourself.</span>
-          </div>
-          {opts && (
-            <div style={{ display: 'grid', gap: 6 }}>
-              {opts.map((o, i) => (
-                <button key={i} className="opt" onClick={() => { track('writer_rewrite_applied', { position: i }); onChange(o); setOpts(null) }}><Placeholders text={o} /></button>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
+      </>}
+      extra={<button className="btn sm ghost" onClick={onRemove} aria-label="Remove bullet"><Icon name="trash" size={14} /></button>}
+    />
   )
 }
 
@@ -314,23 +275,31 @@ export default function Writer() {
   const openedBlank = useRef<{ id: string | null; blank: boolean }>({ id: null, blank: false })
   if (cur && openedBlank.current.id !== cur.id) openedBlank.current = { id: cur.id, blank: !hasContent(cur.data) }
   const startsBlank = !!cur && openedBlank.current.id === cur.id && openedBlank.current.blank
-  const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting && !blank && !startsBlank, cur?.id ?? null)
+  // [blanks] left by an AI rewrite hold numbers only the person knows: nothing compiles or downloads until they are filled.
+  const phSpots = useMemo(() => (cur ? placeholderSpots(cur.data) : []), [cur])
+  const hasPh = phSpots.length > 0
+  const compiled = useLatexCompile(api, generated, !!cur && !!user && ent.active && !starting && !blank && !startsBlank && !hasPh, cur?.id ?? null)
   // A design change (template, paper, size, colour) is itself a request to see the result: compile once its new source is ready.
   const compileNext = useRef(false)
   const [fabFor, setFabFor] = useState<string | null>(null)
   const { compile: compileNow, stale, compiling } = compiled
   // First load: the Fabricator plays from the moment a resume waits for its first PDF until that PDF has landed.
   // Has content, has never been compiled, and waits for the person to press Compile.
-  const readyFirst = startsBlank && !blank && !compiled.good && compiled.status === 'idle'
+  const readyFirst = (startsBlank || hasPh) && !blank && !compiled.good && compiled.status === 'idle'
   const firstWait = !blank && !readyFirst && !compiled.unavailable && !compiled.good && compiled.status !== 'error'
   useEffect(() => { if (firstWait && curId) setFabFor(curId) }, [firstWait, curId])
   const glyphs = useMemo(() => (cur ? buildPlainText(cur.data).replace(/\s/g, '').length : 0), [cur])
-  useEffect(() => { if (compileNext.current) { compileNext.current = false; void compileNow() } }, [generated, compileNow])
+  useEffect(() => { if (compileNext.current) { compileNext.current = false; if (!hasPh) void compileNow() } }, [generated, compileNow, hasPh])
+  const blanksError = useCallback(() => {
+    const where = phSpots.map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join(', ')
+    toast(`Real numbers not added yet. Replace the highlighted [blanks] in ${where} before you compile.`, 'err')
+  }, [phSpots, toast])
   const updatePreview = useCallback((how: string) => {
     if (compiling || blank) return
+    if (hasPh) return blanksError()
     track('writer_preview_updated', { how })
     void compileNow()
-  }, [compiling, compileNow, blank])
+  }, [compiling, compileNow, blank, hasPh, blanksError])
   // Ctrl/Cmd+Enter and Ctrl/Cmd+S update the preview, as in Overleaf. The draft itself saves on its own.
   useEffect(() => {
     if (!cur || starting) return
@@ -388,10 +357,10 @@ export default function Writer() {
 
   const meta = templateById(cur.template)
   const setOpt = (o: Partial<BuildOpts>) => { for (const [k, v] of Object.entries(o)) track('writer_option_changed', { option: k, value: String(v) }); compileNext.current = true; patch((r) => ({ ...r, options: { ...r.options, ...o } })) }
-  const ph = placeholderCount(cur.data)
   const guard = () => {
-    if (ph > 0 && !window.confirm(`${ph} [placeholder] ${ph > 1 ? 'blanks are' : 'blank is'} still in your resume. Export anyway?`)) return false
-    return true
+    if (!hasPh) return true
+    blanksError()
+    return false
   }
   const fname = slug(cur.data.basics.name || displayTitle(cur))
 
@@ -557,7 +526,24 @@ export default function Writer() {
       case 'summary':
         return (
           <div className="wcard"><h3 className="wh">Summary</h3><p className="muted wsub">Optional. Two lines: who you are, your best proof point, what you want next.</p>
-            <textarea className="textarea" rows={5} value={cur.data.summary} onChange={(e) => data((d) => (d.summary = e.target.value))} />
+            <AiField
+              field="summary"
+              label="Summary"
+              rows={5}
+              minLength={0}
+              value={cur.data.summary}
+              onChange={(v) => data((d) => (d.summary = v))}
+              request={async () => {
+                const ctx = summaryContext(cur.data)
+                if (!cur.data.summary.trim() && !ctx.headline && !ctx.roles.length) throw new Error('Add a role or a rough summary first, then rewrite it.')
+                try {
+                  return await api!.rewriteSummary(cur.data.summary, ctx, level)
+                } catch (e) {
+                  if (e instanceof ApiError && e.code === 'ai_not_configured') return (await import('../lib/rewrite')).localSummary(cur.data.summary, ctx)
+                  throw e
+                }
+              }}
+            />
           </div>
         )
       case 'experience':

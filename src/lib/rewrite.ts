@@ -1,4 +1,5 @@
 import { isWeakOpening } from '@scoring'
+import type { SummaryContext } from './types'
 
 const WEAK_TO_STRONG: [RegExp, string][] = [
   [/^\s*(was\s+)?responsible\s+for\s+(managing|owning|leading)?\s*/i, 'Owned '],
@@ -33,4 +34,12 @@ export function localRewrite(bullet: string, _role = '', _level = ''): string[] 
     `Increased [metric] by [X%] by ${lcFirst(verb === 'Owned' ? 'owning' : verb.replace(/ed$/, 'ing'))} ${lcFirst(body)} for [N users / segment]`,
     `${verb} ${lcFirst(body)} with [teams], aligning [stakeholders] and delivering [outcome] by [date]`,
   ]
+}
+
+/** Offline summary scaffold: the person's own headline and years, with blanks for what only they know. */
+export function localSummary(text: string, c: SummaryContext): string {
+  const title = c.headline.trim() || c.roles[0]?.split(',')[0]?.trim() || 'Product manager'
+  const yrs = c.years ? `${c.years}+ years` : '[N] years'
+  const own = clean(text)
+  return `${title} with ${yrs} building [domain] products, strong in [strength] and [strength]. ${own ? own.replace(/\.?$/, '.') : 'Lifted [metric] from [X%] to [Y%] by [what you did].'}`
 }

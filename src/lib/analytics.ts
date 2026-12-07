@@ -49,10 +49,9 @@ export interface Events {
   writer_section_added: { section: string }
   writer_option_changed: { option: string; value: string }
   writer_preview_updated: { how: string }
-  writer_bullet_coach_opened: Record<string, never>
-  writer_rewrite_requested: { ok: boolean; suggestions: number; duration_ms: number }
-  writer_rewrite_applied: { position: number }
-  writer_skill_chip_added: Record<string, never>
+  writer_rewrite_requested: { field: 'bullet' | 'summary'; ok: boolean; duration_ms: number; cached?: boolean }
+  writer_rewrite_kept: { field: 'bullet' | 'summary' }
+  writer_rewrite_undone: { field: 'bullet' | 'summary' }
   resume_pdf_downloaded: { template: string; paper: string; method: 'compiled' | 'print'; duration_ms: number }
   resume_pdf_failed: { template: string; reason: string }
   jobs_viewed: { count: number; matched: boolean; locked: boolean }

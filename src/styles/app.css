@@ -419,9 +419,6 @@ button { font: inherit; color: inherit; }
 .bullet-edit { display: grid; gap: 0.4rem; } .bullet-edit .meta { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
 .meter { display: inline-flex; gap: 3px; } .meter i { width: 14px; height: 4px; border-radius: 2px; background: var(--surface-3); }
 .meter.l0 i:nth-child(-n+1) { background: var(--red); } .meter.l1 i:nth-child(-n+2) { background: var(--amber); } .meter.l2 i:nth-child(-n+3) { background: var(--info); } .meter.l3 i { background: var(--green); }
-.coach { border: 1px solid var(--border-strong); border-radius: 8px; padding: 0.9rem; display: grid; gap: 0.7rem; background: var(--surface); font-size: 0.88rem; animation: pageIn 0.25s var(--ease); }
-.opt { text-align: left; border: 1px solid var(--border); background: var(--surface); border-radius: 7px; padding: 0.55rem 0.75rem; cursor: pointer; font: inherit; line-height: 1.45; transition: all 0.15s; } .opt:hover { border-color: var(--text); background: var(--surface-2); }
-.opt .ph { background: var(--amber-soft); color: var(--amber); border-radius: 3px; padding: 0 3px; font-weight: 600; }
 .preview-col { position: sticky; top: 1rem; }
 .paper-wrap { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-3); padding: 16px; overflow: hidden; }
 .paper-scale { transform-origin: top left; } .paper { background: #fff; color: #111; box-shadow: 0 10px 30px -12px rgba(20, 23, 28, 0.35), 0 0 0 1px rgba(20, 23, 28, 0.05); position: relative; overflow: hidden; }

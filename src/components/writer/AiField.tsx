@@ -1,0 +1,241 @@
+import { useEffect, useRef, useState } from 'react'
+import { useApp } from '../../state/app'
+import { ApiError } from '../../lib/types'
+import { hasPlaceholder, splitPlaceholders } from '../../lib/placeholders'
+import { track } from '../../lib/analytics'
+import '../../styles/ai-field.css'
+
+type Field = 'bullet' | 'summary'
+
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
+const mark = (s: string) => splitPlaceholders(s).map((p, i) => (i % 2 ? `<span class="ph">${esc(p)}</span>` : esc(p))).join('')
+const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+const COLORS = ['#ffd27a', '#ffffff', '#ff9ec7', '#c4b5fd', '#fc8019']
+const star = (x: number, y: number, r: number, c: string) =>
+  `<path d="M${x} ${y - r}L${x + r * 0.28} ${y - r * 0.28}L${x + r} ${y}L${x + r * 0.28} ${y + r * 0.28}L${x} ${y + r}L${x - r * 0.28} ${y + r * 0.28}L${x - r} ${y}L${x - r * 0.28} ${y - r * 0.28}Z" fill="${c}"/>`
+
+interface Part { x: number; y: number; vx: number; vy: number; r: number; t: number; life: number; c: string }
+
+/**
+ * The spell: a gradient ring and shimmer while the AI works, then a wand writes the new text over the old with a sparkle
+ * trail, then a burst. Everything is drawn in an overlay above the textarea; the real value changes only at the end.
+ */
+async function spell(box: HTMLDivElement, before: string, result: Promise<string>): Promise<string> {
+  const txt = box.querySelector<HTMLDivElement>('.ai-anim')!
+  const wand = box.querySelector<SVGSVGElement>('.ai-wand')!
+  const fx = box.querySelector<SVGSVGElement>('.ai-fx')!
+  const PAD = 40 // the fx layer reaches 40px past the field on every side
+  let parts: Part[] = []
+  let raf = 0
+  const puff = (x: number, y: number, n: number, speed: number, life: number) => {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, v = speed * (0.4 + Math.random() * 0.8)
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - speed * 0.2, r: 2 + Math.random() * 4, t: 0, life: life * (0.6 + Math.random() * 0.6), c: COLORS[i % COLORS.length] })
+    }
+  }
+  const draw = (dt: number) => {
+    parts = parts.filter((p) => (p.t += dt) < p.life)
+    fx.innerHTML = parts.map((p) => {
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 60 * dt
+      const k = 1 - p.t / p.life
+      return `<g opacity="${k.toFixed(2)}">${star(p.x, p.y, p.r * (0.5 + k * 0.5), p.c)}</g>`
+    }).join('')
+  }
+  const tipAt = (el: Element) => {
+    const f = box.getBoundingClientRect(), r = el.getBoundingClientRect()
+    return { x: r.right - f.left, y: r.top - f.top + r.height * 0.5 }
+  }
+  const place = (x: number, y: number, tilt: number) => { wand.style.transform = `translate(${x - 6}px,${y - 40}px) rotate(${tilt}deg)` }
+  const frames = (step: (now: number, dt: number) => boolean) => new Promise<void>((res) => {
+    let last = performance.now()
+    const f = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      if (step(now, dt)) raf = requestAnimationFrame(f)
+      else res()
+    }
+    raf = requestAnimationFrame(f)
+  })
+
+  txt.innerHTML = mark(before)
+  box.classList.add('casting')
+  if (reduced()) {
+    try {
+      const out = await result
+      box.classList.remove('casting')
+      txt.style.opacity = '0'
+      await sleep(200)
+      return out
+    } finally {
+      box.classList.remove('casting')
+      txt.style.opacity = ''
+    }
+  }
+
+  let out: string | undefined
+  let fail: unknown
+  let settled = false
+  result.then((v) => { out = v }, (e) => { fail = e }).finally(() => { settled = true })
+  try {
+    // Cast: the wand hovers at the end of the old text until the answer is back (at least a beat, so it never flickers).
+    const end = document.createElement('span')
+    txt.appendChild(end)
+    wand.classList.add('show')
+    const t0 = performance.now()
+    await frames((now, dt) => {
+      const p = tipAt(end), bob = Math.sin((now - t0) / 180) * 4
+      place(p.x + 6, p.y - 4 + bob, -8 + Math.sin((now - t0) / 260) * 10)
+      if (Math.random() < 0.35) puff(p.x + 36 + PAD - 6, p.y - 40 + PAD + bob, 1, 40, 0.7)
+      draw(dt)
+      return !(settled && now - t0 > 500)
+    })
+    if (fail !== undefined || out === undefined) throw fail ?? new Error('Rewrite failed')
+    const target = out
+    box.classList.remove('casting')
+    box.classList.add('revealing')
+
+    // Write: the new text appears behind the wand, the old text fades ahead of it.
+    const n = target.length, dur = Math.min(2200, Math.max(1100, n * 16)), GL = '✦✧⋆·*'
+    const t1 = performance.now()
+    await frames((now, dt) => {
+      const k = Math.min(1, (now - t1) / dur), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2, i = Math.round(e * n)
+      let scr = ''
+      for (let j = 0; j < Math.min(4, n - i); j++) scr += GL[(Math.random() * GL.length) | 0]
+      const rest = before.slice(Math.min(before.length, i + scr.length))
+      txt.innerHTML = `<span class="nw">${mark(target.slice(0, i))}</span><span class="scr">${scr}</span><span class="old">${esc(rest)}</span>`
+      const tip = txt.querySelector('.scr')!
+      const p = tipAt(tip.textContent ? tip : txt.querySelector('.nw')!)
+      place(p.x + 2, p.y, -20 + Math.sin(now / 90) * 14)
+      puff(p.x + 36 + PAD - 6, p.y - 40 + PAD, 2, 70, 0.8)
+      draw(dt)
+      return k < 1
+    })
+    txt.innerHTML = mark(target)
+
+    // Burst.
+    const tail = document.createElement('span')
+    txt.appendChild(tail)
+    const p = tipAt(tail)
+    puff(p.x + PAD, p.y + PAD, 26, 180, 1.1)
+    box.classList.remove('revealing')
+    box.classList.add('flash')
+    const t2 = performance.now()
+    await frames((now, dt) => {
+      draw(dt)
+      if (now - t2 > 350) wand.classList.remove('show')
+      return parts.length > 0
+    })
+    return target
+  } finally {
+    cancelAnimationFrame(raf)
+    fx.innerHTML = ''
+    wand.classList.remove('show')
+    box.classList.remove('casting', 'revealing')
+    setTimeout(() => box.classList.remove('flash'), 700)
+  }
+}
+
+/**
+ * A textarea with an "AI rewrite" button. The rewrite lands in place, with Undo and Keep under it. Placeholders such as [X%]
+ * are highlighted (a mirror behind the transparent textarea) and listed in a hint until the person types the real number.
+ */
+export function AiField({ field, value, onChange, request, minLength, rows = 2, label, extra, meta, side }: {
+  field: Field
+  value: string
+  onChange: (v: string) => void
+  request: () => Promise<string>
+  minLength: number
+  rows?: number
+  label: string
+  extra?: React.ReactNode
+  meta?: React.ReactNode
+  side?: React.ReactNode
+}) {
+  const { toast } = useApp()
+  const box = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLTextAreaElement>(null)
+  const [busy, setBusy] = useState(false)
+  const [undo, setUndo] = useState<string | null>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (el) {
+      el.style.height = 'auto'
+      el.style.height = `${el.scrollHeight + 2}px`
+    }
+  }, [value, busy])
+
+  const run = async () => {
+    if (busy || !box.current) return
+    if (value.trim().length < minLength && field === 'bullet') return toast('Write a rough bullet first, then rewrite it.', 'err')
+    const before = value
+    const t0 = performance.now()
+    setBusy(true)
+    setUndo(null)
+    try {
+      const p = request()
+      const out = await spell(box.current, before, p)
+      track('writer_rewrite_requested', { field, ok: true, duration_ms: Math.round(performance.now() - t0) })
+      if (out.trim() && out !== before) {
+        onChange(out)
+        setUndo(before)
+      } else toast('That already reads well. Nothing to change.')
+    } catch (e) {
+      track('writer_rewrite_requested', { field, ok: false, duration_ms: Math.round(performance.now() - t0) })
+      toast(e instanceof ApiError || e instanceof Error ? e.message : 'Rewrite failed. Try again.', 'err')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const ph = hasPlaceholder(value)
+  return (
+    <div className="ai-wrap">
+      <div className="ai-row">
+      <div ref={box} className={`ai-box${busy ? ' working' : ''}`}>
+        <div className="ai-ring" aria-hidden="true" />
+        <div className="ai-mirror textarea" aria-hidden="true">{splitPlaceholders(value).map((p, i) => (i % 2 ? <mark key={i}>{p}</mark> : p))}{'​'}</div>
+        <textarea
+          ref={ref}
+          className="textarea"
+          rows={rows}
+          value={value}
+          readOnly={busy}
+          aria-busy={busy}
+          aria-label={label}
+          onChange={(e) => { setUndo(null); onChange(e.target.value) }}
+        />
+        <div className="ai-anim textarea" aria-hidden="true" />
+        <svg className="ai-wand" viewBox="0 0 46 46" aria-hidden="true">
+          <path d="M6 40 L30 16" stroke="#3a3a40" strokeWidth="5" strokeLinecap="round" />
+          <path d="M24 22 L30 16" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+          <path d="M36 4 l2.2 5.3 5.3 2.2 -5.3 2.2 -2.2 5.3 -2.2-5.3 -5.3-2.2 5.3-2.2z" fill="#ffd27a" />
+        </svg>
+        <svg className="ai-fx" aria-hidden="true" />
+      </div>
+      {side}
+      </div>
+      <div className="meta">
+        {meta}
+        <span style={{ flex: 1 }} />
+        <button type="button" className={`ai-cta${busy ? ' busy' : ''}`} onClick={run} disabled={busy} aria-label={busy ? 'Rewriting with AI' : 'AI rewrite'}>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path className="st" d="M10 2.5l1.9 5.1 5.1 1.9-5.1 1.9L10 16.5l-1.9-5.1L3 9.5l5.1-1.9z" fill="currentColor" /><path className="st" d="M18.5 13l.95 2.55L22 16.5l-2.55.95L18.5 20l-.95-2.55L15 16.5l2.55-.95z" fill="#ffb347" /></svg>
+          <span>{busy ? 'Rewriting…' : 'AI rewrite'}</span>
+        </button>
+        {extra}
+      </div>
+      {undo !== null && !busy && (
+        <div className="ai-bar" role="status">
+          <span className="ai-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5l1.9 5.1 5.1 1.9-5.1 1.9L10 16.5l-1.9-5.1L3 9.5l5.1-1.9z" fill="currentColor" /></svg>
+            Rewritten
+          </span>
+          <span style={{ flex: 1 }} />
+          <button type="button" className="btn sm ghost" onClick={() => { track('writer_rewrite_undone', { field }); onChange(undo); setUndo(null) }}>Undo</button>
+          <button type="button" className="btn sm" onClick={() => { track('writer_rewrite_kept', { field }); setUndo(null) }}>Keep</button>
+        </div>
+      )}
+      {ph && !busy && <p className="ai-hint">Replace the highlighted <mark>[blanks]</mark> with your real numbers before you compile.</p>}
+    </div>
+  )
+}

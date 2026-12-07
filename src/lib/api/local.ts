@@ -4,7 +4,7 @@ import { FALLBACK_FEED } from '../pricing'
 import { ApiError, type Api, type AppUser, type Entitlement, type Job, type LatestScan, type PlanId, type Progress, type StoredResume, type UserPay } from '../types'
 import { demoJobs } from './demoJobs'
 import { profileFromReport, scoreMatch, type ResumeProfile } from '@ats'
-import { localRewrite } from '../rewrite'
+import { localRewrite, localSummary } from '../rewrite'
 import resources from '../../data/resources.json'
 
 const K = {
@@ -193,7 +193,11 @@ export function createLocalApi(): Api {
     },
     async rewriteBullet(bullet, role, level) {
       requirePaid()
-      return localRewrite(bullet, role, level)
+      return localRewrite(bullet, role, level)[0]
+    },
+    async rewriteSummary(text, context) {
+      requirePaid()
+      return localSummary(text, context)
     },
     async startCheckout(plan) {
       if (entitlement().plan === 'lifetime') throw new ApiError('already_lifetime')
