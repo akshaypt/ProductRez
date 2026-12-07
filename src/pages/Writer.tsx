@@ -464,9 +464,18 @@ export default function Writer() {
   }
 
   const score = live
+  // The tab strip fades at its right edge only while more tabs are hidden past it.
+  const markEnd = (el: HTMLElement) => el.classList.toggle('at-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 2)
+  const tabsEdge = (el: HTMLDivElement | null) => {
+    if (!el) return
+    markEnd(el)
+    const ro = new ResizeObserver(() => markEnd(el))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }
   const tabsRow = (
     <div className="wtabs" role="tablist" aria-label="Resume sections">
-      <div className="wtabs-in" style={{ ['--ix' as string]: Math.max(activeIdx, 0) }}>
+      <div className="wtabs-in" ref={tabsEdge} onScroll={(e) => markEnd(e.currentTarget)} style={{ ['--ix' as string]: Math.max(activeIdx, 0) }}>
         <i className="wtab-ind" />
         {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className="wtab" onClick={() => { lastTab.current = t.id; setTab(t.id) }}>{t.label}</button>)}
       </div>
@@ -515,7 +524,7 @@ export default function Writer() {
               {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? '✓ Saved' : 'Not saved: check your connection. Your draft is kept on this device.'}
             </span>
           )}
-          {live && <div className="live-score" title="Live PM-resume score of your current draft"><b>{live.overall}</b><span className="mono faint">live score</span></div>}
+          {live && <div className={`live-score ${live.overall >= 70 ? 'good' : live.overall >= 50 ? 'mid' : 'low'}`} title="Live PM-resume score of your current draft, out of 100"><span>Score</span><b>{live.overall}</b></div>}
           {finishBtn}
           {exportMenu}
         </div>

@@ -95,3 +95,22 @@
   .wtabs { position: static; }
 }
 @media (pointer: coarse) { .wtab { height: 44px; } }
+
+/* Toolbar polish: the bell floats at the top right on desktop, so the toolbar leaves room for it (like page titles). */
+@media (min-width: 901px) { .writer-bar { padding-right: 56px; } }
+.writer-bar .live-score { gap: 8px; height: 38px; padding: 0 12px; border-radius: 999px; font-size: 0.84rem; color: var(--text-2); }
+.writer-bar .live-score b { font-family: inherit; font-size: 0.98rem; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.writer-bar .live-score.good b { color: var(--green); }
+.writer-bar .live-score.mid b { color: var(--amber); }
+.writer-bar .live-score.low b { color: var(--red); }
+/* Section tabs: sentence case, readable size, and a fade on the edge whenever there are more to scroll to. */
+.wtab { text-transform: none; letter-spacing: 0; font-size: 0.84rem; font-weight: 550; padding: 0 0.6rem; }
+.wtabs-in { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
+.wtabs-in.at-end { -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 480px) { .wtab { padding: 0 0.85rem; font-size: 0.86rem; letter-spacing: 0; } }
+/* Phone: score and save state together on the left, Download on the right. */
+@media (max-width: 640px) {
+  .writer-bar .bar-right .live-score { order: 0; }
+  .writer-bar .bar-right .save-ind:not(.error) { order: 1; margin-left: 0; }
+  .writer-bar .bar-right > :last-child { order: 2; }
+}
