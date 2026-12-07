@@ -111,6 +111,9 @@ button { font: inherit; color: inherit; }
 .btn[disabled] { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
 .btn.dark, .btn.blue, .btn.green { }
 .btn.ghost { background: transparent; color: var(--text); border-color: var(--border-strong); }
+/* secondary: a quiet filled button, one step below the primary orange */
+.btn.btn-2 { background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); border-color: transparent; }
+.btn.btn-2:hover { background: color-mix(in srgb, var(--text) 15%, transparent); }
 .btn.ghost:hover { background: var(--surface-2); border-color: var(--text-3); box-shadow: none; }
 .btn.sm { min-height: 32px; padding: 0.2rem 0.9rem; font-size: 0.82rem; }
 .btn.lg { min-height: 52px; padding: 0.6rem 1.7rem; font-size: 1rem; }
@@ -680,8 +683,8 @@ button { font: inherit; color: inherit; }
   --font: 'Inter Variable', 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--orange); }
 :root[data-theme='dark'] { --orange-soft: rgba(252, 128, 25, 0.16); --orange-text: #ffb066; --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--orange); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --orange-soft: rgba(252, 128, 25, 0.16); --orange-text: #ffb066; --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--orange); } }
-.btn:not(.ghost) { background: var(--orange); border-color: var(--orange); color: var(--orange-ink); }
-.btn:not(.ghost):hover { background: var(--orange-dark); border-color: var(--orange-dark); box-shadow: 0 10px 30px -12px rgba(252, 128, 25, 0.6); }
+.btn:not(.ghost):not(.btn-2) { background: var(--orange); border-color: var(--orange); color: var(--orange-ink); }
+.btn:not(.ghost):not(.btn-2):hover { background: var(--orange-dark); border-color: var(--orange-dark); box-shadow: 0 10px 30px -12px rgba(252, 128, 25, 0.6); }
 .btn.ghost:hover { border-color: var(--orange); }
 .link-btn:hover { color: var(--orange-text); }
 .chip.accent { background: var(--orange-soft); color: var(--orange-text); }

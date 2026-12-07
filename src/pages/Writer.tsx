@@ -260,7 +260,8 @@ export default function Writer() {
   }, [cur, level])
 
   // The real PDF is the preview, so what is on screen is exactly what gets downloaded. It compiles when the resume opens, on a design
-  // change, and when the person asks (Update preview, Ctrl/Cmd+Enter). Typing never waits on a compile.
+  // change, and when the person asks (Compile, Ctrl/Cmd+Enter). Typing never waits on a compile, and opening the preview shows
+  // the last compiled version with the Compile button beside it.
   const generated = useMemo(() => {
     if (!cur) return ''
     try { return buildLatex(cur.data, cur.template, { paper: cur.options.paper, fontSize: cur.options.fontSize, accent: cur.options.accent, boldMetrics: cur.options.boldMetrics }) } catch { return '' }
@@ -396,14 +397,14 @@ export default function Writer() {
   const bar = compiled.unavailable || !compiled.good ? null : (
     <div className={`pv-head is-${pvState} ${justUpdated && pvState === 'fresh' ? 'just' : ''}`}>
       <span className="pv-status" role="status" aria-live="polite">
-        {pvState === 'busy' ? <><Loader size="xs" />Updating preview…</>
-          : pvState === 'stale' ? <><span className="pv-dot" aria-hidden="true" />Behind your edits</>
-          : pvState === 'error' ? <><Icon name="x" size={14} />Couldn’t update. Showing the last version.</>
+        {pvState === 'busy' ? <><Loader size="xs" />Compiling…</>
+          : pvState === 'stale' ? <><span className="pv-dot" aria-hidden="true" />New changes</>
+          : pvState === 'error' ? <><Icon name="x" size={14} />Couldn’t compile. Showing the last version.</>
           : <><Icon name="check" size={14} />Up to date</>}
       </span>
       <button className="pv-btn" onClick={() => updatePreview(pvState === 'error' ? 'retry' : 'button')} disabled={pvState === 'busy' || pvState === 'fresh'} data-testid="update-preview"
-        title={`Update preview (${IS_MAC ? '⌘' : 'Ctrl'}+Enter)`}>
-        <Icon name="refresh" size={14} />{pvState === 'error' ? 'Try again' : 'Update preview'}
+        title={`Compile (${IS_MAC ? '⌘' : 'Ctrl'}+Enter)`}>
+        <Icon name="refresh" size={14} />{pvState === 'error' ? 'Try again' : 'Compile'}
         <kbd className="pv-kbd" aria-hidden="true">{IS_MAC ? '⌘↵' : 'Ctrl ↵'}</kbd>
       </button>
     </div>
@@ -537,12 +538,12 @@ export default function Writer() {
         <i className="wtab-ind" />
         {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className="wtab" onClick={() => { lastTab.current = t.id; setTab(t.id) }}>{t.label}</button>)}
       </div>
-      <button className="btn ghost wfinish-row" onClick={() => { lastTab.current = tab; setTab('finish'); if (stale) updatePreview('open_preview') }}>Preview <Icon name="arrow" size={15} /></button>
+      <button className="btn btn-2 wfinish-row" onClick={() => { lastTab.current = tab; setTab('finish')}}>Preview <Icon name="chevronRight" size={15} /></button>
     </div>
   )
   const finishBtn = tab === 'finish'
-    ? <button className="btn ghost wclose" onClick={() => setTab(lastTab.current)} aria-label="Close preview and go back to editing"><Icon name="x" size={15} /> Edit</button>
-    : <button className="btn ghost wfinish-top" onClick={() => { lastTab.current = tab; setTab('finish'); if (stale) updatePreview('open_preview') }}>Preview <Icon name="arrow" size={15} /></button>
+    ? <button className="btn btn-2 wclose" onClick={() => setTab(lastTab.current)} aria-label="Back to editing"><Icon name="edit" size={15} /> Edit</button>
+    : <button className="btn btn-2 wfinish-top" onClick={() => { lastTab.current = tab; setTab('finish')}}>Preview <Icon name="chevronRight" size={15} /></button>
 
     return (
     <div className="page writer-page" style={{ maxWidth: 1440 }}>
@@ -625,7 +626,7 @@ export default function Writer() {
       )}
 
       {tab !== 'finish' && (
-        <button className="btn lg" style={{ position: 'fixed', right: 16, bottom: 'calc(5.2rem + var(--safe-b))', zIndex: 25 }} id="mobile-toggle" aria-label={mobileView ? 'Back to editing' : 'Preview resume'} onClick={() => { if (!mobileView && stale) updatePreview('open_preview'); setMobileView((v) => !v) }}>
+        <button className="btn lg" style={{ position: 'fixed', right: 16, bottom: 'calc(5.2rem + var(--safe-b))', zIndex: 25 }} id="mobile-toggle" aria-label={mobileView ? 'Back to editing' : 'Preview resume'} onClick={() => setMobileView((v) => !v)}>
           <Icon name={mobileView ? 'edit' : 'eye'} size={18} /> <span className="bl-fab">{mobileView ? 'Edit' : 'Preview'}</span>
         </button>
       )}
