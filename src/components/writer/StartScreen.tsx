@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Icon } from '../Icon'
-import { templateById } from '@latex'
 import { recommendedFor, TemplateGallery } from './TemplateGallery'
 
 export type StartKind = 'blank' | 'profile' | 'sample'
@@ -35,8 +34,8 @@ export function StartScreen({ stage, profileName, onCreate, onCancel }: { stage:
             </div>
           </div>
         )}
-        {/* A template is always picked (the recommended one to begin with), so Create never starts without one */}
-        <button className="btn lg" onClick={() => onCreate(tpl, kind)} data-testid="create-resume"><Icon name="plus" size={18} /> Create with {templateById(tpl).name}</button>
+        {/* A template is always picked (the recommended one to begin with, shown with a tick), so Create never starts without one */}
+        <button className="btn lg" onClick={() => onCreate(tpl, kind)} data-testid="create-resume"><Icon name="plus" size={18} /> Create resume</button>
       </div>
     </div>
   )
