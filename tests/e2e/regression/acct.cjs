@@ -21,7 +21,7 @@ ok(await p.getByRole('button',{name:/Install ProductRez/}).count()===1,n+': ther
 await p.getByRole('button',{name:/Install ProductRez/}).click();await p.waitForTimeout(300)
 ok(await p.locator('.install-steps li').count()>=2,n+': without a one-click prompt, it shows steps for this browser')
 // buy lifetime (demo), then look at the plan card
-await p.goto(B+'/pricing');await p.waitForTimeout(800);await p.getByRole('button',{name:/Choose lifetime/}).click();await p.waitForTimeout(2300)
+await p.goto(B+'/pricing');await p.waitForTimeout(800);await p.getByRole('button',{name:/Get lifetime access/}).click();await p.waitForTimeout(2300)
 await p.goto(B+'/account');await p.waitForTimeout(1500)
 txt=await p.locator('section[aria-labelledby=set-plan]').innerText()
 ok(/Lifetime/.test(txt)&&/Active/.test(txt),n+': the current plan is named (Lifetime) and marked active')
