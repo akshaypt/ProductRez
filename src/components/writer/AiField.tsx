@@ -49,12 +49,12 @@ async function spell(box: HTMLDivElement, before: string, result: Promise<string
   // Returns the star at its tip, where the sparkles come from.
   const place = (x: number, y: number, tilt: number) => {
     const w = box.clientWidth, h = box.clientHeight
-    let tx = Math.min(Math.max(x - 6, 4), Math.max(4, w - 50))
+    let tx = Math.min(Math.max(x - 6, 4), Math.max(4, w - 96))
     let ty = Math.min(Math.max(y - 40, 4), Math.max(4, h - 48))
     wand.style.transform = `translate(${tx}px,${ty}px) rotate(${tilt}deg)`
     // The tilt swings the wand past its unrotated box: nudge it back by what actually sticks out.
     const f = box.getBoundingClientRect(), r = wand.getBoundingClientRect()
-    const dx = Math.max(0, f.left + 3 - r.left) - Math.max(0, r.right - (f.right - 3))
+    const dx = Math.max(0, f.left + 3 - r.left) - Math.max(0, r.right - (f.right - 46))
     const dy = Math.max(0, f.top + 3 - r.top) - Math.max(0, r.bottom - (f.bottom - 3))
     if (dx || dy) {
       tx += dx
@@ -154,7 +154,8 @@ async function spell(box: HTMLDivElement, before: string, result: Promise<string
 }
 
 /**
- * A textarea with an "AI rewrite" button. The rewrite lands in place, with Undo and Keep under it. Placeholders such as [X%]
+ * A textarea with an AI rewrite icon in its bottom-right corner. The rewrite lands in place; undo and keep icons then take the
+ * icon's place in the top-right corner until the person chooses (typing also keeps it). Placeholders such as [X%]
  * are highlighted (a mirror behind the transparent textarea) and listed in a hint until the person types the real number.
  */
 export function AiField({ field, value, onChange, request, check, minLength, rows = 2, label, extra, meta, side }: {
@@ -213,9 +214,9 @@ export function AiField({ field, value, onChange, request, check, minLength, row
   return (
     <div className="ai-wrap">
       <div className="ai-row">
-      <div ref={box} className={`ai-box${busy ? ' working' : ''}`}>
+      <div ref={box} className={`ai-box${busy ? ' working' : ''}${undo !== null && !busy ? ' choosing' : ''}`}>
         <div className="ai-ring" aria-hidden="true" />
-        <div className="ai-mirror textarea" aria-hidden="true">{splitPlaceholders(value).map((p, i) => (i % 2 ? <mark key={i}>{p}</mark> : p))}{'​'}</div>
+        <div className="ai-mirror textarea" aria-hidden="true">{splitPlaceholders(value).map((p, i) => (i % 2 ? <mark key={i}>{p}</mark> : p))}{'\u200b'}</div>
         <textarea
           ref={ref}
           className="textarea"
@@ -233,27 +234,29 @@ export function AiField({ field, value, onChange, request, check, minLength, row
           <path d="M36 4 l2.2 5.3 5.3 2.2 -5.3 2.2 -2.2 5.3 -2.2-5.3 -5.3-2.2 5.3-2.2z" fill="#ffd27a" />
         </svg>
         <svg className="ai-fx" aria-hidden="true" />
+        {undo !== null && !busy ? (
+          // After a rewrite: undo and keep take the sparkle's place, top-right, until the person chooses.
+          <div className="ai-pick" role="group" aria-label="AI rewrite applied">
+            <button type="button" className="ai-ib" data-tip="Undo" aria-label="Undo AI rewrite" onClick={() => { track('writer_rewrite_undone', { field }); onChange(undo); setUndo(null); ref.current?.focus() }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><path d="M4 9h10.5a5.5 5.5 0 010 11H11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            </button>
+            <button type="button" className="ai-ib keep" data-tip="Keep" aria-label="Keep AI rewrite" onClick={() => { track('writer_rewrite_kept', { field }); setUndo(null); ref.current?.focus() }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          </div>
+        ) : (
+          <button type="button" className={`ai-ib ai-go${busy ? ' busy' : ''}`} onClick={run} disabled={busy} data-tip={busy ? 'Rewriting…' : 'AI rewrite'} aria-label={busy ? 'Rewriting with AI' : 'AI rewrite'}>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path className="st" d="M10 2.5l1.9 5.1 5.1 1.9-5.1 1.9L10 16.5l-1.9-5.1L3 9.5l5.1-1.9z" fill="currentColor" /><path className="st" d="M18.5 13l.95 2.55L22 16.5l-2.55.95L18.5 20l-.95-2.55L15 16.5l2.55-.95z" fill="#ffb347" /></svg>
+          </button>
+        )}
       </div>
       {side}
       </div>
-      <div className="meta">
-        {meta}
-        <span style={{ flex: 1 }} />
-        <button type="button" className={`ai-cta${busy ? ' busy' : ''}`} onClick={run} disabled={busy} aria-label={busy ? 'Rewriting with AI' : 'AI rewrite'}>
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path className="st" d="M10 2.5l1.9 5.1 5.1 1.9-5.1 1.9L10 16.5l-1.9-5.1L3 9.5l5.1-1.9z" fill="currentColor" /><path className="st" d="M18.5 13l.95 2.55L22 16.5l-2.55.95L18.5 20l-.95-2.55L15 16.5l2.55-.95z" fill="#ffb347" /></svg>
-          <span>{busy ? 'Rewriting…' : 'AI rewrite'}</span>
-        </button>
-        {extra}
-      </div>
-      {undo !== null && !busy && (
-        <div className="ai-bar" role="status">
-          <span className="ai-tag">
-            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5l1.9 5.1 5.1 1.9-5.1 1.9L10 16.5l-1.9-5.1L3 9.5l5.1-1.9z" fill="currentColor" /></svg>
-            Rewritten
-          </span>
+      {(meta || extra) && (
+        <div className="meta">
+          {meta}
           <span style={{ flex: 1 }} />
-          <button type="button" className="btn sm ghost" onClick={() => { track('writer_rewrite_undone', { field }); onChange(undo); setUndo(null) }}>Undo</button>
-          <button type="button" className="btn sm" onClick={() => { track('writer_rewrite_kept', { field }); setUndo(null) }}>Keep</button>
+          {extra}
         </div>
       )}
       {ph && !busy && <p className="ai-hint">Replace the highlighted <mark>[blanks]</mark> with your real numbers before you compile.</p>}

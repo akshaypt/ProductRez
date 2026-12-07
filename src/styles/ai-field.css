@@ -1,7 +1,7 @@
 /* AI rewrite field: a textarea with highlighted [blanks], an "AI rewrite" button and the wand animation (AiField.tsx). */
 @property --ai-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .ai-wrap { display: grid; gap: 0.4rem; min-width: 0; }
-.ai-wrap .meta { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+.ai-wrap .meta { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; min-height: 32px; }
 .ai-box { position: relative; border-radius: 10px; background: var(--surface); }
 .ai-box > textarea { position: relative; z-index: 1; background: transparent; display: block; }
 .ai-box > textarea.textarea { min-height: 52px; }
@@ -30,25 +30,35 @@
 .ai-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; overflow: hidden; border-radius: 10px; }
 .ai-wand { position: absolute; left: 0; top: 0; width: 46px; height: 46px; z-index: 6; pointer-events: none; opacity: 0; transform-origin: 6px 40px; transition: opacity 0.25s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
 .ai-wand.show { opacity: 1; }
-/* The AI button: gradient border, sparkle icon. */
-.ai-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 10px; border-radius: 999px; cursor: pointer; color: var(--text); font: 600 0.82rem var(--font); background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(110deg, #fc8019, #ff4f9a, #8b5cf6) border-box; border: 1.5px solid transparent; transition: transform 0.15s, box-shadow 0.2s; white-space: nowrap; }
-.ai-cta:hover:not(:disabled) { box-shadow: 0 6px 20px -8px rgba(255, 79, 154, 0.6); transform: translateY(-1px); }
-.ai-cta:active:not(:disabled) { transform: scale(0.97); }
-.ai-cta:focus-visible { outline: 2px solid #fc8019; outline-offset: 3px; }
-.ai-cta:disabled { cursor: progress; }
-.ai-cta svg { flex: none; color: #8b5cf6; }
-.ai-cta .st { transform-origin: center; transform-box: fill-box; }
-.ai-cta.busy .st { animation: aiTwinkle 1s ease-in-out infinite; }
-@keyframes aiTwinkle { 50% { transform: scale(0.6) rotate(45deg); opacity: 0.5; } }
-@media (pointer: coarse) { .ai-cta { min-height: 40px; padding: 0 14px 0 12px; } }
-/* Undo / Keep after a rewrite. */
-.ai-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 6px 6px 12px; border-radius: 10px; background: color-mix(in srgb, #8b5cf6 8%, var(--surface)); border: 1px solid color-mix(in srgb, #8b5cf6 30%, var(--border)); animation: aiIn 0.3s ease-out both; }
-.ai-bar .ai-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 600; }
-.ai-bar .ai-tag svg { color: #8b5cf6; }
-@keyframes aiIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+/* Icons inside the field: the right edge is kept clear for them so they never cover text. */
+.ai-box > .textarea { padding-right: 48px; }
+.ai-box > textarea.textarea { min-height: 52px; transition: min-height 0.2s; }
+.ai-box.choosing > textarea.textarea { min-height: 84px; }
+.ai-ib { position: absolute; right: 6px; z-index: 7; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; transition: background 0.15s, transform 0.15s, box-shadow 0.2s; }
+.ai-ib:hover:not(:disabled) { background: var(--surface-3); }
+.ai-ib:focus-visible { outline: 2px solid #fc8019; outline-offset: 2px; }
+.ai-ib[data-tip]:hover::after, .ai-ib[data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; right: calc(100% + 6px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 500 0.75rem var(--font); color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 7px; padding: 3px 8px; pointer-events: none; box-shadow: var(--sh-pop); }
+.ai-go { bottom: 6px; border-radius: 999px; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(130deg, #fc8019, #ff4f9a, #8b5cf6) border-box; border: 1.5px solid transparent; }
+.ai-go:hover:not(:disabled) { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(130deg, #fc8019, #ff4f9a, #8b5cf6) border-box; transform: translateY(-1px); box-shadow: 0 6px 18px -8px rgba(255, 79, 154, 0.7); }
+.ai-go:active:not(:disabled) { transform: scale(0.94); }
+.ai-go:disabled { cursor: progress; }
+.ai-go svg { color: #8b5cf6; }
+.ai-go .st { transform-origin: center; transform-box: fill-box; }
+.ai-go.busy .st { animation: aiTwinkle 1s ease-in-out infinite; }
+@keyframes aiTwinkle { 50% { transform: scale(0.55) rotate(45deg); opacity: 0.5; } }
+.ai-pick { position: absolute; top: 6px; right: 6px; z-index: 7; display: grid; gap: 4px; animation: aiPop 0.25s ease-out both; }
+.ai-pick .ai-ib { position: relative; right: auto; }
+.ai-pick .keep { color: var(--green); border-color: color-mix(in srgb, var(--green) 45%, var(--border)); }
+@keyframes aiPop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+@media (pointer: coarse) {
+  .ai-ib { width: 38px; height: 38px; }
+  .ai-box > .textarea { padding-right: 52px; }
+  .ai-box > textarea.textarea { min-height: 54px; }
+  .ai-box.choosing > textarea.textarea { min-height: 92px; }
+}
 .ai-hint { margin: 0 2px; font-size: 0.8rem; color: var(--text-3); }
 .ai-hint mark { color: inherit; background: color-mix(in srgb, #fc8019 22%, transparent); border-radius: 4px; padding: 0 2px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .ai-anim .ph { color: #ffb067; } }
 :root[data-theme='dark'] .ai-anim .ph { color: #ffb067; }
-@media (prefers-reduced-motion: reduce) { .ai-ring, .ai-box.casting .ai-anim, .ai-bar, .ai-cta.busy .st, .ai-box.flash { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ai-ring, .ai-box.casting .ai-anim, .ai-pick, .ai-go.busy .st, .ai-box.flash { animation: none !important; } }
 .ai-row { display: flex; gap: 0.5rem; align-items: flex-start; } .ai-row > .ai-box { flex: 1; min-width: 0; }
