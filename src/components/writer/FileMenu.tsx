@@ -5,7 +5,7 @@ import { displayTitle, timeAgo } from '../../lib/resumeTitle'
 import type { StoredResume } from '../../lib/types'
 
 /** A Google-Docs-style File menu: New, Make a copy, Rename, Open recent, Delete. */
-export function FileMenu({ list, cur, onNew, onTemplate, onCopy, onRename, onOpen, onDelete }: { list: StoredResume[]; cur: StoredResume; onNew: () => void; onTemplate: () => void; onCopy: () => void; onRename: () => void; onOpen: (id: string) => void; onDelete: () => void }) {
+export function FileMenu({ list, cur, onNew, onTemplate, onCopy, onRename, onOpen, onDelete, compact }: { list: StoredResume[]; cur: StoredResume; compact?: boolean; onNew: () => void; onTemplate: () => void; onCopy: () => void; onRename: () => void; onOpen: (id: string) => void; onDelete: () => void }) {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -19,8 +19,10 @@ export function FileMenu({ list, cur, onNew, onTemplate, onCopy, onRename, onOpe
   const run = (fn: () => void) => () => { setOpen(false); fn() }
   const recent = [...list].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 6)
   return (
-    <div className="filemenu" ref={box}>
-      <button className="btn sm ghost" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} data-testid="file-menu">File <Icon name="chevd" size={13} /></button>
+    <div className={`filemenu ${compact ? 'compact' : ''}`} ref={box}>
+      {compact
+        ? <button className="mbar-icon" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="File menu" data-testid="file-menu"><Icon name="more" size={22} strokeWidth={3} /></button>
+        : <button className="btn sm ghost" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} data-testid="file-menu">File <Icon name="chevd" size={13} /></button>}
       {open && (
         <div className="card pop filemenu-pop" role="menu">
           <button role="menuitem" onClick={run(onNew)}><Icon name="plus" size={15} /> New resume</button>

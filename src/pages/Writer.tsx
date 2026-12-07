@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { buildLatex, buildPlainText, TEMPLATES, templateById } from '@latex'
 import { scoreResume, type ResumeData } from '@scoring'
 import { reviewBullet as reviewBulletV2 } from '@ats'
@@ -209,6 +209,14 @@ export default function Writer() {
   const [pdfBusy, setPdfBusy] = useState(false)
   const [printing, setPrinting] = useState(false)
   const [tab, setTab] = useState<Tab>('experience')
+  // Opening the preview adds a history entry, so the phone's Back gesture (or the browser's Back) returns to editing.
+  const loc = useLocation()
+  const nav = useNavigate()
+  const inPreview = !!(loc.state as { pv?: boolean } | null)?.pv
+  const tabNow = useRef(tab)
+  tabNow.current = tab
+  useEffect(() => { if (tab !== 'finish') setDesignOpen(false) }, [tab])
+  useEffect(() => { if (inPreview !== (tabNow.current === 'finish')) setTab(inPreview ? 'finish' : lastTab.current) }, [inPreview, loc.key])
   const [tplOpen, setTplOpen] = useState(false)
   const [starting, setStarting] = useState(false)
   const [titleDraft, setTitleDraft] = useState<string | null>(null)
@@ -429,10 +437,17 @@ export default function Writer() {
     </div>
   )
   const pdf = compiled.good?.pdf
-  const openPreview = () => { lastTab.current = tab === 'finish' ? lastTab.current : tab; setTab('finish'); window.scrollTo(0, 0) }
-  const dockState = !compiled.good ? 'first' : pvState
+  const openPreview = () => {
+    if (tab === 'finish') return
+    lastTab.current = tab
+    setTab('finish')
+    if (!inPreview) nav(loc.pathname + loc.search, { state: { ...((loc.state as object | null) ?? {}), pv: true } })
+    window.scrollTo(0, 0)
+  }
+  const closePreview = () => { if (inPreview) nav(-1); else setTab(lastTab.current); window.scrollTo(0, 0) }
+  // Before the first PDF lands the dock still reads as ready: opening the preview then plays the Fabricator there.
+  const dockState = !compiled.good ? 'fresh' : pvState
   const dockText: Record<string, [string, string]> = {
-    first: ['Building your preview…', 'Tap to watch it come together'],
     busy: ['Compiling…', 'Your new PDF is on its way'],
     stale: ['New changes', 'Your preview is behind your edits'],
     error: ['Couldn’t compile', 'Tap Try again'],
@@ -441,9 +456,9 @@ export default function Writer() {
   const dock = isPhone && tab !== 'finish' && !compiled.unavailable ? (
     <div className={`pdock is-${dockState} ${justUpdated && dockState === 'fresh' ? 'just' : ''}`} role="region" aria-label="Preview">
       <button type="button" className="pdock-main" onClick={openPreview}>
-        <span className="pdock-thumb" aria-hidden="true">{dockState === 'first' ? <i className="pdock-core" /> : <><u /><u /><u /><u /><u /><u /><i className="pdock-scan" /></>}</span>
+        <span className="pdock-thumb" aria-hidden="true"><u /><u /><u /><u /><u /><u /><i className="pdock-scan" /></span>
         <span className="pdock-text" role="status" aria-live="polite">
-          <b>{dockState === 'busy' || dockState === 'first' ? <Loader size="xs" /> : dockState === 'stale' ? <span className="pv-dot" aria-hidden="true" /> : dockState === 'error' ? <Icon name="x" size={14} /> : <Icon name="check" size={14} />}{dockText[dockState][0]}</b>
+          <b>{dockState === 'busy' ? <Loader size="xs" /> : dockState === 'stale' ? <span className="pv-dot" aria-hidden="true" /> : dockState === 'error' ? <Icon name="x" size={14} /> : <Icon name="check" size={14} />}{dockText[dockState][0]}</b>
           <small>{dockText[dockState][1]}</small>
         </span>
       </button>
@@ -583,45 +598,78 @@ export default function Writer() {
         <i className="wtab-ind" />
         {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className="wtab" onClick={() => { lastTab.current = t.id; setTab(t.id) }}>{t.label}</button>)}
       </div>
-      <button className="btn btn-2 wfinish-row" onClick={() => { lastTab.current = tab; setTab('finish')}}>Preview <Icon name="chevronRight" size={15} /></button>
+      <button className="btn btn-2 wfinish-row" onClick={openPreview}>Preview <Icon name="chevronRight" size={15} /></button>
     </div>
   )
   const finishBtn = tab === 'finish'
-    ? <button className="btn btn-2 wclose" onClick={() => setTab(lastTab.current)} aria-label="Back to editing"><Icon name="edit" size={15} /> Edit</button>
-    : <button className="btn btn-2 wfinish-top" onClick={() => { lastTab.current = tab; setTab('finish')}}>Preview <Icon name="chevronRight" size={15} /></button>
+    ? <button className="btn btn-2 wclose" onClick={closePreview} aria-label="Back to editing"><Icon name="edit" size={15} /> Edit</button>
+    : <button className="btn btn-2 wfinish-top" onClick={openPreview}>Preview <Icon name="chevronRight" size={15} /></button>
 
+  const fileMenu = (compact?: boolean) => (
+    <FileMenu
+      compact={compact}
+      list={list.some((r) => r.id === cur.id) ? list : [cur, ...list]}
+      cur={cur}
+      onNew={() => setStarting(true)}
+      onTemplate={() => setTplOpen(true)}
+      onCopy={() => { const r = { ...structuredClone(cur), id: uid(), title: `${displayTitle(cur)} (copy)`, updatedAt: new Date().toISOString() }; setList((l) => [r, ...l]); setCur(r); toast('Made a copy') }}
+      onRename={() => titleRef.current?.focus()}
+      onOpen={(id) => { const r = list.find((x) => x.id === id); if (r) setCur(r) }}
+      onDelete={() => { if (!window.confirm(`Delete “${displayTitle(cur)}”? This cannot be undone.`)) return; api?.deleteResume(cur.id); const rest = list.filter((x) => x.id !== cur.id); setList(rest); setCur(rest[0] ?? null) }}
+    />
+  )
+  const titleInput = (
+    <input
+      ref={titleRef}
+      className="doc-title"
+      style={{ width: `${Math.min(Math.max((titleDraft ?? displayTitle(cur)).length + 2, 14), 40)}ch` }}
+      value={titleDraft ?? displayTitle(cur)}
+      placeholder="Untitled resume"
+      aria-label="Resume name"
+      spellCheck={false}
+      onFocus={(e) => { setTitleDraft(displayTitle(cur)); e.currentTarget.select() }}
+      onChange={(e) => setTitleDraft(e.target.value)}
+      onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { setTitleDraft(null); e.currentTarget.blur() } }}
+      onBlur={() => {
+        if (titleDraft === null) return
+        const v = titleDraft.trim()
+        // Leaving the automatic name alone keeps it automatic, so it follows the person's name.
+        patch((r) => ({ ...r, title: !v || v === autoTitle(r.data) ? '' : v }))
+        setTitleDraft(null)
+      }}
+    />
+  )
+  const sc = live ? (live.overall >= 70 ? 'good' : live.overall >= 50 ? 'mid' : 'low') : ''
+  // Phones: one standard app bar. Editing: name and save state, score, File menu. Preview: back, status, Design.
+  const phoneBar = tab !== 'finish' ? (
+    <header className="mbar">
+      <div className="mbar-t">
+        {titleInput}
+        <span className={`mbar-sub ${saveState}`} role="status" aria-live="polite">{saveState === 'saving' ? 'Saving…' : saveState === 'error' ? 'Not saved: offline. Kept on this device.' : 'Saved'}</span>
+      </div>
+      {live && <Link to="/score" className={`mscore ${sc}`} style={{ ['--v' as string]: live.overall }} aria-label={`Score ${live.overall} out of 100. Open the full review`}><b>{live.overall}</b></Link>}
+      {fileMenu(true)}
+    </header>
+  ) : (
+    <header className="mbar is-pv">
+      <button type="button" className="mbar-icon" onClick={closePreview} aria-label="Back to editing"><Icon name="back" size={22} /></button>
+      <div className="mbar-t">
+        <b className="mbar-title">Preview</b>
+        <span className={`mbar-sub pv-${pvState}`} role="status" aria-live="polite">
+          {pvState === 'busy' ? <><Loader size="xs" />Compiling…</>
+            : pvState === 'stale' ? <><span className="pv-dot" aria-hidden="true" />New changes</>
+            : pvState === 'error' ? <><Icon name="x" size={13} />Couldn’t compile</>
+            : <><Icon name="check" size={13} />{justUpdated ? 'Updated' : 'Up to date'}</>}
+        </span>
+      </div>
+      <button type="button" className="mbar-act" onClick={() => setDesignOpen(true)} aria-haspopup="dialog" aria-expanded={designOpen}><Icon name="sliders" size={18} />Design</button>
+    </header>
+  )
     return (
     <div className="page writer-page" style={{ maxWidth: 1440 }}>
-      <div className="writer-bar">
-        <FileMenu
-          list={list.some((r) => r.id === cur.id) ? list : [cur, ...list]}
-          cur={cur}
-          onNew={() => setStarting(true)}
-          onTemplate={() => setTplOpen(true)}
-          onCopy={() => { const r = { ...structuredClone(cur), id: uid(), title: `${displayTitle(cur)} (copy)`, updatedAt: new Date().toISOString() }; setList((l) => [r, ...l]); setCur(r); toast('Made a copy') }}
-          onRename={() => titleRef.current?.focus()}
-          onOpen={(id) => { const r = list.find((x) => x.id === id); if (r) setCur(r) }}
-          onDelete={() => { if (!window.confirm(`Delete “${displayTitle(cur)}”? This cannot be undone.`)) return; api?.deleteResume(cur.id); const rest = list.filter((x) => x.id !== cur.id); setList(rest); setCur(rest[0] ?? null) }}
-        />
-        <input
-          ref={titleRef}
-          className="doc-title"
-          style={{ width: `${Math.min(Math.max((titleDraft ?? displayTitle(cur)).length + 2, 14), 40)}ch` }}
-          value={titleDraft ?? displayTitle(cur)}
-          placeholder="Untitled resume"
-          aria-label="Resume name"
-          spellCheck={false}
-          onFocus={(e) => { setTitleDraft(displayTitle(cur)); e.currentTarget.select() }}
-          onChange={(e) => setTitleDraft(e.target.value)}
-          onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { setTitleDraft(null); e.currentTarget.blur() } }}
-          onBlur={() => {
-            if (titleDraft === null) return
-            const v = titleDraft.trim()
-            // Leaving the automatic name alone keeps it automatic, so it follows the person's name.
-            patch((r) => ({ ...r, title: !v || v === autoTitle(r.data) ? '' : v }))
-            setTitleDraft(null)
-          }}
-        />
+      {isPhone ? phoneBar : <div className="writer-bar">
+        {fileMenu()}
+        {titleInput}
         <div className="bar-right">
           {saveState !== 'idle' && (
             <span className={`save-ind ${saveState}`} role="status" aria-live="polite">
@@ -632,7 +680,7 @@ export default function Writer() {
           {finishBtn}
           {exportMenu}
         </div>
-      </div>
+      </div>}
 
       {tab !== 'finish' ? (
         <div className={`writer ${mobileView ? 'show-preview' : ''}`}>
@@ -647,17 +695,20 @@ export default function Writer() {
       ) : (
         <div className="finish" style={{ animation: 'tabIn .45s var(--ease) both' }}>
           <div className="fmain">
-            <button type="button" className="fdesign" onClick={() => setDesignOpen((o) => !o)} aria-expanded={designOpen} aria-controls="ftool">
-              <span className="fsw" style={{ background: `#${cur.options.accent}` }} aria-hidden="true" />
-              <span className="fdesign-sum">{cur.options.paper === 'a4' ? 'A4' : 'US Letter'} · {cur.options.fontSize}pt · Bold metrics {cur.options.boldMetrics ? 'on' : 'off'}</span>
-              <span className="fdesign-go">Design <Icon name="chevronRight" size={14} /></span>
-            </button>
-            <div className={`ftool ${designOpen ? 'open' : ''}`} id="ftool">
-              <div className="seg" role="group" aria-label="Paper"><button aria-pressed={cur.options.paper === 'letter'} onClick={() => setOpt({ paper: 'letter' })}>US Letter</button><button aria-pressed={cur.options.paper === 'a4'} onClick={() => setOpt({ paper: 'a4' })}>A4</button></div>
-              <div className="seg" role="group" aria-label="Font size"><button aria-pressed={cur.options.fontSize === 10} onClick={() => setOpt({ fontSize: 10 })}>10pt</button><button aria-pressed={cur.options.fontSize === 11} onClick={() => setOpt({ fontSize: 11 })}>11pt</button></div>
-              {meta.accentChoices.length > 1 && <div className="row" style={{ gap: 8 }} role="group" aria-label="Accent colour">{meta.accentChoices.map((c) => <button key={c} className="swatch" style={{ background: `#${c}` }} aria-label={`Accent #${c}`} aria-pressed={cur.options.accent === c} onClick={() => setOpt({ accent: c })} />)}</div>}
-              <label className="row" style={{ gap: 8, fontSize: '0.84rem', color: 'var(--text-2)' }}><button type="button" className={`tog2 ${cur.options.boldMetrics ? 'on' : ''}`} aria-pressed={cur.options.boldMetrics} onClick={() => setOpt({ boldMetrics: !cur.options.boldMetrics })} aria-label="Bold metrics" />Bold metrics</label>
-            </div>
+            {(() => {
+              const tool = (
+            <div className={`ftool ${designOpen ? 'open' : ''}`} id="ftool" role={isPhone ? 'dialog' : undefined} aria-label="Design options" onKeyDown={(e) => { if (e.key === 'Escape') setDesignOpen(false) }}>
+                  {isPhone && <div className="fsheet-head"><b>Design</b><button type="button" className="mbar-act" onClick={() => setDesignOpen(false)}>Done</button></div>}
+                  {isPhone && <button type="button" className="fopt fopt-tpl" onClick={() => { setDesignOpen(false); setTplOpen(true) }}><span className="ftl">Template</span><span className="fopt-v">{templateById(cur.template).name}<Icon name="chevronRight" size={15} /></span></button>}
+                  <div className="fopt"><span className="ftl">Paper</span><div className="seg" role="group" aria-label="Paper"><button aria-pressed={cur.options.paper === 'letter'} onClick={() => setOpt({ paper: 'letter' })}>US Letter</button><button aria-pressed={cur.options.paper === 'a4'} onClick={() => setOpt({ paper: 'a4' })}>A4</button></div></div>
+                  <div className="fopt"><span className="ftl">Font size</span><div className="seg" role="group" aria-label="Font size"><button aria-pressed={cur.options.fontSize === 10} onClick={() => setOpt({ fontSize: 10 })}>10pt</button><button aria-pressed={cur.options.fontSize === 11} onClick={() => setOpt({ fontSize: 11 })}>11pt</button></div></div>
+                  {meta.accentChoices.length > 1 && <div className="fopt"><span className="ftl">Accent</span><div className="row" style={{ gap: 8 }} role="group" aria-label="Accent colour">{meta.accentChoices.map((c) => <button key={c} className="swatch" style={{ background: `#${c}` }} aria-label={`Accent #${c}`} aria-pressed={cur.options.accent === c} onClick={() => setOpt({ accent: c })} />)}</div></div>}
+                  <div className="fopt"><span className="ftl">Bold metrics</span><label className="row" style={{ gap: 8, fontSize: '0.84rem', color: 'var(--text-2)' }}><button type="button" className={`tog2 ${cur.options.boldMetrics ? 'on' : ''}`} aria-pressed={cur.options.boldMetrics} onClick={() => setOpt({ boldMetrics: !cur.options.boldMetrics })} aria-label="Bold metrics" />Bold metrics</label></div>
+                </div>
+              )
+              // On phones the options open as a bottom sheet, mounted on the body so the page's own transforms cannot trap it.
+              return !isPhone ? tool : designOpen ? createPortal(<div className="fsheet-root"><button type="button" className="fsheet-bd" aria-label="Close design options" onClick={() => setDesignOpen(false)} />{tool}</div>, document.body) : null
+            })()}
             {preview({ marginTop: 10 })}
           </div>
           <div className="fside">
