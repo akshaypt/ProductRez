@@ -351,7 +351,7 @@ export default function Writer() {
   // Preview: the real compiled PDF. The built-in HTML preview is only a fallback when no compiler is reachable.
   const showPdf = !!compiled.good?.pdf && !compiled.unavailable
   // Until this resume's own PDF is ready, show a quiet placeholder rather than an approximation that then jumps.
-  const waiting = !compiled.unavailable && !compiled.good
+  const waiting = !compiled.unavailable && !compiled.good && compiled.status !== 'error'
   // Changing paper size, font size or colour dims the page and says so until the new PDF is in.
   const veil = pendingOpt && !compiled.unavailable
   const preview = (style?: React.CSSProperties) => showPdf
@@ -364,7 +364,10 @@ export default function Writer() {
     )
     : waiting
     ? <div className="paper-wrap pdf-wrap" style={style} aria-busy="true"><div className="pdf-wait"><span className="spin" aria-hidden="true" />Preparing your preview…</div></div>
-    : <div className="paper-wrap" style={style}><ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} /></div>
+    : <div className="paper-wrap" style={style}>
+        <ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} />
+        {compiled.status === 'error' && <div className="pdf-note" role="status" data-testid="pdf-fallback">The PDF preview is unavailable right now. This is a close approximation.</div>}
+      </div>
 
   const sectionBody = () => {
     switch (tab) {

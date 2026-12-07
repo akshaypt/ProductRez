@@ -71,7 +71,7 @@
 @media (prefers-reduced-motion: reduce) { .pdf-wait .spin { animation: none; border-right-color: #bbb; } }
 
 /* Preview: dims and says so while a paper / size / colour change is compiling */
-.pdf-wrap { position: relative; }
+.pdf-wrap, .paper-wrap { position: relative; }
 .pdf-wrap.is-updating .pdf-view { opacity: 0.35; filter: grayscale(0.3); transition: opacity 0.2s; pointer-events: none; }
 .pdf-veil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 0.92rem; font-weight: 600; color: var(--text); text-shadow: 0 0 10px var(--bg); }
 .pdf-veil .spin { width: 20px; height: 20px; border: 2px solid var(--text-3); border-right-color: transparent; border-radius: 50%; animation: dlspin 0.8s linear infinite; }
