@@ -5,8 +5,8 @@ let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};c
 for(const [w,h,n,mob] of [[1280,800,'d',false],[390,844,'m',true]]){
 const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob,colorScheme:'dark'});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)))
 await p.goto(B+'/');await p.waitForTimeout(1000)
-await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.fill('input[type=email]','qa@test.dev');await p.getByRole('button',{name:/Continue/}).first().click();await p.waitForTimeout(1500)
-if(await p.getByRole('button',{name:/^Start$/}).count())await p.getByRole('button',{name:/^Start$/}).click()
+await p.getByRole('button',{name:/^Sign in$/i}).first().click();await p.fill('input[type=email]','qa@test.dev');await p.click('.si-form .si-btn.primary');await p.waitForTimeout(1500)
+if(await p.locator('.ob-skip').count())await p.click('.ob-skip')
 // free user, no resume yet
 await p.goto(B+'/jobs');await p.waitForTimeout(1500)
 ok(await p.locator('[data-testid=paywall]').count()===1&&await p.locator('[data-testid=paywall-buy]').count()===1,n+': free user sees the paywall with a buy button')
@@ -15,9 +15,9 @@ ok(await p.locator('.pw .pf-match').count()===0,n+': no matches to preview befor
 await p.goto(B+'/score');await p.waitForTimeout(1200);await p.setInputFiles('[data-testid=file-input]',PDF);await p.waitForTimeout(2200);await p.getByRole('button',{name:/Review my resume/}).click();await p.waitForSelector('[data-testid=report]',{timeout:15000});await p.waitForTimeout(800)
 // free user with a resume: sees real top 3
 await p.goto(B+'/jobs');await p.waitForTimeout(1800)
-ok(await p.locator('.pw .pf-match').count()>0,n+': free user now previews their top matches in the paywall')
-const peek=new Set(await p.locator('.pw .pf-who b').allInnerTexts()).size;ok(peek>=3,n+': previews of real roles ('+peek+' distinct cards)')
-ok((await p.locator('main').innerText()).includes('Apply link in Pro')&&await p.locator('a:has-text("Apply")').count()===0,n+': previews have no apply link')
+ok(await p.locator('.pw .pw-match').count()>0,n+': free user now previews their top matches in the paywall')
+const peek=new Set(await p.locator('.pw .pw-jobs li b').allInnerTexts()).size;ok(peek>=3,n+': previews of real roles ('+peek+' distinct cards)')
+ok(await p.locator('.pw .pw-apply').count()>0&&await p.locator('.pw a:has-text("Apply")').count()===0,n+': previews have no apply link')
 await p.screenshot({path:`j1-${n}-free.png`})
 // buy lifetime
 // buy straight from the paywall, without visiting the pricing page

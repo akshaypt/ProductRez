@@ -10,7 +10,7 @@ await p.goto(B+'/score');await p.waitForTimeout(1500);ok(new URL(p.url()).pathna
 await p.getByRole('button',{name:/^Sign in$/i}).first().click();await p.fill('input[type=email]','qa@test.dev');await p.click('.si-form .si-btn.primary');await p.waitForURL('**/score',{timeout:25000}).catch(()=>{});await p.waitForTimeout(1200)
 if(await p.locator('.ob-skip').count())await p.click('.ob-skip')
 await p.goto(B+'/score');await p.waitForTimeout(1500)
-ok(await p.locator('[data-testid=file-input]').count()===1&&/Drop your resume here/.test(await p.locator('main').innerText()),n+': first visit shows the upload screen')
+ok(await p.locator('[data-testid=file-input]').count()===1&&/Drop your resume here|Upload your resume/.test(await p.locator('main').innerText()),n+': first visit shows the upload screen')
 ok((await p.locator('main').innerText()).toLowerCase().includes('paste text')===false,n+': no paste option')
 await p.setInputFiles('[data-testid=file-input]',PDF);await p.waitForTimeout(2500)
 ok(await p.locator('select').count()===3,n+': level, focus and company selects appear (currency follows the visitor\'s country)')
@@ -32,9 +32,8 @@ await p.reload();await p.waitForTimeout(2000);ok(await p.locator('[data-testid=r
 ok(await p.locator('.sd-field input').nth(0).inputValue()==='35'&&await p.locator('.sd-field input').nth(1).inputValue()==='55',n+': saved pay is back after a reload')
 ok((await p.title()).startsWith('Resume Score'),n+': page title is "'+(await p.title())+'"')
 // upload new replaces
-await p.getByRole('button',{name:/Rescore/}).click();await p.waitForTimeout(500)
-ok((await p.locator('main').innerText()).includes('replaces'),n+': upload-new warns it replaces the saved one')
-await p.getByRole('button',{name:/^Cancel$/}).click().catch(()=>{});await p.waitForTimeout(300)
+const [fc]=await Promise.all([p.waitForEvent('filechooser',{timeout:4000}).catch(()=>null),p.getByRole('button',{name:/Rescore/}).click()])
+ok(!!fc,n+': Rescore opens the file picker straight away')
 // account
 await p.goto(B+'/account');await p.waitForTimeout(1200)
 ok((await p.locator('main').innerText()).includes('Saved resume')&&(await p.locator('main').innerText()).includes('Teli'),n+': Account shows the saved resume')

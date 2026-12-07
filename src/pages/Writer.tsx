@@ -272,18 +272,7 @@ export default function Writer() {
     return (
       <div className="page">
         <div className="page-head"><div><h1>Resume Builder</h1></div></div>
-        <div className="stack">
-          <LockCard feature="writer" />
-          <div className="row" style={{ alignItems: 'flex-start', flexWrap: 'nowrap', overflowX: 'auto', paddingBottom: 12 }}>
-            {TEMPLATES.map((t) => (
-              <div key={t.id} style={{ flex: 'none', width: 190 }}>
-                <div className="tpl-thumb"><img src={`/templates/${t.id}.png`} alt={`${t.name} template`} loading="lazy" style={{ width: '100%', display: 'block', borderRadius: 6 }} /></div>
-                <b style={{ display: 'block', marginTop: 6 }}>{t.name}</b>
-                <span className="faint" style={{ fontSize: '0.8rem' }}>{t.bestFor}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        <LockCard feature="writer" />
       </div>
     )
   }
