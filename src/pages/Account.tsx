@@ -99,7 +99,7 @@ export default function Account() {
               {!del && <button className="btn ghost danger" onClick={() => setDel(true)}>Delete account</button>}
             </Row>
           </div>
-          <nav className="set-links" aria-label="Legal">{[['/methodology', 'How scoring works'], ['/privacy', 'Privacy'], ['/terms', 'Terms']].map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}</nav>
+          <nav className="set-links" aria-label="Legal">{[['/privacy', 'Privacy'], ['/terms', 'Terms']].map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}</nav>
         </section>
       </div>
     </div>
