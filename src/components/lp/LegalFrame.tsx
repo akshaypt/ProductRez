@@ -10,14 +10,37 @@ import { useApp } from '../../state/app'
 import { GAuth } from '../g/shared'
 import { I, MkFoot, MkNav } from './Chrome'
 import { useNavigate } from 'react-router-dom'
+import { Shell } from '../Shell'
+import { hasStoredSession } from '../../lib/util'
 
-// Terms and Privacy, in the marketing site's frame.
+// Terms and Privacy. Signed out, in the marketing site's frame; signed in, inside the app, so reading them never
+// drops someone out of the product.
 
 export type LegalSection = { id: string; title: string; body: ReactNode }
 
-export function LegalFrame({ title, eyebrow, heading, intro, summary, sections, after }: {
-  title: string; eyebrow: string; heading: string; intro: ReactNode; summary?: string[]; sections: LegalSection[]; after?: ReactNode
-}) {
+type LegalProps = { title: string; eyebrow: string; heading: string; intro: ReactNode; summary?: string[]; sections: LegalSection[]; after?: ReactNode }
+
+export function LegalFrame(props: LegalProps) {
+  const { user, ready } = useApp()
+  if (user || (!ready && hasStoredSession())) return <Shell><AppLegal {...props} /></Shell>
+  return <MarketingLegal {...props} />
+}
+
+function AppLegal({ heading, intro, summary, sections, after }: LegalProps) {
+  return (
+    <div className="page legal-app">
+      <header className="page-head"><h1>{heading}</h1></header>
+      <div className="la-intro">{intro}</div>
+      {summary && <ul className="la-summary" aria-label="The short version">{summary.map((s) => <li key={s}><I n="check" s={16} />{s}</li>)}</ul>}
+      <article className="la-prose">
+        {sections.map((s) => <section key={s.id} id={s.id}><h2>{s.title}</h2>{s.body}</section>)}
+        {after}
+      </article>
+    </div>
+  )
+}
+
+function MarketingLegal({ title, eyebrow, heading, intro, summary, sections, after }: LegalProps) {
   const [theme, toggleTheme] = useTheme()
   const mobile = useMedia('(max-width: 720px)')
   const [authOpen, setAuthOpen] = useState(false)

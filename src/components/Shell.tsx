@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { CheckoutResultHost } from '../lib/useCheckout'
 import { NavLink, Navigate, Outlet, Link, useLocation } from 'react-router-dom'
 import { useApp } from '../state/app'
@@ -15,7 +15,7 @@ import { lazy, Suspense } from 'react'
 
 const LibraryPublic = lazy(() => import('./lp/LibraryPublic'))
 
-const TITLES: Record<string, string> = { '/pricing': 'Plans', '/account': 'Account' }
+const TITLES: Record<string, string> = { '/pricing': 'Plans', '/account': 'Account', '/terms': 'Terms', '/privacy': 'Privacy' }
 
 const NAV: { to: string; label: string; icon: NavIconName; paid: boolean }[] = [
   { to: '/score', label: 'Resume Score', icon: 'score', paid: false },
@@ -51,7 +51,8 @@ function useOnline() {
   return on
 }
 
-export function Shell() {
+// children: a page rendered outside the app's routes (Terms, Privacy) that a signed-in person should still read in the app.
+export function Shell({ children }: { children?: ReactNode } = {}) {
   const { user, ent, openAuth, api, toasts, ready } = useApp()
   const online = useOnline()
   const loc = useLocation()
@@ -138,7 +139,7 @@ export function Shell() {
           {/* The bell sits on the page title row, level with the logo, inside the same column as the page. */}
           {user && <div className="deskbar"><div className="deskbar-in"><Notifications /></div></div>}
           <main className="main" id="main" key={loc.pathname}>
-            <Outlet />
+            {children ?? <Outlet />}
           </main>
         </div>
       </div>
