@@ -11,6 +11,7 @@ import { useViewed } from '../lib/viewedJobs'
 import '../styles/jobs.css'
 import { track, trackOnce } from '../lib/analytics'
 import { PageLoader } from '../components/Loader'
+import { applySite } from '../components/jobs/logo'
 
 export default function JobDetail() {
   const { id = '' } = useParams()
@@ -74,7 +75,9 @@ export default function JobDetail() {
   const feed = feedOf(job)
   const a = ago(job)
   const pay = money(job)
-  const applyLabel = feed ? `Apply on ${feed.name}` : `Apply on ${job.company}'s site`
+  const site = feed ? null : applySite(job.url) // a job site or form rather than the employer
+  const applyLabel = feed ? `Apply on ${feed.name}` : site ? `Apply on ${site}` : `Apply on ${job.company}'s site`
+  const foundOn = feed ? ` · via ${feed.name}` : job.id.startsWith('linkedin:') ? ' · found on LinkedIn' : " · from the company's own job board"
   const missing = m ? m.missing.slice(0, 3).map(skillLabel) : []
   return (
     <div className="page jd">
@@ -93,7 +96,7 @@ export default function JobDetail() {
             <Logo job={job} size={56} />
             <div>
               <strong>{job.company}</strong>
-              <small><span className={a.fresh ? 'jd-new' : ''}>{a.fresh ? 'New · ' : ''}Posted {a.label.toLowerCase()}</span>{feed ? ` · via ${feed.name}` : " · from the company's own job board"}</small>
+              <small><span className={a.fresh ? 'jd-new' : ''}>{a.fresh ? 'New · ' : ''}Posted {a.label.toLowerCase()}</span>{foundOn}</small>
             </div>
           </div>
           <h1>{job.title}</h1>
@@ -142,7 +145,7 @@ export default function JobDetail() {
 
       <div className="jd-bar">
         {m && band && <span className={`jd-bar-fit ${band.tone}`}><b>{m.score}%</b> {band.word}</span>}
-        <a className="btn dark" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => apply(job, 'detail_bar')}>{feed ? `Apply on ${feed.name}` : 'Apply on company site'} <Icon name="external" size={14} /></a>
+        <a className="btn dark" href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => apply(job, 'detail_bar')}>{feed || site ? applyLabel : 'Apply on company site'} <Icon name="external" size={14} /></a>
       </div>
     </div>
   )

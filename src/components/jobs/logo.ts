@@ -20,3 +20,17 @@ export function logoSources(job: { url?: string | null; logo?: string | null }):
   if (site && !out.length) out.push(`https://www.google.com/s2/favicons?domain=${site}&sz=128`)
   return out
 }
+
+/**
+ * Where Apply goes when it is not the company's own careers site or applicant tracking system: a job site or a form.
+ * Returns a name to show ("Google Forms", "hirist.com"), or null when Apply goes to the employer.
+ */
+const THIRD_PARTY = /(^|\.)(linkedin\.com|indeed\.[a-z.]+|naukri\.com|hirist\.(com|tech)|instahyre\.com|cutshort\.io|wellfound\.com|angel\.co|waphire\.com|glassdoor\.[a-z.]+|typeform\.com|notion\.site|notion\.so|forms\.gle|docs\.google\.com|forms\.office\.com)$/i
+export function applySite(url: string): string | null {
+  let host: string
+  try { host = new URL(url).hostname.toLowerCase() } catch { return null }
+  if (!THIRD_PARTY.test(host)) return null
+  if (/(^|\.)(forms\.gle|docs\.google\.com)$/.test(host)) return 'Google Forms'
+  if (/(^|\.)forms\.office\.com$/.test(host)) return 'Microsoft Forms'
+  return host.replace(/^(www|in|jobs)\./, '')
+}

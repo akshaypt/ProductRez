@@ -53,17 +53,26 @@ export function fitBand(score: number): { tone: 'strong' | 'partial' | 'weak'; w
  */
 export function Logo({ job, size = 44 }: { job: Pick<Job, 'company' | 'url' | 'logo'>; size?: number }) {
   const srcs = logoSources(job)
-  const [i, setI] = useState(0)
-  const [ok, setOk] = useState(false)
-  useEffect(() => { setI(0); setOk(false) }, [job.company, job.url, job.logo])
-  const src = srcs[i]
+  const key = srcs.join(' ')
+  // Which source is being tried and whether it gave a real logo. Kept with the sources it belongs to, so a new company starts over.
+  const [st, setSt] = useState({ key, i: 0, ok: false })
+  const cur = st.key === key ? st : { key, i: 0, ok: false }
+  const src = srcs[cur.i]
+  // An icon under 32px is a placeholder (unknown sites get a 16px globe): try the next source, else keep the letter.
+  const seen = (img: HTMLImageElement) => setSt((s) => {
+    const b = s.key === key ? s : { key, i: 0, ok: false }
+    return img.naturalWidth >= 32 ? { ...b, ok: true } : { ...b, i: b.i + 1, ok: false }
+  })
+  const failed = () => setSt((s) => { const b = s.key === key ? s : { key, i: 0, ok: false }; return { ...b, i: b.i + 1, ok: false } })
   const style = { ['--h' as string]: hue(job.company), ['--s' as string]: `${size}px` }
   return (
-    <div className={`jl ${ok ? 'img' : ''}`} style={style} aria-hidden="true">
-      {!ok && <span>{(job.company.trim()[0] || '?').toUpperCase()}</span>}
-      {src && <img src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className={ok ? '' : 'probe'}
-        onLoad={(e) => { if (e.currentTarget.naturalWidth >= 32) setOk(true); else setI((n) => n + 1) }}
-        onError={() => setI((n) => n + 1)} />}
+    <div className={`jl ${cur.ok ? 'img' : ''}`} style={style} aria-hidden="true">
+      {!cur.ok && <span>{(job.company.trim()[0] || '?').toUpperCase()}</span>}
+      {src && <img key={src} src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className={cur.ok ? '' : 'probe'}
+        // a cached image can finish before React listens for load, so check once it is in the page too
+        ref={(img) => { if (img && !cur.ok && img.complete && img.naturalWidth > 0) seen(img) }}
+        onLoad={(e) => { if (!cur.ok) seen(e.currentTarget) }}
+        onError={failed} />}
     </div>
   )
 }

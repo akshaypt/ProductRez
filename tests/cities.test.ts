@@ -27,4 +27,21 @@ describe('city names from a role location', () => {
   it('ignores countries, states and vague text', () => {
     for (const l of ['India', 'United States', 'India or the US', '2 Locations', 'Worldwide', 'Karnataka', '']) expect(citiesOf(l), l).toEqual([])
   })
+  it('folds area, district and region names into the city', () => {
+    for (const l of ['Greater Bengaluru Area', 'Bangalore Urban, Karnataka, India', 'Bangalore Urban district, India', 'Bengaluru East, Karnataka, India', 'IN - Bengaluru, India']) expect(citiesOf(l), l).toEqual(['Bengaluru'])
+    expect(citiesOf('Greater Hyderabad Area')).toEqual(['Hyderabad'])
+    expect(citiesOf('Mumbai Metropolitan Region')).toEqual(['Mumbai'])
+    expect(citiesOf('Pune Division, Maharashtra, India')).toEqual(['Pune'])
+    expect(citiesOf('Salt Lake City, UT')).toEqual(['Salt Lake City'])
+    expect(citiesOf('West Palm Beach, FL')).toEqual(['West Palm Beach'])
+  })
+  it('finds the city when the country or state comes first', () => {
+    expect(citiesOf('US, CA, Santa Clara; US, NY, Remote')).toEqual(['Santa Clara'])
+    expect(citiesOf('India, Hyderabad, Telangana; India, Ahmedabad, Gujarat; India')).toEqual(['Hyderabad', 'Ahmedabad'])
+    expect(citiesOf('United States of America, New York, New York; United States of America')).toEqual(['New York'])
+    expect(citiesOf('Texas - Austin')).toEqual(['Austin'])
+    expect(citiesOf('Washington - Seattle Campus; USA - Illinois - Chicago')).toEqual(['Seattle', 'Chicago'])
+    expect(citiesOf('US - Foster City, CA; US - Austin, TX; United States of America')).toEqual(['Foster City', 'Austin'])
+    expect(citiesOf('CHARLOTTE, NC')).toEqual(['Charlotte'])
+  })
 })

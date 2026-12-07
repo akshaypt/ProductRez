@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { normalizeHimalayas, normalizeRemoteOk, safeLogo } from '../supabase/functions/_shared/jobs/sources.ts'
-import { logoSources } from '../src/components/jobs/logo'
+import { applySite, logoSources } from '../src/components/jobs/logo'
 
 describe('company logos', () => {
   it('keeps only plain https image links from feeds', () => {
@@ -25,5 +25,13 @@ describe('company logos', () => {
     for (const u of ['https://jobs.lever.co/tala/1', 'https://nvidia.wd5.myworkdayjobs.com/x', 'https://himalayas.app/companies/a/jobs/b', 'https://www.linkedin.com/jobs/view/1', 'https://forms.gle/x', 'https://docs.google.com/forms/x', 'https://www.hirist.com/j/x', 'https://bridgestone1.keka.com/x', 'https://purplle.turbohire.co/x', 'https://rr.jobsyn.org/x', 'https://grnh.se/x'])
       expect(logoSources({ url: u, logo: null })).toEqual([])
     expect(logoSources({ url: 'https://jobs.lever.co/tala/1', logo: 'https://cdn-images.himalayas.app/a1' })).toEqual(['https://cdn-images.himalayas.app/a1'])
+  })
+  it('names the job site or form when Apply does not go to the employer', () => {
+    expect(applySite('https://forms.gle/abc')).toBe('Google Forms')
+    expect(applySite('https://docs.google.com/forms/d/x')).toBe('Google Forms')
+    expect(applySite('https://www.hirist.com/j/1')).toBe('hirist.com')
+    expect(applySite('https://www.amazon.jobs/en/jobs/1')).toBeNull()
+    expect(applySite('https://jobs.lever.co/acme/1')).toBeNull()
+    expect(applySite('not a url')).toBeNull()
   })
 })
