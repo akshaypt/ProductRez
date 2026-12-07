@@ -72,7 +72,7 @@
 
 /* Preview: dims and says so while a paper / size / colour change is compiling */
 .pdf-wrap, .paper-wrap { position: relative; }
-.pdf-wrap.is-updating .pdf-view { opacity: 0.55; filter: saturate(0.6); transition: opacity 0.2s; pointer-events: none; }
+.pdf-wrap.is-updating .pdf-view { pointer-events: none; }
 .pdf-veil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 0.92rem; font-weight: 600; color: var(--text); text-shadow: 0 0 10px var(--bg); }
 .pdf-veil .spin { width: 20px; height: 20px; border: 2px solid var(--text-3); border-right-color: transparent; border-radius: 50%; animation: dlspin 0.8s linear infinite; }
 .pdf-note { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 10px; background: var(--red-soft); color: var(--red); font-size: 0.82rem; text-align: center; }

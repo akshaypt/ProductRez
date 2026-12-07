@@ -16,6 +16,7 @@ import { emptyResume, placeholderCount, sampleResume, withIds } from '../lib/res
 import { useLatexCompile } from '../lib/useLatexCompile'
 import { autoTitle, displayTitle } from '../lib/resumeTitle'
 import { PdfView } from '../components/PdfView'
+import { Typesetting } from '../components/writer/Typesetting'
 import { StartScreen, type StartKind } from '../components/writer/StartScreen'
 import { FileMenu } from '../components/writer/FileMenu'
 import { recommendedFor } from '../components/writer/TemplateGallery'
@@ -415,11 +416,12 @@ export default function Writer() {
         {bar}
         <div className={`paper-wrap pdf-wrap ${dim ? 'is-updating' : ''}`} style={style} data-testid="pdf-preview" aria-busy={dim}>
           <PdfView bytes={compiled.good!.pdf!} label={`${displayTitle(cur)} preview`} />
+          {dim && <Typesetting over />}
         </div>
       </>
     )
     : waiting
-    ? <div className="paper-wrap pdf-wrap" style={style} aria-busy="true"><div className="pdf-wait"><Loader size="lg" />Preparing your preview…</div></div>
+    ? <div className="paper-wrap pdf-wrap" style={style} aria-busy="true"><Typesetting /><span className="pl-sr" role="status">Preparing your preview</span></div>
     : <div className="paper-wrap" style={style}>
         <ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} />
         {compiled.status === 'error' && <div className="pdf-note" role="status" data-testid="pdf-fallback">The PDF preview is unavailable right now. This is a close approximation.</div>}
