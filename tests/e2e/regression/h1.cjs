@@ -8,8 +8,8 @@ let c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob});let p=await
 await p.goto('http://localhost:4173/');await p.waitForTimeout(1200)
 await p.setInputFiles('input[type=file]',PDF);await p.waitForTimeout(2500)
 await p.getByRole('button',{name:/Review My Resume/}).click();await p.waitForURL('**/report',{timeout:25000});await p.waitForTimeout(600)
-await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.waitForTimeout(400)
-await p.fill('input[type=email]','a@b.co');await p.getByRole('button',{name:/Continue/}).first().click();await p.waitForTimeout(1500)
+await p.getByRole('button',{name:/^Sign in$/i}).first().click();await p.waitForTimeout(400)
+await p.fill('input[type=email]','a@b.co');await p.click('.si-form .si-btn.primary');await p.waitForTimeout(1500)
 await p.getByRole('button',{name:/Continue to ProductRez/}).click();await p.waitForURL('**/score',{timeout:25000});await p.waitForTimeout(1200)
 ok(await p.locator('[aria-label="Personalise ProductRez"]').count()===0,n+': scored first, then signed in: no onboarding modal')
 const prefs=await p.evaluate(()=>JSON.parse(localStorage.getItem('pr.prefs')||'null'));ok(prefs&&prefs.onboarded===true&&prefs.stage==='senior',n+': setup completed from the resume (stage '+(prefs&&prefs.stage)+', region '+(prefs&&prefs.region)+')')
@@ -19,6 +19,6 @@ ok(errs.length===0,n+': no errors '+JSON.stringify(errs.slice(0,2)));await c.clo
 // B: sign in without any resume: onboarding still shows
 c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob});p=await c.newPage()
 await p.goto('http://localhost:4173/');await p.waitForTimeout(1000)
-await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.fill('input[type=email]','c@d.co');await p.getByRole('button',{name:/Continue/}).first().click();await p.waitForURL('**/score',{timeout:25000});await p.waitForTimeout(1200)
+await p.getByRole('button',{name:/^Sign in$/i}).first().click();await p.fill('input[type=email]','c@d.co');await p.click('.si-form .si-btn.primary');await p.waitForURL('**/score',{timeout:25000});await p.waitForTimeout(1200)
 ok(await p.locator('[aria-label="Personalise ProductRez"]').count()===1,n+': signing in with no resume still shows onboarding');await c.close()}
 await b.close();console.log(fails?fails+' FAILED':'ALL PASSED')})()

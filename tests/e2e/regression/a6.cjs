@@ -4,11 +4,11 @@ const B='http://localhost:4173';let fails=0;const ok=(c,m)=>{console.log((c?'PAS
 for(const [w,h,n,mob] of [[1280,800,'d',false],[390,844,'m',true]]){
 const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob,colorScheme:'dark'});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)))
 await p.goto(B+'/');await p.waitForTimeout(1000)
-await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.fill('input[type=email]','qa@test.dev');await p.getByRole('button',{name:/Continue/}).first().click();await p.waitForTimeout(1500)
-if(await p.getByRole('button',{name:/^Start$/}).count())await p.getByRole('button',{name:/^Start$/}).click()
+await p.getByRole('button',{name:/^Sign in$/i}).first().click();await p.fill('input[type=email]','qa@test.dev');await p.click('.si-form .si-btn.primary');await p.waitForTimeout(1500)
+if(await p.locator('.ob-skip').count())await p.click('.ob-skip')
 // pricing: 1 month then extend
 await p.goto(B+'/pricing');await p.waitForTimeout(800);await p.getByRole('button',{name:/Choose 1 month/}).click();await p.waitForTimeout(2200)
-await p.goto(B+'/account');await p.waitForTimeout(800);log(n,'plan card:',(await p.locator('main .card').first().innerText()).replace(/\s+/g,' '))
+await p.goto(B+'/account');await p.waitForTimeout(800);log(n,'plan card:',(await p.locator('section[aria-labelledby=set-plan]').first().innerText()).replace(/\s+/g,' '))
 await p.goto(B+'/pricing');await p.waitForTimeout(800);log(n,'pricing after buying 1 month buttons:',(await p.locator('main button').allInnerTexts()).filter(Boolean).slice(0,5))
 // JOBS
 await p.goto(B+'/jobs');await p.waitForTimeout(1500)

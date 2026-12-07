@@ -20,7 +20,7 @@ await p.waitForURL('**/report',{timeout:25000});await p.waitForTimeout(800);awai
 const score=await p.locator('.gauge-num, .gauge-center .gauge-num').first().innerText();console.log(n,'score',score)
 ok(+score>=60&&+score<=100,n+': real score shown ('+score+')')
 ok(await p.locator('.g-lock-card').count()===1,n+': rest of report is gated')
-await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.waitForTimeout(500);await shot('5-auth')
+await p.getByRole('button',{name:/^Sign in$/i}).first().click();await p.waitForTimeout(500);await shot('5-auth')
 await p.fill('input[type=email]','a@b.co');await p.getByRole('button',{name:/Continue|Send/}).first().click();await p.waitForTimeout(1500);await shot('6-unlocked')
 ok(await p.locator('.g-lock-card').count()===0&&await p.locator('text=Fix backlog').count()>0,n+': signing in unlocks the real report')
 const over=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(over<=0,n+': no horizontal overflow ('+over+')')

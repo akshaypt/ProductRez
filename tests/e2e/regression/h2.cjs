@@ -7,9 +7,9 @@ const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob});const p=a
 await p.goto('http://localhost:4173/');await p.waitForTimeout(1200)
 await p.setInputFiles('input[type=file]',PDF);await p.waitForTimeout(2500)
 await p.getByRole('button',{name:/Review My Resume/}).click();await p.waitForURL('**/report',{timeout:25000});await p.waitForTimeout(600)
-await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.waitForTimeout(400)
+await p.getByRole('button',{name:/^Sign in$/i}).first().click();await p.waitForTimeout(400)
 ok(await p.locator('text=will be saved to your account').count()===1,n+': sign-in dialog says the check will be saved')
-await p.fill('input[type=email]','a@b.co');await p.getByRole('button',{name:/Continue/}).first().click();await p.waitForTimeout(2000)
+await p.fill('input[type=email]','a@b.co');await p.click('.si-form .si-btn.primary');await p.waitForTimeout(2000)
 const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('pr.demo.latestScan')||'null'))
 ok(saved&&saved.report&&saved.report.overall===93&&/Teli/.test(saved.fileName),n+': latest scan saved to the account ('+(saved&&saved.fileName)+', '+(saved&&saved.report&&saved.report.overall)+')')
 // refresh on /report: a signed-in user gets the saved check back

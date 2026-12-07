@@ -27,7 +27,7 @@ for(const [w,h,n,mob] of [[1440,900,'d',false],[390,844,'m',true]]){
 // onboarding: nothing preselected
 {const c=await b.newContext({viewport:{width:1440,height:900},timezoneId:'Asia/Kolkata',locale:'en-IN'});const p=await c.newPage()
  await p.goto('http://localhost:4173/');await p.waitForTimeout(800)
- await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.fill('input[type=email]','a@b.co');await p.getByRole('button',{name:/Continue|Send/}).first().click();await p.waitForTimeout(2000)
+ await p.getByRole('button',{name:/^Sign in$/i}).first().click();await p.fill('input[type=email]','a@b.co');await p.getByRole('button',{name:/Continue|Send/}).first().click();await p.waitForTimeout(2000)
  ok(await p.locator('[aria-label=Currency] button[aria-pressed=true]').count()===0,'onboarding: currency not preselected, even on an India device')
  ok(!/lakh|thousand/i.test(await p.locator('body').innerText()),'onboarding: no lakhs/thousands wording')
  await p.getByRole('button',{name:'Start'}).click();await p.waitForTimeout(600)

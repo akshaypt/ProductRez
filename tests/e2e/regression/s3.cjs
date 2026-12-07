@@ -8,7 +8,7 @@ for(const [w,h,n,mob] of [[390,844,'m',true],[360,740,'s',true],[820,1000,'t',fa
  await p.setInputFiles('input[type=file]',S+'r-mid.txt');await p.waitForTimeout(2500)
  await p.locator('.pick-btn',{hasText:'pick currency'}).click().then(()=>p.locator(mob?'.sheet-opt':'.pick-opt',{hasText:'USD'}).click()).catch(()=>{})
  await p.getByRole('button',{name:/Review My Resume/}).click();await p.waitForURL('**/report',{timeout:25000});await p.waitForTimeout(500)
- await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.fill('input[type=email]','a@b.co');await p.getByRole('button',{name:/Continue|Send/}).first().click();await p.waitForTimeout(2500)
+ await p.getByRole('button',{name:/^Sign in$/i}).first().click();await p.fill('input[type=email]','a@b.co');await p.getByRole('button',{name:/Continue|Send/}).first().click();await p.waitForTimeout(2500)
  await p.goto('http://localhost:4173/score');await p.waitForTimeout(1800)
  const inputs=p.locator('.sd-field input')
  // both amounts far below a US band: pins go off the chart on the same side
