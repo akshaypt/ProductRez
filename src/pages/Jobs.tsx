@@ -184,8 +184,8 @@ export default function Jobs() {
   const header = (
     <div className="page-head">
       <div>
-        <span className="chip accent"><Icon name="zap" size={12} /> Straight from company job boards</span>
-        <h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)', marginTop: 10 }}>Early Access Jobs</h1>
+        <h1>Early Access Jobs</h1>
+        <p>Straight from company job boards.</p>
       </div>
     </div>
   )

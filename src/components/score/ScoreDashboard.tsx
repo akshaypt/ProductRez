@@ -71,10 +71,9 @@ export function ScoreDashboard({ report, scan, api, signedIn, onFix, onUpload }:
     <div className="sd" data-testid="report">
       <header className="sd-head">
         <div className="sd-title">
-          <span className="sd-eyebrow"><i aria-hidden="true" />Latest check · {when}</span>
           <h1>PM Resume Score</h1>
           <div className="sd-ctx">
-            <span className="sd-ctx-file" title={scan.fileName}><Icon name="file" size={14} /><span>{scan.fileName}</span></span>
+            <span className="sd-ctx-file" title={`${scan.fileName} · scored ${when}`}><Icon name="file" size={14} /><span>{scan.fileName}</span></span>
             {meta.length > 0 && <span className="sd-ctx-picks">{meta.map((m) => <span key={m}>{m}</span>)}</span>}
           </div>
         </div>

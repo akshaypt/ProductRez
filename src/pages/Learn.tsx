@@ -57,8 +57,8 @@ export default function Learn() {
   const header = (
     <div className="page-head">
       <div>
-        <h1 style={{ fontSize: 'clamp(2rem,4.5vw,3.2rem)' }}>PM Library</h1>
-        <p>A hand-picked library of the videos, articles, books and tools that actually move the needle, with guided paths so you never wonder what to study next.</p>
+        <h1>PM Library</h1>
+        <p>The best PM videos, books and tools, in guided paths.</p>
       </div>
     </div>
   )
@@ -95,7 +95,7 @@ export default function Learn() {
     return (
       <div className="page">
         <button className="link-btn" onClick={() => setPathId(null)}>← All paths</button>
-        <div className="page-head" style={{ marginTop: 10 }}><div><h1 style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)' }}>{path.title}</h1><p>{path.blurb}</p></div><div className="ring" style={{ ['--p' as string]: pathPct(path) }}><span>{pathPct(path)}%</span></div></div>
+        <div className="page-head" style={{ marginTop: 10 }}><div><h1>{path.title}</h1><p>{path.blurb}</p></div><div className="ring" style={{ ['--p' as string]: pathPct(path) }}><span>{pathPct(path)}%</span></div></div>
         {path.steps.map((s) => (
           <div key={s.week}>
             <div className="week">{path.weeks > 2 ? `Week ${s.week}` : `Part ${s.week}`} · {s.title}</div>

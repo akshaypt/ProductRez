@@ -1,10 +1,33 @@
-/* Account: plan details and install steps */
-.plan-facts { display: grid; gap: 10px; margin: 4px 0 6px; }
-.plan-facts > div { display: grid; grid-template-columns: minmax(120px, 160px) 1fr; gap: 12px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--border); }
-.plan-facts dt { color: var(--text-2); font-size: 0.88rem; }
-.plan-facts dd { margin: 0; font-weight: 600; }
-.plan-facts dd .muted { font-weight: 400; }
+/* Account: grouped settings cards. Each row puts what it is on the left and its one control on the right. */
+.set { display: grid; gap: 28px; }
+.set-group { display: grid; gap: 10px; }
+.set-group > h2 { margin: 0; padding-left: 2px; font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text-2); }
+.set-card { padding: 0 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.set-row { display: grid; gap: 14px; padding: 20px 0; }
+.set-row + .set-row { border-top: 1px solid var(--border); }
+.set-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.set-txt { min-width: 0; }
+.set-txt h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+.set-txt h3 label { cursor: pointer; }
+.set-txt p { margin: 3px 0 0; color: var(--text-2); font-size: 0.9rem; line-height: 1.45; overflow-wrap: anywhere; }
+.set-txt small { display: block; margin-top: 2px; color: var(--text-3); font-size: 0.82rem; }
+.set-ctl { flex: none; display: flex; align-items: center; gap: 8px; }
+.set-ctl .select { width: 220px; }
+.set-ctl .btn { min-width: 0; }
+.btn.ghost.danger { color: var(--red); border-color: color-mix(in srgb, var(--red) 55%, var(--border)); }
+.btn.ghost.danger:hover { background: var(--red-soft); border-color: var(--red); }
+.set-done { display: inline-flex; align-items: center; gap: 6px; color: var(--green); font-size: 0.9rem; font-weight: 550; }
+.set-confirm { display: grid; gap: 12px; max-width: 420px; }
+.set-links { display: flex; gap: 18px; padding: 6px 2px 0; }
+.set-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-3); font-size: 0.86rem; text-decoration: none; }
+.set-links a:hover { color: var(--text); }
 .install-steps { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); font-size: 0.92rem; }
 .install-steps ol { margin: 8px 0 0; padding-left: 1.2rem; display: grid; gap: 4px; }
-@media (max-width: 520px) { .plan-facts > div { grid-template-columns: 1fr; gap: 2px; } }
-.install-card > .btn, .plan-card > .btn { width: auto; justify-self: start; align-self: flex-start; }
+/* phone: the control drops under its text, full width where it is a single button or menu */
+@media (max-width: 640px) {
+  .set-card { padding: 0 16px; }
+  .set-row { padding: 16px 0; }
+  .set-main { flex-direction: column; align-items: stretch; gap: 12px; }
+  .set-ctl { flex-wrap: wrap; }
+  .set-ctl > .btn, .set-ctl .select { flex: 1; width: auto; }
+}

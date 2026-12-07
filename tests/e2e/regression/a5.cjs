@@ -7,13 +7,13 @@ const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob,colorScheme
 // signed-out /score goes to the landing page
 await p.goto(B+'/score');await p.waitForTimeout(1500);ok(new URL(p.url()).pathname==='/','' +n+': signed-out /score sends people to the home page scanner')
 // sign in (no resume first)
-await p.getByRole('button',{name:/^Sign In$/}).first().click();await p.fill('input[type=email]','qa@test.dev');await p.getByRole('button',{name:/Continue/}).first().click();await p.waitForURL('**/score',{timeout:25000}).catch(()=>{});await p.waitForTimeout(1200)
-if(await p.getByRole('button',{name:/^Start$/}).count())await p.getByRole('button',{name:/^Start$/}).click()
+await p.getByRole('button',{name:/^Sign in$/i}).first().click();await p.fill('input[type=email]','qa@test.dev');await p.click('.si-form .si-btn.primary');await p.waitForURL('**/score',{timeout:25000}).catch(()=>{});await p.waitForTimeout(1200)
+if(await p.locator('.ob-skip').count())await p.click('.ob-skip')
 await p.goto(B+'/score');await p.waitForTimeout(1500)
 ok(await p.locator('[data-testid=file-input]').count()===1&&/Drop your resume here/.test(await p.locator('main').innerText()),n+': first visit shows the upload screen')
 ok((await p.locator('main').innerText()).toLowerCase().includes('paste text')===false,n+': no paste option')
 await p.setInputFiles('[data-testid=file-input]',PDF);await p.waitForTimeout(2500)
-ok(await p.locator('select').count()===4,n+': level, focus, company and currency selects appear')
+ok(await p.locator('select').count()===3,n+': level, focus and company selects appear (currency follows the visitor\'s country)')
 const vals=await p.locator('main select').evaluateAll(s=>s.map(x=>x.value));console.log(n,'prefilled:',vals)
 await p.screenshot({path:`a5-${n}-1-upload.png`})
 await p.getByRole('button',{name:/Review my resume/}).click();await p.waitForTimeout(800);await p.screenshot({path:`a5-${n}-2-running.png`})
@@ -32,7 +32,7 @@ await p.reload();await p.waitForTimeout(2000);ok(await p.locator('[data-testid=r
 ok(await p.locator('.sd-field input').nth(0).inputValue()==='35'&&await p.locator('.sd-field input').nth(1).inputValue()==='55',n+': saved pay is back after a reload')
 ok((await p.title()).startsWith('Resume Score'),n+': page title is "'+(await p.title())+'"')
 // upload new replaces
-await p.getByRole('button',{name:/New resume/}).click();await p.waitForTimeout(500)
+await p.getByRole('button',{name:/Rescore/}).click();await p.waitForTimeout(500)
 ok((await p.locator('main').innerText()).includes('replaces'),n+': upload-new warns it replaces the saved one')
 await p.getByRole('button',{name:/^Cancel$/}).click().catch(()=>{});await p.waitForTimeout(300)
 // account

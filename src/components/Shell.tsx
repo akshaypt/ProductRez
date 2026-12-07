@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { CheckoutResultHost } from '../lib/useCheckout'
 import { NavLink, Navigate, Outlet, Link, useLocation } from 'react-router-dom'
 import { useApp } from '../state/app'
@@ -28,6 +28,12 @@ const NAV: { to: string; label: string; icon: NavIconName; paid: boolean }[] = [
 const TAB: Record<string, string> = { '/score': 'Score', '/writer': 'Builder', '/jobs': 'Jobs', '/learn': 'Library', '/account': 'Account' }
 
 const SIDE_KEY = 'pr.sidebar'
+
+/** "jane.doe.01@…" → "JD": up to two initials from the parts of the email name. */
+const initials = (email: string) => {
+  const parts = (email.split('@')[0] ?? '').split(/[._\-+\d]+/).filter(Boolean)
+  return ((parts[0]?.[0] ?? email[0] ?? 'U') + (parts[1]?.[0] ?? '')).toUpperCase()
+}
 function readCollapsed() { try { return localStorage.getItem(SIDE_KEY) === 'mini' } catch { return false } }
 
 function useOnline() {
@@ -83,30 +89,42 @@ export function Shell() {
       <div className="shell">
         <aside className={'side' + (collapsed ? ' mini' : '')} aria-label="Primary">
           <div className="side-head">
-            <Link to="/score" className="side-brand" aria-label="ProductRez home"><LogoMark size={28} /><span className="side-word"><Wordmark size={26} /></span></Link>
-            <button type="button" className="side-toggle" onClick={toggleSide} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}><NavIcon name="sidebar" size={20} /></button>
+            {/* Collapsed, the logo is the expand button (it turns into the panel icon on hover), so the icons below never move. */}
+            {collapsed ? (
+              <button type="button" className="side-brand side-open" onClick={toggleSide} aria-label="Expand sidebar">
+                <span className="side-logo"><LogoMark size={28} /></span><span className="side-open-ic"><NavIcon name="sidebar" size={20} weight="bold" /></span>
+                <span className="tip">Expand</span>
+              </button>
+            ) : (<>
+              <Link to="/score" className="side-brand" aria-label="ProductRez home"><LogoMark size={28} /><span className="side-word"><Wordmark size={26} /></span></Link>
+              <button type="button" className="side-toggle" onClick={toggleSide} aria-label="Collapse sidebar" title="Collapse sidebar"><NavIcon name="sidebar" size={20} weight="bold" /></button>
+            </>)}
           </div>
           <nav className="side-nav">
-            {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => 'side-item' + (isActive ? ' on' : '')}>
-                <NavIcon name={n.icon} size={20} /><span className="side-txt">{n.label}</span>
-                {n.paid && !ent.active && <span className="side-pro side-txt">Pro</span>}
-                <span className="tip">{n.label}</span>
-              </NavLink>
+            {NAV.map((n, i) => (
+              <Fragment key={n.to}>
+                <NavLink to={n.to} className={({ isActive }) => 'side-item' + (isActive ? ' on' : '')}>
+                  <NavIcon name={n.icon} size={22} weight="bold" /><span className="side-txt">{n.label}</span>
+                  {n.paid && !ent.active && <span className="side-pro side-txt">Pro</span>}
+                  <span className="tip">{n.label}</span>
+                </NavLink>
+                {/* the score is home base; the tools it leads to sit below a hairline */}
+                {i === 0 && <hr className="side-sep" />}
+              </Fragment>
             ))}
           </nav>
           <div className="side-fill" />
           {user && !ent.active && (
-            <Link to="/pricing" className="side-up"><NavIcon name="upgrade" size={18} weight="fill" /><span className="side-txt">Upgrade to Pro</span><span className="tip">Upgrade to Pro</span></Link>
+            <Link to="/pricing" className="side-item side-up"><NavIcon name="upgrade" size={22} weight="fill" /><span className="side-txt">Upgrade to Pro</span><span className="tip">Upgrade to Pro</span></Link>
           )}
           {user ? (
             <NavLink to="/account" className={({ isActive }) => 'side-me' + (isActive ? ' on' : '')}>
-              <span className="side-av" aria-hidden="true">{(user.email[0] ?? 'U').toUpperCase()}</span>
-              <span className="side-who side-txt"><b>{user.email}</b><small>{api?.mode === 'demo' ? 'Demo mode' : planLabel}</small></span>
+              <span className="side-av" aria-hidden="true">{initials(user.email)}</span>
+              <span className="side-who side-txt"><b>Account</b><small>{api?.mode === 'demo' ? 'Demo mode' : planLabel}</small></span>
               <span className="tip">Account</span>
             </NavLink>
           ) : (
-            <button type="button" className="side-item" onClick={() => openAuth()}><NavIcon name="account" size={20} /><span className="side-txt">Sign in</span><span className="tip">Sign in</span></button>
+            <button type="button" className="side-item" onClick={() => openAuth()}><NavIcon name="account" size={22} weight="bold" /><span className="side-txt">Sign in</span><span className="tip">Sign in</span></button>
           )}
         </aside>
         <div className="shell-main">
@@ -117,7 +135,8 @@ export function Shell() {
               {user ? (!ent.active ? <Link to="/pricing" className="topbar-up"><NavIcon name="upgrade" size={15} weight="fill" />Upgrade</Link> : <span className="topbar-pro">Pro</span>) : <button className="btn sm" onClick={() => openAuth()}>Sign in</button>}
             </div>
           </header>
-          {user && <div className="deskbar"><Notifications /></div>}
+          {/* The bell sits on the page title row, level with the logo, inside the same column as the page. */}
+          {user && <div className="deskbar"><div className="deskbar-in"><Notifications /></div></div>}
           <main className="main" id="main" key={loc.pathname}>
             <Outlet />
           </main>
