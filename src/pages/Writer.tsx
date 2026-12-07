@@ -403,8 +403,8 @@ export default function Writer() {
   const fab = !!cur && fabFor === cur.id && (waiting || showPdf)
   const failed = compiled.status === 'error' && !stale && !!compiled.good
   // One header above the PDF, always in the same place: where the preview stands on the left, the way to update it on the right.
-  const pvState = compiling ? 'busy' : stale ? 'stale' : failed ? 'error' : 'fresh'
-  const bar = compiled.unavailable || !compiled.good ? null : (
+  const pvState = compiling || !compiled.good ? 'busy' : stale ? 'stale' : failed ? 'error' : 'fresh'
+  const bar = compiled.unavailable || (!compiled.good && !waiting) ? null : (
     <div className={`pv-head is-${pvState} ${justUpdated && pvState === 'fresh' ? 'just' : ''}`}>
       <span className="pv-status" role="status" aria-live="polite">
         {pvState === 'busy' ? <><Loader size="xs" />Compiling…</>
