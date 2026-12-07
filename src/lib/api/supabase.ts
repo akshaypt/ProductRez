@@ -16,10 +16,13 @@ export function createSupabaseApi(): Api {
   const toUser = (u: { id: string; email?: string | null; created_at?: string; user_metadata?: { setup?: AccountSetup } } | null | undefined): AppUser | null =>
     (u ? { id: u.id, email: u.email ?? '', createdAt: u.created_at, setup: u.user_metadata?.setup } : null)
 
+  // The signed-in id from the session this browser already holds (refreshed by the client when it expires). getUser() would ask
+  // the auth server on every call, doubling each save; the database's row-level security checks the token on every write anyway.
   async function uid(): Promise<string> {
-    const { data } = await sb.auth.getUser()
-    if (!data.user) throw new ApiError('unauthenticated')
-    return data.user.id
+    const { data } = await sb.auth.getSession()
+    const id = data.session?.user?.id
+    if (!id) throw new ApiError('unauthenticated')
+    return id
   }
 
   async function invoke<T>(name: string, body: unknown): Promise<T> {

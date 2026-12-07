@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Icon } from '../Icon'
+import { templateById } from '@latex'
 import { recommendedFor, TemplateGallery } from './TemplateGallery'
 
 export type StartKind = 'blank' | 'profile' | 'sample'
@@ -12,7 +13,6 @@ export function StartScreen({ stage, profileName, onCreate, onCancel }: { stage:
   const options: { id: StartKind; label: string; hint: string }[] = [
     { id: 'blank', label: 'Blank', hint: 'Start from an empty page' },
     ...(profileName ? [{ id: 'profile' as const, label: 'From my profile', hint: `Use ${profileName}` }] : []),
-    { id: 'sample', label: 'Sample', hint: 'See a finished example' },
   ]
   return (
     <div className="page start">
@@ -26,13 +26,17 @@ export function StartScreen({ stage, profileName, onCreate, onCancel }: { stage:
       </div>
       <TemplateGallery selected={tpl} onSelect={setTpl} recommended={rec} />
       <div className="start-bar">
-        <div className="start-from" role="radiogroup" aria-label="Start with">
-          <span className="start-lbl">Start with</span>
-          <div className="seg">
-            {options.map((o) => <button key={o.id} role="radio" aria-checked={kind === o.id} title={o.hint} onClick={() => setKind(o.id)}>{o.label}</button>)}
+        {/* A choice only when there is one: with no saved profile, every new resume starts blank */}
+        {options.length > 1 && (
+          <div className="start-from" role="radiogroup" aria-label="Start with">
+            <span className="start-lbl">Start with</span>
+            <div className="seg">
+              {options.map((o) => <button key={o.id} role="radio" aria-checked={kind === o.id} title={o.hint} onClick={() => setKind(o.id)}>{o.label}</button>)}
+            </div>
           </div>
-        </div>
-        <button className="btn lg" onClick={() => onCreate(tpl, kind)} data-testid="create-resume"><Icon name="plus" size={18} /> Create resume</button>
+        )}
+        {/* A template is always picked (the recommended one to begin with), so Create never starts without one */}
+        <button className="btn lg" onClick={() => onCreate(tpl, kind)} data-testid="create-resume"><Icon name="plus" size={18} /> Create with {templateById(tpl).name}</button>
       </div>
     </div>
   )

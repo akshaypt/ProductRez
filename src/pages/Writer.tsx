@@ -14,6 +14,7 @@ import { AuthPrompt, LockCard } from '../components/Paywall'
 import { guessPaper, slug, store, uid } from '../lib/util'
 import { emptyResume, hasContent, placeholderCount, sampleResume, withIds } from '../lib/resume'
 import { useLatexCompile } from '../lib/useLatexCompile'
+import { createSaver, type Saver } from '../lib/autosave'
 import { autoTitle, displayTitle } from '../lib/resumeTitle'
 import { PdfView } from '../components/PdfView'
 import { Fabricator } from '../components/writer/Fabricator'
@@ -222,7 +223,6 @@ export default function Writer() {
   const [titleDraft, setTitleDraft] = useState<string | null>(null)
   const titleRef = useRef<HTMLInputElement>(null)
   const [savedScan, setSavedScan] = useState<LatestScan | null>(null)
-  const saveTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const level = prefs.stage
 
   useEffect(() => {
@@ -258,19 +258,38 @@ export default function Writer() {
   }, [])
   const data = (fn: (d: ResumeData) => void) => patch((r) => { const d = structuredClone(r.data); fn(d); return { ...r, data: d } })
 
-  // Autosave (debounced): local first so offline edits never get lost, then the account.
-  // A resume just opened, unchanged, is already saved: no "Saving…" on open.
-  const pristine = useRef<StoredResume | null>(null)
+  // Autosave (see lib/autosave): every change is kept on this device at once; the account copy is sent when the person
+  // pauses, at most every 20 seconds while they keep typing, and right away when the tab is hidden or the resume changes.
+  // Unchanged content (a tap, a focus) is never sent. One saver per open resume, so switching never mixes two documents.
+  const pristine = useRef<StoredResume | null>(null) // a resume just opened from the account: already saved there
+  const saver = useRef<Saver<StoredResume> | null>(null)
+  const curId = cur?.id ?? null
   useEffect(() => {
-    if (!cur || !api || cur === pristine.current) return
+    if (!api || !curId) return
+    const s = createSaver<StoredResume>({
+      save: (r) => api.saveResume(r).then(() => setList((l) => [r, ...l.filter((x) => x.id !== r.id)])),
+      key: (r) => JSON.stringify([r.title, r.template, r.options, r.data]),
+      onStatus: setSaveState,
+    })
+    s.reset(pristine.current?.id === curId ? pristine.current : null)
+    saver.current = s
+    const away = () => { if (document.visibilityState === 'hidden') void s.flush() }
+    const bye = () => void s.flush()
+    document.addEventListener('visibilitychange', away)
+    window.addEventListener('pagehide', bye)
+    return () => {
+      document.removeEventListener('visibilitychange', away)
+      window.removeEventListener('pagehide', bye)
+      void s.flush()
+      s.dispose()
+      if (saver.current === s) saver.current = null
+    }
+  }, [api, curId])
+  useEffect(() => {
+    if (!cur) return
     store.set(`pr.writer.draft.${cur.id}`, cur)
-    clearTimeout(saveTimer.current)
-    setSaveState('saving')
-    saveTimer.current = setTimeout(() => {
-      api.saveResume(cur).then(() => { setList((l) => [cur, ...l.filter((x) => x.id !== cur.id)]); setSaveState('saved') }).catch(() => setSaveState('error'))
-    }, 900)
-    return () => clearTimeout(saveTimer.current)
-  }, [cur, api])
+    saver.current?.change(cur)
+  }, [cur])
 
   // A blank resume has nothing to show: no score, no compile, no preview until something is typed.
   const blank = !!cur && !hasContent(cur.data)
@@ -297,7 +316,6 @@ export default function Writer() {
   const { compile: compileNow, stale, compiling } = compiled
   // First load: the Fabricator plays from the moment a resume waits for its first PDF until that PDF has landed.
   const firstWait = !blank && !compiled.unavailable && !compiled.good && compiled.status !== 'error'
-  const curId = cur?.id ?? null
   useEffect(() => { if (firstWait && curId) setFabFor(curId) }, [firstWait, curId])
   const glyphs = useMemo(() => (cur ? buildPlainText(cur.data).replace(/\s/g, '').length : 0), [cur])
   useEffect(() => { if (compileNext.current) { compileNext.current = false; void compileNow() } }, [generated, compileNow])
@@ -629,7 +647,7 @@ export default function Writer() {
       onCopy={() => { const r = { ...structuredClone(cur), id: uid(), title: `${displayTitle(cur)} (copy)`, updatedAt: new Date().toISOString() }; setList((l) => [r, ...l]); setCur(r); toast('Made a copy') }}
       onRename={() => titleRef.current?.focus()}
       onOpen={(id) => { const r = list.find((x) => x.id === id); if (r) { pristine.current = r; setCur(r) } }}
-      onDelete={() => { if (!window.confirm(`Delete “${displayTitle(cur)}”? This cannot be undone.`)) return; api?.deleteResume(cur.id); const rest = list.filter((x) => x.id !== cur.id); setList(rest); setCur(rest[0] ?? null) }}
+      onDelete={() => { if (!window.confirm(`Delete “${displayTitle(cur)}”? This cannot be undone.`)) return; saver.current?.dispose(); api?.deleteResume(cur.id); const rest = list.filter((x) => x.id !== cur.id); setList(rest); setCur(rest[0] ?? null) }}
     />
   )
   const titleInput = (

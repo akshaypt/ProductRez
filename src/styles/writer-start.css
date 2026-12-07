@@ -305,3 +305,7 @@
   /* Preview screen: the score already sits in the editor's app bar, so the big gauge is left to wider screens */
   .finish .fside > .wcard:first-child { display: none; }
 }
+/* The picked template carries a tick, so the default choice reads as chosen */
+.tg-card { position: relative; }
+.tg-card.on { border-color: #fc8019; box-shadow: 0 0 0 1px #fc8019; }
+.tg-tick { position: absolute; top: 16px; right: 16px; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fc8019; color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
