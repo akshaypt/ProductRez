@@ -10,6 +10,7 @@ import { useVisitorCurrency } from '../../lib/geo'
 import { useApp } from '../../state/app'
 import { Logo } from '../Logo'
 import { I, MkFoot, MkNav } from './Chrome'
+import { BookOpen, Buildings, ChartBar, FileText } from '@phosphor-icons/react'
 import { BuilderDemo, DemoPlayer, JobsDemo, PayDemo, ScoreDemo, type Feature } from './Demos'
 
 // The marketing home page. The product is the imagery: a real ProductRez template marked up the way the score reads it,
@@ -225,11 +226,21 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
         </section>
 
         <section className="lp-proof" aria-label="ProductRez in numbers">
-          <div className="lp-wrap lp-proof-in">
-            <div><b>900+</b><span>product companies</span></div>
-            <div><b>Every level</b><span>PM salary bands from APM to Group PM</span></div>
-            <div><b>7</b><span>ATS-ready templates designed for PMs</span></div>
-            <div><b>60+</b><span>free resources in the PM Library</span></div>
+          <div className="lp-wrap">
+            <ul className="lp-proof-in">
+              {([
+                [Buildings, '900+', 'product companies', 'tracked for fresh PM roles'],
+                [ChartBar, '4', 'PM levels', 'with pay bands, APM to Group PM'],
+                [FileText, '7', 'resume templates', 'ATS-ready, made for PMs'],
+                [BookOpen, '60+', 'free guides', 'in the PM Library'],
+              ] as const).map(([Ico, n, what, more]) => (
+                <li key={what}>
+                  <span className="lp-proof-ico" aria-hidden="true"><Ico size={18} weight="duotone" /></span>
+                  <b>{n}</b>
+                  <span className="lp-proof-t"><strong>{what}</strong>{more}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
