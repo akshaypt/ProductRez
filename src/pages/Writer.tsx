@@ -525,7 +525,7 @@ export default function Writer() {
         )
       case 'summary':
         return (
-          <div className="wcard"><h3 className="wh">Summary</h3><p className="muted wsub">Optional. Two lines: who you are, your best proof point, what you want next.</p>
+          <div className="wcard"><h3 className="wh">Summary</h3><p className="muted wsub">Two lines: who you are, your best proof point, what you want next.</p>
             <AiField
               field="summary"
               label="Summary"
@@ -533,9 +533,9 @@ export default function Writer() {
               minLength={0}
               value={cur.data.summary}
               onChange={(v) => data((d) => (d.summary = v))}
+              check={() => (!cur.data.summary.trim() && !cur.data.basics.headline?.trim() && !cur.data.experience.some((x) => x.title.trim() || x.company.trim()) ? 'Add a role in Experience or a rough summary first, then rewrite it.' : null)}
               request={async () => {
                 const ctx = summaryContext(cur.data)
-                if (!cur.data.summary.trim() && !ctx.headline && !ctx.roles.length) throw new Error('Add a role or a rough summary first, then rewrite it.')
                 try {
                   return await api!.rewriteSummary(cur.data.summary, ctx, level)
                 } catch (e) {

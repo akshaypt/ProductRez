@@ -25,7 +25,6 @@ async function spell(box: HTMLDivElement, before: string, result: Promise<string
   const txt = box.querySelector<HTMLDivElement>('.ai-anim')!
   const wand = box.querySelector<SVGSVGElement>('.ai-wand')!
   const fx = box.querySelector<SVGSVGElement>('.ai-fx')!
-  const PAD = 40 // the fx layer reaches 40px past the field on every side
   let parts: Part[] = []
   let raf = 0
   const puff = (x: number, y: number, n: number, speed: number, life: number) => {
@@ -46,7 +45,24 @@ async function spell(box: HTMLDivElement, before: string, result: Promise<string
     const f = box.getBoundingClientRect(), r = el.getBoundingClientRect()
     return { x: r.right - f.left, y: r.top - f.top + r.height * 0.5 }
   }
-  const place = (x: number, y: number, tilt: number) => { wand.style.transform = `translate(${x - 6}px,${y - 40}px) rotate(${tilt}deg)` }
+  // The wand stays inside the field: its 46px box is clamped to the field's edges, whatever the text length (even empty).
+  // Returns the star at its tip, where the sparkles come from.
+  const place = (x: number, y: number, tilt: number) => {
+    const w = box.clientWidth, h = box.clientHeight
+    let tx = Math.min(Math.max(x - 6, 4), Math.max(4, w - 50))
+    let ty = Math.min(Math.max(y - 40, 4), Math.max(4, h - 48))
+    wand.style.transform = `translate(${tx}px,${ty}px) rotate(${tilt}deg)`
+    // The tilt swings the wand past its unrotated box: nudge it back by what actually sticks out.
+    const f = box.getBoundingClientRect(), r = wand.getBoundingClientRect()
+    const dx = Math.max(0, f.left + 3 - r.left) - Math.max(0, r.right - (f.right - 3))
+    const dy = Math.max(0, f.top + 3 - r.top) - Math.max(0, r.bottom - (f.bottom - 3))
+    if (dx || dy) {
+      tx += dx
+      ty += dy
+      wand.style.transform = `translate(${tx}px,${ty}px) rotate(${tilt}deg)`
+    }
+    return { x: tx + 38, y: ty + 11 }
+  }
   const frames = (step: (now: number, dt: number) => boolean) => new Promise<void>((res) => {
     let last = performance.now()
     const f = (now: number) => {
@@ -85,8 +101,8 @@ async function spell(box: HTMLDivElement, before: string, result: Promise<string
     const t0 = performance.now()
     await frames((now, dt) => {
       const p = tipAt(end), bob = Math.sin((now - t0) / 180) * 4
-      place(p.x + 6, p.y - 4 + bob, -8 + Math.sin((now - t0) / 260) * 10)
-      if (Math.random() < 0.35) puff(p.x + 36 + PAD - 6, p.y - 40 + PAD + bob, 1, 40, 0.7)
+      const tip = place(p.x + 6, p.y - 4 + bob, -8 + Math.sin((now - t0) / 260) * 10)
+      if (Math.random() < 0.35) puff(tip.x, tip.y, 1, 40, 0.7)
       draw(dt)
       return !(settled && now - t0 > 500)
     })
@@ -106,8 +122,8 @@ async function spell(box: HTMLDivElement, before: string, result: Promise<string
       txt.innerHTML = `<span class="nw">${mark(target.slice(0, i))}</span><span class="scr">${scr}</span><span class="old">${esc(rest)}</span>`
       const tip = txt.querySelector('.scr')!
       const p = tipAt(tip.textContent ? tip : txt.querySelector('.nw')!)
-      place(p.x + 2, p.y, -20 + Math.sin(now / 90) * 14)
-      puff(p.x + 36 + PAD - 6, p.y - 40 + PAD, 2, 70, 0.8)
+      const at = place(p.x + 2, p.y, -12 + Math.sin(now / 90) * 10)
+      puff(at.x, at.y, 2, 70, 0.8)
       draw(dt)
       return k < 1
     })
@@ -117,7 +133,8 @@ async function spell(box: HTMLDivElement, before: string, result: Promise<string
     const tail = document.createElement('span')
     txt.appendChild(tail)
     const p = tipAt(tail)
-    puff(p.x + PAD, p.y + PAD, 26, 180, 1.1)
+    const at = place(p.x + 2, p.y, -12)
+    puff(at.x, at.y, 26, 180, 1.1)
     box.classList.remove('revealing')
     box.classList.add('flash')
     const t2 = performance.now()
@@ -140,11 +157,13 @@ async function spell(box: HTMLDivElement, before: string, result: Promise<string
  * A textarea with an "AI rewrite" button. The rewrite lands in place, with Undo and Keep under it. Placeholders such as [X%]
  * are highlighted (a mirror behind the transparent textarea) and listed in a hint until the person types the real number.
  */
-export function AiField({ field, value, onChange, request, minLength, rows = 2, label, extra, meta, side }: {
+export function AiField({ field, value, onChange, request, check, minLength, rows = 2, label, extra, meta, side }: {
   field: Field
   value: string
   onChange: (v: string) => void
   request: () => Promise<string>
+  /** Runs before the animation; a message means there is nothing to rewrite yet. */
+  check?: () => string | null
   minLength: number
   rows?: number
   label: string
@@ -168,6 +187,8 @@ export function AiField({ field, value, onChange, request, minLength, rows = 2, 
   const run = async () => {
     if (busy || !box.current) return
     if (value.trim().length < minLength && field === 'bullet') return toast('Write a rough bullet first, then rewrite it.', 'err')
+    const why = check?.()
+    if (why) return toast(why, 'err')
     const before = value
     const t0 = performance.now()
     setBusy(true)
