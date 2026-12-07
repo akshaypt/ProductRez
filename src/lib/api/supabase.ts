@@ -36,6 +36,11 @@ export function createSupabaseApi(): Api {
       }
       const code = payload.error
       if (code === 'not_a_resume') throw new ApiError('unknown', payload.message ?? 'That does not look like a resume.')
+      // Bullet coach: plain messages for the person, not error codes
+      if (code === 'daily_limit') throw new ApiError('unknown', payload.message ?? 'You’ve used today’s AI rewrites. Try again tomorrow.')
+      if (code === 'ai_busy' || code === 'ai_error' || code === 'ai_parse') throw new ApiError('unknown', 'The AI coach couldn’t answer just now. Try again in a moment.')
+      if (code === 'ai_refused') throw new ApiError('unknown', 'The AI coach couldn’t rewrite this bullet. Try rephrasing it.')
+      if (code === 'bullet_too_short') throw new ApiError('unknown', 'Write a rough bullet first, then rewrite it.')
       if (code === 'free_score_used' || code === 'paywall' || code === 'ai_not_configured' || code === 'payments_not_configured' || code === 'unauthenticated'
         || code === 'geo_required' || code === 'price_changed' || code === 'already_lifetime') throw new ApiError(code)
       throw new ApiError('unknown', code ?? error.message)
