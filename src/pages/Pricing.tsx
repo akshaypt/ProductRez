@@ -119,7 +119,7 @@ export default function Pricing() {
     ? 'You have lifetime access. Everything in Pro is yours, including what we build next.'
     : ent.active && ent.expiresAt
       ? `Your Pro plan runs until ${longDate(ent.expiresAt)}. Any plan you add starts after that.`
-      : 'Pay once. No subscription, nothing renews.'
+      : null
   const days = p?.refundDays ?? 7
   const inr = p?.currency === 'INR'
 
@@ -141,7 +141,7 @@ export default function Pricing() {
       <header className="pc-head">
         <p className="pricing-eyebrow">ProductRez Pro</p>
         <h1>One payment. <span>Your whole job search.</span></h1>
-        <p className="pricing-sub">{sub}</p>
+        {sub && <p className="pricing-sub">{sub}</p>}
       </header>
 
       <PriceCards p={p} onChoose={choose} onIntent={intent} busy={busy} active={ent.active} lifetime={lifetime} />
