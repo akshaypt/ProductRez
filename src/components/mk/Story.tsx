@@ -20,7 +20,7 @@ function ScoreCard() {
   const { report } = useDemoReport([false, false, false, false])
   return (
     <div style={{ padding: 22 }}>
-      <div className="aw-bar"><span className="tag soft">Overall review</span><span className="tag">Level: PM</span><span style={{ flex: 1 }} /><span className="tag on">Fix in Writer</span></div>
+      <div className="aw-bar"><span className="tag soft">Overall review</span><span className="tag">Level: PM</span><span style={{ flex: 1 }} /><span className="tag on">Fix in Builder</span></div>
       <div className="aw-grid">
         <div className="aw-card">
           <div className="tag" style={{ border: 0, padding: 0, height: 'auto', marginBottom: 10 }}>PM competencies evidenced</div>

@@ -68,7 +68,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
           <div className="nav-links">
             <a href="#preview">How It Works</a>
             <a href="#jobs">Early Access Jobs</a>
-            <a href="#rewriter">The Writer</a>
+            <a href="#rewriter">Resume Builder</a>
           </div>
           <div className="nav-cta">
             <button className="g-btn btn-ghost" onClick={toggleTheme} aria-label="Toggle theme" title={theme === 'dark' ? 'Switch to light' : 'Switch to dark'} style={{ padding: '8px 10px' }}><Ico n={theme === 'dark' ? 'sun' : 'moon'} /></button>
@@ -255,7 +255,7 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
       <section className="g-band" id="rewriter">
         <div className="container">
           <div className="section-head">
-            <div className="kicker">The Writer</div>
+            <div className="kicker">Resume Builder</div>
             <h2>Fix it line by line. Watch the score climb.</h2>
             <p>Pick a template, apply the coach’s suggestions, and download a clean PDF. It takes minutes, not days.</p>
           </div>
@@ -270,9 +270,9 @@ export function LandingDesktop({ theme, toggleTheme, view }: { theme: Theme; tog
             </div>
             <div style={{ textAlign: 'center', marginTop: 24 }}>
               {L.user
-                ? <Link to="/writer" className="g-btn btn-primary">Open the Writer <Ico n="arrow" /></Link>
-                : <button type="button" className="g-btn btn-primary" onClick={() => { cta('writer', 'writer'); openAuthTo('/writer', 'writer') }}>Start free, then open the Writer <Ico n="arrow" /></button>}
-              <p className="rw-note">Your resume score is always free. The Writer is part of ProductRez Pro, a one-time payment with no subscription.</p>
+                ? <Link to="/writer" className="g-btn btn-primary">Open the Builder <Ico n="arrow" /></Link>
+                : <button type="button" className="g-btn btn-primary" onClick={() => { cta('writer', 'writer'); openAuthTo('/writer', 'writer') }}>Start free, then open the Builder <Ico n="arrow" /></button>}
+              <p className="rw-note">Your resume score is always free. The Resume Builder is part of ProductRez Pro, a one-time payment with no subscription.</p>
             </div>
           </div>
         </div>

@@ -16,8 +16,8 @@ export const PLANS: Plan[] = [
 export const planName = (id: string) => PLANS.find((p) => p.id === id)?.name ?? 'Pro'
 
 export const PAID_FEATURES = [
-  'PM Resume Writer with 7 ATS-safe LaTeX templates',
-  'Fix what the score finds: bullet-by-bullet rewrites in the Writer',
+  'PM Resume Builder with 7 ATS-safe LaTeX templates',
+  'Fix what the score finds: bullet-by-bullet rewrites in the Builder',
   'Early Access PM jobs from company job boards, ranked by how well they match your resume',
   'Curated videos, articles, books & learning paths',
   'Bullet coach with AI rewrites that never invent metrics',

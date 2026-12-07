@@ -90,7 +90,7 @@ export function PaymentResult({ phase, extended = false, planLabel, amount, emai
 
         {phase === 'success' && (
           <div className="pr-actions">
-            <button ref={primary} className="btn lg block" onClick={onPrimary}>Open the Writer <Icon name="arrow" size={18} /></button>
+            <button ref={primary} className="btn lg block" onClick={onPrimary}>Open the Builder <Icon name="arrow" size={18} /></button>
             <button className="btn ghost lg block" onClick={onSecondary}>View my plan</button>
           </div>
         )}

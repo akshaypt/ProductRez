@@ -18,7 +18,7 @@ function LegalNav() {
         <Link to="/score" aria-label="ProductRez" className="lg-brand"><Logo /></Link>
         <nav className="lg-links" aria-label="Primary">
           <Link to="/score">Resume Score</Link>
-          <Link to="/writer">Writer</Link>
+          <Link to="/writer">Builder</Link>
           <Link to="/jobs">Jobs</Link>
           <Link to="/learn">Learn</Link>
         </nav>
@@ -33,7 +33,7 @@ function LegalNav() {
         <nav className="lg-links" aria-label="Primary">
           <a href="/#preview">How It Works</a>
           <a href="/#jobs">Early Access Jobs</a>
-          <a href="/#rewriter">The Writer</a>
+          <a href="/#rewriter">Resume Builder</a>
         </nav>
         <Link className="btn lg-cta" to="/">Check My Resume</Link>
       </div>

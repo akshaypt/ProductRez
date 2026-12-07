@@ -9,7 +9,7 @@ import { CursorEl, DEMO, JOBS, JobsList, PathList, Tickets, bulletImpact, impact
 
 const TABS: { id: string; label: string; icon: IconName; dur: number }[] = [
   { id: 'score', label: 'Resume Score', icon: 'score', dur: 9500 },
-  { id: 'write', label: 'Resume Writer', icon: 'pen', dur: 8000 },
+  { id: 'write', label: 'Resume Builder', icon: 'pen', dur: 8000 },
   { id: 'jobs', label: 'Early Access Jobs', icon: 'briefcase', dur: 7000 },
   { id: 'learn', label: 'Learn', icon: 'book', dur: 6500 },
 ]
@@ -30,7 +30,7 @@ function ScorePane({ cursor, stop, root }: PaneProps) {
     <div className="aw-pane">
       <div className="aw-bar">
         <span className="tag soft">Overall review</span><span className="tag">Level: PM</span><span className="tag">Job description</span>
-        <span style={{ flex: 1 }} /><span className="tag on">Fix in Writer</span>
+        <span style={{ flex: 1 }} /><span className="tag on">Fix in Builder</span>
       </div>
       <div className="aw-grid">
         <div className="aw-doc">

@@ -38,7 +38,7 @@ export function NextMove({ report, api, isPm, lift, weak, onWriter }: { report: 
   }
 
   const best = roles[0]
-  const cta = ready ? (pro ? 'See my matched roles' : 'Unlock my matched roles') : pro ? 'Fix it in the Writer' : 'Unlock the Writer'
+  const cta = ready ? (pro ? 'See my matched roles' : 'Unlock my matched roles') : pro ? 'Fix it in the Builder' : 'Unlock the Builder'
 
   return (
     <section className={'nm ' + (ready ? 'nm-jobs' : 'nm-writer')} aria-label="Your next move">

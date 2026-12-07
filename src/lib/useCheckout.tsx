@@ -12,7 +12,7 @@ import { track } from './analytics'
 // overlay, confirming the payment with our server and the success screen. Used by the pricing page and by every paywall,
 // so a paywall can take someone straight to checkout instead of sending them to another page first.
 
-export const UNLOCKED = ['The Resume Writer and bullet coach', 'Matched PM jobs, ranked against your resume', 'The full learning library']
+export const UNLOCKED = ['The Resume Builder and bullet coach', 'Early Access Jobs, ranked against your resume']
 const NOT_CHARGED = 'The payment didn’t go through. You haven’t been charged.'
 
 type Result = { phase: PaymentPhase; extended?: boolean; planLabel?: string; amount?: string | null; retry?: () => void }

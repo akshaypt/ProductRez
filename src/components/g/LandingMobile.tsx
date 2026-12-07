@@ -206,7 +206,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
           </section>
 
           <section className="m-band" id="rewriter">
-            <div className="kicker">The Writer</div>
+            <div className="kicker">Resume Builder</div>
             <h2>Fix it line by line. Watch the score climb.</h2>
             <div className="timeline">
               {REWRITE_STEPS.map((x, i) => (
@@ -214,9 +214,9 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
               ))}
             </div>
             {L.user
-              ? <Link to="/writer" className="btn-main" style={{ marginTop: 18 }}>Open the Writer <Ico n="arrow" sm /></Link>
-              : <button type="button" className="btn-main" style={{ marginTop: 18 }} onClick={() => { cta('writer', 'writer'); openAuthTo('/writer', 'writer') }}>Start free, then open the Writer <Ico n="arrow" sm /></button>}
-            <p className="m-rw-note">Your resume score is always free. The Writer is part of ProductRez Pro, a one-time payment with no subscription.</p>
+              ? <Link to="/writer" className="btn-main" style={{ marginTop: 18 }}>Open the Builder <Ico n="arrow" sm /></Link>
+              : <button type="button" className="btn-main" style={{ marginTop: 18 }} onClick={() => { cta('writer', 'writer'); openAuthTo('/writer', 'writer') }}>Start free, then open the Builder <Ico n="arrow" sm /></button>}
+            <p className="m-rw-note">Your resume score is always free. The Resume Builder is part of ProductRez Pro, a one-time payment with no subscription.</p>
           </section>
           </main>
 
@@ -250,7 +250,7 @@ export function LandingMobile({ theme, toggleTheme, view }: { theme: Theme; togg
             <div className="sheet-handle" />
             <button type="button" className="sheet-opt" onClick={() => jump('preview')}>How It Works</button>
             <button type="button" className="sheet-opt" onClick={() => jump('jobs')}>Early Access Jobs</button>
-            <button type="button" className="sheet-opt" onClick={() => jump('rewriter')}>The Writer</button>
+            <button type="button" className="sheet-opt" onClick={() => jump('rewriter')}>Resume Builder</button>
             {!L.user && <button type="button" className="btn-main" style={{ marginTop: 8 }} onClick={() => { setMenu(false); cta('sign_in', 'menu'); openAuthFromNav('menu') }}>Sign in</button>}
           </nav>
         )}

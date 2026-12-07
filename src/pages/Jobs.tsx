@@ -246,7 +246,7 @@ export default function Jobs() {
                 <Icon name="clock" size={28} />
                 <h3>The first batch is on its way</h3>
                 <p className="muted" style={{ maxWidth: '34em' }}>New PM roles are collected from company job boards twice a day for the US, India and remote. Each role stays for 72 hours after it is posted, then it is removed.</p>
-                <p className="faint" style={{ fontSize: '0.9rem' }}>Meanwhile, tighten your resume in the Writer or pick a path in Learn.</p>
+                <p className="faint" style={{ fontSize: '0.9rem' }}>Meanwhile, tighten your resume in the Resume Builder or pick a path in the PM Library.</p>
               </div>
             ) : (
               <div className="card soft row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>

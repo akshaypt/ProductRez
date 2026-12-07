@@ -267,7 +267,7 @@ export default function Writer() {
   }, [compiled.status])
 
   if (!ready || !loaded) return <div className="page"><div className="skeleton" style={{ height: 420 }} /></div>
-  if (!user) return <div className="page"><AuthPrompt title="Sign in to build your resume" body="The Writer turns your experience into a recruiter-ready, ATS-safe LaTeX resume." onSignIn={() => openAuth('Sign in to open the Resume Writer.')} /></div>
+  if (!user) return <div className="page"><AuthPrompt title="Sign in to build your resume" body="The Resume Builder turns your experience into a recruiter-ready, ATS-safe LaTeX resume." onSignIn={() => openAuth('Sign in to open the Resume Builder.')} /></div>
   if (!ent.active) {
     return (
       <div className="page">

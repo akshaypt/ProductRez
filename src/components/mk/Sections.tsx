@@ -16,7 +16,7 @@ import { JobsList, PathList, Tickets, useDemoReport } from './parts'
 /* ------------------------------------------------------------------ nav */
 const MENU: { to: string; icon: IconName; t: string; d: string }[] = [
   { to: '/score', icon: 'score', t: 'Resume Score', d: 'Free review of your resume' },
-  { to: '/writer', icon: 'pen', t: 'Resume Writer', d: 'ATS-safe LaTeX templates' },
+  { to: '/writer', icon: 'pen', t: 'Resume Builder', d: 'ATS-safe LaTeX templates' },
   { to: '/jobs', icon: 'briefcase', t: 'Early Access Jobs', d: 'Updated twice a day' },
   { to: '/learn', icon: 'book', t: 'Learn', d: 'Guided paths and resources' },
 ]
@@ -254,7 +254,7 @@ const FAQ: Record<string, [string, string][]> = {
   General: [
     ['Does a high score guarantee I’ll pass the ATS?', 'No, and be wary of anyone who says so. No real applicant tracking system publishes a 0–100 score. We measure what is measurable: whether your text parses cleanly, whether the structure is standard, and whether your bullets show the impact, ownership and PM competencies hiring managers screen for. Treat the score as a diagnostic, not a guarantee.'],
     ['Why LaTeX?', 'LaTeX produces a clean, single-column PDF with a real text layer and standard fonts, exactly what parsers want, with layout that stays stable on every device. Compile the .tex in Overleaf in one click, or use the quick print-to-PDF option.'],
-    ['What do I get for free?', 'One full resume score per account with the complete fix backlog. The Writer, daily jobs and the learning library are in Pro.'],
+    ['What do I get for free?', 'Unlimited resume scores with the complete fix backlog, and the PM Library. The Resume Builder and Early Access Jobs are in Pro.'],
   ],
   Pricing: [
     ['Do plans renew automatically?', 'No. Every plan is a one-time payment. If you buy again while active, the time is added.'],
@@ -332,7 +332,7 @@ export function RzFooter() {
       <div className="rz-frame">
         <div className="rz-foot">
           <div><span style={{ color: '#fafafa', display: 'inline-block' }}><Logo /></span><p style={{ marginTop: 14, color: '#a0a0a0', maxWidth: '22em', fontSize: '0.92rem' }}>The career workspace for product managers and aspiring PMs in the US and India.</p></div>
-          <div><h5>Product</h5><Link to="/score">Resume Score</Link><Link to="/writer">Resume Writer</Link><Link to="/jobs">Early Access Jobs</Link><Link to="/learn">Learn</Link></div>
+          <div><h5>Product</h5><Link to="/score">Resume Score</Link><Link to="/writer">Resume Builder</Link><Link to="/jobs">Early Access Jobs</Link><Link to="/learn">Learn</Link></div>
           <div><h5>Resources</h5><a href="/#templates">Templates</a></div>
           <div><h5>Legal</h5><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
           <div><h5>Account</h5><Link to="/account">Account</Link></div>

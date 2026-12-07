@@ -83,7 +83,7 @@ export default function JobDetail() {
               <div className="row" style={{ justifyContent: 'space-between' }}><h3>Your match</h3><Score job={job} /></div>
               {total > 0 && <p className="muted">Your resume covers {m.matched.length} of {total} skills this role lists.</p>}
               {m.matched.length > 0 && <><h4>You have</h4><div className="jc-skills">{m.matched.map((k) => <span key={k} className="sk have"><Icon name="check" size={11} /> {skillLabel(k)}</span>)}</div></>}
-              {m.missing.length > 0 && <><h4>Not on your resume</h4><div className="jc-skills">{m.missing.map((k) => <span key={k} className="sk lack">{skillLabel(k)}</span>)}</div><p className="faint" style={{ fontSize: '0.82rem' }}>Add these only where they are true. The <Link to="/writer">Writer</Link> can help you place them.</p></>}
+              {m.missing.length > 0 && <><h4>Not on your resume</h4><div className="jc-skills">{m.missing.map((k) => <span key={k} className="sk lack">{skillLabel(k)}</span>)}</div><p className="faint" style={{ fontSize: '0.82rem' }}>Add these only where they are true. The <Link to="/writer">Resume Builder</Link> can help you place them.</p></>}
             </div>
           ) : (
             <div className="card jd-match"><h3>Your match</h3><p className="muted">Score your resume to see how well you fit this role and what is missing.</p><Link className="btn sm" to="/score">Score my resume</Link></div>
