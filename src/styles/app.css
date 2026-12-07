@@ -964,19 +964,3 @@ button { font: inherit; color: inherit; }
   .nt-pop { position: fixed; top: 60px; right: 12px; left: 12px; width: auto; }
 }
 
-/* ---------- Terms and Privacy inside the app (signed in) ---------- */
-@layer app {
-.legal-app { max-width: 760px; }
-.la-intro { color: var(--text-3); font-size: 0.9rem; }
-.la-intro p { margin: 0; }
-.la-summary { list-style: none; margin: 20px 0 0; padding: 16px 18px; display: grid; gap: 10px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
-.la-summary li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; line-height: 1.5; }
-.la-summary svg { flex: none; margin-top: 3px; color: var(--green); }
-.la-prose section { padding-top: 28px; scroll-margin-top: 80px; }
-.la-prose h2 { margin: 0 0 10px; font-size: 1.08rem; font-weight: 650; letter-spacing: -0.01em; }
-.la-prose p, .la-prose li { font-size: 0.93rem; line-height: 1.65; color: var(--text-2); }
-.la-prose p { margin: 0 0 10px; }
-.la-prose ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
-.la-prose b { color: var(--text); font-weight: 600; }
-.la-prose a { color: var(--text); text-underline-offset: 3px; }
-}

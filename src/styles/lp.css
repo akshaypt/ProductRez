@@ -908,3 +908,12 @@
   .lp-upload.has-file, .lp-file::after, .lp-file-ok, .lp-live, .lp-go::after, .lp-jdx textarea { animation: none; }
 }
 .lp-tile-v > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Terms and Privacy inside the app (signed in): the same page, sitting in the app's content area instead of the
+   marketing frame. The app's sidebar and padding take the place of the marketing nav and wrap. */
+.lp.lp-inapp { background: transparent; min-height: 0; }
+.lp-inapp .lp-wrap { max-width: 1180px; padding: 0; }
+.lp-inapp .lpd-hero { padding: 6px 56px 36px 0; }
+.lp-inapp .lpd-body { padding: 40px 0 48px; }
+.lp-inapp .lpd-toc { top: 24px; }
+@media (max-width: 900px) { .lp-inapp .lpd-hero { padding: 0 0 28px; } }
