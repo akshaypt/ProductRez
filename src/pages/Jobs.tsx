@@ -15,6 +15,7 @@ import { LEVELS as LEVEL_OPTIONS } from '../lib/g/data'
 import { useViewed } from '../lib/viewedJobs'
 import { track as trackEvent, trackOnce } from '../lib/analytics'
 import { PageLoader } from '../components/Loader'
+import { JobSieve, type SieveItem } from '../components/jobs/JobSieve'
 
 const PAGE = 15
 const LEVEL_ORDER = ['apm', 'pm', 'senior', 'lead']
@@ -70,13 +71,18 @@ export default function Jobs() {
   const [jobs, setJobs] = useState<Job[] | null>(() => (user ? cachedJobs(user.id) : null))
   const [loading, setLoading] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
+  // The sieve plays for at least 3.5 s when the page opens (longer if jobs are still loading) and 1.5 s after a filter change.
+  const [sieveEnd, setSieveEnd] = useState(() => Date.now() + 3500)
+  const [sieveOn, setSieveOn] = useState(true)
+  const [sieveRun, setSieveRun] = useState(0)
+  const resift = () => { setSieveEnd(Date.now() + 1500); setSieveOn(true); setSieveRun((n) => n + 1) }
   const [counts, setCounts] = useState<{ US: number; IN: number; total: number } | null>(null)
   // Start on the person's own market: what they chose last time, else the currency their resume set, else where their device says they are.
   const home: Market = savedMarket() ?? (prefs.currency === 'INR' ? 'IN' : prefs.currency === 'USD' ? 'US' : guessMarket())
   const [country, setCountry] = useState<Market>(home)
   const [countryTouched, setCountryTouched] = useState(false)
   useEffect(() => { if (!countryTouched) setCountry(home) }, [home, countryTouched])
-  const pickMarket = (m: Market) => { trackEvent('jobs_filtered', { filter: 'market', value: m }); setCountryTouched(true); setCountry(m); try { localStorage.setItem(KEY_MARKET, m) } catch { /* private mode */ } }
+  const pickMarket = (m: Market) => { resift(); trackEvent('jobs_filtered', { filter: 'market', value: m }); setCountryTouched(true); setCountry(m); try { localStorage.setItem(KEY_MARKET, m) } catch { /* private mode */ } }
   const [page, setPage] = useState(Number(((): string => { try { return JSON.parse(sessionStorage.getItem('pr.jobs.view') || '{}').page ?? '1' } catch { return '1' } })()) || 1)
   const top = useRef<HTMLDivElement>(null)
   const saved = useRef<Record<string, any>>((() => { try { return JSON.parse(sessionStorage.getItem('pr.jobs.view') || '{}') } catch { return {} } })())
@@ -153,6 +159,15 @@ export default function Jobs() {
     const by = hasMatch ? (x: Job, y: Job) => (y.match?.score ?? -1) - (x.match?.score ?? -1) : (x: Job, y: Job) => new Date(y.postedAt ?? y.postedOn).getTime() - new Date(x.postedAt ?? x.postedOn).getTime()
     return [...list].sort(by)
   }, [jobs, country, level, levelFromResume, mode, track, city, q, hasMatch])
+  useEffect(() => {
+    if (!sieveOn) return
+    const t = window.setTimeout(() => { if (jobs || loadError) setSieveOn(false) }, Math.max(0, sieveEnd - Date.now()))
+    return () => window.clearTimeout(t)
+  }, [sieveOn, sieveEnd, jobs, loadError])
+  const sievePool = useMemo<SieveItem[]>(() => {
+    const fit = new Set(shown.map((j) => j.id))
+    return (jobs ?? []).slice(0, 300).map((j) => ({ t: j.title, c: j.company, yes: fit.has(j.id) }))
+  }, [jobs, shown])
   // Cities of the roles in the chosen market, most roles first.
   const cityOptions = useMemo(() => {
     const n = new Map<string, number>()
@@ -215,34 +230,34 @@ export default function Jobs() {
               <Icon name="filter" size={15} /> Filters{activeFilters > 0 && <b>{activeFilters}</b>}
             </button>
             <div className={`jf-panel ${fopen ? 'open' : ''}`} id="jf-panel">
-              <select className="select" value={level} onChange={(e) => { chosen.current = true; filtered('level', e.target.value); setLevelFromResume(false); setLevel(e.target.value) }} aria-label="Level">
+              <select className="select" value={level} onChange={(e) => { chosen.current = true; filtered('level', e.target.value); setLevelFromResume(false); setLevel(e.target.value); resift() }} aria-label="Level">
                 <option value="all">Any level</option>
                 {Object.entries(LEVELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
-              <select className="select" value={city} onChange={(e) => { chosen.current = true; filtered('city', e.target.value); setCity(e.target.value) }} aria-label="City">
+              <select className="select" value={city} onChange={(e) => { chosen.current = true; filtered('city', e.target.value); setCity(e.target.value); resift() }} aria-label="City">
                 <option value="all">Any city</option>
                 {cityOptions.map(([c, n]) => <option key={c} value={c}>{c} ({n})</option>)}
               </select>
-              <select className="select" value={track} onChange={(e) => { chosen.current = true; filtered('focus', e.target.value); setTrack(e.target.value) }} aria-label="PM focus">
+              <select className="select" value={track} onChange={(e) => { chosen.current = true; filtered('focus', e.target.value); setTrack(e.target.value); resift() }} aria-label="PM focus">
                 <option value="all">Any focus</option>
                 {TRACKS.map((t) => <option key={t.v} value={t.v}>{t.label}</option>)}
               </select>
-              <select className="select" value={mode} onChange={(e) => { chosen.current = true; filtered('work_mode', e.target.value); setMode(e.target.value) }} aria-label="Work mode">
+              <select className="select" value={mode} onChange={(e) => { chosen.current = true; filtered('work_mode', e.target.value); setMode(e.target.value); resift() }} aria-label="Work mode">
                 <option value="all">Any work mode</option>
                 {Object.entries(MODES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </div>
             <input className="input jf-q" placeholder="Search title, company, city…" value={q} onChange={(e) => { chosen.current = true; setQ(e.target.value) }} aria-label="Search jobs" onBlur={() => { if (q.trim()) filtered('search', 'used') }} />
           </div>
-          {!jobs && !loadError ? (
-            <div className="skeleton" style={{ height: 260 }} />
-          ) : loadError ? (
+          {loadError ? (
             <div className="card stack" style={{ textAlign: 'center', justifyItems: 'center', padding: '2rem 1.2rem' }}>
               <p className="muted">{loadError}</p>
               <button className="btn sm" onClick={fetchJobs}>Try again</button>
             </div>
+          ) : sieveOn || !jobs ? (
+            <JobSieve gates={[level === 'all' ? 'Any level' : LEVELS[level as keyof typeof LEVELS] ?? 'Level', track === 'all' ? 'Any focus' : TRACKS.find((t) => t.v === track)?.label ?? 'Focus', 'Region']} pool={sievePool} />
           ) : shown.length === 0 ? (
-            jobs!.length === 0 ? (
+            jobs.length === 0 ? (
               <div className="card stack" style={{ textAlign: 'center', justifyItems: 'center', padding: '2.2rem 1.2rem' }}>
                 <Icon name="clock" size={28} />
                 <h3>The first batch is on its way</h3>
@@ -257,7 +272,7 @@ export default function Jobs() {
             )
           ) : <>
             <div className="jc-count" ref={top}>{shown.length} {shown.length === 1 ? 'role' : 'roles'}{shown.length > PAGE ? ` · showing ${(cur - 1) * PAGE + 1}–${Math.min(cur * PAGE, shown.length)}` : ''}{fromResume && (level !== 'all' || track !== 'all') ? ' · level and focus are set from your resume' : ''}</div>
-            <div className="jc-list">{visible.map((j, i) => <JobCard key={j.id} idx={i} job={j} position={(cur - 1) * PAGE + i + 1} />)}</div>
+            <div className="jc-list rise" key={sieveRun}>{visible.map((j, i) => <JobCard key={j.id} idx={i} job={j} position={(cur - 1) * PAGE + i + 1} />)}</div>
             {pages > 1 && (
               <nav className="jc-pager" aria-label="Pages">
                 <button className="btn sm ghost" disabled={cur === 1} onClick={() => go(cur - 1)}>Previous</button>

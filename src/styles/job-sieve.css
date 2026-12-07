@@ -1,0 +1,28 @@
+/* ---------- Jobs: the sieve that plays while matching roles load ---------- */
+.js-box { position: relative; overflow: hidden; height: 390px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); animation: js-in 0.3s ease both; }
+.js-gate { position: absolute; top: 44px; bottom: 20px; width: 2px; background: repeating-linear-gradient(transparent 0 6px, rgba(252, 128, 25, 0.45) 6px 12px); transition: box-shadow 0.2s; }
+.js-gate span { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 13px; color: var(--text-2, var(--text)); padding: 3px 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); }
+.js-gate.flash { box-shadow: 0 0 14px 2px rgba(252, 128, 25, 0.6); }
+.js-job { position: absolute; left: 0; padding: 7px 11px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 12.5px; line-height: 1.3; will-change: transform; }
+.js-job b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.js-job small { display: block; color: var(--text-3, var(--text)); opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.js-job.no { opacity: 0.45; }
+.js-job.yes { border-color: #fc8019; box-shadow: 0 0 16px rgba(252, 128, 25, 0.35); }
+.js-bin { position: absolute; right: 22px; top: 44px; bottom: 20px; width: 120px; display: flex; flex-direction: column-reverse; gap: 5px; }
+.js-bin::before { content: "Matches"; position: absolute; top: -30px; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 600; color: #fc8019; }
+.js-bin i { height: 7px; border-radius: 4px; background: linear-gradient(90deg, #fc8019, #ffb070); animation: js-drop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes js-drop { from { transform: scaleX(0.2); opacity: 0; } }
+@keyframes js-in { from { opacity: 0; } }
+/* the list arriving after the sieve */
+.jc-list.rise > * { animation: js-rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.jc-list.rise > :nth-child(2) { animation-delay: 60ms; } .jc-list.rise > :nth-child(3) { animation-delay: 120ms; } .jc-list.rise > :nth-child(4) { animation-delay: 180ms; }
+.jc-list.rise > :nth-child(5) { animation-delay: 240ms; } .jc-list.rise > :nth-child(n+6) { animation-delay: 300ms; }
+@keyframes js-rise { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 640px) {
+  .js-box { height: 420px; }
+  .js-gate { top: 64px; }
+  .js-gate span { font-size: 11.5px; padding: 2px 7px; max-width: 72px; overflow: hidden; text-overflow: ellipsis; }
+  .js-gate:nth-child(3) span { top: -50px; }
+  .js-bin { width: 64px; right: 12px; top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .jc-list.rise > * { animation: none; } }
