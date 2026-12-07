@@ -6,6 +6,7 @@ import Landing, { Report } from './pages/Landing'
 import { installPointerFx } from './lib/motion'
 import { Privacy, Terms } from './pages/Legal'
 import { UpdateBanner } from './components/UpdateBanner'
+import { PageLoader } from './components/Loader'
 
 const Score = lazy(() => import('./pages/Score'))
 const Writer = lazy(() => import('./pages/Writer'))
@@ -29,7 +30,7 @@ function Canonical() {
   return null
 }
 
-const Fallback = () => <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
+const Fallback = () => <PageLoader full />
 
 export default function App() {
   useEffect(() => installPointerFx(), [])

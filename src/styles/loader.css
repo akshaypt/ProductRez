@@ -1,0 +1,61 @@
+/* ---------- Loader: one spinner for the whole app ----------
+   A comet orbiting a faint track. The tail fades in along the arc, the head is a bright round tip.
+   Eased rotation (fast through the bottom, easing over the top) reads as alive rather than mechanical.
+   Only transform and opacity animate, so it stays smooth on low-end phones. */
+.ld {
+  --ld-s: 20px; --ld-w: 2.5px;
+  --ld-c: #fc8019; --ld-c2: #ffb46b; --ld-track: color-mix(in srgb, #fc8019 10%, transparent);
+  position: relative; display: inline-block; flex: none; width: var(--ld-s); height: var(--ld-s); vertical-align: -0.2em;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .ld-brand { --ld-c: #f06a0a; --ld-c2: #fc8019; } }
+:root[data-theme="light"] .ld-brand { --ld-c: #f06a0a; --ld-c2: #fc8019; }
+.ld-current { --ld-c: currentColor; --ld-c2: currentColor; --ld-track: color-mix(in srgb, currentColor 14%, transparent); }
+.ld-xs { --ld-s: 14px; --ld-w: 2px; }
+.ld-sm { --ld-s: 18px; --ld-w: 2.25px; }
+.ld-md { --ld-s: 24px; --ld-w: 2.75px; }
+.ld-lg { --ld-s: 40px; --ld-w: 3.5px; }
+.ld-xl { --ld-s: 64px; --ld-w: 4px; }
+.ld::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: var(--ld-w) solid var(--ld-track); }
+.ld > i {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--ld-c2) 30%, transparent) 90deg, color-mix(in srgb, var(--ld-c2) 80%, transparent) 220deg, var(--ld-c2) 300deg, var(--ld-c) 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ld-w) - 0.5px), #000 calc(100% - var(--ld-w)));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--ld-w) - 0.5px), #000 calc(100% - var(--ld-w)));
+  animation: ld-rot 0.95s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+}
+/* a soft glow follows the comet; filter sits outside the mask so it is not clipped */
+.ld-brand { filter: drop-shadow(0 0 calc(var(--ld-w) * 1.2) color-mix(in srgb, #fc8019 55%, transparent)); }
+/* the head: a round cap at 12 o'clock, where the tail is brightest */
+.ld > i::after { content: ''; position: absolute; top: 0; left: 50%; width: var(--ld-w); height: var(--ld-w); margin-left: calc(var(--ld-w) / -2); border-radius: 50%; background: var(--ld-c); }
+@keyframes ld-rot { to { transform: rotate(360deg); } }
+.ld-gap { margin-right: 0.5em; }
+
+/* ---------- PageLoader ---------- */
+.pl { min-height: min(70vh, 640px); display: grid; place-content: center; justify-items: center; gap: 18px; animation: pl-in 0.35s ease-out 0.25s both; }
+.pl-compact { min-height: 220px; }
+.pl-full { min-height: 100vh; min-height: 100dvh; background: var(--bg); }
+.pl-mark { position: relative; width: 92px; height: 92px; display: grid; place-items: center; }
+.pl-orbit { position: absolute; inset: 0; --ld-s: 92px; --ld-w: 3.5px; }
+.pl-orbit > i { animation-duration: 1.4s; }
+.pl-badge { width: 52px; height: 52px; position: relative; z-index: 1; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35)); animation: pl-breathe 1.4s ease-in-out infinite; }
+.pl-wedge { transform-box: fill-box; transform-origin: 0 0; animation: pl-launch 1.4s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+.pl-glow { position: absolute; inset: 8px; border-radius: 50%; background: radial-gradient(closest-side, rgba(252, 128, 25, 0.42), rgba(252, 128, 25, 0.12) 60%, transparent); animation: pl-glow 1.4s ease-in-out infinite; }
+.pl-late { margin: 0; font-size: 0.85rem; color: var(--text-3); opacity: 0; animation: pl-in 0.4s ease-out 5s forwards; }
+.pl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes pl-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+/* the wedge pushes forward along its own diagonal, the brand's "launch" */
+@keyframes pl-launch { 0%, 100% { transform: translate(0, 0); } 45% { transform: translate(5px, 5px); } 60% { transform: translate(4px, 4px); } }
+@keyframes pl-breathe { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.04); } }
+@keyframes pl-glow { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 45% { opacity: 1; transform: scale(1.08); } }
+
+/* ---------- Skeleton: a soft light sweep instead of a flat block ---------- */
+.skeleton { position: relative; overflow: hidden; background: var(--surface-2); border-radius: 12px; animation: none; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 6%, transparent), transparent); animation: sk-sweep 1.5s ease-in-out infinite; }
+@keyframes sk-sweep { to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ld > i { animation: ld-pulse 1.6s ease-in-out infinite; }
+  .pl-orbit > i { animation: ld-pulse 1.6s ease-in-out infinite; }
+  .pl-badge, .pl-wedge, .pl-glow, .skeleton::after { animation: none; }
+  @keyframes ld-pulse { 50% { opacity: 0.4; } }
+}

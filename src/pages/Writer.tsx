@@ -21,6 +21,7 @@ import { FileMenu } from '../components/writer/FileMenu'
 import { recommendedFor } from '../components/writer/TemplateGallery'
 import '../styles/writer-start.css'
 import { track } from '../lib/analytics'
+import { PageLoader, Loader } from '../components/Loader'
 
 const FLAGS: Record<string, string> = { 'no-metric': 'claims a result, add the number', 'no-baseline-delta': 'add a starting point', 'missing-guardrail': 'add a guardrail', 'activity-only': 'activity, not outcome', 'no-verb': 'start with a verb', 'weak-verb': 'weak opener', 'too-long': 'too long', 'too-short': 'too short', 'first-person': 'drop I/we', passive: 'passive', buzzword: 'buzzword' }
 const METRIC_CHIPS = ['[X%] lift', 'from [A] to [B]', 'for [N] users', 'in [N] weeks', 'saving $[X]']
@@ -99,7 +100,7 @@ function BulletEditor({ value, role, level, onChange, onRemove, onMove, first, l
             ))}
           </div>
           <div>
-            <button className="btn sm" onClick={rewrite} disabled={busy}><Icon name="edit" size={14} /> {busy ? 'Working…' : 'Suggest rewrites'}</button>
+            <button className="btn sm" onClick={rewrite} disabled={busy}><Icon name="edit" size={14} /> {busy ? <><Loader size="xs" tone="current" />Working…</> : 'Suggest rewrites'}</button>
             <span className="faint" style={{ fontSize: '0.8rem', marginLeft: 8 }}>Never invents numbers. Fill the highlighted [blanks] yourself.</span>
           </div>
           {opts && (
@@ -271,7 +272,7 @@ export default function Writer() {
     else if ((compiled.status === 'ok' || compiled.status === 'error' || compiled.status === 'unavailable') && sawCompiling.current) { sawCompiling.current = false; setPendingOpt(false) }
   }, [compiled.status])
 
-  if (!ready || !loaded) return <div className="page"><div className="skeleton" style={{ height: 420 }} /></div>
+  if (!ready || !loaded) return <div className="page"><PageLoader /></div>
   if (!user) return <div className="page"><AuthPrompt title="Sign in to build your resume" body="The Resume Builder turns your experience into a recruiter-ready, ATS-safe LaTeX resume." onSignIn={() => openAuth('Sign in to open the Resume Builder.')} /></div>
   if (!ent.active) {
     return (
@@ -349,7 +350,7 @@ export default function Writer() {
   const activeIdx = TABS.findIndex((t) => t.id === tab)
   const exportMenu = (
     <button className="btn btn-dl" onClick={() => void downloadPdf()} disabled={pdfBusy} aria-busy={pdfBusy} data-testid="export-btn">
-      {pdfBusy ? <><span className="spin" aria-hidden="true" /> Preparing…</> : <><Icon name="download" size={17} /> Download PDF</>}
+      {pdfBusy ? <><Loader size="xs" tone="current" /> Preparing…</> : <><Icon name="download" size={17} /> Download PDF</>}
     </button>
   )
 
@@ -363,12 +364,12 @@ export default function Writer() {
     ? (
       <div className={`paper-wrap pdf-wrap ${veil ? 'is-updating' : ''}`} style={style} data-testid="pdf-preview" aria-busy={veil}>
         <PdfView bytes={compiled.good!.pdf!} label={`${displayTitle(cur)} preview`} />
-        {veil && <div className="pdf-veil" role="status" aria-live="polite"><span className="spin" aria-hidden="true" /> Updating your resume…</div>}
+        {veil && <div className="pdf-veil" role="status" aria-live="polite"><Loader size="sm" /> Updating your resume…</div>}
         {!veil && compiled.status === 'error' && <div className="pdf-note" role="status">Preview could not update. Showing the last version.</div>}
       </div>
     )
     : waiting
-    ? <div className="paper-wrap pdf-wrap" style={style} aria-busy="true"><div className="pdf-wait"><span className="spin" aria-hidden="true" />Preparing your preview…</div></div>
+    ? <div className="paper-wrap pdf-wrap" style={style} aria-busy="true"><div className="pdf-wait"><Loader size="lg" />Preparing your preview…</div></div>
     : <div className="paper-wrap" style={style}>
         <ResumePreview data={cur.data} template={cur.template} accent={cur.options.accent} paper={cur.options.paper} fontSize={cur.options.fontSize} boldMetrics={cur.options.boldMetrics} />
         {compiled.status === 'error' && <div className="pdf-note" role="status" data-testid="pdf-fallback">The PDF preview is unavailable right now. This is a close approximation.</div>}

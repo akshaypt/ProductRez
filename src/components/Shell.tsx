@@ -13,6 +13,7 @@ import { Notifications } from './Notifications'
 import { CommandPalette } from './CommandPalette'
 import { formatDate, hasStoredSession } from '../lib/util'
 import { lazy, Suspense } from 'react'
+import { PageLoader } from './Loader'
 
 const LibraryPublic = lazy(() => import('./lp/LibraryPublic'))
 
@@ -140,7 +141,7 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
           {/* The bell sits on the page title row, level with the logo, inside the same column as the page. */}
           {user && <div className="deskbar"><div className="deskbar-in"><Notifications /></div></div>}
           <main className="main" id="main" key={loc.pathname}>
-            {children ?? <Outlet />}
+            {children ?? <Suspense fallback={<PageLoader />}><Outlet /></Suspense>}
           </main>
         </div>
       </div>

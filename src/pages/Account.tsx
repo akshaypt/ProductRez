@@ -13,6 +13,7 @@ import { LEVELS } from '../lib/g/data'
 import '../styles/account.css'
 import { formatDate } from '../lib/util'
 import { Icon } from '../components/Icon'
+import { PageLoader } from '../components/Loader'
 
 export default function Account() {
   const { user, ent, api, prefs, setPrefs, openAuth, toast, ready } = useApp()
@@ -26,7 +27,7 @@ export default function Account() {
   const [steps, setSteps] = useState(false)
   useEffect(() => { if (api && user) api.getLatestScan().then(setScan).catch(() => {}) }, [api, user])
   useEffect(() => { if (api && user && ent.active) api.getLastPayment().then(setPay).catch(() => {}) }, [api, user, ent.active])
-  if (!ready) return <div className="page"><div className="skeleton" style={{ height: 240 }} /></div>
+  if (!ready) return <div className="page"><PageLoader /></div>
   if (!user) return <div className="page"><AuthPrompt title="You’re not signed in" body="Sign in to see your plan and settings." onSignIn={() => openAuth()} /></div>
   const lifetime = ent.plan === 'lifetime'
   const left = ent.expiresAt ? Math.max(0, Math.ceil((new Date(ent.expiresAt).getTime() - Date.now()) / 86_400_000)) : null

@@ -17,6 +17,7 @@ import '../styles/scan.css'
 import { mergePicks } from '../lib/g/autofill'
 import { readResume, ResumeReadError, runAnalysis, suggest, type LoadedResume, type Picks, type Why } from '../lib/g/analyze'
 import { captureError, fileTypeOf, track, trackOnce } from '../lib/analytics'
+import { PageLoader } from '../components/Loader'
 
 
 export default function Score() {
@@ -106,10 +107,10 @@ export default function Score() {
     nav('/writer?import=1')
   }
 
-  if (!ready) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
+  if (!ready) return <div className="page"><PageLoader /></div>
   // Scoring happens on the home page for anyone, so a signed-out visit has nothing to do here.
   if (!user) return <Navigate to="/" replace />
-  if (saved === undefined) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
+  if (saved === undefined) return <div className="page"><PageLoader /></div>
 
   const showUpload = uploading || !saved
   // A pick as a compact tile: label, value, and the native picker laid over it (so phones get their own picker).

@@ -9,6 +9,7 @@ import { track, trackOnce } from '../lib/analytics'
 import { useCheckout } from '../lib/useCheckout'
 import { isWeakBullet } from '../lib/bullets'
 import type { Job } from '../lib/types'
+import { Loader } from './Loader'
 
 // The paywall is where a free user decides. One card, two halves:
 //  left, the locked feature already working on their own data (their matched roles, a real template page);
@@ -27,9 +28,6 @@ const COPY: Record<PaywallFeature, { title: string; line: string }> = {
 
 const pctOff = (p: Pricing) => (p.launch.active && p.prices.lifetime > 0 ? Math.round((1 - priceOf(p, 'lifetime') / p.prices.lifetime) * 100) : 0)
 
-function Spinner() {
-  return <svg className="btn-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
-}
 
 /* ---------------------------------------------------------------- what they get, on their own data */
 
@@ -195,7 +193,7 @@ export function LockCard({ feature }: { feature: PaywallFeature }) {
             onClick={() => buy('lifetime')}
             data-testid="paywall-buy"
           >
-            {busy === 'lifetime' ? <><Spinner />Opening checkout</> : <>Get lifetime access <Icon name="arrow" size={18} /></>}
+            {busy === 'lifetime' ? <><Loader size="xs" tone="current" />Opening checkout</> : <>Get lifetime access <Icon name="arrow" size={18} /></>}
           </button>
           <ul className="pw-trust">{trust.map(([ic, t]) => <li key={t}>{ic}{t}</li>)}</ul>
           {p && (

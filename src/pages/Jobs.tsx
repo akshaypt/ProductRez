@@ -14,6 +14,7 @@ import { citiesOf } from '../lib/cities'
 import { LEVELS as LEVEL_OPTIONS } from '../lib/g/data'
 import { useViewed } from '../lib/viewedJobs'
 import { track as trackEvent, trackOnce } from '../lib/analytics'
+import { PageLoader } from '../components/Loader'
 
 const PAGE = 15
 const LEVEL_ORDER = ['apm', 'pm', 'senior', 'lead']
@@ -179,7 +180,7 @@ export default function Jobs() {
   const inCount = (jobs ?? []).filter((j) => j.country === 'IN' || open(j)).length
   const usCount = (jobs ?? []).filter((j) => j.country === 'US' || open(j)).length
 
-  if (!ready) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
+  if (!ready) return <div className="page"><PageLoader /></div>
 
   const header = (
     <div className="page-head">

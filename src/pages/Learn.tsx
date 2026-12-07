@@ -5,6 +5,7 @@ import { useApp } from '../state/app'
 import type { LearningPath, Progress, Resource, ResourceKind } from '../lib/types'
 import { Icon, type IconName } from '../components/Icon'
 import { track, trackOnce } from '../lib/analytics'
+import { PageLoader } from '../components/Loader'
 
 const KIND: Record<ResourceKind, { icon: IconName; label: string }> = {
   video: { icon: 'video', label: 'Video' },
@@ -62,7 +63,7 @@ export default function Learn() {
       </div>
     </div>
   )
-  if (!ready) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
+  if (!ready) return <div className="page"><PageLoader /></div>
 
   const path = data.paths.find((p) => p.id === pathId)
   const list = data.resources.filter((r) => (topic === 'all' || r.topics.includes(topic)) && (kind === 'all' || r.kind === kind) && (level === 'all' || r.level === level) && (!saved || prog[r.id]?.bookmarked) && (!q || `${r.title} ${r.source} ${r.why}`.toLowerCase().includes(q.toLowerCase())))

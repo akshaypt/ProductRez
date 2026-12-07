@@ -9,6 +9,7 @@ import type { PlanId } from '../lib/types'
 import { formatMoney, priceOf, sixMonthSaving, usePricing, type Pricing as PricingT } from '../lib/pricing'
 import { trackOnce } from '../lib/analytics'
 import { useCheckout } from '../lib/useCheckout'
+import { Loader } from '../components/Loader'
 
 // The pricing page is where someone decides to pay, so it leads with the one plan worth buying and takes the risk away.
 //  Lifetime is the hero card: price, real launch seats, one button, and everything Pro includes.
@@ -24,9 +25,6 @@ const INCLUDED: { icon: ReactNode; title: string; line: string }[] = [
 
 const longDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
 
-function Spinner() {
-  return <svg className="btn-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
-}
 
 type CardProps = { p: PricingT | null; onChoose: (id: PlanId) => void; onIntent?: (id: PlanId) => void; busy: PlanId | null; active?: boolean; lifetime?: boolean }
 
@@ -39,7 +37,7 @@ export function PriceCards({ p, onChoose, onIntent, busy, active = false, lifeti
   }
   const btn = (id: PlanId, cls: string) => (
     <button className={cls} onClick={() => onChoose(id)} onPointerEnter={() => onIntent?.(id)} onPointerDown={() => onIntent?.(id)} onFocus={() => onIntent?.(id)} disabled={!p || busy !== null || lifetime} aria-busy={busy === id} data-testid={`buy-${id}`}>
-      {busy === id ? <><Spinner />Opening checkout</> : label(id)}
+      {busy === id ? <><Loader size="xs" tone="current" />Opening checkout</> : label(id)}
     </button>
   )
   const amt = (id: PlanId) => (p ? <span className="pc-amt" data-testid={`price-${id}`}>{formatMoney(priceOf(p, id), p.currency)}</span> : <span className="pc-amt skel">&nbsp;</span>)

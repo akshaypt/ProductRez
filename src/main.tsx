@@ -6,6 +6,7 @@ import App from './App'
 import { AppErrorBoundary, reloadOnce } from './components/AppErrorBoundary'
 import './styles/app.css'
 import './styles/mk.css'
+import './styles/loader.css'
 
 startPwa()
 startAnalytics()

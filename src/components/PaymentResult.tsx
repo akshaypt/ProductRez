@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { Icon } from './Icon'
+import { Loader } from './Loader'
 
 // What the customer sees from "Pay" until they're using what they bought.
 //   confirming: we are checking with Dodo/the bank (a few seconds; never claim success before the server says so)
@@ -50,7 +51,7 @@ export function PaymentResult({ phase, extended = false, planLabel, amount, emai
     <div className="pay-result-backdrop" role="presentation">
       <div className={`pay-result ${phase}`} role="dialog" aria-modal="true" aria-labelledby="pay-result-title" aria-describedby="pay-result-desc">
         <div className="pr-badge" aria-hidden="true">
-          {phase === 'confirming' && <svg className="pr-spin" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" /></svg>}
+          {phase === 'confirming' && <Loader size="xl" />}
           {phase === 'delayed' && <span className="pr-clock"><Icon name="clock" size={30} /></span>}
           {phase === 'success' && (
             <>

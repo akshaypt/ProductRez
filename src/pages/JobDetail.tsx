@@ -10,6 +10,7 @@ import { loadJobs } from '../lib/jobsStore'
 import { useViewed } from '../lib/viewedJobs'
 import '../styles/jobs.css'
 import { track, trackOnce } from '../lib/analytics'
+import { PageLoader } from '../components/Loader'
 
 export default function JobDetail() {
   const { id = '' } = useParams()
@@ -37,7 +38,7 @@ export default function JobDetail() {
   const back = () => (window.history.length > 1 ? nav(-1) : nav('/jobs'))
   const backBtn = <button type="button" className="jd-back" onClick={back}><Icon name="arrow" size={14} style={{ transform: 'rotate(180deg)' }} /> All jobs</button>
 
-  if (!ready) return <div className="page"><div className="skeleton" style={{ height: 320 }} /></div>
+  if (!ready) return <div className="page"><PageLoader /></div>
   if (!user) return <div className="page">{backBtn}<AuthPrompt title="Sign in to see this role" body="Sign in and we show how well it fits your resume." onSignIn={() => openAuth('Sign in to see this role.')} /></div>
   if (!ent.active) return <div className="page">{backBtn}<LockCard feature="job" /></div>
   if (error) return <div className="page">{backBtn}<div className="card" style={{ textAlign: 'center', padding: '2rem' }}><p className="muted">Could not load this role. Please try again.</p></div></div>

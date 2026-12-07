@@ -1,6 +1,7 @@
 import { CodeInput } from './CodeInput'
 import { Icon } from '../Icon'
 import { EMAIL_HAS_CODE, mailApp, type useEmailSignIn } from '../../lib/useEmailSignIn'
+import { Loader } from '../Loader'
 
 type S = ReturnType<typeof useEmailSignIn>
 
@@ -12,7 +13,7 @@ export function EmailCodeStep({ s }: { s: S }) {
     <div>
       {EMAIL_HAS_CODE && <CodeInput value={s.code} onChange={s.setCode} disabled={s.busy === 'verifying'} invalid={!!s.err} shake={s.shake} autoFocus />}
       <p className={`auth-status ${s.err ? 'err' : ''}`} role={s.err ? 'alert' : 'status'} aria-live="polite">
-        {s.busy === 'verifying' ? <><span className="auth-spin" />Checking your code…</> : s.err || (EMAIL_HAS_CODE ? '' : <><span className="auth-spin" />Waiting for you to tap the link…</>)}
+        {s.busy === 'verifying' ? <><Loader size="xs" tone="current" className="ld-gap" />Checking your code…</> : s.err || (EMAIL_HAS_CODE ? '' : <><Loader size="xs" tone="current" className="ld-gap" />Waiting for you to tap the link…</>)}
       </p>
       <div className="auth-links">
         {mail && <a href={mail.url} target="_blank" rel="noopener noreferrer">Open {mail.name}</a>}
