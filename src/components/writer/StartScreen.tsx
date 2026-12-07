@@ -17,11 +17,12 @@ export function StartScreen({ stage, profileName, onCreate, onCancel }: { stage:
   return (
     <div className="page start">
       <div className="start-head">
+        {onCancel && <button type="button" className="mbar-icon start-x" onClick={onCancel} aria-label="Cancel"><Icon name="x" size={22} /></button>}
         <div>
-          <h1>Start a resume</h1>
-          <p>Pick a template. Every one is single column and built for applicant tracking systems, and you can switch any time.</p>
+          <h1>{onCancel ? 'New resume' : 'Start a resume'}</h1>
+          <p>Pick a template. All are single column and read cleanly by applicant tracking systems. You can switch any time.</p>
         </div>
-        {onCancel && <button className="btn ghost" onClick={onCancel}>Cancel</button>}
+        {onCancel && <button className="btn ghost start-cancel" onClick={onCancel}>Cancel</button>}
       </div>
       <TemplateGallery selected={tpl} onSelect={setTpl} recommended={rec} />
       <div className="start-bar">

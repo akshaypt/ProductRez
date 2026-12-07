@@ -20,7 +20,7 @@
 .start-bar { position: sticky; bottom: 0; z-index: 5; margin-top: 22px; padding: 14px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--border); }
 .start-from { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .start-lbl { font-size: 0.86rem; color: var(--text-3); }
-@media (max-width: 900px) { .start-bar { bottom: calc(4.4rem + var(--safe-b, 0px)); } .start-bar .btn.lg { width: 100%; } }
+@media (max-width: 900px) { .start-bar { bottom: var(--tabbar-h); } .start-bar .btn.lg { width: 100%; } }
 
 /* Document title and File menu (like a Google Doc) */
 .doc-title { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 6px 10px; font-size: 1.05rem; font-weight: 500; color: var(--text); max-width: 100%; flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; }
@@ -159,7 +159,7 @@
   /* Editing: the dock replaces the Preview row and the full-width Download button */
   .writer-page .wfinish-row, .writer-page .writer-bar .btn-dl { display: none; }
   .writer-page .edit-col { padding-bottom: 150px; }
-  .pdock { position: fixed; left: 10px; right: 10px; bottom: calc(4.6rem + var(--safe-b, 0px)); z-index: 26; display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 18px;
+  .pdock { position: fixed; left: 10px; right: 10px; bottom: calc(var(--tabbar-h) + 8px); z-index: 26; display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 18px;
     background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s; animation: pdock-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
   .pdock.is-stale, .pdock.is-error { border-color: color-mix(in srgb, #fc8019 55%, var(--border)); box-shadow: 0 0 0 3px color-mix(in srgb, #fc8019 12%, transparent), 0 12px 30px rgba(0, 0, 0, 0.35); }
@@ -184,7 +184,7 @@
   .writer-page .finish { padding-bottom: 96px; }
   .fmain { display: flex; flex-direction: column; }
   .fmain > .pv-head { display: none; }
-  .pfoot { display: block; position: fixed; left: 0; right: 0; bottom: calc(4.4rem + var(--safe-b, 0px)); z-index: 26; padding: 10px 12px 10px;
+  .pfoot { display: block; position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: 26; padding: 10px 12px 10px;
     background: linear-gradient(transparent, var(--bg) 35%); }
   .pfoot .btn { width: 100%; justify-content: center; min-height: 52px; }
 }
@@ -220,7 +220,7 @@
   .filemenu.compact .filemenu-pop { left: auto; right: -4px; min-width: 260px; }
 
   /* Section tabs: plain underline tabs, full width, pinned under the top bar while the form scrolls */
-  .writer-page .wtabs { position: sticky; top: 56px; z-index: 6; margin: 0 calc(-1 * var(--pad)) 14px; padding: 0; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .writer-page .wtabs { position: sticky; top: 56px; z-index: 6; margin: 0 calc(-1 * var(--pad)) 14px; padding: 0; background: var(--bg); border-bottom: 1px solid var(--border); }
   .writer-page .wtabs-in { display: flex; gap: 0; padding: 0 calc(var(--pad) - 12px); border: 0; border-radius: 0; background: none; }
   .writer-page .wtab { flex: none; height: 46px; padding: 0 12px; border-radius: 0; background: none !important; font-size: 0.92rem; font-weight: 550; color: var(--text-3); box-shadow: inset 0 -2px 0 transparent; transition: color 0.2s, box-shadow 0.2s; }
   .writer-page .wtab[aria-selected='true'] { color: var(--text); font-weight: 650; box-shadow: inset 0 -2px 0 #fc8019; }
@@ -241,3 +241,67 @@
 @keyframes sheet-in { from { transform: translateY(100%); } }
 @keyframes bd-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fsheet-root .ftool, .fsheet-bd { animation: none; } }
+
+/* ---------- Blank resume: nothing to preview, score or compile yet ---------- */
+.pv-empty { display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; min-height: 420px; padding: 32px 24px; border: 1px dashed var(--border-strong); border-radius: 16px; color: var(--text-3); font-size: 0.88rem; line-height: 1.5; }
+.pv-empty b { color: var(--text); font-size: 1rem; font-weight: 650; margin-top: 8px; }
+.pv-empty span { max-width: 30ch; }
+.pv-empty .btn { margin-top: 8px; }
+.pv-empty-doc { width: 92px; height: 120px; padding: 12px 10px; border-radius: 6px; background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid var(--border); }
+.pv-empty-doc u { display: block; height: 4px; border-radius: 2px; margin-bottom: 9px; background: color-mix(in srgb, var(--text) 12%, transparent); }
+.pv-empty-doc u:first-child { width: 55%; height: 6px; background: color-mix(in srgb, #fc8019 45%, transparent); }
+.pv-empty-doc u:nth-child(3) { width: 80%; } .pv-empty-doc u:nth-child(5) { width: 65%; } .pv-empty-doc u:nth-child(7) { width: 45%; }
+.writer-bar .live-score.none b { color: var(--text-3); }
+.pdock-main:disabled { cursor: default; }
+.pdock.is-empty .pdock-thumb { opacity: 0.35; }
+.pdock-btn:disabled { opacity: 0.4; cursor: default; }
+.mscore b { line-height: 1; }
+
+/* ---------- Section tabs everywhere: plain underline tabs (Material / iOS segmented-free pattern) ---------- */
+@media (min-width: 641px) {
+  .writer-page .wtabs { padding: 0; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .writer-page .wtabs-in { gap: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+  .writer-page .wtab { flex: none; height: 44px; padding: 0 9px; border-radius: 0; background: none !important; font-size: 0.86rem; font-weight: 550; color: var(--text-3); box-shadow: inset 0 -2px 0 transparent; transition: color 0.2s, box-shadow 0.2s; }
+  .writer-page .wtab:hover { color: var(--text); }
+  .writer-page .wtab[aria-selected='true'] { color: var(--text); font-weight: 650; box-shadow: inset 0 -2px 0 #fc8019; }
+}
+
+/* ---------- Start screen on phones: an app-bar title, and one solid action bar pinned on the tab bar ---------- */
+.start-x { display: none; }
+@media (max-width: 640px) {
+  .start { padding-bottom: 180px; }
+  .start-head { display: flex; align-items: flex-start; gap: 8px; margin: -4px 0 16px; }
+  .start-head h1 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; margin: 6px 0 4px; }
+  .start-head p { font-size: 0.88rem; line-height: 1.5; color: var(--text-3); }
+  .start-x { display: grid; margin: 0 0 0 -10px; flex: none; }
+  .start-cancel { display: none; }
+  .tg-card { padding: 8px; gap: 8px; border-radius: 14px; }
+  .tg-meta { padding: 0 2px 2px; }
+  .tg-meta b { font-size: 0.95rem; }
+  .start-bar { position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: 26; margin: 0; padding: 12px 16px; display: grid; gap: 10px;
+    justify-content: stretch; background: var(--bg); border-top: 1px solid var(--border); box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.25); }
+  .start-from { display: grid; gap: 6px; }
+  .start-lbl { font-size: 0.78rem; }
+  .start-from .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; border-radius: 12px; flex-wrap: nowrap; }
+  .start-from .seg button { min-height: 40px; height: auto; padding: 4px 6px; border-radius: 9px; line-height: 1.2; white-space: normal; text-align: center; font-size: 0.86rem; }
+  .start-from .seg button[aria-checked='true'] { background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--border-strong); font-weight: 600; }
+  .start-bar .btn.lg { min-height: 50px; }
+
+  /* Template picker: a full-screen page with a scrolling chip row */
+  .overlay:has(.tmodal) { padding: 0; place-items: stretch; }
+  .tmodal { width: 100%; max-height: none; height: 100dvh; border-radius: 0; border: 0; }
+  .tmodal-head { min-height: 56px; padding: 0 8px 0 16px; }
+  .tmodal-head .x { width: 44px; height: 44px; }
+  .tmodal-body { grid-template-rows: auto minmax(0, 1fr); }
+  .tmodal-nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; scrollbar-width: none; border-bottom: 1px solid var(--border); }
+  .tmodal-nav::-webkit-scrollbar { display: none; }
+  .tmodal-nav button, .tmodal-nav button:has(.tm-sep) { flex: none; margin: 0; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-strong); font-size: 0.86rem; }
+  .tmodal-nav button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .tmodal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px 16px calc(20px + var(--safe-b, 0px)); }
+  .tm-meta { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; }
+  .tm-meta .btn { width: 100%; justify-content: center; min-height: 40px; }
+  .tm-meta span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* Preview screen: the score already sits in the editor's app bar, so the big gauge is left to wider screens */
+  .finish .fside > .wcard:first-child { display: none; }
+}

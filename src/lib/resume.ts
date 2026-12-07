@@ -107,3 +107,14 @@ export function withIds(d: ResumeData): ResumeData {
   s.extras.forEach((x) => (x.id ||= uid()))
   return s
 }
+
+/** True once the person has typed anything that would print. A blank resume has no preview, no PDF and no score. */
+export function hasContent(d: ResumeData): boolean {
+  const t = (s: unknown) => typeof s === 'string' && s.trim().length > 0
+  return Object.values(d.basics ?? {}).some(t) || t(d.summary)
+    || d.experience.some((x) => t(x.company) || t(x.title) || x.bullets.some(t))
+    || d.projects.some((p) => t(p.name) || p.bullets.some(t))
+    || d.education.some((e) => t(e.school) || t(e.degree) || t(e.details))
+    || d.skills.some((s) => t(s.items))
+    || d.extras.some((e) => e.items.some(t))
+}

@@ -61,3 +61,22 @@ describe('samples', () => {
     expect(sampleResume('us').basics.name).toBe('Alex Morgan')
   })
 })
+
+describe('blank resume', () => {
+  it('an empty resume has nothing to preview or score', async () => {
+    const { hasContent } = await import('../src/lib/resume')
+    expect(hasContent(emptyResume())).toBe(false)
+    const ws = emptyResume(); ws.basics.name = '   '; ws.experience[0].bullets[0] = ' '
+    expect(hasContent(ws)).toBe(false)
+  })
+  it('any printed field counts', async () => {
+    const { hasContent } = await import('../src/lib/resume')
+    expect(hasContent(sampleResume('us'))).toBe(true)
+    const a = emptyResume(); a.basics.name = 'Sam'
+    expect(hasContent(a)).toBe(true)
+    const b = emptyResume(); b.experience[0].bullets[2] = 'Shipped X'
+    expect(hasContent(b)).toBe(true)
+    const c = emptyResume(); c.skills[0].items = 'SQL'
+    expect(hasContent(c)).toBe(true)
+  })
+})

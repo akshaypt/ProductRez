@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { CheckoutResultHost } from '../lib/useCheckout'
 import { NavLink, Navigate, Outlet, Link, useLocation } from 'react-router-dom'
 import { useApp } from '../state/app'
@@ -59,6 +59,17 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
   const online = useOnline()
   const loc = useLocation()
   const [cmd, setCmd] = useState(false)
+  // Bars that sit on the tab bar (Builder dock, start bar, toasts) read its real height, which grows with the phone's text size.
+  const tabbar = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = tabbar.current
+    if (!el || typeof ResizeObserver !== 'function') return
+    const set = () => document.documentElement.style.setProperty('--tabbar-h', `${el.offsetHeight}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const toggleSide = () => setCollapsed((c) => { try { localStorage.setItem(SIDE_KEY, c ? 'full' : 'mini') } catch { /* private mode */ } return !c })
   const pageTitle = NAV.find((n) => loc.pathname.startsWith(n.to))?.label ?? TITLES[loc.pathname] ?? 'ProductRez'
@@ -145,7 +156,7 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
           </main>
         </div>
       </div>
-      <nav className="tabbar" aria-label="Primary mobile">
+      <nav className="tabbar" aria-label="Primary mobile" ref={tabbar}>
         {[...NAV, { to: '/account', label: 'Account', icon: 'account' as NavIconName, paid: false }].map((n) => (
           <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive ? 'on' : '')}>
             {({ isActive }) => (<>
