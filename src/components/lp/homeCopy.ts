@@ -1,6 +1,11 @@
 // Words shown on the marketing home page, kept apart from the page so the build can also write them into the static
 // HTML that search engines and AI crawlers read (src/seo/static.tsx). Edit the home page copy here.
 
+// The home page's title and description, for the browser tab and for search results. Google shows about 60 characters of
+// a title and 155 of a description. "Resume checker" is the ATS page's term (atsCopy.ts), so the home doesn't compete with it.
+export const HOME_TITLE = 'Product manager resume review and salary check | ProductRez'
+export const HOME_DESCRIPTION = 'Free PM resume checker: see your resume the way PM hiring managers do, find what your skills should pay, and apply to early product manager roles.'
+
 // Four of the library's learning paths (src/data/resources.json), copied here so the home page doesn't load the whole
 // library. tests/learnPaths.test.ts checks they still match it.
 export const PATHS = [

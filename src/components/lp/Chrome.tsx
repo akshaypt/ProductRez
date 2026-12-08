@@ -42,6 +42,12 @@ function FeatureLink({ id, label, go }: { id: string; label: string; go?: Go }) 
   return go ? <a href="#features" onClick={go(id)}>{label}</a> : <Link to={`/#f-${id}`}>{label}</Link>
 }
 
+// Both icons are drawn and the stylesheet shows the one for the current theme (lp.css), so the prerendered copy of a page,
+// which can't know the theme, shows the same icon as the app.
+function ThemeIcon({ s }: { s?: number }) {
+  return <><span className="lp-ico-sun"><I n="sun" s={s} /></span><span className="lp-ico-moon"><I n="moon" s={s} /></span></>
+}
+
 export function MkNav({ theme, toggleTheme, go, onSignIn, current }: { theme: Theme; toggleTheme: () => void; go?: Go; onSignIn: () => void; current?: 'library' }) {
   return (
     <header className="lp-nav">
@@ -52,7 +58,7 @@ export function MkNav({ theme, toggleTheme, go, onSignIn, current }: { theme: Th
           <Link to="/learn" aria-current={current === 'library' ? 'page' : undefined}>PM Library</Link>
         </nav>
         <div className="lp-nav-end">
-          <button type="button" className="lp-icon-btn hide-sm" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} /></button>
+          <button type="button" className="lp-icon-btn hide-sm" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><ThemeIcon /></button>
           <button type="button" className="lp-btn dark sm lp-signin" onClick={onSignIn}>Sign in</button>
         </div>
       </div>
@@ -78,7 +84,7 @@ export function MkFoot({ theme, toggleTheme, go }: { theme: Theme; toggleTheme: 
             <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
-            <button type="button" className="lp-foot-theme" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><I n={theme === 'dark' ? 'sun' : 'moon'} s={15} /></button>
+            <button type="button" className="lp-foot-theme" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}><ThemeIcon s={15} /></button>
           </nav>
         </div>
       </div>

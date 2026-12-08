@@ -8,6 +8,7 @@ import { SCAN_MS, scanPlan, type ScanStage } from './scan'
 import { mergePicks } from './autofill'
 import { captureError, fileTypeOf, track } from '../analytics'
 import { readResume, ResumeReadError, runAnalysis, suggest, type LoadedResume, type Picks, type Why } from './analyze'
+import { preloadReport } from '../../components/g/reportScreens'
 
 const THEME_KEY = 'productrez_theme'
 const read = () => { try { return localStorage.getItem(THEME_KEY) } catch { return null } }
@@ -112,6 +113,7 @@ export function useLanding(surface: 'landing' | 'ats_checker' = 'landing') {
     if (!loaded) { say(fileError ? 'Fix the file above, then try again.' : 'Please upload your resume first.'); track('resume_review_failed', { surface, reason: fileError ? 'bad_file' : 'no_file' }); return }
     if (!picks.currency) { say('Pick the currency for pay first: tap the last chip.'); track('resume_review_failed', { surface, reason: 'no_currency' }); return }
     const t0 = performance.now()
+    preloadReport() // the report opens when the check has played, several seconds from now
     track('resume_review_started', { surface, has_job_description: !!jd.trim(), level: picks.level, track: picks.track, company: picks.company, currency: picks.currency })
     try {
       // The score is computed at once. The review then plays for a full read so each stage can show what it found.

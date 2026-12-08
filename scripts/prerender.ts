@@ -3,10 +3,12 @@
 // the untouched app shell (app.html, via vercel.json), and React replaces the static content as soon as it starts.
 //
 // Two kinds of page:
-//  - live pages (the PM Library, its learning paths, the ATS checker) carry the real page, rendered from the app's own
-//    components into #pr-pre, outside the app's #root. It shows at once, before any JavaScript, and the app removes it in
-//    the same frame as it draws the page itself (src/lib/prerender.ts). This is what makes them fast on phones.
-//  - the rest (home, privacy, terms) carry a plain version inside #root, hidden unless the app fails to load.
+//  - live pages (home, the PM Library, its learning paths, the ATS checker, the 404 page) carry the real page, rendered from
+//    the app's own components into #pr-pre, outside the app's #root. It shows at once, before any JavaScript, and the app
+//    removes it in the same frame as it draws the page itself (src/lib/prerender.ts). This is what makes them fast on phones.
+//  - the rest (privacy, terms) carry a plain version inside #root, hidden unless the app fails to load.
+//
+// 404.html is what Vercel serves, with a 404 status, for any address it has no file or rewrite for.
 
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -15,7 +17,7 @@ import { pathToFileURL } from 'node:url'
 const DIST = 'dist'
 const SSR = '.ssr'
 
-type StaticPage = { path: string; file: string; title: string; description: string; jsonLd: object[]; body: string; live?: { module: string } }
+type StaticPage = { path: string; file: string; title: string; description: string; jsonLd: object[]; body: string; live?: { module?: string }; index?: false }
 const mod = await import(pathToFileURL(join(process.cwd(), SSR, 'static.js')).href) as { staticPages(): StaticPage[]; ORIGIN: string }
 const { ORIGIN } = mod
 const pages = mod.staticPages()
@@ -25,14 +27,19 @@ if (!shell.includes('<div id="root"></div>')) throw new Error('prerender: dist/i
 // The theme script goes right after this tag (see LIVE_SCRIPT); without it a live page would flash the wrong theme.
 if (!shell.includes('<meta charset="UTF-8" />')) throw new Error('prerender: dist/index.html has no <meta charset="UTF-8" /> to put the theme script after')
 
-// The plain app shell for every route that has no static page (the signed-in app, reports, redirects).
-writeFileSync(join(DIST, 'app.html'), shell)
+// The plain app shell for the app's own addresses (vercel.json), written by the build itself (vite.config.ts) so that the
+// service worker can store it too.
+const app = readFileSync(join(DIST, 'app.html'), 'utf8')
+if (!app.includes('<div id="root"></div>') || !app.includes('<meta name="robots" content="noindex" />')) throw new Error('prerender: dist/app.html is not the plain app shell marked noindex')
 
-// Each page's address must reach its file through vercel.json, or the page would be built and never served.
+// Each page's address must reach its file through vercel.json, or the page would be built and never served. And nothing may
+// answer every address: unknown ones must fall through to 404.html.
 const vercel = JSON.parse(readFileSync('vercel.json', 'utf8')) as { rewrites: { source: string; destination: string }[] }
 for (const p of pages) {
-  if (p.path !== '/' && !vercel.rewrites.some((r) => r.source === p.path && r.destination === `/${p.file}`)) throw new Error(`prerender: vercel.json has no rewrite from ${p.path} to /${p.file}`)
+  if (p.path !== '/' && p.index !== false && !vercel.rewrites.some((r) => r.source === p.path && r.destination === `/${p.file}`)) throw new Error(`prerender: vercel.json has no rewrite from ${p.path} to /${p.file}`)
 }
+const wide = vercel.rewrites.find((r) => r.destination.startsWith('/') && /[(*]/.test(r.source))
+if (wide) throw new Error(`prerender: vercel.json rewrites a pattern (${wide.source}) to ${wide.destination}, so unknown addresses would never get the 404 page`)
 if (new Set(pages.map((p) => p.path)).size !== pages.length) throw new Error('prerender: two static pages share a path')
 
 // What each live page's own code needs (Vite's manifest): preloaded with the page, so the app takes over sooner, and its
@@ -58,9 +65,10 @@ if (!geist) throw new Error('prerender: the Geist font file is missing from dist
 
 // Runs before any stylesheet, so the page is drawn once, in the right colours: the marketing pages' theme as useTheme picks
 // it (a saved choice, else the system's), and no copy for anyone with a saved sign-in (as hasStoredSession in src/lib/util.ts
-// decides), since the app has its own version of these pages for them.
-const LIVE_SCRIPT = `<script>(function(){var d=document.documentElement,t=null,s=false;try{t=localStorage.getItem('productrez_theme');for(var i=0;i<localStorage.length&&!s;i++){var k=localStorage.key(i)||'';s=k==='pr.demo.user'||/^sb-.+-auth-token$/.test(k)}}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-lp-theme',t);if(s||/(^|[#&])(access_token|refresh_token|error_description)=/.test(location.hash)||/[?&](code|error_description)=/.test(location.search))d.setAttribute('data-pr-session','')})()</script>`
-const LIVE_STYLE = '<style>[data-pr-session] #pr-pre{display:none}</style>'
+// decides), since the app has its own version of these pages for them. It also picks the currency the home page shows,
+// from the time zone as guessCountry in src/lib/geo.ts does; the copy carries both (.pr-usd, .pr-inr).
+const LIVE_SCRIPT = `<script>(function(){var d=document.documentElement,t=null,s=false,z='';try{t=localStorage.getItem('productrez_theme');for(var i=0;i<localStorage.length&&!s;i++){var k=localStorage.key(i)||'';s=k==='pr.demo.user'||/^sb-.+-auth-token$/.test(k)}}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-lp-theme',t);try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}if(z==='Asia/Kolkata'||z==='Asia/Calcutta')d.setAttribute('data-pr-cur','INR');if(s||/(^|[#&])(access_token|refresh_token|error_description)=/.test(location.hash)||/[?&](code|error_description)=/.test(location.search))d.setAttribute('data-pr-session','')})()</script>`
+const LIVE_STYLE = '<style>[data-pr-session] #pr-pre{display:none}[data-pr-cur=INR] #pr-pre .pr-usd,html:not([data-pr-cur=INR]) #pr-pre .pr-inr{display:none!important}</style>'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const ld = (o: object) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`
@@ -85,15 +93,19 @@ for (const p of pages) {
   out = setMeta(out, 'property', 'og:description', p.description)
   out = setMeta(out, 'name', 'twitter:title', p.title)
   out = setMeta(out, 'name', 'twitter:description', p.description)
-  const head = [`<link rel="canonical" href="${url}" />`, `<meta property="og:url" content="${url}" />`, ...p.jsonLd.map(ld)]
+  const head = p.index === false
+    ? ['<meta name="robots" content="noindex" />']
+    : [`<link rel="canonical" href="${url}" />`, `<meta property="og:url" content="${url}" />`, ...p.jsonLd.map(ld)]
   if (p.live) {
-    const { js, css } = chunkFiles(p.live.module)
+    const { js, css } = p.live.module ? chunkFiles(p.live.module) : { js: [], css: [] }
     head.push(`<link rel="preload" href="/assets/${geist}" as="font" type="font/woff2" crossorigin />`)
     for (const f of css) if (!shell.includes(`/${f}`)) head.push(`<link rel="stylesheet" crossorigin href="/${f}" />`)
     for (const f of js) if (!shell.includes(`/${f}`)) head.push(`<link rel="modulepreload" crossorigin href="/${f}" />`)
     head.push(LIVE_STYLE)
     out = out.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${LIVE_SCRIPT}`)
-    out = out.replace('<div id="root"></div>', `<div id="pr-pre">${p.body}</div><div id="root"></div>`)
+    // data-path: the address the copy was made for (the 404 page's is any address), see PrerenderSwap in src/App.tsx
+    const at = p.index === false ? '' : ` data-path="${esc(p.path)}"`
+    out = out.replace('<div id="root"></div>', `<div id="pr-pre"${at}>${p.body}</div><div id="root"></div>`)
   } else {
     head.push(STYLE)
     out = out.replace('<div id="root"></div>', `<div id="root"><div class="pr-static">${p.body}</div></div>`)
@@ -103,16 +115,17 @@ for (const p of pages) {
   writeFileSync(join(DIST, p.file), out)
 }
 
+const indexed = pages.filter((p) => p.index !== false)
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${ORIGIN}${p.path}</loc></url>`).join('\n')}
+${indexed.map((p) => `  <url><loc>${ORIGIN}${p.path}</loc></url>`).join('\n')}
 </urlset>
 `)
 
 // llms.txt: a plain summary for AI assistants (https://llmstxt.org). Facts only; prices are shown in the app after sign-in.
-const page = (path: string) => pages.find((p) => p.path === path)!
+const page = (path: string) => indexed.find((p) => p.path === path)!
 const learn = page('/learn')
-const paths = pages.filter((p) => p.path.startsWith('/learn/'))
+const paths = indexed.filter((p) => p.path.startsWith('/learn/'))
 writeFileSync(join(DIST, 'llms.txt'), `# ProductRez
 
 > Career tools made exclusively for product managers, from APM to Group PM: a free PM resume check, a salary and expectation check, an ATS-safe Resume Builder, Early Access PM jobs from company career pages, and a free PM Library.
@@ -137,4 +150,4 @@ ${paths.map((p) => `  - [${p.title.replace(/ \| ProductRez$/, '')}](${ORIGIN}${p
 
 rmSync(SSR, { recursive: true, force: true })
 rmSync(join(DIST, '.vite'), { recursive: true, force: true }) // the manifest was only needed above; don't publish it
-console.log(`prerender: wrote ${pages.map((p) => p.file).join(', ')}, app.html, sitemap.xml, llms.txt`)
+console.log(`prerender: wrote ${pages.map((p) => p.file).join(', ')}, sitemap.xml, llms.txt`)

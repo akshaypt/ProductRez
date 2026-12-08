@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AppProvider } from './state/app'
 import { Shell } from './components/Shell'
 import Landing, { Report } from './pages/Landing'
 import { installPointerFx } from './lib/motion'
 import { Privacy, Terms } from './pages/Legal'
+import NotFound from './pages/NotFound'
 import { UpdateBanner } from './components/UpdateBanner'
 import { PageLoader } from './components/Loader'
 import { prerenderDone } from './lib/prerender'
@@ -18,14 +19,14 @@ const Account = lazy(() => import('./pages/Account'))
 const JobDetail = lazy(() => import('./pages/JobDetail'))
 const AtsChecker = lazy(() => import('./pages/AtsChecker'))
 
-// One canonical URL per page on the production domain, so search engines don't split a page across hosts or query strings.
-// Every page, each learning path included, has its own path; query strings never make a different page.
+// One canonical URL per page on the production domain, so search engines don't split a page across hosts, query strings or
+// a trailing slash. Every page, each learning path included, has its own path; query strings never make a different page.
 function Canonical() {
   const { pathname } = useLocation()
   useEffect(() => {
     let el = document.querySelector<HTMLLinkElement>('link[rel=canonical]')
     if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el) }
-    el.href = 'https://productrez.com' + pathname
+    el.href = 'https://productrez.com' + (pathname.replace(/\/+$/, '') || '/')
   }, [pathname])
   return null
 }
@@ -47,11 +48,15 @@ function DropOldPathParam() {
 }
 
 // A prerendered public page (lib/prerender.ts) is replaced by that page once it has drawn itself. If the app goes somewhere
-// else first (a redirect, a link followed before the page loaded), the copy goes then.
+// else first (a redirect, a link followed before the page loaded), the copy goes then. A copy made for another address goes
+// at once: the service worker answers addresses it has no page for with a stored one.
 function PrerenderSwap() {
   const { pathname } = useLocation()
   const first = useRef(pathname)
-  useLayoutEffect(() => { if (pathname !== first.current) prerenderDone() }, [pathname])
+  useLayoutEffect(() => {
+    const made = document.getElementById('pr-pre')?.dataset.path
+    if (pathname !== first.current || (made && made !== pathname)) prerenderDone()
+  }, [pathname])
   return null
 }
 
@@ -83,7 +88,7 @@ export default function App() {
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/account" element={<Account />} />
             </Route>
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </BrowserRouter>

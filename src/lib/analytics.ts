@@ -142,6 +142,8 @@ export function startAnalytics(): void {
         defaults: '2026-08-30',
         person_profiles: 'identified_only',
         capture_exceptions: true,
+        // There are no PostHog surveys, so don't download the survey code on every page. Remove this line before creating one.
+        disable_surveys: true,
         // resumes and anything personal are masked in session replays; inputs are masked by default
         session_recording: { maskAllInputs: true, maskTextSelector: MASK },
         loaded: (p) => {

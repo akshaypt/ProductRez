@@ -7,9 +7,9 @@
 //
 // Only real, public facts go here: no prices (they're shown only after sign-in) and no numbers we can't stand behind.
 //
-// Pages marked `live` are rendered from the app's own components (the PM Library, its paths, the ATS checker), so the static
-// HTML is the real page: it shows at once and the app takes over when it has loaded (see src/lib/prerender.ts). The others
-// get a plain version that stays hidden unless the app fails to load.
+// Pages marked `live` are rendered from the app's own components (the home page, the PM Library, its paths, the ATS checker
+// and the 404 page), so the static HTML is the real page: it shows at once and the app takes over when it has loaded (see
+// src/lib/prerender.ts). The others get a plain version that stays hidden unless the app fails to load.
 
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -17,11 +17,13 @@ import { StaticRouter } from 'react-router'
 import library from '../data/resources.json'
 import { CONTACT_EMAIL } from '../data/site'
 import { privacyDoc, termsDoc } from '../pages/legalDocs'
-import { COMPARE, FAQ, FEATURES, PATHS } from '../components/lp/homeCopy'
+import { FAQ, FEATURES, HOME_DESCRIPTION, HOME_TITLE } from '../components/lp/homeCopy'
+import { Home } from '../components/lp/Home'
 import { ATS_DESCRIPTION, ATS_FAQ, ATS_TITLE } from '../components/lp/atsCopy'
 import type { LegalProps } from '../components/lp/LegalFrame'
 import LibraryPublic, { LIBRARY_TITLE } from '../components/lp/LibraryPublic'
 import AtsChecker from '../pages/AtsChecker'
+import NotFound, { NOT_FOUND_TITLE } from '../pages/NotFound'
 import { VisitorProvider } from '../state/app'
 import { metaDescription, pathHref, resourceCount } from '../lib/learnPaths'
 import type { LearningPath, Resource } from '../lib/types'
@@ -39,9 +41,12 @@ export type StaticPage = {
   body: string
   /**
    * The body is the real page, rendered from the app's own components: shown at once and kept until the app has drawn the
-   * page. `module` is the source file that draws it in the app; its built files are preloaded with the page.
+   * page. `module` is the source file that draws it in the app when that's a separate chunk; its built files are preloaded
+   * with the page. Pages in the app's main chunk (the home page) leave it out.
    */
-  live?: { module: string }
+  live?: { module?: string }
+  /** false: a page for search engines to leave out (the 404 page): noindex, no canonical URL, not in the sitemap or llms.txt. */
+  index?: false
 }
 
 const data = library as unknown as { resources: Resource[]; paths: LearningPath[] }
@@ -78,61 +83,14 @@ function Foot() {
 }
 
 function home(): StaticPage {
-  const lede = 'See it the way PM hiring managers do, find out what your skills should pay, and apply to early PM roles before everyone else. Free, in 30 seconds.'
-  // Search engines show about 155 characters; Bing flags anything over 160 (checked in scripts/prerender.ts)
-  const description = 'Free PM resume checker: see your resume the way PM hiring managers do, find what your skills should pay, and apply to early product manager roles.'
-  const body = html('/', (
-    <>
-      <Nav />
-      <main>
-        <header>
-          <p>Built for product managers</p>
-          <h1>Turn your resume into PM interviews.</h1>
-          <p>{lede}</p>
-          <p><a href="/">Check my resume free</a> (PDF or DOCX, results in 30 seconds)</p>
-        </header>
-        <section>
-          <h2>Everything you need to land your next PM role.</h2>
-          {FEATURES.map((f) => (
-            <section key={f.id}>
-              <h3>{f.name}{f.free ? ' (free)' : ''}: {f.title}</h3>
-              <p>{f.body}</p>
-            </section>
-          ))}
-        </section>
-        <section>
-          <h2>Made for product managers. Only product managers.</h2>
-          <p>General resume tools check spelling and keywords. ProductRez checks what PM hiring managers actually look for.</p>
-          <table>
-            <thead><tr><th scope="col"></th><th scope="col">ProductRez</th><th scope="col">General resume tools</th></tr></thead>
-            <tbody>{COMPARE.map(([k, a, g]) => <tr key={k}><th scope="row">{k}</th><td>{a}</td><td>{g}</td></tr>)}</tbody>
-          </table>
-        </section>
-        <section>
-          <h2>Learn product management from the best, free.</h2>
-          <p>Videos, articles, books and podcasts picked for PMs, arranged into week-by-week learning paths. No sign-up needed. <a href="/learn">Explore the PM Library</a>.</p>
-          <ul>{PATHS.map((x) => <li key={x.id}><a href={pathHref(x)}>{x.title}</a>: {x.blurb}</li>)}</ul>
-        </section>
-        <section>
-          <h2>Questions</h2>
-          {FAQ.map(([q, a]) => <section key={q}><h3>{q}</h3><p>{a}</p></section>)}
-        </section>
-        <section>
-          <h2>Find out what your skills are worth.</h2>
-          <p>Upload your resume and get your score and salary check in 30 seconds. Free.</p>
-        </section>
-      </main>
-      <Foot />
-    </>
-  ))
   return {
     path: '/',
     file: 'index.html',
-    title: 'ProductRez: the PM resume scorer, writer, jobs and learning',
-    description,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     jsonLd: [
       ORG,
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: 'ProductRez', url: `${ORIGIN}/` },
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: 'ProductRez', url: `${ORIGIN}/`, inLanguage: 'en' },
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -140,7 +98,7 @@ function home(): StaticPage {
         url: `${ORIGIN}/`,
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Any (web browser)',
-        description,
+        description: HOME_DESCRIPTION,
         audience: { '@type': 'Audience', audienceType: 'Product managers' },
         featureList: FEATURES.map((f) => `${f.name}: ${f.body}`),
         publisher: { '@type': 'Organization', name: 'ProductRez', url: `${ORIGIN}/` },
@@ -152,7 +110,9 @@ function home(): StaticPage {
         mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       },
     ],
-    body,
+    // as a visitor sees it before choosing a theme: light unless the page's script finds dark (scripts/prerender.ts)
+    body: live('/', <Home prerender theme="light" toggleTheme={() => {}} mobile={false} />),
+    live: {},
   }
 }
 
@@ -175,7 +135,7 @@ function learn(): StaticPage {
         numberOfItems: data.resources.length,
         itemListElement: data.resources.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.title, url: r.url })),
       },
-    }],
+    }, crumbs([['ProductRez', '/'], ['PM Library', '/learn']])],
     body: live('/learn', <LibraryPublic prerender />),
     live: { module: 'src/components/lp/LibraryPublic.tsx' },
   }
@@ -239,9 +199,25 @@ function ats(): StaticPage {
         '@type': 'FAQPage',
         mainEntity: ATS_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       },
+      crumbs([['ProductRez', '/'], ['ATS resume checker', '/ats-resume-checker']]),
     ],
     body: live('/ats-resume-checker', <AtsChecker prerender />),
     live: { module: 'src/pages/AtsChecker.tsx' },
+  }
+}
+
+// Vercel answers every address it has no page for with 404.html and a 404 status (vercel.json sends only the app's own
+// addresses to app.html). It's the app's 404 page, so links on it work as usual once the app has loaded.
+function notFound(): StaticPage {
+  return {
+    path: '/404',
+    file: '404.html',
+    title: NOT_FOUND_TITLE,
+    description: 'This page doesn’t exist. Check your PM resume for free, try the ATS resume checker or pick up a free PM learning path.',
+    jsonLd: [],
+    body: live('/404', <NotFound prerender />),
+    live: {},
+    index: false,
   }
 }
 
@@ -277,5 +253,6 @@ export function staticPages(): StaticPage[] {
     ...data.paths.map(learnPath),
     legal('/privacy', 'privacy.html', privacyDoc, 'How ProductRez handles your resume and data, in plain language. We don’t sell your data or show you ads.'),
     legal('/terms', 'terms.html', termsDoc, 'ProductRez terms of use in plain language: free resume checks, one-time paid plans that never renew, and a 7-day full refund.'),
+    notFound(),
   ]
 }

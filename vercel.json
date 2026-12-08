@@ -3,6 +3,7 @@
   "framework": "vite",
   "buildCommand": "node scripts/fetch-tectonic.mjs && npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/learn",
@@ -63,6 +64,11 @@
       ],
       "destination": "/learn/senior-pm",
       "permanent": true
+    },
+    {
+      "source": "/methodology",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -115,7 +121,31 @@
       "destination": "/terms.html"
     },
     {
-      "source": "/((?!api/|assets/|.*\\..*).*)",
+      "source": "/score",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/writer",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/jobs",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/jobs/:id",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/report",
       "destination": "/app.html"
     }
   ],

@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { GAuth, GScan, GToast } from '../g/shared'
 import { useLanding, type Theme } from '../../lib/g/useLanding'
 import { saveHandoffFromAnalysis } from '../../lib/g/handoff'
 import { track, type Events } from '../../lib/analytics'
 import { useVisitorCurrency } from '../../lib/geo'
+import { prerenderDone } from '../../lib/prerender'
 import { useApp } from '../../state/app'
 import { Logo } from '../Logo'
 import { I, MkFoot, MkNav } from './Chrome'
@@ -15,13 +16,17 @@ import { UploadCard } from './UploadCard'
 
 // The marketing home page. The product is the imagery: a real ProductRez template marked up the way the score reads it,
 // then one section per feature, each showing that feature's own screen.
+//
+// The build also renders it into the static HTML (src/seo/static.tsx), so it shows before the app has loaded. That copy
+// (`prerender`) leaves the colour theme to the page's own script and skips the dialogs.
 
-export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme: () => void; mobile: boolean }) {
+export function Home({ theme, toggleTheme, mobile, prerender = false }: { theme: Theme; toggleTheme: () => void; mobile: boolean; prerender?: boolean }) {
   const L = useLanding()
   const { api } = useApp()
   const [authOpen, setAuthOpen] = useState(false)
   const [authNext, setAuthNext] = useState('/score')
   const box = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => { prerenderDone() }, [])
 
   const cta = (name: Events['landing_cta_clicked']['cta'], placement: string) => track('landing_cta_clicked', { cta: name, placement })
   const openAuthTo = (next: string, source: string) => { if (L.user) return L.go(next); saveHandoffFromAnalysis(); setAuthNext(next); setAuthOpen(true); track('auth_opened', { source: `landing_${source}` }) }
@@ -32,6 +37,11 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   }
 
   const money = useVisitorCurrency()
+  // The static copy can't know the visitor's currency, so it carries both and the page's script shows one (scripts/prerender.ts).
+  const cur = (usd: string, inr: string) => prerender ? <><span className="pr-usd">{usd}</span><span className="pr-inr">{inr}</span></> : money === 'USD' ? usd : inr
+  const bar = (cls: string, usd: CSSProperties, inr: CSSProperties) => prerender
+    ? <><b className={`${cls} pr-usd`} style={usd} /><b className={`${cls} pr-inr`} style={inr} /></>
+    : <b className={cls} style={money === 'USD' ? usd : inr} />
   const features: Feature[] = useMemo(() => {
     const demo: Record<string, { length: number; render: Feature['render'] }> = {
       score: { length: 5200, render: (t) => <ScoreDemo t={t} /> },
@@ -63,7 +73,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="lp" data-theme={theme}>
+    <div className="lp" data-theme={prerender ? undefined : theme}>
       <a href="#main" className="sr-only">Skip to content</a>
       <MkNav theme={theme} toggleTheme={toggleTheme} go={go} onSignIn={() => { cta('sign_in', 'nav'); openAuthTo('/score', 'nav') }} />
 
@@ -78,7 +88,12 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
             </div>
 
             <div className="lp-show" aria-label="Example results from ProductRez" role="img">
-              <div className="lp-paper"><div className="lp-sheetimg"><img src="/templates/northstar.png" alt="Example product manager resume made with the ProductRez Resume Builder" width={612} height={792} />
+              <div className="lp-paper"><div className="lp-sheetimg"><picture>
+                {/* phones don't show the page (lp.css hides .lp-paper up to 640px), so they get an empty image instead of downloading it */}
+                <source media="(max-width: 640px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+                <source srcSet="/templates/northstar.webp" type="image/webp" />
+                <img src="/templates/northstar.png" alt="Example product manager resume made with the ProductRez Resume Builder" width={612} height={792} fetchPriority="high" />
+              </picture>
                 <span className="lp-mark" style={{ top: '32.6%', height: '5.1%' }} />
                 <span className="lp-mark good" style={{ top: '52.1%', height: '2.8%' }} />
               </div></div>
@@ -98,17 +113,17 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
                 <div className="k">Salary check<span className="c-tag">Senior PM</span></div>
                 <div className="c-pay-gap">
                   <span>You could be earning</span>
-                  <div className="v green">{money === 'USD' ? '+$45k' : '+₹9L'}<small>more a year</small></div>
+                  <div className="v green">{cur('+$45k', '+₹9L')}<small>more a year</small></div>
                 </div>
                 <div className="c-pay-bars">
-                  <div className="pb"><span>You</span><i><b className="you" style={{ width: money === 'USD' ? '67%' : '61%' }} /></i><em>{money === 'USD' ? '$245k' : '₹35L'}</em></div>
-                  <div className="pb"><span>Market</span><i><b className="mkt" style={money === 'USD' ? { left: '79%', width: '16%' } : { left: '77%', width: '16%' }} /></i><em>{money === 'USD' ? '$290–345k' : '₹44–53L'}</em></div>
+                  <div className="pb"><span>You</span><i>{bar('you', { width: '67%' }, { width: '61%' })}</i><em>{cur('$245k', '₹35L')}</em></div>
+                  <div className="pb"><span>Market</span><i>{bar('mkt', { left: '79%', width: '16%' }, { left: '77%', width: '16%' })}</i><em>{cur('$290–345k', '₹44–53L')}</em></div>
                 </div>
               </div>
               <div className="lp-card c-job">
                 <div className="k"><span className="dm-new">New</span>2 hours ago</div>
                 <div className="t">Senior Product Manager, Payments</div>
-                <div className="s muted">{money === 'USD' ? 'Fintech scale-up · New York' : 'Fintech scale-up · Bengaluru'}</div>
+                <div className="s muted">{cur('Fintech scale-up · New York', 'Fintech scale-up · Bengaluru')}</div>
                 <div className="s green strong">91% match</div>
               </div>
             </div>
@@ -188,11 +203,11 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
       <MkFoot theme={theme} toggleTheme={toggleTheme} go={go} />
 
       {/* the toast, scan and sign-in dialogs keep the look they have across the app */}
-      <div className={(mobile ? 'gm' : 'gd') + ' lp-layer'} data-theme={theme}>
+      {!prerender && <div className={(mobile ? 'gm' : 'gd') + ' lp-layer'} data-theme={theme}>
       <GToast msg={L.toast} />
       <GScan open={L.scan.open} plan={L.scan.plan} sub={`Calibrating to ${L.picks.level ?? 'your'} ${L.picks.track ?? 'PM'} roles...`} />
       <GAuth theme={theme} open={authOpen} title="Sign in to ProductRez" onClose={() => setAuthOpen(false)} onDone={() => { setAuthOpen(false); L.go(authNext) }} />
-      </div>
+      </div>}
     </div>
   )
 }

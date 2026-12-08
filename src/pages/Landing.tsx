@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useRef, useSyncExternalStore } from 'react'
 import { currencyForMarket, hasStoredSession } from '../lib/util'
 import { useNavigate } from 'react-router-dom'
 import '@fontsource-variable/inter'
@@ -8,12 +8,17 @@ import '../styles/g.css'
 import '../styles/scan.css'
 import '../styles/lp.css'
 import { Home } from '../components/lp/Home'
-import { LandingDesktop } from '../components/g/LandingDesktop'
-import { LandingMobile } from '../components/g/LandingMobile'
+import { HOME_TITLE } from '../components/lp/homeCopy'
+import { prerenderShowing } from '../lib/prerender'
+import { loadReportDesktop, loadReportMobile } from '../components/g/reportScreens'
 import { useMedia, useTheme } from '../lib/g/useLanding'
 import { analysisStore } from '../lib/g/store'
 import { useApp } from '../state/app'
 import type { Analysis } from '../lib/g/analyze'
+
+// Only needed once a check is done, so not part of the first download (see reportScreens.ts).
+const LandingDesktop = lazy(() => loadReportDesktop().then((m) => ({ default: m.LandingDesktop })))
+const LandingMobile = lazy(() => loadReportMobile().then((m) => ({ default: m.LandingMobile })))
 
 function Page({ view }: { view: 'landing' | 'report' }) {
   const [theme, toggle] = useTheme()
@@ -31,8 +36,11 @@ function Page({ view }: { view: 'landing' | 'report' }) {
       analysisStore.set(a)
     }).catch(() => go('/', { replace: true }))
   }, [view, analysis, ready, user, api, go])
+  // Taking over from the home page's prerendered copy (lib/prerender.ts): the visitor may have scrolled already, so stay put.
+  const replacing = useRef(prerenderShowing())
   useEffect(() => {
-    document.title = view === 'report' ? 'Your PM resume report | ProductRez' : 'ProductRez | Built Exclusively for Product Managers'
+    document.title = view === 'report' ? 'Your PM resume report | ProductRez' : HOME_TITLE
+    if (replacing.current) { replacing.current = false; return }
     // links like /#jobs from the legal pages land on that section; everything else starts at the top
     const id = view === 'landing' ? window.location.hash.slice(1) : ''
     const el = id ? document.getElementById(id) : null
@@ -62,7 +70,9 @@ function Page({ view }: { view: 'landing' | 'report' }) {
   if (view === 'landing') return <Home theme={theme} toggleTheme={toggle} mobile={mobile} />
   return (
     <div className={cls} data-theme={theme}>
-      {mobile ? <LandingMobile theme={theme} toggleTheme={toggle} view={view} /> : <LandingDesktop theme={theme} toggleTheme={toggle} view={view} />}
+      <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+        {mobile ? <LandingMobile theme={theme} toggleTheme={toggle} view={view} /> : <LandingDesktop theme={theme} toggleTheme={toggle} view={view} />}
+      </Suspense>
     </div>
   )
 }
