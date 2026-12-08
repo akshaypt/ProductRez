@@ -70,38 +70,10 @@
    "why": "Short, practical essays and videos on building products people want. Great for the founder-minded product habits."
   },
   {
-   "id": "c-uva",
-   "title": "Digital Product Management: Modern Fundamentals",
-   "url": "https://www.coursera.org/learn/uva-darden-digital-product-management",
-   "source": "Coursera · UVA Darden",
-   "kind": "course",
-   "topics": [
-    "start"
-   ],
-   "level": "beginner",
-   "minutes": 900,
-   "why": "A structured, university-backed intro with graded exercises. Audit it for free, pay only if you want the certificate."
-  },
-  {
-   "id": "c-reforge",
-   "title": "Reforge Courses",
-   "url": "https://www.reforge.com/courses",
-   "source": "Reforge",
-   "kind": "course",
-   "topics": [
-    "strategy",
-    "career",
-    "data"
-   ],
-   "level": "advanced",
-   "minutes": null,
-   "why": "Operator-taught programs on growth, strategy and product leadership. Best once you have a year or two of PM experience."
-  },
-  {
-   "id": "t-productschool",
-   "title": "Product School Resources",
-   "url": "https://productschool.com/resources",
-   "source": "Product School",
+   "id": "a-norton-hire",
+   "title": "How to Hire a Product Manager",
+   "url": "https://www.bringthedonuts.com/essays/productmanager.html",
+   "source": "Ken Norton",
    "kind": "article",
    "topics": [
     "start",
@@ -109,28 +81,42 @@
    ],
    "level": "beginner",
    "minutes": null,
-   "why": "A large library of guides, templates and talks. Use search; it’s a library, not a path."
+   "why": "Written by a Google PM leader for hiring managers, which makes it the clearest picture of what interviewers look for in you."
   },
   {
-   "id": "b-chd",
-   "title": "Continuous Discovery Habits",
-   "url": "https://www.producttalk.org/continuous-discovery-habits/",
+   "id": "a-balfour-fits",
+   "title": "Four Fits for $100M+ Growth",
+   "url": "https://brianbalfour.com/four-fits-growth-framework",
+   "source": "Brian Balfour",
+   "kind": "article",
+   "topics": [
+    "strategy",
+    "data"
+   ],
+   "level": "advanced",
+   "minutes": null,
+   "why": "Why product, market, channel and model have to fit together for growth. The framework behind much of modern growth thinking."
+  },
+  {
+   "id": "a-ost",
+   "title": "Opportunity Solution Trees: Visualize Your Discovery",
+   "url": "https://www.producttalk.org/opportunity-solution-trees/",
    "source": "Teresa Torres · Product Talk",
-   "kind": "book",
+   "kind": "article",
    "topics": [
     "discovery",
     "sense"
    ],
    "level": "intermediate",
    "minutes": null,
-   "why": "The most practical book on weekly customer touchpoints and opportunity solution trees. Directly usable at work and in interviews."
+   "why": "The free, in-depth guide to the tool at the heart of continuous discovery: linking an outcome to customer needs to the ideas worth testing."
   },
   {
    "id": "v-lenny-teresa",
    "title": "Build Better Products with Continuous Product Discovery",
    "url": "https://www.youtube.com/watch?v=9RFaz9ZBXpk",
    "source": "Lenny's Podcast",
-   "kind": "video",
+   "kind": "podcast",
    "topics": [
     "discovery"
    ],
@@ -139,32 +125,32 @@
    "why": "Teresa Torres explains continuous discovery in conversation. A gentler on-ramp to the book."
   },
   {
-   "id": "b-momtest",
-   "title": "The Mom Test",
-   "url": "https://www.momtestbook.com/",
-   "source": "Rob Fitzpatrick",
-   "kind": "book",
+   "id": "v-momtest-talk",
+   "title": "How to Talk to Customers (The Mom Test)",
+   "url": "https://www.youtube.com/watch?v=FG1Fa-t4AEQ",
+   "source": "Rob Fitzpatrick · Digital Product School",
+   "kind": "video",
    "topics": [
     "discovery",
     "start"
    ],
    "level": "beginner",
    "minutes": null,
-   "why": "Short and sharp: how to ask customer questions that don’t produce polite lies. Fixes most beginner interview mistakes."
+   "why": "The author of The Mom Test explains, in his own words, how to ask customers questions that even your mom can’t lie to you about."
   },
   {
-   "id": "a-jtbd",
-   "title": "Know Your Customers’ “Jobs to Be Done”",
-   "url": "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done",
-   "source": "Harvard Business Review",
-   "kind": "article",
+   "id": "v-jtbd-christensen",
+   "title": "The Jobs to Be Done Theory",
+   "url": "https://www.youtube.com/watch?v=Stc0beAxavY",
+   "source": "Clayton Christensen · HubSpot",
+   "kind": "video",
    "topics": [
     "discovery",
     "strategy"
    ],
    "level": "intermediate",
-   "minutes": 15,
-   "why": "The canonical article on the jobs-to-be-done lens. Pairs well with customer-interview practice."
+   "minutes": null,
+   "why": "The originator of Jobs to Be Done explains the idea himself, milkshake story included. Watch before writing any problem statement."
   },
   {
    "id": "a-nng-ux",
@@ -181,33 +167,32 @@
    "why": "Which research method to use at which stage. Handy when an interviewer asks how you would validate an idea."
   },
   {
-   "id": "b-inspired",
-   "title": "Inspired: How to Create Tech Products Customers Love",
-   "url": "https://www.svpg.com/books/inspired-how-to-create-tech-products-customers-love-2nd-edition/",
-   "source": "Marty Cagan · SVPG",
-   "kind": "book",
+   "id": "a-good-bad-pm",
+   "title": "Good Product Manager / Bad Product Manager",
+   "url": "https://a16z.com/good-product-manager-bad-product-manager/",
+   "source": "Ben Horowitz · a16z",
+   "kind": "article",
    "topics": [
     "start",
-    "strategy",
-    "discovery"
+    "career"
    ],
    "level": "beginner",
    "minutes": null,
-   "why": "The foundational book on modern product teams. Read it to learn the vocabulary every PM interviewer assumes."
+   "why": "The classic two-page description of what separates a strong PM from a weak one. Short, blunt, and still the best checklist for the job."
   },
   {
-   "id": "b-empowered",
-   "title": "Empowered: Ordinary People, Extraordinary Products",
-   "url": "https://www.svpg.com/books/empowered-ordinary-people-extraordinary-products/",
+   "id": "a-feature-teams",
+   "title": "Product vs. Feature Teams",
+   "url": "https://www.svpg.com/product-vs-feature-teams/",
    "source": "Marty Cagan · SVPG",
-   "kind": "book",
+   "kind": "article",
    "topics": [
     "strategy",
     "career"
    ],
-   "level": "advanced",
+   "level": "intermediate",
    "minutes": null,
-   "why": "About leading product teams and what good product leadership looks like. A strong Senior+ read."
+   "why": "Cagan’s free essay on the difference between teams that ship features and teams that own outcomes. The core idea behind Inspired and Empowered."
   },
   {
    "id": "n-svpg",
@@ -228,7 +213,7 @@
    "title": "Marty Cagan: Strong Opinions, Loosely Held",
    "url": "https://www.youtube.com/watch?v=fF3lkTCM5-c",
    "source": "Lenny's Podcast",
-   "kind": "video",
+   "kind": "podcast",
    "topics": [
     "strategy",
     "career"
@@ -239,10 +224,10 @@
   },
   {
    "id": "v-harry-cagan",
-   "title": "Is Shreyas Doshi Right About Avoiding “Process People”?",
+   "title": "Marty Cagan on “Process People” and Empowered Teams",
    "url": "https://www.youtube.com/watch?v=2t7Z4Hea7U8",
    "source": "20VC with Harry Stebbings",
-   "kind": "video",
+   "kind": "podcast",
    "topics": [
     "strategy",
     "career"
@@ -267,8 +252,8 @@
   },
   {
    "id": "t-productplan",
-   "title": "Product Roadmap: Learn Guide",
-   "url": "https://www.productplan.com/learn/product-roadmap/",
+   "title": "The Ultimate Guide to Product Roadmaps",
+   "url": "https://www.productplan.com/learn/what-is-a-product-roadmap/",
    "source": "ProductPlan",
    "kind": "article",
    "topics": [
@@ -307,19 +292,18 @@
    "why": "A clear PRD structure with a template to start from. Adapt it, don’t copy it."
   },
   {
-   "id": "b-intercom-pm",
-   "title": "Intercom on Product Management",
-   "url": "https://www.intercom.com/resources/books/intercom-product-management",
-   "source": "Intercom",
+   "id": "b-shapeup",
+   "title": "Shape Up: Stop Running in Circles and Ship Work that Matters",
+   "url": "https://basecamp.com/shapeup",
+   "source": "Ryan Singer · Basecamp",
    "kind": "book",
    "topics": [
     "exec",
-    "strategy",
-    "start"
+    "strategy"
    ],
-   "level": "beginner",
+   "level": "intermediate",
    "minutes": null,
-   "why": "A free ebook of practical lessons from a well-known product company. Good for execution habits."
+   "why": "A free online book on scoping, betting and shipping work in fixed cycles. Useful even if your team never adopts the method."
   },
   {
    "id": "a-aggregation",
@@ -335,32 +319,31 @@
    "why": "A widely used lens for why some consumer platforms win. Useful vocabulary for strategy questions."
   },
   {
-   "id": "n-gibson",
-   "title": "Gibson Biddle: Product Strategy",
-   "url": "https://gibsonbiddle.substack.com/",
+   "id": "a-dhm",
+   "title": "How to Balance Customer Delight and Profits",
+   "url": "https://gibsonbiddle.substack.com/p/how-to-delight-customers-in-hard",
    "source": "Gibson Biddle",
-   "kind": "newsletter",
+   "kind": "article",
    "topics": [
-    "strategy",
-    "career"
+    "strategy"
    ],
    "level": "intermediate",
    "minutes": null,
-   "why": "Lessons from a former Netflix and Chegg product leader on strategy and goals."
+   "why": "Netflix’s former VP of Product on his “delight customers in hard-to-copy, margin-enhancing ways” model for product strategy."
   },
   {
-   "id": "n-looking-glass",
-   "title": "The Looking Glass",
-   "url": "https://lg.substack.com/",
-   "source": "Julie Zhuo",
-   "kind": "newsletter",
+   "id": "p-shreyas",
+   "title": "The Art of Product Management",
+   "url": "https://www.youtube.com/watch?v=YP_QghPLG-8",
+   "source": "Shreyas Doshi on Lenny’s Podcast",
+   "kind": "podcast",
    "topics": [
     "career",
     "strategy"
    ],
    "level": "intermediate",
    "minutes": null,
-   "why": "Writing on product design and management from a former Facebook design leader. Great on leading people."
+   "why": "A former Stripe and Google PM leader on judgement, high-leverage work and the LNO framework. One of the most-shared PM episodes."
   },
   {
    "id": "n-firstround",
@@ -392,17 +375,17 @@
    "why": "Growth and product leadership essays from an experienced operator."
   },
   {
-   "id": "a-reforge-pmf",
-   "title": "Product-Market Fit Guide",
-   "url": "https://www.reforge.com/blog/product-market-fit-guide",
-   "source": "Reforge",
+   "id": "a-pmarca-pmf",
+   "title": "The Only Thing That Matters",
+   "url": "https://pmarchive.com/guide_to_startups_part4.html",
+   "source": "Marc Andreessen",
    "kind": "article",
    "topics": [
     "strategy"
    ],
    "level": "intermediate",
-   "minutes": 20,
-   "why": "A structured way to think about finding and measuring product-market fit."
+   "minutes": null,
+   "why": "The 2007 essay that made “product-market fit” a phrase every PM uses. Read it to know what the term actually means."
   },
   {
    "id": "t-sqlbolt",
@@ -420,8 +403,8 @@
   {
    "id": "t-mode-sql",
    "title": "SQL Tutorial for Data Analysis",
-   "url": "https://mode.com/sql-tutorial/",
-   "source": "Mode",
+   "url": "https://www.thoughtspot.com/sql-tutorial",
+   "source": "ThoughtSpot (formerly Mode)",
    "kind": "course",
    "topics": [
     "data"
@@ -431,17 +414,17 @@
    "why": "A more analysis-oriented SQL tutorial. Follow SQLBolt with this for joins, windows and real analyses."
   },
   {
-   "id": "b-ttoce",
-   "title": "Trustworthy Online Controlled Experiments",
-   "url": "https://experimentguide.com/",
-   "source": "Kohavi, Tang & Xu",
-   "kind": "book",
+   "id": "a-ab-pitfalls",
+   "title": "How Not to Run an A/B Test",
+   "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html",
+   "source": "Evan Miller",
+   "kind": "article",
    "topics": [
     "data"
    ],
-   "level": "advanced",
+   "level": "intermediate",
    "minutes": null,
-   "why": "The reference book on A/B testing at scale. Dense, but it separates serious experimenters from the rest."
+   "why": "The most common A/B testing mistake (stopping when the result looks significant) explained simply. Read it before you trust a test."
   },
   {
    "id": "t-evan-miller",
@@ -471,31 +454,32 @@
    "why": "How to choose a north-star metric and the input metrics beneath it. Directly useful for metrics interview questions."
   },
   {
-   "id": "n-amp-blog",
-   "title": "Amplitude Blog",
-   "url": "https://amplitude.com/blog",
-   "source": "Amplitude",
+   "id": "a-retention",
+   "title": "What Is Good Retention",
+   "url": "https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29",
+   "source": "Lenny Rachitsky",
    "kind": "article",
    "topics": [
-    "data"
+    "data",
+    "strategy"
    ],
    "level": "intermediate",
    "minutes": null,
-   "why": "Product analytics articles on retention, funnels and experimentation. Browse by topic."
+   "why": "Benchmarks for good retention by product type, gathered from operators. A free post that gives you real numbers to compare against."
   },
   {
-   "id": "c-aiforall",
-   "title": "AI for Everyone",
-   "url": "https://www.coursera.org/learn/ai-for-everyone",
-   "source": "Coursera · DeepLearning.AI",
+   "id": "c-ai-fluency",
+   "title": "AI Fluency: Framework & Foundations",
+   "url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations",
+   "source": "Anthropic Academy",
    "kind": "course",
    "topics": [
     "ai",
     "start"
    ],
    "level": "beginner",
-   "minutes": 360,
-   "why": "A non-technical introduction to what AI can and can’t do. A good first step before specialist AI PM material."
+   "minutes": null,
+   "why": "A free short course on working with AI effectively and responsibly. A good, non-technical foundation before the deeper material."
   },
   {
    "id": "a-rules-of-ml",
@@ -543,7 +527,7 @@
    "title": "Why AI Evals Are the Hottest New Skill for Product Builders",
    "url": "https://www.youtube.com/watch?v=BsWxPI9UM4c",
    "source": "Lenny's Podcast",
-   "kind": "video",
+   "kind": "podcast",
    "topics": [
     "ai"
    ],
@@ -593,7 +577,7 @@
   {
    "id": "a-anthropic-prompt",
    "title": "Prompt Engineering Overview",
-   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
    "source": "Anthropic",
    "kind": "article",
    "topics": [
@@ -619,22 +603,23 @@
    "why": "A clear taxonomy of agentic patterns and when not to use them. Useful for AI product strategy conversations."
   },
   {
-   "id": "v-deeplearning",
-   "title": "DeepLearning.AI (YouTube)",
-   "url": "https://www.youtube.com/@DeepLearningAI",
-   "source": "DeepLearning.AI",
+   "id": "v-karpathy-llm",
+   "title": "Intro to Large Language Models",
+   "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+   "source": "Andrej Karpathy",
    "kind": "video",
    "topics": [
-    "ai"
+    "ai",
+    "tech"
    ],
    "level": "beginner",
    "minutes": null,
-   "why": "Talks and short lessons on applied AI. Browse for topics you keep hearing at work."
+   "why": "A one-hour talk that builds an accurate intuition of how LLMs work, with no maths required. The best first hour for any AI PM."
   },
   {
-   "id": "v-karpathy",
-   "title": "Andrej Karpathy (YouTube)",
-   "url": "https://www.youtube.com/@AndrejKarpathy",
+   "id": "v-karpathy-deep",
+   "title": "Deep Dive into LLMs like ChatGPT",
+   "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
    "source": "Andrej Karpathy",
    "kind": "video",
    "topics": [
@@ -643,7 +628,7 @@
    ],
    "level": "intermediate",
    "minutes": null,
-   "why": "Technical but clear explanations of how LLMs work. You don’t need to code along to build intuition."
+   "why": "The longer follow-up: how models are trained, why they hallucinate and where they fail. Worth it before you design AI features."
   },
   {
    "id": "v-exp-ig",
@@ -731,34 +716,8 @@
    "why": "Focuses on generating creative solutions. Useful when your answers feel formulaic."
   },
   {
-   "id": "t-exponent",
-   "title": "Aced (formerly Exponent)",
-   "url": "https://www.tryexponent.com/",
-   "source": "Aced / Exponent",
-   "kind": "course",
-   "topics": [
-    "interview"
-   ],
-   "level": "intermediate",
-   "minutes": null,
-   "why": "Courses, question bank and mock interviews for PM roles. Strong content, but pricing and plans change, so check the site."
-  },
-  {
-   "id": "t-lewislin",
-   "title": "Lewis C. Lin",
-   "url": "https://www.lewis-lin.com/",
-   "source": "Lewis C. Lin",
-   "kind": "article",
-   "topics": [
-    "interview"
-   ],
-   "level": "intermediate",
-   "minutes": null,
-   "why": "Author of well-known PM interview books and frameworks. Browse his articles for question types."
-  },
-  {
    "id": "v-exponent-ch",
-   "title": "Aced / Exponent (YouTube channel)",
+   "title": "Aced (formerly Exponent) mock interviews on YouTube",
    "url": "https://www.youtube.com/@tryexponent",
    "source": "Aced (formerly Exponent)",
    "kind": "video",
@@ -785,92 +744,72 @@
    "why": "Long conversations with product leaders. The best way to learn how senior PMs actually think."
   },
   {
-   "id": "n-lenny",
-   "title": "Lenny’s Newsletter",
-   "url": "https://www.lennysnewsletter.com/",
-   "source": "Lenny Rachitsky",
-   "kind": "newsletter",
+   "id": "p-perri",
+   "title": "Product Thinking",
+   "url": "https://podcasts.apple.com/us/podcast/product-thinking/id1550800132",
+   "source": "Melissa Perri",
+   "kind": "podcast",
    "topics": [
     "career",
-    "strategy",
-    "start"
-   ],
-   "level": "beginner",
-   "minutes": null,
-   "why": "The most-read PM newsletter. Search the archive for career, growth and AI topics."
-  },
-  {
-   "id": "n-aakash",
-   "title": "Product Growth",
-   "url": "https://www.news.aakashg.com/",
-   "source": "Aakash Gupta",
-   "kind": "newsletter",
-   "topics": [
-    "career",
-    "ai",
-    "start"
-   ],
-   "level": "beginner",
-   "minutes": null,
-   "why": "Practical PM career and AI PM guides, resume and interview content included."
-  },
-  {
-   "id": "n-compass",
-   "title": "The Product Compass",
-   "url": "https://www.productcompass.pm/",
-   "source": "Pawel Huryn",
-   "kind": "newsletter",
-   "topics": [
-    "ai",
     "strategy"
    ],
    "level": "intermediate",
    "minutes": null,
-   "why": "Hands-on posts on AI product work, discovery and strategy."
+   "why": "Weekly conversations on product leadership and strategy from the author of Escaping the Build Trap."
   },
   {
-   "id": "n-mtp",
-   "title": "Mind the Product",
-   "url": "https://www.mindtheproduct.com/",
-   "source": "Mind the Product",
-   "kind": "article",
+   "id": "p-howiai",
+   "title": "How I AI",
+   "url": "https://www.youtube.com/@howiaipodcast",
+   "source": "Claire Vo",
+   "kind": "podcast",
    "topics": [
-    "start",
-    "career",
-    "strategy"
+    "ai"
    ],
    "level": "beginner",
    "minutes": null,
-   "why": "Articles, conference talks and a community around product management."
+   "why": "Short episodes where builders show exactly how they use AI in their daily work. Practical ideas you can try the same day."
   },
   {
-   "id": "n-reforge",
-   "title": "Reforge Blog",
-   "url": "https://www.reforge.com/blog",
-   "source": "Reforge",
-   "kind": "article",
+   "id": "p-acquired",
+   "title": "Acquired",
+   "url": "https://www.acquired.fm/",
+   "source": "Ben Gilbert & David Rosenthal",
+   "kind": "podcast",
    "topics": [
-    "strategy",
-    "data",
-    "career"
+    "strategy"
    ],
    "level": "intermediate",
    "minutes": null,
-   "why": "Frameworks on growth, product strategy and careers from operators."
+   "why": "Deep histories of great companies and the strategy decisions behind them. Builds the business sense senior PMs need."
   },
   {
-   "id": "a-nng-articles",
-   "title": "Nielsen Norman Group Articles",
-   "url": "https://www.nngroup.com/articles/",
-   "source": "Nielsen Norman Group",
+   "id": "a-superhuman-pmf",
+   "title": "How Superhuman Built an Engine to Find Product-Market Fit",
+   "url": "https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/",
+   "source": "Rahul Vohra · First Round Review",
+   "kind": "article",
+   "topics": [
+    "strategy",
+    "data"
+   ],
+   "level": "intermediate",
+   "minutes": null,
+   "why": "A step-by-step, measurable way to find and track product-market fit, from a founder who used it. Very practical."
+  },
+  {
+   "id": "a-nng-heuristics",
+   "title": "10 Usability Heuristics for User Interface Design",
+   "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+   "source": "Jakob Nielsen · Nielsen Norman Group",
    "kind": "article",
    "topics": [
     "sense",
     "discovery"
    ],
-   "level": "intermediate",
+   "level": "beginner",
    "minutes": null,
-   "why": "Evidence-based UX writing. Use it to back product-sense answers with research."
+   "why": "The ten rules almost every usability review is built on. Learn them once and you’ll spot design problems in any product."
   },
   {
    "id": "t-levels",
@@ -912,15 +851,15 @@
      "ids": [
       "v-pm101",
       "p-lenny",
-      "b-inspired"
+      "a-good-bad-pm"
      ]
     },
     {
      "week": 2,
      "title": "Learn to talk to customers",
      "ids": [
-      "b-momtest",
-      "a-jtbd",
+      "v-momtest-talk",
+      "v-jtbd-christensen",
       "v-lenny-teresa"
      ]
     },
@@ -955,7 +894,7 @@
      "title": "Structure your thinking",
      "ids": [
       "a-pair",
-      "c-uva"
+      "a-norton-hire"
      ]
     },
     {
@@ -971,8 +910,7 @@
      "title": "Apply with proof",
      "ids": [
       "t-wellfound",
-      "t-levels",
-      "n-aakash"
+      "t-levels"
      ]
     }
    ]
@@ -1000,8 +938,7 @@
       "v-exp-ig",
       "v-jay-fr",
       "b-northstar",
-      "t-evan-miller",
-      "t-exponent"
+      "t-evan-miller"
      ]
     }
    ]
@@ -1016,15 +953,15 @@
      "week": 1,
      "title": "AI foundations",
      "ids": [
-      "c-aiforall",
-      "v-deeplearning"
+      "c-ai-fluency",
+      "v-karpathy-llm"
      ]
     },
     {
      "week": 2,
      "title": "How LLMs work (intuition)",
      "ids": [
-      "v-karpathy",
+      "v-karpathy-deep",
       "a-anthropic-prompt"
      ]
     },
@@ -1058,7 +995,7 @@
      "title": "Build and show",
      "ids": [
       "v-evals-teresa",
-      "n-compass",
+      "p-howiai",
       "v-neel-aipm"
      ]
     }
@@ -1089,7 +1026,7 @@
      "title": "Metrics that matter",
      "ids": [
       "b-northstar",
-      "n-amp-blog"
+      "a-retention"
      ]
     },
     {
@@ -1097,7 +1034,7 @@
      "title": "A/B testing",
      "ids": [
       "t-evan-miller",
-      "b-ttoce"
+      "a-ab-pitfalls"
      ]
     }
    ]
@@ -1112,7 +1049,7 @@
      "week": 1,
      "title": "Product leadership mindset",
      "ids": [
-      "b-empowered",
+      "a-feature-teams",
       "n-svpg"
      ]
     },
@@ -1121,8 +1058,8 @@
      "title": "Strategy lenses",
      "ids": [
       "a-aggregation",
-      "n-gibson",
-      "a-reforge-pmf"
+      "a-dhm",
+      "a-pmarca-pmf"
      ]
     },
     {
@@ -1137,7 +1074,7 @@
      "week": 4,
      "title": "Leading people",
      "ids": [
-      "n-looking-glass",
+      "p-shreyas",
       "n-casey"
      ]
     },
@@ -1145,8 +1082,8 @@
      "week": 5,
      "title": "Operator playbooks",
      "ids": [
-      "c-reforge",
-      "n-reforge"
+      "a-balfour-fits",
+      "a-superhuman-pmf"
      ]
     },
     {
