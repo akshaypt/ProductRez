@@ -41,7 +41,8 @@ export function useMedia(q: string): boolean {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-export function useLanding() {
+/** The free resume check, as run from a marketing page. `surface` names that page in analytics. */
+export function useLanding(surface: 'landing' | 'ats_checker' = 'landing') {
   const { user, openAuth, setPrefs, api } = useApp()
   const go = useNavigate()
   const [loaded, setLoaded] = useState<LoadedResume | null>(null)
@@ -59,20 +60,20 @@ export function useLanding() {
   const picksRef = useRef(picks)
   picksRef.current = picks
   const setCurrency = useCallback((currency: Picks['currency']) => {
-    if (currency && currency !== picksRef.current.currency) track('resume_pick_changed', { surface: 'landing', field: 'currency', value: currency, was_autofilled: false })
+    if (currency && currency !== picksRef.current.currency) track('resume_pick_changed', { surface, field: 'currency', value: currency, was_autofilled: false })
     setPicks((p) => ({ ...p, currency })); if (currency) setPrefs({ currency })
-  }, [setPrefs])
+  }, [setPrefs, surface])
   /** The chips call this with the whole next set; each field the person changed by hand is one event. */
   const choosePicks = useCallback((next: Picks) => {
     const prev = picksRef.current
     for (const k of ['level', 'track', 'company'] as const) {
-      if (next[k] && next[k] !== prev[k]) track('resume_pick_changed', { surface: 'landing', field: k, value: String(next[k]), was_autofilled: !!autoRef.current?.[k] && autoRef.current[k] === prev[k] })
+      if (next[k] && next[k] !== prev[k]) track('resume_pick_changed', { surface, field: k, value: String(next[k]), was_autofilled: !!autoRef.current?.[k] && autoRef.current[k] === prev[k] })
     }
     setPicks(next)
-  }, [])
+  }, [surface])
   const [jd, setJd] = useState('')
   const [jdOpen, setJdOpenRaw] = useState(false)
-  const setJdOpen = useCallback((open: boolean) => { setJdOpenRaw(open); track('job_description_toggled', { surface: 'landing', open }) }, [])
+  const setJdOpen = useCallback((open: boolean) => { setJdOpenRaw(open); track('job_description_toggled', { surface, open }) }, [surface])
   const [toast, setToast] = useState('')
   const [nudge, setNudge] = useState(0)
   const [scan, setScan] = useState<{ open: boolean; plan: ScanStage[] | null }>({ open: false, plan: null })
@@ -91,9 +92,9 @@ export function useLanding() {
     try {
       const r = await readResume(file)
       const s = await suggest(r)
-      if (s.message) { setFileError(s.message); track('resume_upload_failed', { surface: 'landing', file_type: fileTypeOf(file), reason: 'not_a_resume' }); return }
+      if (s.message) { setFileError(s.message); track('resume_upload_failed', { surface, file_type: fileTypeOf(file), reason: 'not_a_resume' }); return }
       setLoaded(r)
-      track('resume_uploaded', { surface: 'landing', file_type: fileTypeOf(file), size_kb: Math.round(file.size / 1024), pages: r.pageCount, autofilled: !!(s.picks.level || s.picks.track || s.picks.company) })
+      track('resume_uploaded', { surface, file_type: fileTypeOf(file), size_kb: Math.round(file.size / 1024), pages: r.pageCount, autofilled: !!(s.picks.level || s.picks.track || s.picks.company) })
       // Take the previous auto-picks now: the updater below runs later, after the ref has been moved on to the new suggestion.
       const prevAuto = autoRef.current
       setPicks((p) => mergePicks(p, prevAuto, s.picks))
@@ -101,22 +102,22 @@ export function useLanding() {
       setAutofilled(true)
     } catch (e) {
       setFileError(e instanceof ResumeReadError ? e.message : 'We could not read that file. Try a text-based PDF or DOCX.')
-      track('resume_upload_failed', { surface: 'landing', file_type: fileTypeOf(file), reason: e instanceof ResumeReadError ? 'unreadable' : 'error' })
+      track('resume_upload_failed', { surface, file_type: fileTypeOf(file), reason: e instanceof ResumeReadError ? 'unreadable' : 'error' })
     } finally {
       setReading(false)
     }
-  }, [])
+  }, [surface])
 
   const review = useCallback(async () => {
-    if (!loaded) { say(fileError ? 'Fix the file above, then try again.' : 'Please upload your resume first.'); track('resume_review_failed', { surface: 'landing', reason: fileError ? 'bad_file' : 'no_file' }); return }
-    if (!picks.currency) { say('Pick the currency for pay first: tap the last chip.'); track('resume_review_failed', { surface: 'landing', reason: 'no_currency' }); return }
+    if (!loaded) { say(fileError ? 'Fix the file above, then try again.' : 'Please upload your resume first.'); track('resume_review_failed', { surface, reason: fileError ? 'bad_file' : 'no_file' }); return }
+    if (!picks.currency) { say('Pick the currency for pay first: tap the last chip.'); track('resume_review_failed', { surface, reason: 'no_currency' }); return }
     const t0 = performance.now()
-    track('resume_review_started', { surface: 'landing', has_job_description: !!jd.trim(), level: picks.level, track: picks.track, company: picks.company, currency: picks.currency })
+    track('resume_review_started', { surface, has_job_description: !!jd.trim(), level: picks.level, track: picks.track, company: picks.company, currency: picks.currency })
     try {
       // The score is computed at once. The review then plays for a full read so each stage can show what it found.
       const a = await runAnalysis(loaded, picks, jd)
       collectSubmission(api, a, 'landing')
-      track('resume_scored', { surface: 'landing', score: a.report.overall, level: picks.level, track: picks.track, company: picks.company, market: a.report.contextUsed?.market ?? null, has_job_description: !!jd.trim(), duration_ms: Math.round(performance.now() - t0) })
+      track('resume_scored', { surface, score: a.report.overall, level: picks.level, track: picks.track, company: picks.company, market: a.report.contextUsed?.market ?? null, has_job_description: !!jd.trim(), duration_ms: Math.round(performance.now() - t0) })
       setScan({ open: true, plan: scanPlan(a.report) })
       await sleep(SCAN_MS + 400)
       analysisStore.set(a)
@@ -125,10 +126,12 @@ export function useLanding() {
     } catch (e) {
       setScan({ open: false, plan: null })
       say('Something went wrong reading that resume. Please try another file.')
-      track('resume_review_failed', { surface: 'landing', reason: 'analysis_error' })
+      track('resume_review_failed', { surface, reason: 'analysis_error' })
       captureError(e, { where: 'landing_review' })
     }
-  }, [loaded, picks, jd, fileError, say, go, api])
+  }, [loaded, picks, jd, fileError, say, go, api, surface])
 
   return { user, openAuth, go, loaded, reading, fileError, picks, setPicks: choosePicks, setCurrency, autofilled, auto, why, jd, setJd, jdOpen, setJdOpen, toast, nudge, nudgeOnly, onFile, review, scan, say }
 }
+
+export type Landing = ReturnType<typeof useLanding>

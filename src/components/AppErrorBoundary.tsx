@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { prerenderDone } from '../lib/prerender'
 
 const KEY = 'pr.reloaded'
 
@@ -19,7 +20,7 @@ const isChunkError = (e: unknown) =>
 export class AppErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
-  componentDidCatch(e: unknown) { if (isChunkError(e)) reloadOnce() }
+  componentDidCatch(e: unknown) { prerenderDone(); if (isChunkError(e)) reloadOnce() }
   render() {
     if (!this.state.failed) return this.props.children
     return (

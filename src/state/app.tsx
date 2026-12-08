@@ -66,6 +66,19 @@ const readSnap = (): Snap | null => {
 const AppCtx = createContext<Ctx>(null as unknown as Ctx)
 export const useApp = () => useContext(AppCtx)
 
+const noop = () => {}
+const VISITOR: Ctx = {
+  api: null, ready: true, user: null, ent: NONE, shown: { user: null, ent: NONE },
+  refresh: async () => {}, resyncUser: async () => {},
+  prefs: { currency: null, stage: 'pm', onboarded: false, theme: 'system' }, setPrefs: noop,
+  authOpen: false, openAuth: noop, closeAuth: noop, authReason: '',
+  toast: noop, toasts: [], needsOnboarding: false, finishOnboarding: noop,
+}
+/** For pages rendered at build time (src/seo/static.tsx): a visitor who hasn't signed in, with nothing loaded. */
+export function VisitorProvider({ children }: { children: ReactNode }) {
+  return <AppCtx.Provider value={VISITOR}>{children}</AppCtx.Provider>
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [api, setApi] = useState<Api | null>(null)
   const [user, setUser] = useState<AppUser | null>(null)

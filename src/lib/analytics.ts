@@ -13,18 +13,21 @@
 
 import type { PostHog } from 'posthog-js'
 
+/** Where the free resume check was run: the home page, the ATS checker page, or the app's Score page. */
+type Surface = 'landing' | 'ats_checker' | 'score'
+
 /** Every custom event and the properties it carries. Adding an event starts here. */
 export interface Events {
   // ---- acquisition: the landing page and the free resume check
   landing_cta_clicked: { cta: 'check_resume' | 'sign_in' | 'unlock_matches' | 'writer' | 'job_ticket' | 'pricing' | 'demo'; placement: string }
-  resume_uploaded: { surface: 'landing' | 'score'; file_type: string; size_kb: number; pages: number | null; autofilled: boolean }
-  resume_upload_failed: { surface: 'landing' | 'score'; file_type: string; reason: string }
-  resume_pick_changed: { surface: 'landing' | 'score'; field: 'level' | 'track' | 'company' | 'currency'; value: string; was_autofilled: boolean }
-  job_description_toggled: { surface: 'landing' | 'score'; open: boolean }
-  resume_review_started: { surface: 'landing' | 'score'; has_job_description: boolean; level: string | null; track: string | null; company: string | null; currency: string | null }
-  resume_scored: { surface: 'landing' | 'score'; score: number; level: string | null; track: string | null; company: string | null; market: string | null; has_job_description: boolean; duration_ms: number }
-  resume_review_failed: { surface: 'landing' | 'score'; reason: string }
-  report_viewed: { surface: 'landing' | 'score'; score: number; signed_in: boolean; restored: boolean }
+  resume_uploaded: { surface: Surface; file_type: string; size_kb: number; pages: number | null; autofilled: boolean }
+  resume_upload_failed: { surface: Surface; file_type: string; reason: string }
+  resume_pick_changed: { surface: Surface; field: 'level' | 'track' | 'company' | 'currency'; value: string; was_autofilled: boolean }
+  job_description_toggled: { surface: Surface; open: boolean }
+  resume_review_started: { surface: Surface; has_job_description: boolean; level: string | null; track: string | null; company: string | null; currency: string | null }
+  resume_scored: { surface: Surface; score: number; level: string | null; track: string | null; company: string | null; market: string | null; has_job_description: boolean; duration_ms: number }
+  resume_review_failed: { surface: Surface; reason: string }
+  report_viewed: { surface: Surface; score: number; signed_in: boolean; restored: boolean }
   report_cta_clicked: { cta: 'sign_in' | 'continue' | 'jobs' | 'back'; signed_in: boolean }
   report_next_clicked: { target: 'writer' | 'jobs'; score: number; pro: boolean }
   pay_estimate_entered: { field: 'current' | 'expected' }

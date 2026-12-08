@@ -68,6 +68,7 @@ export function MkFoot({ theme, toggleTheme, go }: { theme: Theme; toggleTheme: 
           <div className="lp-foot-brand"><Logo size={26} /><p>Resume, salary and job tools built only for product managers.</p></div>
           <nav className="lp-foot-links" aria-label="Product">
             {FEATURE_LINKS.map((f) => <FeatureLink key={f.id} id={f.id} label={f.foot} go={go} />)}
+            <Link to="/ats-resume-checker">ATS Resume Checker</Link>
             <Link to="/learn">PM Library</Link>
           </nav>
         </div>

@@ -1,11 +1,13 @@
 // Words shown on the marketing home page, kept apart from the page so the build can also write them into the static
 // HTML that search engines and AI crawlers read (src/seo/static.tsx). Edit the home page copy here.
 
+// Four of the library's learning paths (src/data/resources.json), copied here so the home page doesn't load the whole
+// library. tests/learnPaths.test.ts checks they still match it.
 export const PATHS = [
-  { id: 'break-in', weeks: 8, title: 'Break into PM in 8 weeks', blurb: 'For aspiring PMs and career switchers. Learn the job, build proof, then apply.' },
-  { id: 'interview-sprint', weeks: 2, title: 'PM interview crash course', blurb: 'Two weeks to a structured, confident interview performance.' },
-  { id: 'ai-pm', weeks: 6, title: 'Become an AI PM in 6 weeks', blurb: 'Build the fluency to speak credibly about AI products and evals.' },
-  { id: 'senior-pm', weeks: 6, title: 'From PM to Senior PM', blurb: 'For PMs with 2+ years who want scope, strategy and influence.' },
+  { id: 'break-in', slug: 'breaking-into-pm', weeks: 8, title: 'Break into PM in 8 weeks', blurb: 'For aspiring PMs and career switchers. Learn the job, build proof, then apply.' },
+  { id: 'interview-sprint', slug: 'pm-interview-prep', weeks: 2, title: 'PM interview crash course', blurb: 'Two weeks to a structured, confident interview performance.' },
+  { id: 'ai-pm', slug: 'ai-pm', weeks: 6, title: 'Become an AI PM in 6 weeks', blurb: 'Build the fluency to speak credibly about AI products and evals.' },
+  { id: 'senior-pm', slug: 'senior-pm', weeks: 6, title: 'From PM to Senior PM', blurb: 'For PMs with 2+ years who want scope, strategy and influence.' },
 ]
 export const FAQ = [
   ['What does ProductRez check in my resume?', 'Each bullet is read the way a PM hiring manager reads it: is there an outcome, a metric, a timeframe, real ownership and product judgement? You get a score for the level you are aiming at and a ranked list of the lines that will lift it most.'],

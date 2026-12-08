@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { CheckoutResultHost } from '../lib/useCheckout'
 import { NavLink, Navigate, Outlet, Link, useLocation } from 'react-router-dom'
 import { useApp } from '../state/app'
@@ -14,6 +14,7 @@ import { CommandPalette } from './CommandPalette'
 import { formatDate, hasStoredSession } from '../lib/util'
 import { lazy, Suspense } from 'react'
 import { PageLoader } from './Loader'
+import { prerenderDone } from '../lib/prerender'
 
 const LibraryPublic = lazy(() => import('./lp/LibraryPublic'))
 
@@ -77,10 +78,21 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const toggleSide = () => setCollapsed((c) => { try { localStorage.setItem(SIDE_KEY, c ? 'full' : 'mini') } catch { /* private mode */ } return !c })
   const pageTitle = NAV.find((n) => loc.pathname.startsWith(n.to))?.label ?? TITLES[loc.pathname] ?? 'ProductRez'
+  // The app, plans included, is for signed-in people. Scoring starts on the home page.
+  // The PM Library is the exception: it is free and public.
+  const isPublic = loc.pathname.startsWith('/learn')
+  // A visitor with no saved sign-in can be sent home at once, without first drawing the app's frame.
+  const signedOutGate = !isPublic && !user && (ready || !hasStoredSession())
+  const visitor = !user && (ready || !hasStoredSession())
+  // Visitors get the library in the marketing site's frame, which sets its own title and scroll position.
+  const publicView = isPublic && visitor
   useEffect(() => {
+    if (publicView) return
     window.scrollTo(0, 0)
     document.title = `${pageTitle} | ProductRez`
-  }, [loc.pathname, pageTitle])
+  }, [loc.pathname, pageTitle, publicView])
+  // The app's frame replaces a prerendered public page (a signed-in person opening /learn), see lib/prerender.ts.
+  useLayoutEffect(() => { if (!publicView && !signedOutGate) prerenderDone() }, [publicView, signedOutGate])
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -91,16 +103,10 @@ export function Shell({ children }: { children?: ReactNode } = {}) {
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [])
-  // The app, plans included, is for signed-in people. Scoring starts on the home page.
-  // The PM Library is the exception: it is free and public.
-  const isPublic = loc.pathname.startsWith('/learn')
-  // A visitor with no saved sign-in can be sent home at once, without first drawing the app's frame.
-  const signedOutGate = !isPublic && !user && (ready || !hasStoredSession())
-  const visitor = !user && (ready || !hasStoredSession())
   const planLabel = ent.active ? (ent.plan === 'lifetime' ? 'Lifetime access' : `Until ${formatDate(ent.expiresAt)}`) : 'Free plan'
   if (signedOutGate) return <Navigate to="/" replace />
   // Visitors get the library in the marketing site's frame; signing in swaps to the app frame on the same URL.
-  if (isPublic && visitor) return <Suspense fallback={null}><LibraryPublic /></Suspense>
+  if (publicView) return <Suspense fallback={null}><LibraryPublic /></Suspense>
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>

@@ -60,7 +60,8 @@ export default defineConfig(({ mode }) => {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  build: { target: 'es2022', chunkSizeWarningLimit: 900 },
+  // The manifest tells scripts/prerender.ts which files each prerendered page needs.
+  build: { target: 'es2022', chunkSizeWarningLimit: 900, manifest: true },
   // Same PostHog proxy as vercel.json, so local runs can send analytics too (only builds with a backend do; see analytics.ts).
   server: { proxy: INGEST },
   preview: { proxy: INGEST },

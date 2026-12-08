@@ -68,8 +68,13 @@ export interface Resource {
 }
 export interface LearningPath {
   id: string
+  /** The path's own page: /learn/<slug>. Kept apart from the id, which analytics and saved progress use. */
+  slug: string
   title: string
   blurb: string
+  /** The page's title and search description; {n} in the description is the number of resources in the path. */
+  metaTitle: string
+  metaDescription: string
   weeks: number
   steps: { week: number; title: string; ids: string[] }[]
 }

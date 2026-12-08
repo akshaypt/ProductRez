@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { GAuth, GScan, GToast } from '../g/shared'
-import { COMPANIES, CURRENCIES, currencyLabel, LEVELS, TRACKS } from '../../lib/g/data'
 import { useLanding, type Theme } from '../../lib/g/useLanding'
 import { saveHandoffFromAnalysis } from '../../lib/g/handoff'
-import { WhyPicks } from '../WhyPicks'
 import { track, type Events } from '../../lib/analytics'
 import { useVisitorCurrency } from '../../lib/geo'
 import { useApp } from '../../state/app'
@@ -13,6 +11,7 @@ import { I, MkFoot, MkNav } from './Chrome'
 import { BookOpen, Buildings, ChartBar, FileText } from '@phosphor-icons/react'
 import { BuilderDemo, DemoPlayer, JobsDemo, PayDemo, ScoreDemo, type Feature } from './Demos'
 import { COMPARE, FAQ, FEATURES, PATHS } from './homeCopy'
+import { UploadCard } from './UploadCard'
 
 // The marketing home page. The product is the imagery: a real ProductRez template marked up the way the score reads it,
 // then one section per feature, each showing that feature's own screen.
@@ -22,16 +21,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
   const { api } = useApp()
   const [authOpen, setAuthOpen] = useState(false)
   const [authNext, setAuthNext] = useState('/score')
-  const [menu, setMenu] = useState<string | null>(null)
-  const [over, setOver] = useState(false)
   const box = useRef<HTMLDivElement>(null)
-  const file = useRef<HTMLInputElement>(null)
-
-  useEffect(() => { const c = () => setMenu(null); document.addEventListener('click', c); return () => document.removeEventListener('click', c) }, [])
-  useEffect(() => {
-    if (!L.nudge || !box.current) return
-    box.current.classList.remove('nudge'); void box.current.offsetWidth; box.current.classList.add('nudge')
-  }, [L.nudge])
 
   const cta = (name: Events['landing_cta_clicked']['cta'], placement: string) => track('landing_cta_clicked', { cta: name, placement })
   const openAuthTo = (next: string, source: string) => { if (L.user) return L.go(next); saveHandoffFromAnalysis(); setAuthNext(next); setAuthOpen(true); track('auth_opened', { source: `landing_${source}` }) }
@@ -40,25 +30,6 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
     document.getElementById('top')?.scrollIntoView({ behavior: 'smooth' })
     setTimeout(() => { L.nudgeOnly(); if (!L.loaded) box.current?.querySelector<HTMLElement>('.lp-drop')?.focus({ preventScroll: true }) }, 300)
   }
-
-  const pick = (id: 'level' | 'track' | 'company' | 'currency', label: string, opts: { label: string }[]) => {
-    const val = id === 'currency' ? currencyLabel(L.picks.currency) : L.picks[id]
-    const auto = id !== 'currency' && !!L.auto && !!L.picks[id] && L.auto[id] === L.picks[id]
-    return (
-      <div className={'lp-tile' + (menu === id ? ' open' : '') + (val ? '' : ' empty')}>
-        <button type="button" aria-haspopup="listbox" aria-expanded={menu === id} aria-label={`${label}: ${val ?? 'not set'}`} onClick={(e) => { e.stopPropagation(); setMenu(menu === id ? null : id) }}>
-          <span className="lp-tile-k">{label}{auto && <span className="lp-tile-auto" title="Filled in from your resume"><I n="spark" s={10} /></span>}</span>
-          <span className="lp-tile-v"><span>{val ?? 'Choose'}</span><I n="down" s={14} /></span>
-        </button>
-        <span className={'lp-pick-menu' + (menu === id ? ' open' : '')} role="listbox" aria-label={label}>
-          {opts.map((o) => (
-            <button type="button" role="option" aria-selected={val === o.label} key={o.label} onClick={(e) => { e.stopPropagation(); id === 'currency' ? L.setCurrency(CURRENCIES.find((c) => c.label === o.label)!.v) : L.setPicks({ ...L.picks, [id]: o.label }); setMenu(null) }}>{o.label}{val === o.label && <I n="check" s={14} />}</button>
-          ))}
-        </span>
-      </div>
-    )
-  }
-
 
   const money = useVisitorCurrency()
   const features: Feature[] = useMemo(() => {
@@ -90,17 +61,6 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
     const m = /^#f-(score|pay|builder|jobs)$/.exec(window.location.hash)
     if (m) { const t = setTimeout(() => go(m[1])(), 350); return () => clearTimeout(t) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  // Once a file is in, the next step is the button: bring it on screen if the form pushed it below the fold.
-  useEffect(() => {
-    if (!L.loaded) return
-    const t = setTimeout(() => {
-      const b = box.current?.querySelector<HTMLElement>('.lp-go')
-      if (b && b.getBoundingClientRect().bottom > window.innerHeight - 8) b.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-    }, 120)
-    return () => clearTimeout(t)
-  }, [L.loaded])
-  const loadedLabel = L.reading ? 'Reading your resume…' : L.loaded ? L.loaded.name : 'Get your free score'
-  const loadedSub = L.reading ? 'Read in your browser' : L.loaded ? `${L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score` : 'PDF or DOCX · Results in 30s'
 
   return (
     <div className="lp" data-theme={theme}>
@@ -114,60 +74,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
               <h1>Turn your resume into PM interviews.</h1>
               <p className="lede">See it the way PM hiring managers do, find out what your skills should pay, and apply to early PM roles before everyone else. Free, in 30 seconds.</p>
 
-              <div ref={box} className={'lp-upload' + (over ? ' over' : '') + (L.loaded ? ' has-file' : ' idle')}
-                onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
-                onDrop={(e) => { e.preventDefault(); setOver(false); L.onFile(e.dataTransfer.files[0]) }}>
-                <svg className="lp-ants" aria-hidden="true"><rect x="1" y="1" rx="15" ry="15" /></svg>
-                <input ref={file} type="file" className="sr-only" aria-label="Upload your resume" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => { L.onFile(e.target.files?.[0]); e.target.value = '' }} />
-                {L.loaded ? (
-                  <div className="lp-file">
-                    <span className="lp-file-doc" aria-hidden="true">
-                      <span className="lp-file-lines"><i /><i /><i /><i /></span>
-                      <span className="lp-file-tag">{/\.docx$/i.test(L.loaded.name) ? 'DOCX' : 'PDF'}</span>
-                      <span className="lp-file-ok"><I n="check" s={12} /></span>
-                    </span>
-                    <span className="lp-file-txt">
-                      <b title={L.loaded.name}>{L.loaded.name}</b>
-                      <span><i className="lp-live" aria-hidden="true" />{L.loaded.pageCount ? `${L.loaded.pageCount} page${L.loaded.pageCount > 1 ? 's' : ''} · ` : ''}Ready to score</span>
-                    </span>
-                    <button type="button" className="lp-file-swap" onClick={() => file.current?.click()} aria-label="Replace resume"><I n="refresh" s={15} /><span>Replace</span></button>
-                  </div>
-                ) : (
-                  <div className="lp-drop" role="button" tabIndex={0} onClick={() => file.current?.click()} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), file.current?.click())}>
-                    <span className="lp-drop-ico"><I n="upload" s={18} /></span>
-                    <span className="lp-drop-txt"><b>{loadedLabel}</b><span>{loadedSub}</span></span>
-                    <span className="lp-btn primary lp-drop-btn" aria-hidden="true"><I n="upload" s={16} />Upload resume</span>
-                  </div>
-                )}
-                {L.fileError && <p className="lp-err" role="alert">{L.fileError}</p>}
-                {L.loaded && (
-                  <div className="lp-setup">
-                    <div className={'lp-setup-head' + (L.autofilled ? ' ok' : '')}>
-                      <span className="lp-setup-ico"><I n={L.autofilled ? 'spark' : 'check'} s={14} /></span>
-                      <span>{L.autofilled ? <><b>We filled this in from your resume.</b> Change anything that’s off.</> : <><b>What are you aiming for?</b> Your score is calibrated to it.</>}</span>
-                    </div>
-                    <div className="lp-tiles">
-                      {pick('level', 'Target level', LEVELS)}
-                      {pick('track', 'PM focus', TRACKS)}
-                      {pick('company', 'Company type', COMPANIES)}
-                    </div>
-                    <WhyPicks why={L.why} auto={L.auto} picks={L.picks} />
-                    <div className={'lp-jdx' + (L.jdOpen ? ' open' : '')}>
-                      <button type="button" className="lp-jdx-toggle" aria-expanded={L.jdOpen} onClick={() => L.setJdOpen(!L.jdOpen)}>
-                        <I n={L.jdOpen ? 'x' : 'plus'} s={14} />{L.jdOpen ? 'Remove job description' : <>Add a job description <span>Optional</span></>}
-                      </button>
-                      {L.jdOpen && <textarea autoFocus aria-label="Job description" placeholder="Paste the job description. We’ll show which skills it asks for that your resume doesn’t show yet." value={L.jd} onChange={(e) => L.setJd(e.target.value)} />}
-                    </div>
-                    <button type="button" className="lp-btn primary lp-go" onClick={L.review}>Review my resume<I n="arrow" s={17} /></button>
-                  </div>
-                )}
-              </div>
-              <div className="lp-fine">
-                <span><I n="check" s={14} />Free</span>
-                <span><I n="check" s={14} />No sign-up</span>
-                <span><I n="check" s={14} />Built for product managers</span>
-              </div>
-              {L.loaded && <p className="lp-consent">Reviewing your resume means you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>.</p>}
+              <UploadCard L={L} box={box} />
             </div>
 
             <div className="lp-show" aria-label="Example results from ProductRez" role="img">
@@ -255,7 +162,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
               <div style={{ marginTop: 28 }}><Link to="/learn" className="lp-btn dark">Explore the PM Library</Link></div>
             </div>
             <div className="lp-lib">
-              {PATHS.map((x) => <Link to={`/learn?path=${x.id}`} key={x.id} className="lp-path"><span className="wk">{x.weeks} weeks</span><h3>{x.title}</h3><p>{x.blurb}</p></Link>)}
+              {PATHS.map((x) => <Link to={`/learn/${x.slug}`} key={x.id} className="lp-path"><span className="wk">{x.weeks} weeks</span><h3>{x.title}</h3><p>{x.blurb}</p></Link>)}
             </div>
           </div>
         </section>

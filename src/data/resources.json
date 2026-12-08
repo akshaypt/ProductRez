@@ -841,8 +841,11 @@
  "paths": [
   {
    "id": "break-in",
+   "slug": "breaking-into-pm",
    "title": "Break into PM in 8 weeks",
    "blurb": "For aspiring PMs and career switchers. Learn the job, build proof, then apply.",
+   "metaTitle": "How to break into product management: a free 8-week plan | ProductRez",
+   "metaDescription": "A free 8-week plan to break into product management: {n} hand-picked videos, articles, podcasts and tools, from learning the job to applying with proof.",
    "weeks": 8,
    "steps": [
     {
@@ -917,8 +920,11 @@
   },
   {
    "id": "interview-sprint",
+   "slug": "pm-interview-prep",
    "title": "PM interview crash course",
    "blurb": "Two weeks to a structured, confident interview performance.",
+   "metaTitle": "PM interview prep: a free 2-week crash course | ProductRez",
+   "metaDescription": "Prepare for product manager interviews in two weeks with {n} free resources: product sense mock interviews first, then execution, metrics and strategy.",
    "weeks": 2,
    "steps": [
     {
@@ -945,8 +951,11 @@
   },
   {
    "id": "ai-pm",
+   "slug": "ai-pm",
    "title": "Become an AI PM in 6 weeks",
    "blurb": "Build the fluency to speak credibly about AI products and evals.",
+   "metaTitle": "How to become an AI product manager: a free 6-week path | ProductRez",
+   "metaDescription": "A free 6-week path to becoming an AI product manager: how LLMs work, AI product patterns, evals and agents, in {n} hand-picked courses, videos and articles.",
    "weeks": 6,
    "steps": [
     {
@@ -1003,8 +1012,11 @@
   },
   {
    "id": "data-pm",
+   "slug": "data-for-pms",
    "title": "Data & experimentation for PMs",
    "blurb": "Four weeks to read, query and reason about data like a product owner.",
+   "metaTitle": "Data and experimentation for product managers: a free 4-week path | ProductRez",
+   "metaDescription": "A free 4-week path for product managers to learn SQL, the metrics that matter and A/B testing, with {n} hand-picked tutorials, articles and tools.",
    "weeks": 4,
    "steps": [
     {
@@ -1041,8 +1053,11 @@
   },
   {
    "id": "senior-pm",
+   "slug": "senior-pm",
    "title": "From PM to Senior PM",
    "blurb": "For PMs with 2+ years who want scope, strategy and influence.",
+   "metaTitle": "From PM to senior PM: a free 6-week learning path | ProductRez",
+   "metaDescription": "A free 6-week path from PM to senior PM: leadership, strategy, judgement and influence, leading people and negotiating your next role, in {n} resources.",
    "weeks": 6,
    "steps": [
     {

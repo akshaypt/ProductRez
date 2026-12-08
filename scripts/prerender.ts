@@ -1,15 +1,21 @@
 // Runs after `vite build`: writes a static HTML file for each public page (see src/seo/static.tsx), plus sitemap.xml and
 // llms.txt, so crawlers that don't run JavaScript can read the site. The app itself is unchanged: every other route is served
 // the untouched app shell (app.html, via vercel.json), and React replaces the static content as soon as it starts.
+//
+// Two kinds of page:
+//  - live pages (the PM Library, its learning paths, the ATS checker) carry the real page, rendered from the app's own
+//    components into #pr-pre, outside the app's #root. It shows at once, before any JavaScript, and the app removes it in
+//    the same frame as it draws the page itself (src/lib/prerender.ts). This is what makes them fast on phones.
+//  - the rest (home, privacy, terms) carry a plain version inside #root, hidden unless the app fails to load.
 
-import { readFileSync, writeFileSync, rmSync } from 'node:fs'
-import { join } from 'node:path'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const DIST = 'dist'
 const SSR = '.ssr'
 
-type StaticPage = { path: string; file: string; title: string; description: string; jsonLd: object[]; body: string }
+type StaticPage = { path: string; file: string; title: string; description: string; jsonLd: object[]; body: string; live?: { module: string } }
 const mod = await import(pathToFileURL(join(process.cwd(), SSR, 'static.js')).href) as { staticPages(): StaticPage[]; ORIGIN: string }
 const { ORIGIN } = mod
 const pages = mod.staticPages()
@@ -19,6 +25,40 @@ if (!shell.includes('<div id="root"></div>')) throw new Error('prerender: dist/i
 
 // The plain app shell for every route that has no static page (the signed-in app, reports, redirects).
 writeFileSync(join(DIST, 'app.html'), shell)
+
+// Each page's address must reach its file through vercel.json, or the page would be built and never served.
+const vercel = JSON.parse(readFileSync('vercel.json', 'utf8')) as { rewrites: { source: string; destination: string }[] }
+for (const p of pages) {
+  if (p.path !== '/' && !vercel.rewrites.some((r) => r.source === p.path && r.destination === `/${p.file}`)) throw new Error(`prerender: vercel.json has no rewrite from ${p.path} to /${p.file}`)
+}
+if (new Set(pages.map((p) => p.path)).size !== pages.length) throw new Error('prerender: two static pages share a path')
+
+// What each live page's own code needs (Vite's manifest): preloaded with the page, so the app takes over sooner, and its
+// styles are linked so the page is drawn right the first time even if they stop being part of the main stylesheet.
+type Chunk = { file: string; css?: string[]; imports?: string[]; isEntry?: boolean }
+const manifest = JSON.parse(readFileSync(join(DIST, '.vite', 'manifest.json'), 'utf8')) as Record<string, Chunk>
+function chunkFiles(src: string): { js: string[]; css: string[] } {
+  const js = new Set<string>()
+  const css = new Set<string>()
+  const walk = (key: string) => {
+    const c = manifest[key]
+    if (!c) throw new Error(`prerender: ${key} is not in the build manifest`)
+    if (c.isEntry || js.has(c.file)) return
+    js.add(c.file)
+    c.css?.forEach((f) => css.add(f))
+    c.imports?.forEach(walk)
+  }
+  walk(src)
+  return { js: [...js], css: [...css] }
+}
+const geist = readdirSync(join(DIST, 'assets')).find((f) => /^geist-latin-wght-normal-.*\.woff2$/.test(f))
+if (!geist) throw new Error('prerender: the Geist font file is missing from dist/assets')
+
+// Runs before any stylesheet, so the page is drawn once, in the right colours: the marketing pages' theme as useTheme picks
+// it (a saved choice, else the system's), and no copy for anyone with a saved sign-in (as hasStoredSession in src/lib/util.ts
+// decides), since the app has its own version of these pages for them.
+const LIVE_SCRIPT = `<script>(function(){var d=document.documentElement,t=null,s=false;try{t=localStorage.getItem('productrez_theme');for(var i=0;i<localStorage.length&&!s;i++){var k=localStorage.key(i)||'';s=k==='pr.demo.user'||/^sb-.+-auth-token$/.test(k)}}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-lp-theme',t);if(s||/(^|[#&])(access_token|refresh_token|error_description)=/.test(location.hash)||/[?&](code|error_description)=/.test(location.search))d.setAttribute('data-pr-session','')})()</script>`
+const LIVE_STYLE = '<style>[data-pr-session] #pr-pre{display:none}</style>'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const ld = (o: object) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`
@@ -43,8 +83,21 @@ for (const p of pages) {
   out = setMeta(out, 'property', 'og:description', p.description)
   out = setMeta(out, 'name', 'twitter:title', p.title)
   out = setMeta(out, 'name', 'twitter:description', p.description)
-  out = out.replace('</head>', `    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    ${p.jsonLd.map(ld).join('\n    ')}\n    ${STYLE}\n  </head>`)
-  out = out.replace('<div id="root"></div>', `<div id="root"><div class="pr-static">${p.body}</div></div>`)
+  const head = [`<link rel="canonical" href="${url}" />`, `<meta property="og:url" content="${url}" />`, ...p.jsonLd.map(ld)]
+  if (p.live) {
+    const { js, css } = chunkFiles(p.live.module)
+    head.push(`<link rel="preload" href="/assets/${geist}" as="font" type="font/woff2" crossorigin />`)
+    for (const f of css) if (!shell.includes(`/${f}`)) head.push(`<link rel="stylesheet" crossorigin href="/${f}" />`)
+    for (const f of js) if (!shell.includes(`/${f}`)) head.push(`<link rel="modulepreload" crossorigin href="/${f}" />`)
+    head.push(LIVE_STYLE)
+    out = out.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${LIVE_SCRIPT}`)
+    out = out.replace('<div id="root"></div>', `<div id="pr-pre">${p.body}</div><div id="root"></div>`)
+  } else {
+    head.push(STYLE)
+    out = out.replace('<div id="root"></div>', `<div id="root"><div class="pr-static">${p.body}</div></div>`)
+  }
+  out = out.replace('</head>', `    ${head.join('\n    ')}\n  </head>`)
+  mkdirSync(dirname(join(DIST, p.file)), { recursive: true })
   writeFileSync(join(DIST, p.file), out)
 }
 
@@ -55,7 +108,9 @@ ${pages.map((p) => `  <url><loc>${ORIGIN}${p.path}</loc></url>`).join('\n')}
 `)
 
 // llms.txt: a plain summary for AI assistants (https://llmstxt.org). Facts only; prices are shown in the app after sign-in.
-const learn = pages.find((p) => p.path === '/learn')!
+const page = (path: string) => pages.find((p) => p.path === path)!
+const learn = page('/learn')
+const paths = pages.filter((p) => p.path.startsWith('/learn/'))
 writeFileSync(join(DIST, 'llms.txt'), `# ProductRez
 
 > Career tools made exclusively for product managers, from APM to Group PM: a free PM resume check, a salary and expectation check, an ATS-safe Resume Builder, Early Access PM jobs from company career pages, and a free PM Library.
@@ -67,7 +122,9 @@ ProductRez Pro adds the Resume Builder (templates, coach suggestions and a clean
 ## Pages
 
 - [Home and free resume check](${ORIGIN}/): what the check covers and how to start
+- [Free ATS resume checker for product managers](${ORIGIN}/ats-resume-checker): ${page('/ats-resume-checker').description}
 - [PM Library](${ORIGIN}/learn): ${learn.description}
+${paths.map((p) => `  - [${p.title.replace(/ \| ProductRez$/, '')}](${ORIGIN}${p.path}): ${p.description}`).join('\n')}
 - [Privacy Policy](${ORIGIN}/privacy): how resume data is handled
 - [Terms of Service](${ORIGIN}/terms): plans, refunds and job listings
 
@@ -77,4 +134,5 @@ ProductRez Pro adds the Resume Builder (templates, coach suggestions and a clean
 `)
 
 rmSync(SSR, { recursive: true, force: true })
+rmSync(join(DIST, '.vite'), { recursive: true, force: true }) // the manifest was only needed above; don't publish it
 console.log(`prerender: wrote ${pages.map((p) => p.file).join(', ')}, app.html, sitemap.xml, llms.txt`)

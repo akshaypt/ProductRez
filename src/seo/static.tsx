@@ -6,6 +6,10 @@
 // replaces that content on start, so people using the site see exactly what they saw before.
 //
 // Only real, public facts go here: no prices (they're shown only after sign-in) and no numbers we can't stand behind.
+//
+// Pages marked `live` are rendered from the app's own components (the PM Library, its paths, the ATS checker), so the static
+// HTML is the real page: it shows at once and the app takes over when it has loaded (see src/lib/prerender.ts). The others
+// get a plain version that stays hidden unless the app fails to load.
 
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -14,7 +18,12 @@ import library from '../data/resources.json'
 import { CONTACT_EMAIL } from '../data/site'
 import { privacyDoc, termsDoc } from '../pages/legalDocs'
 import { COMPARE, FAQ, FEATURES, PATHS } from '../components/lp/homeCopy'
+import { ATS_DESCRIPTION, ATS_FAQ, ATS_TITLE } from '../components/lp/atsCopy'
 import type { LegalProps } from '../components/lp/LegalFrame'
+import LibraryPublic, { LIBRARY_TITLE } from '../components/lp/LibraryPublic'
+import AtsChecker from '../pages/AtsChecker'
+import { VisitorProvider } from '../state/app'
+import { metaDescription, pathHref, resourceCount } from '../lib/learnPaths'
 import type { LearningPath, Resource } from '../lib/types'
 
 export const ORIGIN = 'https://productrez.com'
@@ -28,11 +37,14 @@ export type StaticPage = {
   description: string
   jsonLd: object[]
   body: string
+  /**
+   * The body is the real page, rendered from the app's own components: shown at once and kept until the app has drawn the
+   * page. `module` is the source file that draws it in the app; its built files are preloaded with the page.
+   */
+  live?: { module: string }
 }
 
 const data = library as unknown as { resources: Resource[]; paths: LearningPath[] }
-const KIND: Record<string, string> = { video: 'Video', article: 'Article', newsletter: 'Newsletter', podcast: 'Podcast', book: 'Book', course: 'Course', tool: 'Tool', template: 'Template' }
-const TOPICS: Record<string, string> = { start: 'Break into PM', sense: 'Product sense', discovery: 'Discovery', exec: 'Execution', strategy: 'Strategy', data: 'Data & experiments', ai: 'AI PM', tech: 'Technical', interview: 'Interviews', career: 'Career & leadership' }
 
 const ORG = {
   '@context': 'https://schema.org',
@@ -44,11 +56,19 @@ const ORG = {
 }
 
 const html = (path: string, node: ReactNode) => renderToStaticMarkup(<StaticRouter location={path}>{node}</StaticRouter>)
+/** A page rendered from the app's own components, as a visitor who hasn't signed in sees it. */
+const live = (path: string, node: ReactNode) => renderToStaticMarkup(<StaticRouter location={path}><VisitorProvider>{node}</VisitorProvider></StaticRouter>)
+const PUBLISHER = { '@type': 'Organization', name: 'ProductRez', url: `${ORIGIN}/` }
+const crumbs = (items: [string, string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${ORIGIN}${path}` })),
+})
 
 function Nav() {
   return (
     <nav aria-label="Site">
-      <a href="/">ProductRez</a> · <a href="/learn">PM Library</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+      <a href="/">ProductRez</a> · <a href="/ats-resume-checker">ATS resume checker</a> · <a href="/learn">PM Library</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
     </nav>
   )
 }
@@ -91,7 +111,7 @@ function home(): StaticPage {
         <section>
           <h2>Learn product management from the best, free.</h2>
           <p>Videos, articles, books and podcasts picked for PMs, arranged into week-by-week learning paths. No sign-up needed. <a href="/learn">Explore the PM Library</a>.</p>
-          <ul>{PATHS.map((x) => <li key={x.id}><a href={`/learn?path=${x.id}`}>{x.title}</a>: {x.blurb}</li>)}</ul>
+          <ul>{PATHS.map((x) => <li key={x.id}><a href={pathHref(x)}>{x.title}</a>: {x.blurb}</li>)}</ul>
         </section>
         <section>
           <h2>Questions</h2>
@@ -137,56 +157,10 @@ function home(): StaticPage {
 }
 
 function learn(): StaticPage {
-  const byId = new Map(data.resources.map((r) => [r.id, r]))
-  const Item = ({ r }: { r: Resource }) => (
-    <li>
-      <a href={r.url}>{r.title}</a> · {KIND[r.kind] ?? r.kind} · {r.source}
-      <br />{r.why}
-    </li>
-  )
-  const topics = Object.entries(TOPICS).map(([id, label]) => ({ id, label, items: data.resources.filter((r) => r.topics[0] === id) })).filter((t) => t.items.length)
-  const body = html('/learn', (
-    <>
-      <Nav />
-      <main>
-        <header>
-          <h1>PM Library: free product management resources</h1>
-          <p>{data.resources.length} hand-picked, free resources for product managers: articles, talks, podcasts and tools, each with a note on why it’s worth your time. Nothing here is paid or sponsored.</p>
-        </header>
-        <section>
-          <h2>Learning paths</h2>
-          {data.paths.map((p) => (
-            <article key={p.id} id={p.id}>
-              <h3>{p.title}</h3>
-              <p>{p.blurb} · {p.weeks} weeks</p>
-              <ol>
-                {p.steps.map((s) => (
-                  <li key={s.week}>
-                    <b>Week {s.week}: {s.title}.</b>{' '}
-                    {s.ids.map((id) => byId.get(id)).filter((r): r is Resource => !!r).map((r, i) => <span key={r.id}>{i ? ', ' : ''}<a href={r.url}>{r.title}</a></span>)}
-                  </li>
-                ))}
-              </ol>
-            </article>
-          ))}
-        </section>
-        <section>
-          <h2>All resources by topic</h2>
-          {topics.map((t) => (
-            <section key={t.id} id={`topic-${t.id}`}>
-              <h3>{t.label}</h3>
-              <ul>{t.items.map((r) => <Item key={r.id} r={r} />)}</ul>
-            </section>
-          ))}
-        </section>
-      </main>
-      <Foot />
-    </>
-  ))
   return {
     path: '/learn',
     file: 'learn.html',
-    title: 'PM Library: free product management resources | ProductRez',
+    title: LIBRARY_TITLE,
     description: `${data.resources.length} free, hand-picked product management resources and ${data.paths.length} week-by-week learning paths: breaking into PM, interview prep, AI PM, data and senior PM.`,
     jsonLd: [{
       '@context': 'https://schema.org',
@@ -194,14 +168,80 @@ function learn(): StaticPage {
       name: 'PM Library',
       url: `${ORIGIN}/learn`,
       isAccessibleForFree: true,
-      publisher: { '@type': 'Organization', name: 'ProductRez', url: `${ORIGIN}/` },
+      publisher: PUBLISHER,
+      hasPart: data.paths.map((p) => ({ '@type': 'CollectionPage', name: p.title, url: `${ORIGIN}${pathHref(p)}` })),
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: data.resources.length,
         itemListElement: data.resources.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.title, url: r.url })),
       },
     }],
-    body,
+    body: live('/learn', <LibraryPublic prerender />),
+    live: { module: 'src/components/lp/LibraryPublic.tsx' },
+  }
+}
+
+function learnPath(p: LearningPath): StaticPage {
+  const byId = new Map(data.resources.map((r) => [r.id, r]))
+  const items = p.steps.flatMap((s) => s.ids).map((id) => byId.get(id)).filter((r): r is Resource => !!r)
+  const href = pathHref(p)
+  return {
+    path: href,
+    file: `${href.slice(1)}.html`,
+    title: p.metaTitle,
+    description: metaDescription(p),
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: p.title,
+        description: metaDescription(p),
+        url: `${ORIGIN}${href}`,
+        isAccessibleForFree: true,
+        isPartOf: { '@type': 'CollectionPage', name: 'PM Library', url: `${ORIGIN}/learn` },
+        publisher: PUBLISHER,
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListOrder: 'https://schema.org/ItemListOrderAscending',
+          numberOfItems: resourceCount(p),
+          itemListElement: items.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.title, url: r.url })),
+        },
+      },
+      crumbs([['ProductRez', '/'], ['PM Library', '/learn'], [p.title, href]]),
+    ],
+    body: live(href, <LibraryPublic prerender />),
+    live: { module: 'src/components/lp/LibraryPublic.tsx' },
+  }
+}
+
+function ats(): StaticPage {
+  return {
+    path: '/ats-resume-checker',
+    file: 'ats-resume-checker.html',
+    title: ATS_TITLE,
+    description: ATS_DESCRIPTION,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'ProductRez ATS resume checker',
+        url: `${ORIGIN}/ats-resume-checker`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any (web browser)',
+        description: ATS_DESCRIPTION,
+        isAccessibleForFree: true,
+        audience: { '@type': 'Audience', audienceType: 'Product managers' },
+        publisher: PUBLISHER,
+      },
+      // The same questions and answers are visible on the page.
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: ATS_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+    ],
+    body: live('/ats-resume-checker', <AtsChecker prerender />),
+    live: { module: 'src/pages/AtsChecker.tsx' },
   }
 }
 
@@ -232,7 +272,9 @@ function legal(path: string, file: string, doc: LegalProps, description: string)
 export function staticPages(): StaticPage[] {
   return [
     home(),
+    ats(),
     learn(),
+    ...data.paths.map(learnPath),
     legal('/privacy', 'privacy.html', privacyDoc, 'How ProductRez handles your resume and data, in plain language. We don’t sell your data or show you ads.'),
     legal('/terms', 'terms.html', termsDoc, 'ProductRez terms of use in plain language: free resume checks, one-time paid plans that never renew, and a 7-day full refund.'),
   ]

@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import library from '../data/resources.json'
 import { useApp } from '../state/app'
 import type { LearningPath, Progress, Resource, ResourceKind } from '../lib/types'
 import { Icon, type IconName } from '../components/Icon'
 import { track, trackOnce } from '../lib/analytics'
 import { PageLoader } from '../components/Loader'
+import { pathHref, slugOf } from '../lib/learnPaths'
 
 const KIND: Record<ResourceKind, { icon: IconName; label: string }> = {
   video: { icon: 'video', label: 'Video' },
@@ -23,14 +24,18 @@ export default function Learn() {
   const { user, api, openAuth, ready } = useApp()
   // The PM Library is free and public: the list ships with the app, progress needs an account.
   const data = library as unknown as { resources: Resource[]; paths: LearningPath[] }
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
   const [prog, setProg] = useState<Progress>({})
   const [topic, setTopic] = useState('all')
   const [kind, setKind] = useState<'all' | ResourceKind>('all')
   const [level, setLevel] = useState('all')
   const [q, setQ] = useState('')
-  const pathId = params.get('path')
-  const setPathId = (id: string | null) => { setParams(id ? { path: id } : {}, { replace: false }); window.scrollTo(0, 0) }
+  // Each path has its own page, /learn/<slug> (the app's frame scrolls to the top when the address changes).
+  const slug = slugOf(pathname)
+  const path = slug ? data.paths.find((p) => p.slug === slug) : undefined
+  const legacy = slug ? null : params.get('path')
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
@@ -52,8 +57,8 @@ export default function Learn() {
   }
 
   const filt = (filter: string, value: string) => track('learn_filtered', { filter, value })
-  const opened = (r: Resource) => track('learn_resource_opened', { resource_id: r.id, kind: r.kind, source: pathId ? `path:${pathId}` : 'library' })
-  const openPath = (id: string | null) => { if (id) track('learn_path_opened', { path_id: id }); setPathId(id) }
+  const opened = (r: Resource) => track('learn_resource_opened', { resource_id: r.id, kind: r.kind, source: path ? `path:${path.id}` : 'library' })
+  const openPath = (p: LearningPath) => { track('learn_path_opened', { path_id: p.id }); navigate(pathHref(p)) }
   useEffect(() => { trackOnce('learn_viewed', 'learn_viewed', { resources: data.resources.length, paths: data.paths.length }) }, [data])
   const header = (
     <div className="page-head">
@@ -63,9 +68,13 @@ export default function Learn() {
       </div>
     </div>
   )
+  if (legacy) {
+    const to = data.paths.find((p) => p.id === legacy)
+    return <Navigate to={to ? pathHref(to) : '/learn'} replace />
+  }
+  if (slug && !path) return <Navigate to="/learn" replace />
   if (!ready) return <div className="page"><PageLoader /></div>
 
-  const path = data.paths.find((p) => p.id === pathId)
   const list = data.resources.filter((r) => (topic === 'all' || r.topics.includes(topic)) && (kind === 'all' || r.kind === kind) && (level === 'all' || r.level === level) && (!saved || prog[r.id]?.bookmarked) && (!q || `${r.title} ${r.source} ${r.why}`.toLowerCase().includes(q.toLowerCase())))
 
   const Card = ({ r, i = 0 }: { r: Resource; i?: number }) => {
@@ -95,7 +104,7 @@ export default function Learn() {
   if (path) {
     return (
       <div className="page">
-        <button className="link-btn" onClick={() => setPathId(null)}>← All paths</button>
+        <button className="link-btn" onClick={() => navigate('/learn')}>← All paths</button>
         <div className="page-head" style={{ marginTop: 10 }}><div><h1>{path.title}</h1><p>{path.blurb}</p></div><div className="ring" style={{ ['--p' as string]: pathPct(path) }}><span>{pathPct(path)}%</span></div></div>
         {path.steps.map((s) => (
           <div key={s.week}>
@@ -113,7 +122,7 @@ export default function Learn() {
       <h2 style={{ fontSize: '1.4rem', marginBottom: 12 }}>Guided paths</h2>
       <div className="paths">
         {data.paths.map((p) => (
-          <button key={p.id} className="card path" onClick={() => openPath(p.id)}>
+          <button key={p.id} className="card path" onClick={() => openPath(p)}>
             <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
               <span className="chip">{p.weeks} {p.weeks === 1 ? 'week' : 'weeks'}</span>
               <div className="ring" style={{ ['--p' as string]: pathPct(p) }}><span>{pathPct(p)}%</span></div>

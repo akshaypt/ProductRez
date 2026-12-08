@@ -3,6 +3,68 @@
   "framework": "vite",
   "buildCommand": "node scripts/fetch-tectonic.mjs && npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/learn",
+      "has": [
+        {
+          "type": "query",
+          "key": "path",
+          "value": "break-in"
+        }
+      ],
+      "destination": "/learn/breaking-into-pm",
+      "permanent": true
+    },
+    {
+      "source": "/learn",
+      "has": [
+        {
+          "type": "query",
+          "key": "path",
+          "value": "interview-sprint"
+        }
+      ],
+      "destination": "/learn/pm-interview-prep",
+      "permanent": true
+    },
+    {
+      "source": "/learn",
+      "has": [
+        {
+          "type": "query",
+          "key": "path",
+          "value": "ai-pm"
+        }
+      ],
+      "destination": "/learn/ai-pm",
+      "permanent": true
+    },
+    {
+      "source": "/learn",
+      "has": [
+        {
+          "type": "query",
+          "key": "path",
+          "value": "data-pm"
+        }
+      ],
+      "destination": "/learn/data-for-pms",
+      "permanent": true
+    },
+    {
+      "source": "/learn",
+      "has": [
+        {
+          "type": "query",
+          "key": "path",
+          "value": "senior-pm"
+        }
+      ],
+      "destination": "/learn/senior-pm",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/ingest/static/:path(.*)",
@@ -19,6 +81,30 @@
     {
       "source": "/learn",
       "destination": "/learn.html"
+    },
+    {
+      "source": "/ats-resume-checker",
+      "destination": "/ats-resume-checker.html"
+    },
+    {
+      "source": "/learn/breaking-into-pm",
+      "destination": "/learn/breaking-into-pm.html"
+    },
+    {
+      "source": "/learn/pm-interview-prep",
+      "destination": "/learn/pm-interview-prep.html"
+    },
+    {
+      "source": "/learn/ai-pm",
+      "destination": "/learn/ai-pm.html"
+    },
+    {
+      "source": "/learn/data-for-pms",
+      "destination": "/learn/data-for-pms.html"
+    },
+    {
+      "source": "/learn/senior-pm",
+      "destination": "/learn/senior-pm.html"
     },
     {
       "source": "/privacy",
