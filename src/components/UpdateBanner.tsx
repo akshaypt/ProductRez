@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { applyUpdate, dismissUpdate, onUpdate, updateReady } from '../lib/pwa'
 
-/** Appears only when a newer version of the app has been downloaded. Never reloads the page on its own. */
+/** Appears only when a newer version arrives after the person has started using the page (see lib/pwa.ts). Never reloads on its own. */
 export function UpdateBanner() {
   const [on, setOn] = useState(updateReady())
   useEffect(() => onUpdate(setOn), [])

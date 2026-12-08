@@ -73,7 +73,7 @@ export interface Events {
   account_deleted: Record<string, never>
   app_install_prompted: { source: string; outcome: string }
   app_installed: Record<string, never>
-  app_update_applied: Record<string, never>
+  app_update_applied: { auto: boolean }
 
   // ---- money (amounts are in major units: rupees or dollars)
   pricing_viewed: { currency: string; launch_active: boolean; launch_remaining: number; has_plan: boolean; plan: string | null }
