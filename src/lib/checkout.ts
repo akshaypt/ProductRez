@@ -50,15 +50,13 @@ let onShown: ((mode: 'overlay' | 'hosted') => void) | undefined
  * the entry when the checkout closed some other way (X, payment done), and resolves once the browser has gone back, so the
  * page can navigate afterwards without that pending "back" undoing it.
  */
-export function backCloses(onBack: () => void) {
+export type BackHandle = { onBack?: () => void; popped: boolean; forget(): void; release(): Promise<void> }
+export function backCloses(onBack?: () => void): BackHandle {
   const KEY = 'prCheckout'
   let live = true
-  const onPop = () => { if (!live) return; live = false; window.removeEventListener('popstate', onPop); onBack() }
-  try {
-    window.history.pushState({ ...(window.history.state ?? {}), [KEY]: true }, '')
-    window.addEventListener('popstate', onPop)
-  } catch { live = false }
-  return {
+  const h: BackHandle = {
+    onBack,
+    popped: false,
     forget() { if (live) { live = false; window.removeEventListener('popstate', onPop) } },
     release(): Promise<void> {
       if (!live) return Promise.resolve()
@@ -73,6 +71,12 @@ export function backCloses(onBack: () => void) {
       })
     },
   }
+  function onPop() { if (!live) return; live = false; window.removeEventListener('popstate', onPop); h.popped = true; h.onBack?.() }
+  try {
+    window.history.pushState({ ...(window.history.state ?? {}), [KEY]: true }, '')
+    window.addEventListener('popstate', onPop)
+  } catch { live = false }
+  return h
 }
 function goHosted(url: string): CheckoutOutcome {
   onShown?.('hosted')
@@ -80,16 +84,21 @@ function goHosted(url: string): CheckoutOutcome {
   return { kind: 'navigated' }
 }
 
-export async function openCheckout(url: string, testMode: boolean, status?: () => Promise<CheckoutStatus>, shown?: (mode: 'overlay' | 'hosted') => void): Promise<CheckoutOutcome> {
+export async function openCheckout(url: string, testMode: boolean, status?: () => Promise<CheckoutStatus>, shown?: (mode: 'overlay' | 'hosted') => void, given?: BackHandle): Promise<CheckoutOutcome> {
+  // Made at the tap itself when possible: Android skips history entries a page adds without a recent tap.
+  const back = given ?? backCloses()
+  if (back.popped) return { kind: 'closed', attempted: false }
   let told = false
   onShown = (m) => { if (!told) { told = true; shown?.(m) } }
   let sdk: typeof import('dodopayments-checkout')
   try {
     sdk = await loadSdk()
   } catch {
+    back.forget()
     return goHosted(url)
   }
   const { DodoPayments } = sdk
+  if (back.popped) return { kind: 'closed', attempted: false }
 
   return new Promise<CheckoutOutcome>((resolve) => {
     let settled = false
@@ -97,7 +106,7 @@ export async function openCheckout(url: string, testMode: boolean, status?: () =
     let attempted = false
     let poll = 0
     // The phone's back button closes the checkout like its X does: opening it adds one history entry, back pops it.
-    const back = backCloses(() => { close(); done({ kind: 'closed', attempted }) })
+    back.onBack = () => { close(); done({ kind: 'closed', attempted }) }
     const done = (o: CheckoutOutcome) => {
       if (settled) return
       settled = true; clearTimeout(timer); clearInterval(poll)

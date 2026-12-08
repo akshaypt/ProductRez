@@ -5,7 +5,7 @@ import { PaymentResult, type PaymentPhase } from '../components/PaymentResult'
 import { useApp } from '../state/app'
 import { ApiError, type CheckoutSession, type CheckoutStatus, type PlanId } from './types'
 import { formatMoney, loadPricing, priceOf, type Pricing } from './pricing'
-import { openCheckout, preloadCheckout } from './checkout'
+import { backCloses, openCheckout, preloadCheckout } from './checkout'
 import { track } from './analytics'
 
 // Everything between "the visitor picked a plan" and "they are using Pro": creating the checkout session, opening Dodo's
@@ -140,6 +140,8 @@ export function useCheckout(p: Pricing | null, opts: { surface: string; handleRe
     if (!api || !p) return
     if (!user) return openAuth('Sign in to choose a plan. Resume scoring stays free.')
     setBusy(id)
+    // added now, while the tap is fresh, so the phone's back button can close the checkout (or cancel it while it loads)
+    const back = backCloses()
     const t0 = Date.now()
     attempt.current = { plan: id, t0, shownAt: t0 }
     track('plan_selected', { plan: id, tier: ent.active ? 'extension' : 'new', amount: priceOf(p, id) / 100, currency: p.currency, is_extension: ent.active, surface: opts.surface })
@@ -147,12 +149,13 @@ export function useCheckout(p: Pricing | null, opts: { surface: string; handleRe
       const session = await sessionFor(id)
       primed.current.delete(id) // a session is opened once; the next click gets a fresh one
       if (!session) { // demo build: no payment step
+        await back.release()
         return void (await celebrate())
       }
       const out = await openCheckout(session.url, session.testMode, () => api.confirmSession(session.sessionId), (mode) => {
         if (attempt.current) attempt.current.shownAt = Date.now()
         track('checkout_opened', { plan: id, amount: priceOf(p, id) / 100, currency: p.currency, open_ms: Date.now() - t0, mode })
-      })
+      }, back)
       if (out.kind === 'navigated') return
       if (out.kind === 'paid') return void (await celebrate())
       if (out.kind === 'returned') {
@@ -181,6 +184,7 @@ export function useCheckout(p: Pricing | null, opts: { surface: string; handleRe
       else if (code === 'geo_required') toast('We couldn’t confirm your region. Refresh the page and try again.', 'err')
       else toast('Checkout couldn’t open. Please try again.', 'err')
     } finally {
+      void back.release()
       setBusy(null)
     }
   }
