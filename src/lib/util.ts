@@ -111,6 +111,9 @@ export const store = safeStorage()
  * before the first paint whether to wait for the session instead of flashing the signed-out view.
  */
 export function hasStoredSession(): boolean {
+  // Coming back from Google (or an email link): the sign-in is still in the address and not saved yet. Treat it as a session,
+  // so no page sends the visitor home before the sign-in is read; that redirect would drop it from the address.
+  if (authInUrl()) return true
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i) ?? ''
@@ -118,4 +121,12 @@ export function hasStoredSession(): boolean {
     }
   } catch { /* storage blocked */ }
   return false
+}
+
+/** True while the address carries a sign-in that has not been read yet: tokens in the hash, or a one-time code in the query. */
+export function authInUrl(): boolean {
+  try {
+    const { hash, search } = window.location
+    return /(^|[#&])(access_token|refresh_token|error_description)=/.test(hash) || /[?&](code|error_description)=/.test(search)
+  } catch { return false }
 }
