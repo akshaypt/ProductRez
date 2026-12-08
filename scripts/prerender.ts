@@ -22,6 +22,8 @@ const pages = mod.staticPages()
 
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8')
 if (!shell.includes('<div id="root"></div>')) throw new Error('prerender: dist/index.html has no empty #root; was it already prerendered?')
+// The theme script goes right after this tag (see LIVE_SCRIPT); without it a live page would flash the wrong theme.
+if (!shell.includes('<meta charset="UTF-8" />')) throw new Error('prerender: dist/index.html has no <meta charset="UTF-8" /> to put the theme script after')
 
 // The plain app shell for every route that has no static page (the signed-in app, reports, redirects).
 writeFileSync(join(DIST, 'app.html'), shell)

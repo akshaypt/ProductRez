@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AppProvider } from './state/app'
 import { Shell } from './components/Shell'
 import Landing, { Report } from './pages/Landing'
@@ -30,6 +30,22 @@ function Canonical() {
   return null
 }
 
+// Old /learn?path=<id> links reach /learn/<slug> through a server redirect (vercel.json), which always keeps the query
+// string. The path page ignores it; this takes it out of the address so it isn't copied or shared.
+function DropOldPathParam() {
+  const { pathname, search, hash } = useLocation()
+  const navigate = useNavigate()
+  useEffect(() => {
+    if (!pathname.startsWith('/learn/')) return
+    const q = new URLSearchParams(search)
+    if (!q.has('path')) return
+    q.delete('path')
+    const rest = q.toString()
+    navigate({ pathname, search: rest ? `?${rest}` : '', hash }, { replace: true })
+  }, [pathname, search, hash, navigate])
+  return null
+}
+
 // A prerendered public page (lib/prerender.ts) is replaced by that page once it has drawn itself. If the app goes somewhere
 // else first (a redirect, a link followed before the page loaded), the copy goes then.
 function PrerenderSwap() {
@@ -48,6 +64,7 @@ export default function App() {
       <BrowserRouter>
         <Canonical />
         <PrerenderSwap />
+        <DropOldPathParam />
         <Suspense fallback={<Fallback />}>
           <Routes>
             <Route path="/" element={<Landing />} />
