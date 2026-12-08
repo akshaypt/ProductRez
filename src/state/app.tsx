@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { getApi } from '../lib/api'
 import type { AccountSetup, Api, AppUser, Entitlement } from '../lib/types'
-import { currencyForMarket, hasStoredSession, store, type Currency } from '../lib/util'
+import { authInUrl, currencyForMarket, hasStoredSession, store, type Currency } from '../lib/util'
 import { stageFor, takeHandoff } from '../lib/g/handoff'
 import { anonId } from '../lib/g/collect'
 import { identify, resetAnalytics, setPerson, takeAuthMethod, track } from '../lib/analytics'
@@ -44,6 +44,16 @@ interface Ctx {
 
 // An account older than this predates per-account setup (or set up on another device before it existed): treat it as done.
 const NEW_ACCOUNT_MS = 24 * 60 * 60_000
+
+// Read before Supabase clears the address: a page opened with a sign-in in it (back from Google or an email link) is a fresh
+// sign-in even though the session already exists by the time the app asks for the user.
+const ARRIVED_SIGNING_IN = typeof window !== 'undefined' && authInUrl()
+
+/** signed_up for an account made in the last few minutes, signed_in for anything older. */
+function trackSignIn(u: AppUser) {
+  const fresh = u.createdAt ? Date.now() - Date.parse(u.createdAt) < 10 * 60_000 : false
+  track(fresh ? 'signed_up' : 'signed_in', { method: takeAuthMethod() })
+}
 
 const NONE: Entitlement = { active: false, plan: 'none', expiresAt: null }
 const SNAP = 'pr.snap'
@@ -157,8 +167,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setApi(a)
       const u = await a.getUser()
       reconcileSetup(a, u, u ? applyHandoff(a) : null)
-      // already signed in when the page loaded: tie this visit to the account, no sign-in event
-      if (u) identify(u.id, { email: u.email, created_at: u.createdAt })
+      // tie this visit to the account; it is a sign-in only when the page opened with one in the address
+      if (u) {
+        identify(u.id, { email: u.email, created_at: u.createdAt })
+        if (ARRIVED_SIGNING_IN) trackSignIn(u)
+      }
       // the person and their plan arrive together, so nothing draws a signed-in free account on the way to Pro
       await loadEnt(a, u)
       setUser(u)
@@ -172,9 +185,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         current = nu?.id ?? null
         if (nu) {
           identify(nu.id, { email: nu.email, created_at: nu.createdAt })
-          // an account made in the last few minutes is a sign-up; anything older is a returning sign-in
-          const fresh = nu.createdAt ? Date.now() - Date.parse(nu.createdAt) < 10 * 60_000 : false
-          track(fresh ? 'signed_up' : 'signed_in', { method: takeAuthMethod() })
+          trackSignIn(nu)
         } else if (was) {
           track('signed_out')
           resetAnalytics()
