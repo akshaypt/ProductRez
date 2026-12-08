@@ -17,8 +17,20 @@
       "destination": "https://us.i.posthog.com/:path"
     },
     {
+      "source": "/learn",
+      "destination": "/learn.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
       "source": "/((?!api/|assets/|.*\\..*).*)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ],
   "headers": [

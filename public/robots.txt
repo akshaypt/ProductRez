@@ -4,6 +4,7 @@ Disallow: /account
 Disallow: /writer
 Disallow: /score
 Disallow: /jobs
-Disallow: /learn
+Disallow: /pricing
+Disallow: /report
 
 Sitemap: https://productrez.com/sitemap.xml

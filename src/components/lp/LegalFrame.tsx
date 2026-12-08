@@ -18,7 +18,7 @@ import { hasStoredSession } from '../../lib/util'
 
 export type LegalSection = { id: string; title: string; body: ReactNode }
 
-type LegalProps = { title: string; eyebrow: string; heading: string; intro: ReactNode; summary?: string[]; sections: LegalSection[]; after?: ReactNode }
+export type LegalProps = { title: string; eyebrow: string; heading: string; intro: ReactNode; summary?: string[]; sections: LegalSection[]; after?: ReactNode }
 
 export function LegalFrame(props: LegalProps) {
   const { user, ready } = useApp()
