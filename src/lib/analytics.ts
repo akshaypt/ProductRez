@@ -105,6 +105,23 @@ const isStandalone = () => {
 }
 
 /** Starts PostHog once, after the page has painted. Safe to call many times; a no-op without a project token. */
+/**
+ * Chrome on Android reports every phone as "Android 10; K". The real model and OS version are given only when asked for, through
+ * User-Agent Client Hints. Other browsers (Safari, Firefox) do not support this and are simply skipped.
+ */
+async function deviceHints(): Promise<Record<string, string>> {
+  try {
+    const ua = (navigator as Navigator & { userAgentData?: { getHighEntropyValues(h: string[]): Promise<{ model?: string; platform?: string; platformVersion?: string }> } }).userAgentData
+    if (!ua?.getHighEntropyValues) return {}
+    const v = await Promise.race([ua.getHighEntropyValues(['model', 'platformVersion']), new Promise<null>((r) => setTimeout(() => r(null), 500))])
+    if (!v) return {}
+    const out: Record<string, string> = {}
+    if (v.model) out.device_model = v.model
+    if (v.platformVersion) out.os_version_full = `${v.platform ?? ''} ${v.platformVersion}`.trim()
+    return out
+  } catch { return {} }
+}
+
 export function startAnalytics(): void {
   if (loading || typeof window === 'undefined') return
   // The demo build (no backend: local runs and the automated tests) never sends anything, so test traffic stays out.
@@ -115,7 +132,7 @@ export function startAnalytics(): void {
     return
   }
   loading = new Promise((resolve) => {
-    const go = () => import('posthog-js').then(({ default: posthog }) => {
+    const go = () => Promise.all([import('posthog-js'), deviceHints()]).then(([{ default: posthog }, device]) => {
       posthog.init(TOKEN, {
         api_host: HOST || 'https://us.i.posthog.com',
         ui_host: 'https://us.posthog.com',
@@ -124,7 +141,10 @@ export function startAnalytics(): void {
         capture_exceptions: true,
         // resumes and anything personal are masked in session replays; inputs are masked by default
         session_recording: { maskAllInputs: true, maskTextSelector: MASK },
-        loaded: (p) => { if (new URLSearchParams(location.search).has('__posthog_debug')) p.debug() },
+        loaded: (p) => {
+          p.register(device) // before the first page view, so every event carries the phone model
+          if (new URLSearchParams(location.search).has('__posthog_debug')) p.debug()
+        },
       })
       posthog.register({ app_display: isStandalone() ? 'installed_app' : 'browser', app_host: location.hostname })
       ph = posthog
