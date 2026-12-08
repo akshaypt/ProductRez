@@ -60,8 +60,13 @@ function chunkFiles(src: string): { js: string[]; css: string[] } {
   walk(src)
   return { js: [...js], css: [...css] }
 }
-const geist = readdirSync(join(DIST, 'assets')).find((f) => /^geist-latin-wght-normal-.*\.woff2$/.test(f))
-if (!geist) throw new Error('prerender: the Geist font file is missing from dist/assets')
+// The fonts a live page draws its first screen with: Geist for the text, Inter for the headings (the app's heading style).
+// Preloaded so they arrive with the stylesheet instead of after it, and the headings don't redraw late.
+const fonts = ['geist', 'inter'].map((name) => {
+  const f = readdirSync(join(DIST, 'assets')).find((x) => new RegExp(`^${name}-latin-wght-normal-.*\\.woff2$`).test(x))
+  if (!f) throw new Error(`prerender: the ${name} font file is missing from dist/assets`)
+  return f
+})
 
 // Runs before any stylesheet, so the page is drawn once, in the right colours: the marketing pages' theme as useTheme picks
 // it (a saved choice, else the system's), and no copy for anyone with a saved sign-in (as hasStoredSession in src/lib/util.ts
@@ -98,7 +103,7 @@ for (const p of pages) {
     : [`<link rel="canonical" href="${url}" />`, `<meta property="og:url" content="${url}" />`, ...p.jsonLd.map(ld)]
   if (p.live) {
     const { js, css } = p.live.module ? chunkFiles(p.live.module) : { js: [], css: [] }
-    head.push(`<link rel="preload" href="/assets/${geist}" as="font" type="font/woff2" crossorigin />`)
+    for (const f of fonts) head.push(`<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
     for (const f of css) if (!shell.includes(`/${f}`)) head.push(`<link rel="stylesheet" crossorigin href="/${f}" />`)
     for (const f of js) if (!shell.includes(`/${f}`)) head.push(`<link rel="modulepreload" crossorigin href="/${f}" />`)
     head.push(LIVE_STYLE)
