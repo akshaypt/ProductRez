@@ -59,7 +59,8 @@ function Foot() {
 
 function home(): StaticPage {
   const lede = 'See it the way PM hiring managers do, find out what your skills should pay, and apply to early PM roles before everyone else. Free, in 30 seconds.'
-  const description = `Turn your resume into PM interviews. ${lede}`
+  // Search engines show about 155 characters; Bing flags anything over 160 (checked in scripts/prerender.ts)
+  const description = 'Free PM resume checker: see your resume the way PM hiring managers do, find what your skills should pay, and apply to early product manager roles.'
   const body = html('/', (
     <>
       <Nav />

@@ -37,6 +37,7 @@ function setMeta(html: string, attr: 'name' | 'property', key: string, value: st
 for (const p of pages) {
   const url = ORIGIN + (p.path === '/' ? '/' : p.path)
   let out = shell.replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>`)
+  if (p.description.length < 50 || p.description.length > 160) throw new Error(`prerender: ${p.path} description is ${p.description.length} characters; keep it 50-160 for search engines`)
   out = setMeta(out, 'name', 'description', p.description)
   out = setMeta(out, 'property', 'og:title', p.title)
   out = setMeta(out, 'property', 'og:description', p.description)

@@ -171,7 +171,7 @@ export function Home({ theme, toggleTheme, mobile }: { theme: Theme; toggleTheme
             </div>
 
             <div className="lp-show" aria-label="Example results from ProductRez" role="img">
-              <div className="lp-paper"><div className="lp-sheetimg"><img src="/templates/northstar.png" alt="" width={612} height={792} />
+              <div className="lp-paper"><div className="lp-sheetimg"><img src="/templates/northstar.png" alt="Example product manager resume made with the ProductRez Resume Builder" width={612} height={792} />
                 <span className="lp-mark" style={{ top: '32.6%', height: '5.1%' }} />
                 <span className="lp-mark good" style={{ top: '52.1%', height: '2.8%' }} />
               </div></div>

@@ -117,7 +117,7 @@ function WriterShow() {
   return (
     <>
       <div className="pw-show-mid">
-      <div className="pw-doc"><img src="/templates/northstar.png" alt="" width={612} height={792} loading="lazy" /></div>
+      <div className="pw-doc"><img src="/templates/northstar.png" alt="Example product manager resume made with the ProductRez Resume Builder" width={612} height={792} loading="lazy" /></div>
       <div className="pw-coach">
         <span className="pw-coach-k"><Icon name="sparkle" size={13} /> Bullet coach <em>example</em></span>
         <p className="pw-before"><span>Worked on the checkout page and improved conversion.</span></p>
