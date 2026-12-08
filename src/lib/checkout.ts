@@ -44,6 +44,36 @@ export function preloadCheckout(testMode: boolean) {
 }
 
 let onShown: ((mode: 'overlay' | 'hosted') => void) | undefined
+
+/**
+ * Adds a history entry for the open checkout and calls `onBack` when the browser's back button pops it. `release` removes
+ * the entry when the checkout closed some other way (X, payment done), and resolves once the browser has gone back, so the
+ * page can navigate afterwards without that pending "back" undoing it.
+ */
+export function backCloses(onBack: () => void) {
+  const KEY = 'prCheckout'
+  let live = true
+  const onPop = () => { if (!live) return; live = false; window.removeEventListener('popstate', onPop); onBack() }
+  try {
+    window.history.pushState({ ...(window.history.state ?? {}), [KEY]: true }, '')
+    window.addEventListener('popstate', onPop)
+  } catch { live = false }
+  return {
+    forget() { if (live) { live = false; window.removeEventListener('popstate', onPop) } },
+    release(): Promise<void> {
+      if (!live) return Promise.resolve()
+      live = false
+      window.removeEventListener('popstate', onPop)
+      if (!(window.history.state as Record<string, unknown> | null)?.[KEY]) return Promise.resolve()
+      return new Promise<void>((res) => {
+        const t = window.setTimeout(fin, 600)
+        function fin() { clearTimeout(t); window.removeEventListener('popstate', fin); res() }
+        window.addEventListener('popstate', fin)
+        window.history.back()
+      })
+    },
+  }
+}
 function goHosted(url: string): CheckoutOutcome {
   onShown?.('hosted')
   window.location.assign(url)
@@ -66,7 +96,14 @@ export async function openCheckout(url: string, testMode: boolean, status?: () =
     let opened = false
     let attempted = false
     let poll = 0
-    const done = (o: CheckoutOutcome) => { if (!settled) { settled = true; clearTimeout(timer); clearInterval(poll); resolve(o) } }
+    // The phone's back button closes the checkout like its X does: opening it adds one history entry, back pops it.
+    const back = backCloses(() => { close(); done({ kind: 'closed', attempted }) })
+    const done = (o: CheckoutOutcome) => {
+      if (settled) return
+      settled = true; clearTimeout(timer); clearInterval(poll)
+      // leaving for the hosted page: going back now would cancel that navigation
+      if (o.kind === 'navigated') { back.forget(); resolve(o) } else void back.release().then(() => resolve(o))
+    }
     const close = () => { try { if (DodoPayments.Checkout.isOpen()) DodoPayments.Checkout.close() } catch { /* already gone */ } }
 
     // the overlay should report itself within a few seconds; if it doesn't, use the hosted page instead
