@@ -243,7 +243,7 @@ const designs = (): Record<string, Design> => ({
 \newcommand{\rzsection}[1]{\vspace{10pt}\noindent{\color{accent}\large\bfseries #1}\par\vspace{-5.5pt}\noindent{\color{accentline}\rule{\linewidth}{0.5pt}}\par\vspace{4pt}}
 \newcommand{\rzrole}[4]{\hspace{10pt}\textbf{#1}\hfill\textbf{#2}\par\hspace{10pt}\textit{#3}\hfill\textit{#4}\par\vspace{1.5pt}}
 \newcommand{\rzroleone}[2]{\hspace{10pt}\textbf{#1}\hfill\textbf{#2}\par\vspace{1.5pt}}
-\newcommand{\rzskill}[2]{\hspace{10pt}\textbf{#1:} #2\par\vspace{2pt}}
+\newcommand{\rzskill}[2]{{\leftskip=10pt\noindent\textbf{#1:} #2\par}\vspace{2pt}}
 `,
   },
   // Minimal: Times, black, no decoration. Space does the work.
