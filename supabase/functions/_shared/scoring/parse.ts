@@ -47,9 +47,9 @@ function looksLikeHeader(line: string): boolean {
 }
 
 /** Join PDF-wrapped lines into logical bullets / lines. */
-export function logicalLines(text: string): { text: string; bullet: boolean }[] {
+export function logicalLines(text: string): { text: string; bullet: boolean; subhead?: boolean }[] {
   const raw = normalizeText(text).split('\n').map((l) => l.trim())
-  const out: { text: string; bullet: boolean }[] = []
+  const out: { text: string; bullet: boolean; subhead?: boolean }[] = []
   for (const line of raw) {
     if (!line) {
       out.push({ text: '', bullet: false })
@@ -63,10 +63,13 @@ export function logicalLines(text: string): { text: string; bullet: boolean }[] 
     const prev = out[out.length - 1]
     const startsLower = /^[a-z(]/.test(line)
     const isHeading = !!sectionOf(line)
+    // "Engineering leadership" under a bullet that has already ended its sentence is a label inside the role, not more of that bullet
+    const subhead = !!prev?.bullet && /[.!?]$/.test(prev.text) && /^[A-Z]/.test(line) && !/[.!?,;:]$/.test(line) && line.split(/\s+/).length <= 5 && line.length <= 40 && !DATE_RANGE.test(line)
     if (
       prev &&
       prev.text &&
       !isHeading &&
+      !subhead &&
       !DATE_RANGE.test(line) &&
       (prev.bullet || prev.text.length > 70) &&
       (startsLower || (prev.bullet && prev.text.length >= 85 && !looksLikeHeader(line)) || /[,;:&(]$|\b(and|or|to|for|with|of|in|on|by|the|a)$/i.test(prev.text))
@@ -74,7 +77,7 @@ export function logicalLines(text: string): { text: string; bullet: boolean }[] 
       prev.text = `${prev.text} ${line}`.replace(/\s+/g, ' ')
       continue
     }
-    out.push({ text: line, bullet: false })
+    out.push({ text: line, bullet: false, ...(subhead ? { subhead: true } : {}) })
   }
   return out
 }
@@ -125,6 +128,43 @@ function splitHeader(lines: string[]): Pick<ExperienceItem, 'company' | 'title' 
     }
   }
   return { company, title, location, start, end }
+}
+
+const DEGREE_LONG = /\b(bachelor\w*|master\w*|doctor\w*|diploma|degree|ph\.?\s?d|mba|pgdm|pgp|b\.?\s?tech|m\.?\s?tech|b\.?\s?sc|m\.?\s?sc|bba|bca|mca|b\.?\s?com|m\.?\s?com|engineering|graduat\w*)\b/i
+// "B.E.", "M.S.", or "BS Computer Science" / "MS in"; a bare "MA" or "MS" at the end ("Cambridge, MA") is a US state, not a degree
+const DEGREE_SHORT = /\b[BM]\.\s?[ASE]\.?(?=[\s,]|$)|\b(BS|BA|BE|MS|MA|ME)\b(?=\s+(in\b|[A-Z][a-z]))/
+const DEGREE_WORDS = { test: (t: string) => DEGREE_LONG.test(t) || DEGREE_SHORT.test(t) }
+const SCHOOL_WORDS = /\b(university|universit\w+|institute|college|school|academy|polytechnic|iit|iim|nit|iiit|bits)\b/i
+
+const SINGLE_YEAR_ONLY = /^\s*(19|20)\d{2}\s*$/
+
+/**
+ * Works out which part of an education entry is the school and which is the degree from what the words say, not from their order:
+ * "B.E. IT" / "DBIT, University of Mumbai" on two lines either way round, or on one line ("MBA, IIM Ahmedabad | 2019 - 2021",
+ * "IIT Delhi | B.Tech, Computer Science"). Falls back to "school first" when the words do not tell.
+ */
+export function schoolAndDegree(lines: string[]): { school: string; degree: string } {
+  const clean = (h: string) => h.replace(DATE_RANGE, '').replace(SINGLE_YEAR_ONLY, '').replace(/^[\s,|–—-]+|[\s,|–—-]+$/g, '').replace(/\s+/g, ' ').trim()
+  const isSchool = (t: string) => SCHOOL_WORDS.test(t)
+  const isDegree = (t: string) => DEGREE_WORDS.test(t)
+  // pieces: each line, split on " | ", " – " or " - " separators; dates and empty pieces dropped
+  let segs = lines.flatMap((l) => l.replace(DATE_RANGE, ' ').split(/\s+[|•·]\s+|\s*\|\s*|\s+[–—]\s+|\s+-\s+/)).map(clean).filter(Boolean)
+  // one piece holding both ("Bachelor of Engineering, IT, University of Mumbai"): cut at the comma where the other kind starts
+  segs = segs.flatMap((t) => {
+    if (!(isSchool(t) && isDegree(t))) return [t]
+    const parts = t.split(/,\s*/)
+    if (parts.length < 2) return [t]
+    const firstIsDegree = isDegree(parts[0]) && !isSchool(parts[0])
+    const firstIsSchool = isSchool(parts[0]) && !isDegree(parts[0])
+    const k = parts.findIndex((p, i) => i > 0 && (firstIsDegree ? isSchool(p) : firstIsSchool ? isDegree(p) : false))
+    return k > 0 ? [parts.slice(0, k).join(', '), parts.slice(k).join(', ')] : [t]
+  })
+  let school = segs.find((t) => isSchool(t) && !isDegree(t)) ?? segs.find(isSchool) ?? ''
+  let degree = segs.find((t) => t !== school && isDegree(t)) ?? ''
+  const rest = segs.filter((t) => t !== school && t !== degree)
+  if (!school) school = rest.shift() ?? ''
+  if (!degree) degree = rest.shift() ?? ''
+  return { school, degree }
 }
 
 export function parseResume(rawText: string): ParseResult {
@@ -181,11 +221,12 @@ export function parseResume(rawText: string): ParseResult {
 
   data.summary = (buckets.summary ?? []).map((l) => flat(l.text)).filter(Boolean).join(' ')
 
-  const parseEntries = (items: { text: string; bullet: boolean }[]) => {
+  const parseEntries = (items: { text: string; bullet: boolean; subhead?: boolean }[]) => {
     const entries: { header: string[]; bullets: string[] }[] = []
     let cur: { header: string[]; bullets: string[] } | null = null
     for (const it of items) {
       if (!it.text) continue
+      if (it.subhead && cur && cur.bullets.length > 0) continue // a label inside the role, not a new role
       if (it.bullet) {
         if (!cur) entries.push((cur = { header: [], bullets: [] }))
         cur.bullets.push(it.text)
@@ -213,10 +254,11 @@ export function parseResume(rawText: string): ParseResult {
     const dm = e.header.join(' ').match(DATE_RANGE)
     const yr = e.header.join(' ').match(SINGLE_YEAR)
     const hdr = e.header.filter((h) => !DATE_RANGE.test(h) || h.replace(DATE_RANGE, '').trim())
+    const { school, degree } = schoolAndDegree(hdr.map((h) => flat(h)))
     data.education.push({
       id: id('e'),
-      school: flat(hdr[0] ?? '').replace(DATE_RANGE, '').replace(/[,|–—-]\s*$/, '').trim(),
-      degree: flat(hdr[1] ?? '').replace(DATE_RANGE, '').trim(),
+      school,
+      degree,
       location: '',
       start: dm?.[1] ?? '',
       end: dm?.[2] ?? yr?.[0] ?? '',
