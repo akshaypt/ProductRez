@@ -15,7 +15,7 @@ import { track } from './analytics'
 export const UNLOCKED = ['The Resume Builder and bullet coach', 'Early Access Jobs, ranked against your resume']
 const NOT_CHARGED = 'The payment didn’t go through. You haven’t been charged.'
 
-type Result = { phase: PaymentPhase; extended?: boolean; planLabel?: string; amount?: string | null; retry?: () => void }
+type Result = { phase: PaymentPhase; extended?: boolean; lifetime?: boolean; until?: string | null; planLabel?: string; amount?: string | null; retry?: () => void }
 
 // The confirmation screen lives above the page, not inside it: a paywall that just sold Pro disappears the moment the
 // account unlocks, and the "you're in" moment must not disappear with it. CheckoutResultHost (in the app shell) shows it.
@@ -34,6 +34,8 @@ export function CheckoutResultHost() {
     <PaymentResult
       phase={result.phase}
       extended={result.extended}
+      lifetime={result.lifetime}
+      until={result.until}
       planLabel={result.planLabel}
       amount={result.amount}
       email={user?.email}
@@ -81,19 +83,35 @@ export function useCheckout(p: Pricing | null, opts: { surface: string; handleRe
   // the checkout in progress, for analytics: which plan and when it started
   const attempt = useRef<{ plan: PlanId; t0: number; shownAt: number } | null>(null)
 
-  /** Shows the celebration with what was actually recorded (plan and amount come from our database, not the page). */
+  /**
+   * Shows the celebration with what was actually recorded (plan, amount and end date come from our database, not the page).
+   * The "confirming" loader stays up until all of it is loaded, so the page never changes underneath with nothing on top.
+   */
   const celebrate = async () => {
     if (!api) return
-    await refresh()
+    if (current?.phase !== 'confirming') setResult({ phase: 'confirming' })
+    const wasActive = ent.active
+    const [, last, e] = await Promise.all([
+      refresh().catch(() => {}),
+      api.getLastPayment().catch(() => null),
+      api.getEntitlement().catch(() => null),
+    ])
     void loadPricing(api, true)
-    const last = await api.getLastPayment().catch(() => null)
     const a = attempt.current
-    track('payment_succeeded', { plan: last?.plan ?? a?.plan ?? 'unknown', amount: last ? last.amountPaise / 100 : null, currency: last?.currency ?? null, seconds_to_confirm: a ? Math.round((Date.now() - a.t0) / 1000) : null, is_extension: ent.active })
+    track('payment_succeeded', { plan: last?.plan ?? a?.plan ?? 'unknown', amount: last ? last.amountPaise / 100 : null, currency: last?.currency ?? null, seconds_to_confirm: a ? Math.round((Date.now() - a.t0) / 1000) : null, is_extension: wasActive })
     attempt.current = null
-    setResult({ phase: 'success', extended: ent.active, planLabel: last ? planName(last.plan) : undefined, amount: last ? formatMoney(last.amountPaise, last.currency) : null })
+    setResult({
+      phase: 'success',
+      extended: wasActive,
+      lifetime: e?.plan === 'lifetime',
+      until: e?.active && e.plan !== 'lifetime' ? e.expiresAt : null,
+      planLabel: last ? planName(last.plan) : undefined,
+      amount: last ? formatMoney(last.amountPaise, last.currency) : null,
+    })
   }
 
   const failed = (reason: string) => {
+    if (current?.phase === 'confirming') setResult(null)
     track('payment_failed', { plan: attempt.current?.plan ?? 'unknown', reason })
     attempt.current = null
     toast(NOT_CHARGED, 'err')
@@ -132,7 +150,17 @@ export function useCheckout(p: Pricing | null, opts: { surface: string; handleRe
     setParams({}, { replace: true })
     if (c === 'cancel') { track('checkout_closed', { plan: 'unknown', attempted: false, seconds_open: 0 }); return } // they chose to leave checkout: nothing to say
     if (status && status !== 'succeeded' && status !== 'processing') { failed(status); return }
-    if (!paymentId) { void refresh(); return }
+    if (!paymentId) {
+      // came back from the hosted page without a payment id: look at the account itself before saying anything
+      setResult({ phase: 'confirming' })
+      void (async () => {
+        const e = await api.getEntitlement().catch(() => null)
+        if (e?.active && status === 'succeeded') return void (await celebrate())
+        await refresh().catch(() => {})
+        setResult(null)
+      })()
+      return
+    }
     void confirmUntilDone(byPayment(paymentId))
   }, [api, user, params])
 
@@ -155,7 +183,10 @@ export function useCheckout(p: Pricing | null, opts: { surface: string; handleRe
       const out = await openCheckout(session.url, session.testMode, () => api.confirmSession(session.sessionId), (mode) => {
         if (attempt.current) attempt.current.shownAt = Date.now()
         track('checkout_opened', { plan: id, amount: priceOf(p, id) / 100, currency: p.currency, open_ms: Date.now() - t0, mode })
-      }, back)
+      }, back, (o) => {
+        // paid, or paying: cover the page now so the account unlocking underneath isn't the first thing they see
+        if (o.kind === 'paid' || o.kind === 'returned' || (o.kind === 'closed' && o.attempted)) setResult({ phase: 'confirming' })
+      })
       if (out.kind === 'navigated') return
       if (out.kind === 'paid') return void (await celebrate())
       if (out.kind === 'returned') {
@@ -166,6 +197,7 @@ export function useCheckout(p: Pricing | null, opts: { surface: string; handleRe
       const now = await api.confirmSession(session.sessionId).catch(() => 'pending' as CheckoutStatus)
       if (now === 'paid') return void (await celebrate())
       if (now === 'failed') { failed('declined'); return }
+      if (!out.attempted && now !== 'pending' && current?.phase === 'confirming') setResult(null)
       if (out.attempted || now === 'pending') return void (await confirmUntilDone(() => api.confirmSession(session.sessionId)))
       // closed before paying: that was their choice, so the page simply stays as it was
       track('checkout_closed', { plan: id, attempted: false, seconds_open: Math.round((Date.now() - (attempt.current?.shownAt ?? t0)) / 1000) })
@@ -174,6 +206,7 @@ export function useCheckout(p: Pricing | null, opts: { surface: string; handleRe
       const code = e instanceof ApiError ? e.code : null
       track('checkout_failed', { plan: id, reason: code ?? 'error' })
       attempt.current = null
+      if (current?.phase === 'confirming') setResult(null) // never leave the loader up over an error
       if (code === 'price_changed') {
         const np = await loadPricing(api, true)
         toast(p.launch.active && !np.launch.active

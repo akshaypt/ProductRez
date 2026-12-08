@@ -84,7 +84,7 @@ function goHosted(url: string): CheckoutOutcome {
   return { kind: 'navigated' }
 }
 
-export async function openCheckout(url: string, testMode: boolean, status?: () => Promise<CheckoutStatus>, shown?: (mode: 'overlay' | 'hosted') => void, given?: BackHandle): Promise<CheckoutOutcome> {
+export async function openCheckout(url: string, testMode: boolean, status?: () => Promise<CheckoutStatus>, shown?: (mode: 'overlay' | 'hosted') => void, given?: BackHandle, settling?: (o: CheckoutOutcome) => void): Promise<CheckoutOutcome> {
   // Made at the tap itself when possible: Android skips history entries a page adds without a recent tap.
   const back = given ?? backCloses()
   if (back.popped) return { kind: 'closed', attempted: false }
@@ -111,7 +111,9 @@ export async function openCheckout(url: string, testMode: boolean, status?: () =
       if (settled) return
       settled = true; clearTimeout(timer); clearInterval(poll)
       // leaving for the hosted page: going back now would cancel that navigation
-      if (o.kind === 'navigated') { back.forget(); resolve(o) } else void back.release().then(() => resolve(o))
+      if (o.kind === 'navigated') { back.forget(); resolve(o); return }
+      settling?.(o) // e.g. show "confirming" right away instead of after the history step is undone
+      void back.release().then(() => resolve(o))
     }
     const close = () => { try { if (DodoPayments.Checkout.isOpen()) DodoPayments.Checkout.close() } catch { /* already gone */ } }
 

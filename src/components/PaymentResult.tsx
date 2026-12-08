@@ -11,12 +11,18 @@ import { Loader } from './Loader'
 
 export type PaymentPhase = 'confirming' | 'success' | 'delayed'
 
+const fmtDate = (iso: string) => { try { return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) } catch { return iso } }
+
 const CONFETTI = ['#fc8019', '#ffb84d', '#3ddc97', '#8fa8ff', '#ffffff', '#fc8019']
 
-export function PaymentResult({ phase, extended = false, planLabel, amount, email, unlocked, onPrimary, onSecondary, onRetry, onClose }: {
+export function PaymentResult({ phase, extended = false, lifetime = false, until, planLabel, amount, email, unlocked, onPrimary, onSecondary, onRetry, onClose }: {
   phase: PaymentPhase
   /** Bought more time on a plan they already had. */
   extended?: boolean
+  /** Bought lifetime access. */
+  lifetime?: boolean
+  /** When Pro ends (ISO), for time-limited plans. */
+  until?: string | null
   planLabel?: string
   amount?: string | null
   email?: string
@@ -77,10 +83,11 @@ export function PaymentResult({ phase, extended = false, planLabel, amount, emai
           {phase === 'success' && (
             <>
               <p className="pr-eyebrow">Payment confirmed</p>
-              <h2 id="pay-result-title">{extended ? 'Your plan is extended.' : 'You’re in.'}</h2>
+              <h2 id="pay-result-title">{lifetime ? 'You’re a Pro member for life.' : extended ? 'Your Pro plan is extended.' : 'You’re now a Pro member.'}</h2>
               <p id="pay-result-desc" className="pr-sub">
                 <b>{planLabel ?? 'Pro'}</b>{amount ? <> · {amount} paid</> : null}
-                {email ? <><br />Your receipt is on its way to {email}.</> : null}
+                {until ? <><br />Pro is active until <b>{fmtDate(until)}</b>.</> : null}
+                {email ? <><br />Receipt sent to {email}.</> : null}
               </p>
               <ul className="pr-unlocked" aria-label="Now unlocked">
                 {unlocked.map((u, i) => <li key={u} style={{ ['--i' as string]: i }}><Icon name="check" size={15} strokeWidth={3} />{u}</li>)}
