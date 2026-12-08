@@ -8,6 +8,7 @@ describe('city names from a role location', () => {
     expect(citiesOf('Gurgaon, Haryana')).toEqual(['Gurugram'])
     expect(citiesOf('IN - Bengaluru, India; India')).toEqual(['Bengaluru'])
     expect(citiesOf('Noida, Uttar Pradesh')).toEqual(['Noida'])
+    expect(citiesOf('Office - USA - CA - Headquarters; United States of America')).toEqual([]) // an office label, not a city
     expect(citiesOf('McLean, VA; Richmond, VA; New York, NY; United States of America')).toEqual(['McLean', 'Richmond', 'New York'])
   })
   it('handles remote markers and several places', () => {

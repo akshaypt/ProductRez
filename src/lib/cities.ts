@@ -21,7 +21,7 @@ function canonical(key: string): string | null {
   }
   return null
 }
-const NOT_A_CITY = /^(remote|hybrid|on-?site|india|united states( of america)?|usa|us|u\.s\.a?\.?|worldwide|anywhere|global|americas|north america|emea|apac|europe|asia|latam|karnataka|maharashtra|telangana|tamil nadu|haryana|uttar pradesh|california|texas|new york state|washington|massachusetts|illinois|georgia|virginia|colorado|florida|north carolina|delaware|pennsylvania|multiple locations?|\d+ locations?|various)$/i
+const NOT_A_CITY = /^(remote|hybrid|on-?site|india|united states( of america)?|usa|us|u\.s\.a?\.?|worldwide|anywhere|global|americas|north america|emea|apac|europe|asia|latam|karnataka|maharashtra|telangana|tamil nadu|haryana|uttar pradesh|california|texas|new york state|washington|massachusetts|illinois|georgia|virginia|colorado|florida|north carolina|delaware|pennsylvania|multiple locations?|\d+ locations?|various|headquarters|hq|office|corporate office)$/i
 
 const title = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase())
 
