@@ -139,6 +139,15 @@ ProductRez reads a product manager's resume and gives an honest teardown in abou
 
 ProductRez Pro adds the Resume Builder (templates, coach suggestions and a clean PDF) and Early Access Jobs (PM roles from company career pages, matched to the resume and pay band, updated twice a day). Pro is a one-time payment with no subscription and a full refund within 7 days. Prices are shown in the app after sign-in; visitors in India pay in rupees, everyone else in US dollars.
 
+## Salary check: India and the US
+
+The salary and expectation check has separate pay bands for India and the US, set by PM level (APM to Group PM), PM focus and company type (early-stage startup, scale-up, enterprise or big tech).
+
+- India: total annual CTC in rupees lakhs per annum (₹ LPA), including ESOPs or RSUs where typical.
+- United States: annual total compensation in US dollars (base, bonus and yearly equity vest).
+
+Visitors in India see rupee bands by default and everyone else sees US dollar bands. Anyone can switch between ₹ and $ before running the check.
+
 ## Pages
 
 - [Home and free resume check](${ORIGIN}/): what the check covers and how to start
