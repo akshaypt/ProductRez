@@ -9,6 +9,7 @@ import { buildMessage, pickJobs } from '../_shared/telegram.ts'
 const MIN_ROLES = 3
 const LOOKBACK_HOURS = 36
 
+const CHANNEL_TITLE = 'PM Jobs Daily by ProductRez'
 const CHANNEL_ABOUT = "Fresh product manager jobs in India and the US, every day. Direct links to the employer's own job page. Salary shown where the company lists it. More roles matched to your resume: productrez.com/jobs"
 
 async function tg(method: string, payload: unknown) {
@@ -30,6 +31,17 @@ Deno.serve(async (req) => {
   if (body.action === 'describe') { // one-off: set the channel's About text (needs the bot's "change channel info" right)
     const r = await tg('setChatDescription', { chat_id: Deno.env.get('TELEGRAM_CHANNEL') ?? '', description: CHANNEL_ABOUT })
     return Response.json(r, { status: r.ok ? 200 : 502 })
+  }
+  if (body.action === 'brand') { // one-off: channel title and logo
+    const chat = Deno.env.get('TELEGRAM_CHANNEL') ?? ''
+    const title = await tg('setChatTitle', { chat_id: chat, title: CHANNEL_TITLE })
+    const logo = await fetch('https://productrez.com/icons/icon-maskable-512.png', { signal: AbortSignal.timeout(15_000) })
+    const form = new FormData()
+    form.append('chat_id', chat)
+    form.append('photo', new Blob([await logo.arrayBuffer()], { type: 'image/png' }), 'logo.png')
+    const photo = await fetch(`https://api.telegram.org/bot${Deno.env.get('TELEGRAM_BOT_TOKEN') ?? ''}/setChatPhoto`, { method: 'POST', body: form, signal: AbortSignal.timeout(20_000) })
+      .then((r) => r.json()).catch((e) => ({ ok: false, description: String(e) }))
+    return Response.json({ title, photo }, { status: title.ok && photo.ok ? 200 : 502 })
   }
   const market = body.market === 'us' ? 'us' : body.market === 'india' ? 'india' : null
   if (!market) return Response.json({ error: 'market must be india or us' }, { status: 400 })
