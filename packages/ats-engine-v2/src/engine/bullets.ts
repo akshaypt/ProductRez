@@ -50,12 +50,14 @@ export function reviewBullet(
   index = 0,
 ): BulletReview {
   const flags: BulletFlag[] = []
+  // Unfilled blanks from a rewrite ("lifting [metric] from [baseline] to [result]") are not numbers yet, so they earn no credit.
+  const t = text.replace(/\[[^\]\n]{1,30}\]/g, ' ').replace(/\s{2,}/g, ' ')
   const w = wordsOf(text)
   const n = w.length
-  const metric = hasMetric(text)
+  const metric = hasMetric(t)
   const outcome = BUSINESS_METRIC_WORDS.test(text)
   const change = CHANGE_WORDS.test(text)
-  const baselineDelta = BASELINE_DELTA_PATTERN.test(text)
+  const baselineDelta = BASELINE_DELTA_PATTERN.test(t)
   const guardrail = GUARDRAIL_PATTERN.test(text)
   const trackKb = TRACK_KB[track]
   const hasTrackKpi = trackKb.coreKpisPattern.test(text)
@@ -72,7 +74,7 @@ export function reviewBullet(
   // counts as quantified, but scores like a scope bullet.
   const resultNumber =
     metric &&
-    (change || baselineDelta || claims || RELATIVE_CHANGE_PATTERN.test(text) || (outcome && AMOUNT_PATTERN.test(text)))
+    (change || baselineDelta || claims || RELATIVE_CHANGE_PATTERN.test(t) || (outcome && AMOUNT_PATTERN.test(t)))
   let impact: 0 | 1 | 2 | 3 = 0
   if (resultNumber && outcome && (change || baselineDelta)) impact = 3
   else if (resultNumber) impact = 2
@@ -80,7 +82,7 @@ export function reviewBullet(
 
   if (needsMetric) flags.push('no-metric')
   // Only ask for a before/after when a claim is backed by a bare count or amount. A percentage, a multiple or "from X to Y" is already one.
-  else if (metric && claims && !baselineDelta && !RELATIVE_CHANGE_PATTERN.test(text)) flags.push('no-baseline-delta')
+  else if (metric && claims && !baselineDelta && !RELATIVE_CHANGE_PATTERN.test(t)) flags.push('no-baseline-delta')
 
   if (isWeakOpening(text)) {
     flags.push('weak-verb')

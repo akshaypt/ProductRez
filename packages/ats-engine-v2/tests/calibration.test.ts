@@ -41,6 +41,13 @@ describe('impact: a number is a result only when it shows a change', () => {
     expect(reviewBullet('Shipped UPI autopay, growing recurring payment volume 2.4x in two quarters.', 'experience', 'PM', 0, true).impact).toBeGreaterThanOrEqual(2)
     expect(reviewBullet('Launched a seller ads product contributing Rs 4 Cr in monthly revenue.', 'experience', 'PM', 0, true).impact).toBeGreaterThanOrEqual(2)
   })
+  it('gives unfilled rewrite blanks no credit as numbers', () => {
+    const b = reviewBullet('Shipped the onboarding flow, lifting [metric] from [baseline] to [result] in [timeframe]', 'experience', 'PM', 0, true)
+    expect(b.hasMetric).toBe(false)
+    expect(b.hasBaselineDelta).toBe(false)
+    expect(b.flags).toContain('no-metric')
+    expect(b.text).toContain('[metric]')
+  })
   it('puts a resume of activity counts well below the same roles written as outcomes', () => {
     const activity = scoreResume({ text: resume(ACTIVITY_ROLES), source: 'paste' }, NOW)
     const outcome = scoreResume({ text: resume(OUTCOME_ROLES), source: 'paste' }, NOW)
