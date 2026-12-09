@@ -9,6 +9,17 @@ import { buildMessage, pickJobs } from '../_shared/telegram.ts'
 const MIN_ROLES = 3
 const LOOKBACK_HOURS = 36
 
+const CHANNEL_ABOUT = "Fresh product manager jobs in India and the US, every day. Direct links to the employer's own job page. Salary shown where the company lists it. More roles matched to your resume: productrez.com/jobs"
+
+async function tg(method: string, payload: unknown) {
+  const token = Deno.env.get('TELEGRAM_BOT_TOKEN') ?? ''
+  if (!token) return { ok: false, description: 'TELEGRAM_BOT_TOKEN not set' }
+  const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(20_000),
+  })
+  return await res.json().catch(() => ({ ok: false, description: `HTTP ${res.status}` }))
+}
+
 const istDay = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10)
 
 Deno.serve(async (req) => {
@@ -16,6 +27,10 @@ Deno.serve(async (req) => {
   if (!secret || !safeEqual(secret, req.headers.get('x-cron-secret') ?? '')) return new Response('forbidden', { status: 403 })
 
   const body = await req.json().catch(() => ({}))
+  if (body.action === 'describe') { // one-off: set the channel's About text (needs the bot's "change channel info" right)
+    const r = await tg('setChatDescription', { chat_id: Deno.env.get('TELEGRAM_CHANNEL') ?? '', description: CHANNEL_ABOUT })
+    return Response.json(r, { status: r.ok ? 200 : 502 })
+  }
   const market = body.market === 'us' ? 'us' : body.market === 'india' ? 'india' : null
   if (!market) return Response.json({ error: 'market must be india or us' }, { status: 400 })
   const count = Math.min(Math.max(Number(body.count) || 5, 1), 8)
@@ -39,15 +54,10 @@ Deno.serve(async (req) => {
   const text = buildMessage(jobs, market, day)
   if (dryRun) return Response.json({ dryRun: true, count: jobs.length, text })
 
-  const token = Deno.env.get('TELEGRAM_BOT_TOKEN') ?? '', channel = Deno.env.get('TELEGRAM_CHANNEL') ?? ''
-  if (!token || !channel) return Response.json({ error: 'TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL not set' }, { status: 500 })
-  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ chat_id: channel, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } }),
-    signal: AbortSignal.timeout(20_000),
-  })
-  const out = await res.json().catch(() => ({}))
-  if (!res.ok || !out.ok) return Response.json({ error: 'telegram', status: res.status, description: out.description ?? '' }, { status: 502 })
+  const channel = Deno.env.get('TELEGRAM_CHANNEL') ?? ''
+  if (!channel) return Response.json({ error: 'TELEGRAM_CHANNEL not set' }, { status: 500 })
+  const out = await tg('sendMessage', { chat_id: channel, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } })
+  if (!out.ok) return Response.json({ error: 'telegram', description: out.description ?? '' }, { status: 502 })
 
   const messageId = out.result?.message_id ?? null
   await sb.from('telegram_posts').insert(jobs.map((j) => ({ job_id: j.id, market, message_id: messageId, post_day: day })))
