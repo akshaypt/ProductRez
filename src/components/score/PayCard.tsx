@@ -161,7 +161,7 @@ export function PayCard({ report, api, signedIn }: { report: ScoreReport; api: A
       <div className="sd-pay-top">
         <small>{fit ? <><i className="sd-key" aria-hidden="true" />Your range</> : `Typical ${lvlName} pay`}</small>
         <div className="sd-big">{fit ? money(cur$, fit.low) : money(cur$, band.p25)} <span>to</span> {fit ? money(cur$, fit.high) : money(cur$, band.p75)}</div>
-        <p className="sd-big-note">{fit ? `Where a ${lvlName} resume at this score usually lands. Stronger bullets move you up.` : 'The middle half of what people at this level earn.'}</p>
+        <p className="sd-big-note">{fit ? `Where ${/^[aeiou]/i.test(lvlName) ? 'an' : 'a'} ${lvlName} resume at this score usually lands. Stronger bullets move you up.` : 'The middle half of what people at this level earn.'}</p>
       </div>
 
       <PayChart band={band} fit={fit} currency={cur$} current={curN} expected={expN} />
