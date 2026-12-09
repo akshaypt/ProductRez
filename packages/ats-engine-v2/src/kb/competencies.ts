@@ -50,7 +50,9 @@ export const BUZZWORDS = [
   'out-of-the-box',
   'passionate about',
   'highly motivated',
-  'dynamic',
+  'dynamic professional',
+  'dynamic individual',
+  'dynamic leader',
   'proven track record',
   'excellent communication skills',
   'strong communication skills',
@@ -71,6 +73,11 @@ export const BUZZWORDS = [
   'spearheaded various',
   'seasoned product',
 ]
+
+const escapeRe = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const BUZZWORD_RES = BUZZWORDS.map((w) => [w, new RegExp(`(?<![\\w-])${escapeRe(w)}(?![\\w-])`, 'i')] as const)
+/** Buzzwords used as whole words: "guru" in "Gurugram" or "dynamic" in "dynamic pricing" are not fluff. */
+export const findBuzzwords = (text: string): string[] => BUZZWORD_RES.filter(([, re]) => re.test(text)).map(([w]) => w)
 
 export const FIRST_PERSON = /\b(I|my|me|myself|we|our)\b/
 

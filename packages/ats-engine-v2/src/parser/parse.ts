@@ -3,9 +3,28 @@ import type { ExperienceItem, ParseArtifacts, ParseResult, ResumeData } from '..
 
 const MONTHS =
   '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)'
-const DATE = `(?:${MONTHS}\\.?\\s+\\d{4}|\\d{1,2}\\/\\d{4}|\\d{4})`
-const PRESENT = '(?:present|current|now|today|ongoing)'
-export const DATE_RANGE = new RegExp(`(${DATE})\\s*(?:-|–|—|to|until)\\s*(${DATE}|${PRESENT})`, 'i')
+// "Jan 2021", "01/2021", "2021-01" (ISO month), "Jan '21" or "Jan 21" (two-digit year), "2021"
+const DATE = `(?:${MONTHS}\\.?\\s*['’]\\s?\\d{2}(?!\\d)|${MONTHS}\\.?\\s+\\d{4}|${MONTHS}\\.?\\s+\\d{2}(?![\\d:])|\\d{1,2}\\/\\d{4}|\\d{4}-(?:0[1-9]|1[0-2])(?!\\d)|\\d{4})`
+// "Present", and the Indian "Till date" / "To date" / "Till now"
+const PRESENT = '(?:present|current|now|today|ongoing|till\\s+(?:date|now)|to\\s+date|date)'
+export const DATE_RANGE = new RegExp(`(${DATE})\\s*(?:-|–|—|to|until|till)\\s*(${DATE}|${PRESENT})`, 'i')
+
+const MON3 = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+/** Rewrites a matched date to "Jan 2021" (or "2021" / "01/2021") so every later step reads one form. */
+export function normalizeDate(raw: string, now = new Date()): string {
+  const s = raw.trim()
+  const iso = s.match(/^(\d{4})-(\d{2})$/)
+  if (iso) return `${MON3[parseInt(iso[2], 10) - 1][0].toUpperCase()}${MON3[parseInt(iso[2], 10) - 1].slice(1)} ${iso[1]}`
+  const short = s.match(new RegExp(`^(${MONTHS})\\.?\\s*['’]?\\s?(\\d{2})$`, 'i'))
+  if (short) {
+    const yy = parseInt(short[2], 10)
+    // A two-digit year up to next year is this century; anything later is the last one ("Jun 98").
+    const year = yy <= (now.getFullYear() % 100) + 1 ? 2000 + yy : 1900 + yy
+    const m = short[1].slice(0, 3).toLowerCase()
+    return `${m[0].toUpperCase()}${m.slice(1)} ${year}`
+  }
+  return s
+}
 const SINGLE_YEAR = /\b(19|20)\d{2}\b/
 
 const BULLET_START = /^\s*(?:[•●▪■◦‣∙·○◆▸►➢➤✓✔*]|[-–—](?=\s)|\d{1,2}[.)](?=\s)|[a-z][.)](?=\s))\s*/
@@ -149,8 +168,8 @@ function splitHeader(
   for (const l of lines) {
     const m = l.match(DATE_RANGE)
     if (m) {
-      start = m[1]
-      end = /present|current|now|today|ongoing/i.test(m[2]) ? 'Present' : m[2]
+      start = normalizeDate(m[1], now)
+      end = /\d/.test(m[2]) ? normalizeDate(m[2], now) : 'Present'
       const remainder = l.replace(DATE_RANGE, '').replace(/[|•·,–—-]\s*$/g, '').trim()
       if (remainder) rest.push(remainder)
     } else rest.push(l)
@@ -191,7 +210,10 @@ function splitHeader(
   }
   const sVal = parseMonthYear(start, now)
   const eVal = parseMonthYear(end, now)
-  const months = sVal !== null && eVal !== null && eVal >= sVal ? Math.max(1, Math.round((eVal - sVal) * 12)) : null
+  // Month ranges count both ends: "Jan 2021 – Dec 2022" is 24 months. Year-only ranges ("2018 – 2021") stay as the plain difference.
+  const hasMonth = (s: string) => /jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|^\d{1,2}\/\d{4}$/i.test(s)
+  const inclusive = hasMonth(start) && (end === 'Present' || hasMonth(end)) ? 1 : 0
+  const months = sVal !== null && eVal !== null && eVal >= sVal ? Math.max(1, Math.round((eVal - sVal) * 12) + inclusive) : null
   return { company, title, location, start, end, months }
 }
 

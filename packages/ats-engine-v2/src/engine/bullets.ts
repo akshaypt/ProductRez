@@ -3,9 +3,9 @@ import {
   BASELINE_DELTA_PATTERN,
   BUILD_OR_LEAD_PATTERN,
   BUSINESS_METRIC_WORDS,
-  BUZZWORDS,
   CHANGE_WORDS,
   COMPETENCIES,
+  findBuzzwords,
   FIRST_PERSON,
   GUARDRAIL_PATTERN,
   IMPACT_CLAIM_PATTERN,
@@ -19,6 +19,8 @@ import {
 import type { BulletFlag, BulletReview, PmTrack } from '../types.ts'
 
 const wordsOf = (s: string) => s.split(/\s+/).filter(Boolean)
+/** A money amount or a large scaled figure ("$2M", "₹4 Cr", "1.2M MAU"), which next to a business metric is a result on its own. */
+const AMOUNT_PATTERN = /[$₹€£]\s?\d|\b(?:rs\.?|inr|usd)\s?\d|\d[\d,.]*\s?(?:k|m|mn|bn|cr|crores?|lakhs?|million|billion)\b/i
 export const firstWord = (s: string) => (s.match(/^[A-Za-z][A-Za-z'-]*/)?.[0] ?? '').toLowerCase()
 
 export function hasMetric(text: string): boolean {
@@ -65,10 +67,16 @@ export function reviewBullet(
   const scope = BUILD_OR_LEAD_PATTERN.test(text)
   const needsMetric = claims && !metric
 
+  // A number is a result only when it shows a change ("from 31% to 47%", "by 18%", "2.4x", "grew") or a business amount ("₹4 Cr GMV").
+  // A bare count of activity ("Wrote 25 PRDs", "Ran 18 sprint reviews", "Attended 50+ customer calls") shows scale, not impact: it still
+  // counts as quantified, but scores like a scope bullet.
+  const resultNumber =
+    metric &&
+    (change || baselineDelta || claims || RELATIVE_CHANGE_PATTERN.test(text) || (outcome && AMOUNT_PATTERN.test(text)))
   let impact: 0 | 1 | 2 | 3 = 0
-  if (metric && outcome && (change || baselineDelta)) impact = 3
-  else if (metric) impact = 2
-  else if ((outcome && change) || (scope && !needsMetric)) impact = 1
+  if (resultNumber && outcome && (change || baselineDelta)) impact = 3
+  else if (resultNumber) impact = 2
+  else if (metric || (outcome && change) || (scope && !needsMetric)) impact = 1
 
   if (needsMetric) flags.push('no-metric')
   // Only ask for a before/after when a claim is backed by a bare count or amount. A percentage, a multiple or "from X to Y" is already one.
@@ -92,8 +100,7 @@ export function reviewBullet(
   if (/\b(was|were|been|being|is|are)\s+(\w+ly\s+)?\w+(ed|en)\b/i.test(text) && !/^\w+ed\b/i.test(text)) {
     flags.push('passive')
   }
-  const lower = text.toLowerCase()
-  if (BUZZWORDS.some((b) => lower.includes(b))) flags.push('buzzword')
+  if (findBuzzwords(text).length > 0) flags.push('buzzword')
 
   const competencies = COMPETENCIES.filter((c) => c.pattern.test(text)).map((c) => c.id)
   const trendingSignals = TRENDING_SKILLS_2026.filter(

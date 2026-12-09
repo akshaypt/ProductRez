@@ -3,8 +3,8 @@ import {
   ARCHETYPE_KB,
   ATS_PLATFORM_KB,
   BUSINESS_METRIC_WORDS,
-  BUZZWORDS,
   COMPETENCIES,
+  findBuzzwords,
   LEVEL_SIGNALS,
   MARKET_KB,
   PM_TITLE_PATTERN,
@@ -64,18 +64,27 @@ function monthIndex(s: string): number {
   return m ? ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(m[0]) : 5
 }
 
-export function estimateYears(data: ResumeData, now = new Date()): number {
+const HAS_MONTH = /jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\b\d{1,2}\/\d{4}/i
+
+/** Start and end of each dated role, in years. Month ranges count both ends: "Jan 2021 – Dec 2022" is two full years, not 23 months. */
+function roleSpans(items: ResumeData['experience'], now: Date): [number, number][] {
   const spans: [number, number][] = []
-  for (const x of data.experience) {
+  for (const x of items) {
     const sy = yearOf(x.start)
     if (!sy) continue
     const present = /present|current|now|today|ongoing/i.test(x.end) || !x.end
     const ey = present ? now.getFullYear() : yearOf(x.end)
     if (!ey) continue
     const s = sy + monthIndex(x.start) / 12
-    const e = present ? now.getFullYear() + now.getMonth() / 12 : ey + monthIndex(x.end) / 12
+    const inclusive = HAS_MONTH.test(x.start) && (present || HAS_MONTH.test(x.end)) ? 1 / 12 : 0
+    const e = (present ? now.getFullYear() + now.getMonth() / 12 : ey + monthIndex(x.end) / 12) + inclusive
     if (e >= s) spans.push([s, e])
   }
+  return spans
+}
+
+/** Years covered by a set of spans, counting time where roles overlap only once. */
+function mergedYears(spans: [number, number][]): number {
   spans.sort((a, b) => a[0] - b[0])
   let total = 0
   let cur: [number, number] | null = null
@@ -91,11 +100,18 @@ export function estimateYears(data: ResumeData, now = new Date()): number {
   return Math.round(total * 10) / 10
 }
 
-function estimatePmYears(data: ResumeData, totalYears: number): number {
-  const pmMonths = data.experience
-    .filter((x) => isPmTitle(x.title) || /\bfounder\b/i.test(x.title))
-    .reduce((sum, x) => sum + (x.months ?? 0), 0)
-  if (pmMonths > 0) return Math.round((pmMonths / 12) * 10) / 10
+export function estimateYears(data: ResumeData, now = new Date()): number {
+  return mergedYears(roleSpans(data.experience, now))
+}
+
+function estimatePmYears(data: ResumeData, totalYears: number, now: Date): number {
+  // A side project run alongside a PM job is the same stretch of time, so overlapping PM roles are merged rather than added up.
+  const pmRoles = data.experience.filter((x) => isPmTitle(x.title) || /\bfounder\b/i.test(x.title))
+  const dated = mergedYears(roleSpans(pmRoles, now))
+  const undated = pmRoles.filter((x) => !yearOf(x.start)).reduce((sum, x) => sum + (x.months ?? 0), 0) / 12
+  const pmYears = dated + undated
+  // PM years can never be more than the whole career.
+  if (pmYears > 0) return Math.round(Math.min(pmYears, totalYears > 0 ? totalYears : pmYears) * 10) / 10
   // A PM-style title that the pattern above does not list (for example "Product Strategist"). Titles that only mention a product, such as
   // Product Designer, Product Analyst or Product Marketing, are other functions and are not PM experience.
   const NOT_PM = /\b(design(er)?|analyst|analytics|marketing|support|operations|ops|security|specialist|engineer|developer|tester|qa|sales|success|writer)\b/i
@@ -179,7 +195,7 @@ export function scoreResume(input: ScoreInput, now = new Date()): ScoreReport {
 
   // ---- Experience & Level Context ------------------------------------------
   const totalYears = input.totalYearsOverride ?? estimateYears(data, now)
-  const inferredPmYears = estimatePmYears(data, totalYears)
+  const inferredPmYears = estimatePmYears(data, totalYears, now)
   const pmBand: Exclude<PmExperienceBand, 'auto'> =
     input.pmExperience && input.pmExperience !== 'auto'
       ? input.pmExperience
@@ -187,7 +203,8 @@ export function scoreResume(input: ScoreInput, now = new Date()): ScoreReport {
   const pmYears = pmBandToYears(pmBand, inferredPmYears)
   // Someone with no product management experience is an entry-level PM candidate however many years they have worked in another
   // function. Total years of QA, engineering or operations work must never turn into PM seniority, and with it a senior pay band.
-  const isPmResume = inferredPmYears > 0 || pmBand !== 'transitioning'
+  // A product manager title counts even when its dates cannot be read, so an undated PM role is never treated as "not a PM resume".
+  const isPmResume = inferredPmYears > 0 || pmBand !== 'transitioning' || data.experience.some((x) => isPmTitle(x.title))
 
   const detectedLevel: Level = isPmResume
     ? detectLevel(pmYears > 0 ? pmYears : totalYears, `${data.experience.map((e) => e.title).join(' | ')} ${data.basics.headline}`)
@@ -536,7 +553,9 @@ export function scoreResume(input: ScoreInput, now = new Date()): ScoreReport {
   }
 
   // ---- 4. Experience & Level Fit -------------------------------------------
-  let expScore = 85
+  // A PM resume starts from a good fit and loses points for gaps. A resume with no PM role starts lower: however strong the work, it does
+  // not yet show product management experience, which is what this dimension measures.
+  let expScore = isPmResume ? 85 : 62
   const minExpectedPmYears = [0, 1.5, 4.0, 7.5][targetIdx]
   if (pmYears < minExpectedPmYears) {
     const gap = minExpectedPmYears - pmYears
@@ -594,7 +613,7 @@ export function scoreResume(input: ScoreInput, now = new Date()): ScoreReport {
   const short = bullets.filter((b) => b.flags.includes('too-short'))
   const fp = bullets.filter((b) => b.flags.includes('first-person'))
   const passive = bullets.filter((b) => b.flags.includes('passive'))
-  const textBuzz = BUZZWORDS.filter((b) => `${data.summary} ${allText}`.toLowerCase().includes(b))
+  const textBuzz = findBuzzwords(`${data.summary}\n${allText}`)
   const verbCounts = new Map<string, number>()
   bullets.forEach((b) => {
     const fw = firstWord(b.text)
@@ -634,7 +653,7 @@ export function scoreResume(input: ScoreInput, now = new Date()): ScoreReport {
       why: 'Shreyas Doshi & Big Tech screeners flag adjectives ("visionary", "results-driven") as low-signal fluff.',
       fix: 'Delete adjectives and state facts: years of domain experience, scale, and metrics.',
       // The bullets that contain these words (a buzzword in the summary has no bullet to point at).
-      evidence: bullets.filter((b) => textBuzz.some((w) => b.text.toLowerCase().includes(w.toLowerCase()))).slice(0, 3).map((b) => trim(b.text, 120)),
+      evidence: bullets.filter((b) => findBuzzwords(b.text).length > 0).slice(0, 3).map((b) => trim(b.text, 120)),
       gain: 3,
       kbRuleId: 'buzzwords',
     })
@@ -1059,7 +1078,11 @@ export function scoreResume(input: ScoreInput, now = new Date()): ScoreReport {
     if (found.length > 0) f.evidenceBullets = found
   }
 
-  const overall = round(dimensions.reduce((s, d) => s + d.score * d.weight, 0))
+  // A resume with no product experience is graded "Not a PM resume yet" (at most Alpha), so its number must not read as a strong PM resume
+  // either: it is held to the top of the Alpha band.
+  const NON_PM_CEILING = 67
+  const weighted = round(dimensions.reduce((s, d) => s + d.score * d.weight, 0))
+  const overall = isPmResume ? weighted : Math.min(weighted, NON_PM_CEILING)
   const rawGrade = overall >= 85 ? 'ship' : overall >= 68 ? 'beta' : overall >= 48 ? 'alpha' : 'prototype'
   // A resume with no product experience cannot be "ready to ship" or "nearly there" for a PM interview, however well it is written.
   const grade = !isPmResume && (rawGrade === 'ship' || rawGrade === 'beta') ? 'alpha' : rawGrade
