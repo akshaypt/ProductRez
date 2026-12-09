@@ -106,4 +106,12 @@ describe('headline wording', () => {
       expect(r.headline).not.toMatch(/\b1 critical blockers\b|\b1 critical blocker stand\b/)
     }
   })
+  it('uses "an" before a company type that starts with a vowel', () => {
+    const blocked = (companyArchetype: 'early_startup' | 'enterprise' | 'scaleup' | 'maang') =>
+      (Object.values(FX).filter((v) => typeof v === 'string') as string[]).map((text) => scoreResume({ text, source: 'paste', companyArchetype }, NOW).headline).find((h) => h.includes('critical blocker'))
+    expect(blocked('early_startup')).toMatch(/and an Early-Stage Startup/)
+    expect(blocked('enterprise')).toMatch(/and an Enterprise/)
+    expect(blocked('scaleup')).toMatch(/and a Growth/)
+    expect(blocked('maang')).toMatch(/and a MAANG/)
+  })
 })

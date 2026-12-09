@@ -1111,7 +1111,7 @@ export function scoreResume(input: ScoreInput, now = new Date()): ScoreReport {
       : !isPmResume
         ? `This reads as ${BACKGROUND_PHRASE[background] ?? 'a resume from outside product'}, not yet as a product management resume. It is scored as an entry-level (APM) candidate.`
         : p0 > 0
-          ? `${p0} critical blocker${p0 > 1 ? 's' : ''} ${p0 > 1 ? 'stand' : 'stands'} between this resume and a ${archKb.label} interview.`
+          ? `${p0} critical blocker${p0 > 1 ? 's' : ''} ${p0 > 1 ? 'stand' : 'stands'} between this resume and ${/^[aeiou]/i.test(archKb.label) ? 'an' : 'a'} ${archKb.label} interview.`
           : grade === 'ship'
             ? `Strong ${trackKb.label} resume calibrated for ${archKb.label}. Polish and apply.`
             : `${findings.filter((f) => f.priority !== 'P2').length} prioritized fixes can raise this score meaningfully.`
