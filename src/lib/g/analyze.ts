@@ -1,4 +1,4 @@
-import type { ScoreReport } from '@ats'
+import type { ScoreInput, ScoreReport } from '@ats'
 import { extractPdfText } from '../pdf'
 import { detectCurrency, marketForCurrency, type Currency } from '../util'
 import { COMPANIES, LEVELS, TRACKS } from './data'
@@ -107,4 +107,14 @@ export async function runAnalysis(r: LoadedResume, picks: Picks, jd: string): Pr
     jobDescription: jd.trim() ? jd : undefined,
   })
   return { resume: r, picks, jd, report }
+}
+
+/**
+ * The target a saved check was scored against: the level the person chose (auto when they left it), and the PM focus, company
+ * type and market the engine used. A later score of the same resume, such as the Builder's live score, passes these so the two
+ * numbers agree.
+ */
+export function scanTarget(scan: { picks: { level: string | null }; report: ScoreReport }): Pick<ScoreInput, 'targetLevel' | 'track' | 'companyArchetype' | 'market'> {
+  const ctx = scan.report.contextUsed
+  return { targetLevel: LEVELS.find((x) => x.label === scan.picks.level)?.v ?? 'auto', track: ctx?.track, companyArchetype: ctx?.companyArchetype, market: ctx?.market }
 }

@@ -2,16 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { buildLatex, buildPlainText, TEMPLATES, templateById } from '@latex'
-import { scoreResume, type ResumeData } from '@scoring'
-import { reviewBullet as reviewBulletV2 } from '@ats'
+import type { ResumeData } from '@scoring'
+import { reviewBullet as reviewBulletV2, scoreResume } from '@ats'
 import { useApp } from '../state/app'
 import { ApiError, type BuildOpts, type LatestScan, type StoredResume } from '../lib/types'
+import { scanTarget } from '../lib/g/analyze'
 import { Icon } from '../components/Icon'
 import { ResumePreview } from '../components/ResumePreview'
 import { useFocusTrap } from '../lib/useFocusTrap'
 import { SemiGauge } from '../components/SemiGauge'
 import { AuthPrompt, LockCard } from '../components/Paywall'
-import { guessPaper, slug, store, uid } from '../lib/util'
+import { guessPaper, marketForCurrency, slug, store, uid } from '../lib/util'
 import { emptyResume, hasContent, sampleResume, withIds } from '../lib/resume'
 import { useLatexCompile } from '../lib/useLatexCompile'
 import { createSaver, type Saver } from '../lib/autosave'
@@ -286,14 +287,20 @@ export default function Writer() {
 
   // A blank resume has nothing to show: no score, no compile, no preview until something is typed.
   const blank = !!cur && !hasContent(cur.data)
+  // Scored by the same engine and against the same target as the person's last resume check (level, PM focus, company type
+  // and market), so the number here matches the Score page. Without a check, the level and currency they chose at setup.
+  const target = useMemo(
+    () => (savedScan ? scanTarget(savedScan) : { targetLevel: level === 'apm' ? 'apm' as const : level === 'senior' ? 'senior' as const : 'auto' as const, market: prefs.currency ? marketForCurrency(prefs.currency) : undefined }),
+    [savedScan, level, prefs.currency],
+  )
   const live = useMemo(() => {
     if (!cur || !hasContent(cur.data)) return null
     try {
-      return scoreResume({ text: buildPlainText(cur.data), targetLevel: level === 'apm' ? 'apm' : level === 'senior' ? 'senior' : 'auto' })
+      return scoreResume({ text: buildPlainText(cur.data), ...target })
     } catch {
       return null
     }
-  }, [cur, level])
+  }, [cur, target])
 
   // The real PDF is the preview, so what is on screen is exactly what gets downloaded. It compiles when the resume opens, on a design
   // change, and when the person asks (Compile, Ctrl/Cmd+Enter). Typing never waits on a compile, and opening the preview shows
