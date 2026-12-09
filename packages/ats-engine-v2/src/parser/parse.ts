@@ -158,6 +158,45 @@ function parseMonthYear(s: string, now: Date): number | null {
   return y + m / 12
 }
 
+// A city, state, country or work mode at the end of a role line. A place is never the company.
+const PLACE =
+  /^(?:remote|hybrid|on-?site|in[- ]office|wfh|work from home|anywhere|worldwide|india|usa|u\.?s\.?a?|united states(?: of america)?|united kingdom|uk|uae|united arab emirates|singapore|canada|germany|netherlands|ireland|france|spain|australia|new zealand|japan|indonesia|philippines|vietnam|malaysia|nepal|sri lanka|bangladesh|pakistan|saudi arabia|ksa|qatar|oman|bahrain|kuwait|kenya|nigeria|south africa|europe|apac|emea|ncr|delhi ncr|bengaluru|bangalore|mumbai|navi mumbai|thane|delhi|new delhi|gurgaon|gurugram|noida|greater noida|faridabad|ghaziabad|hyderabad|secunderabad|pune|chennai|kolkata|ahmedabad|gandhinagar|kochi|cochin|trivandrum|thiruvananthapuram|jaipur|chandigarh|mohali|indore|bhopal|coimbatore|mysore|mysuru|mangalore|mangaluru|nagpur|surat|vadodara|lucknow|kanpur|patna|bhubaneswar|visakhapatnam|vizag|vijayawada|goa|karnataka|maharashtra|telangana|tamil nadu|haryana|uttar pradesh|west bengal|gujarat|kerala|rajasthan|punjab|madhya pradesh|andhra pradesh|odisha|bihar|dubai|abu dhabi|sharjah|riyadh|jeddah|doha|muscat|london|manchester|berlin|munich|amsterdam|dublin|paris|zurich|stockholm|toronto|vancouver|montreal|sydney|melbourne|tokyo|jakarta|new york|new york city|nyc|brooklyn|san francisco|sf|bay area|san francisco bay area|seattle|austin|boston|chicago|los angeles|la|denver|atlanta|miami|dallas|houston|washington|washington dc|washington d\.?c\.?|dc|mountain view|palo alto|menlo park|sunnyvale|san jose|santa clara|cupertino|redmond|bellevue|san diego|portland|philadelphia|pittsburgh|salt lake city|raleigh)$/i
+const US_STATE = /^(?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)$/
+const isPlace = (s: string): boolean => {
+  const t = s.trim().replace(/\s*\([^)]*\)$/, '').replace(/\.$/, '')
+  return !!t && (PLACE.test(t) || US_STATE.test(t))
+}
+
+/** Splits the places off the end of a segment: "Swiggy, Bengaluru, India" is company "Swiggy" in "Bengaluru, India". */
+function peelPlace(seg: string): { core: string; place: string } {
+  const parts = seg.split(/\s*,\s*/).filter(Boolean)
+  const place: string[] = []
+  while (parts.length && isPlace(parts[parts.length - 1])) {
+    const p = parts.pop()!
+    place.unshift(p)
+    // "Palo Alto, CA": the part before a US state code is its city, even a city the list does not know.
+    if (US_STATE.test(p.trim()) && parts.length && !isPlace(parts[parts.length - 1])) place.unshift(parts.pop()!)
+  }
+  return { core: parts.join(', '), place: place.join(', ') }
+}
+
+// Words that follow a title without naming a company: levels ("II", "L5") and teams ("Growth", "Payments").
+const TITLE_TAIL = /^(?:i{1,3}|iv|vi{0,3}|\d+|l\d+|sde-?\d*|sr\.?|jr\.?|growth|payments?|platform|data|ai|ml|genai|llm|mobile|web|backend|frontend|full-?stack|infra(?:structure)?|security|consumer|enterprise|b2b|b2c|saas|core|search|ads|risk|lending|cards|checkout|onboarding|marketplace|commerce|analytics|research|design|operations|ops|strategy|technical|tech|digital|cloud|devops|qa|test|automation|android|ios|apps?|apis?|integrations?|partnerships?|monetization|retention|engagement|discovery|experience|crm|erp|fintech|healthtech|edtech|team|internship|engineering|product|sales|marketing|support|finance|hr)$/i
+
+/**
+ * "Software Engineer Finlo, Bengaluru" with no separator: a title, a name, then a place. When nothing else on the
+ * line names the company, the capitalised words after the last title word are the company.
+ */
+function splitTitleCompany(s: string): { title: string; company: string } | null {
+  const words = s.split(/\s+/)
+  let last = -1
+  words.forEach((w, i) => { if (TITLE_WORDS.test(w)) last = i })
+  const tail = words.slice(last + 1)
+  if (last < 0 || tail.length < 1 || tail.length > 3) return null
+  if (!tail.every((w) => /^[A-Z0-9][\w&.'-]*$/.test(w)) || tail.some((w) => TITLE_TAIL.test(w))) return null
+  return { title: words.slice(0, last + 1).join(' '), company: tail.join(' ') }
+}
+
 function splitHeader(
   lines: string[],
   now: Date,
@@ -183,7 +222,12 @@ function splitHeader(
   let title = ''
   let company = ''
   let location = ''
-  for (const s of segs) {
+  let placedTitle = '' // a title that sat right before a place, as in "Software Engineer Finlo, Bengaluru"
+  for (const seg of segs) {
+    const { core: s, place } = peelPlace(seg)
+    if (place) location ||= place
+    if (!s) continue
+    if (place && !title && !company && !s.includes(',') && TITLE_WORDS.test(s)) placedTitle = s
     const at = s.match(/^(.*?)\s+(?:at|@)\s+(.*)$/i)
     if (at && TITLE_WORDS.test(at[1])) {
       title ||= at[1]
@@ -200,6 +244,10 @@ function splitHeader(
     else if (!location && /,\s*[A-Z]{2}\b|\b(remote|india|usa|united states|uk|canada|bengaluru|bangalore|mumbai|delhi|gurugram|hyderabad)\b/i.test(s) && s.length < 40) location = s
     else if (!company) company = s
     else if (!title) title = s
+  }
+  if (!company && placedTitle && title === placedTitle) {
+    const tc = splitTitleCompany(title)
+    if (tc) ({ title, company } = tc)
   }
   if (!location && company) {
     const m = company.match(/^(.*?),\s*([A-Z][A-Za-z .]+(?:,\s*[A-Z]{2,})?)$/)
