@@ -83,6 +83,10 @@ describe('skill extraction', () => {
     expect(extractSkills('Built A/B tests in Amplitude, wrote SQL, ran customer interviews')).toEqual(expect.arrayContaining(['experimentation', 'analytics', 'sql', 'discovery']))
     expect(extractSkills('Operated a farm co-op')).not.toContain('sql')
   })
+  it('reads past and present tense the way resumes write them', () => {
+    for (const t of ['Prioritized the roadmap with RICE', 'Prioritised the backlog with the PM', 'Prioritizes requests from sales', 'Prioritization for Q3']) expect(extractSkills(t), t).toContain('prioritization')
+    expect(extractSkills('Priorities for the year')).not.toContain('prioritization')
+  })
 })
 
 describe('matching', () => {

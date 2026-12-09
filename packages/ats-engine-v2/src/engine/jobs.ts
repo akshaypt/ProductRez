@@ -14,7 +14,7 @@ const s = (id: string, label: string, re: RegExp): SkillDef => ({ id, label, re 
 export const JOB_SKILLS: SkillDef[] = [
   // craft
   s('roadmap', 'Roadmapping', /\broadmap(s|ping)?\b/i),
-  s('prioritization', 'Prioritization', /\bprioriti[sz](e|ation|ing)\b|\btrade-?offs?\b/i),
+  s('prioritization', 'Prioritization', /\bprioriti[sz](e[ds]?|ation|ing)\b|\btrade-?offs?\b/i),
   s('prd', 'PRDs and specs', /\bprds?\b|product requirements?|\bspecs?\b|user stories/i),
   s('discovery', 'Customer discovery', /customer discovery|user research|user interviews?|customer interviews?|\bjtbd\b|jobs[- ]to[- ]be[- ]done|usability/i),
   s('experimentation', 'Experimentation', /a\/b test|\bab test|experiment(s|ation|ing)?|split test|hypothes[ie]s|multivariate/i),
