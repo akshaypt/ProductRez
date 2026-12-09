@@ -47,7 +47,7 @@ export function JobSieve({ gates, pool }: { gates: string[]; pool: SieveItem[] }
       el.appendChild(card)
       const stopX = fail < 0 ? endX : GX[fail] * W - cw - 4
       GX.forEach((g, i) => { if (fail < 0 || i < fail) window.setTimeout(() => alive && flash(i), (g * W) / v * 1000) })
-      card.animate([{ transform: `translateX(${-cw}px)` }, { transform: `translateX(${stopX}px)` }], { duration: (stopX + cw) / v * 1000, easing: 'linear', fill: 'forwards' })
+      card.animate([{ transform: `translateX(${-cw}px)` }, { transform: `translateX(${stopX}px)` }], { duration: Math.max(0, (stopX + cw) / v * 1000), easing: 'linear', fill: 'forwards' })
         .finished.then(() => {
           if (!alive) return
           if (fail >= 0) {
