@@ -125,6 +125,20 @@ async function deviceHints(): Promise<Record<string, string>> {
   } catch { return {} }
 }
 
+const REPLAY_DELAY_MS = 3000
+
+/** Starts session replay once the page has loaded and gone quiet. Without arguments, PostHog still applies the project's
+ *  replay settings (sampling, linked flags, triggers), so this only changes when the recorder loads. */
+function startReplayLater(p: Pick<PostHog, 'startSessionRecording'>): void {
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+  const start = () => setTimeout(() => {
+    const go = () => { try { p.startSessionRecording() } catch { /* analytics never breaks the app */ } }
+    if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 3000 }); else go()
+  }, REPLAY_DELAY_MS)
+  if (document.readyState === 'complete') start()
+  else window.addEventListener('load', start, { once: true })
+}
+
 export function startAnalytics(): void {
   if (loading || typeof window === 'undefined') return
   // The demo build (no backend: local runs and the automated tests) never sends anything, so test traffic stays out.
@@ -146,9 +160,13 @@ export function startAnalytics(): void {
         disable_surveys: true,
         // resumes and anything personal are masked in session replays; inputs are masked by default
         session_recording: { maskAllInputs: true, maskTextSelector: MASK },
+        // The replay recorder is the largest analytics download, so it starts a few seconds after the page has loaded
+        // (startReplayLater). Events and page views are sent from the start as before; replays begin a few seconds in.
+        disable_session_recording: true,
         loaded: (p) => {
           p.register(device) // before the first page view, so every event carries the phone model
           if (new URLSearchParams(location.search).has('__posthog_debug')) p.debug()
+          startReplayLater(p)
         },
       })
       posthog.register({ app_display: isStandalone() ? 'installed_app' : 'browser', app_host: location.hostname })
